@@ -1,8 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://taksi-astana.kz/</loc></url>
-<url><loc>https://taksi-astana.kz/news</loc></url>
-<url><loc>https://taksi-astana.kz/taksi-aeroport-astana-karaganda</loc></url>
-<url><loc>https://taksi-astana.kz/taksi-karaganda-astana</loc></url>
-<url><loc>https://taksi-astana.kz/taksi-vokzal-astana-karaganda</loc></url>
+  <url><loc>https://taksi-astana.kz/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://taksi-astana.kz/taksi-aeroport-astana-karaganda</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://taksi-astana.kz/taksi-karaganda-astana</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://taksi-astana.kz/taksi-vokzal-astana-karaganda</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://taksi-astana.kz/news</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://taksi-astana.kz/news/srochnoe-taksi-karaganda-astana-dostavili-semeynuyu-paru-v-aeroport-na</loc><lastmod>2026-10-03</lastmod></url>
+  <url><loc>https://taksi-astana.kz/news/chto-proverit-v-avtomobile-pered-dalney-poezdkoy-chek-list-voditelya</loc><lastmod>2026-09-11</lastmod></url>
+  <url><loc>https://taksi-astana.kz/news/transfer-iz-aeroporta-astany-v-karagandu-komfortnaya-poezdka-bez-ozhid</loc><lastmod>2026-06-12</lastmod></url>
+  <url><loc>https://taksi-astana.kz/news/bezopasnost-na-trasse-vesnoy</loc><lastmod>2026-05-03</lastmod></url>
+  <url><loc>https://taksi-astana.kz/news/kak-sekonomit-na-poezdke-astana-karaganda-poleznye-sovety</loc><lastmod>2026-04-09</lastmod></url>
+  <url><loc>https://taksi-astana.kz/news/chto-posmotret-po-doroge-astana-karaganda-interesnye-mesta-i-ostanovki</loc><lastmod>2026-03-24</lastmod></url>
+  <url><loc>https://taksi-astana.kz/news/chto-mozhno-posmotret-v-borovom-populyarnye-mesta-dlya-otdyha</loc><lastmod>2026-03-07</lastmod></url>
+  <url><loc>https://taksi-astana.kz/news/sravnenie-taksi-avtobusa-i-poezda-dlya-dalnih-poezdok</loc><lastmod>2026-02-03</lastmod></url>
+  <url><loc>https://taksi-astana.kz/news/chto-posmotret-v-karagande-dostoprimechatelnosti-i-interesnye-mesta</loc><lastmod>2026-01-23</lastmod></url>
+  <url><loc>https://taksi-astana.kz/news/preimuschestva-fiksirovannoy-tseny-v-mezhdugorodnih-perevozkah</loc><lastmod>2026-01-06</lastmod></url>
+  <url><loc>https://taksi-astana.kz/news/kak-vybrat-podhodyaschiy-klass-avtomobilya-dlya-mezhdugorodney-poezdki</loc><lastmod>2025-12-17</lastmod></url>
+  <url><loc>https://taksi-astana.kz/news/mezhdugorodnie-poezdki-s-komfortom-obnovlennye-tarify-i-preimuschestva</loc><lastmod>2025-12-08</lastmod></url>
+  <url><loc>https://taksi-astana.kz/news/chto-posmotret-v-astane</loc><lastmod>2025-10-28</lastmod></url>
+  <url><loc>https://taksi-astana.kz/news/6-sposobov-dobratsya-iz-astany-v-karagandu</loc><lastmod>2025-09-30</lastmod></url>
+  <url><loc>https://taksi-astana.kz/news/taksi-astana-ekibastuz</loc><lastmod>2025-09-09</lastmod></url>
+  <url><loc>https://taksi-astana.kz/news/vip-taksi-astana-mezhdugorodnie-poezdki-biznes-klassa</loc><lastmod>2025-09-01</lastmod></url>
+  <url><loc>https://taksi-astana.kz/news/taksi-astana-ekonom-dostupnye-mezhdugorodnie-poezdki</loc><lastmod>2025-09-01</lastmod></url>
+  <url><loc>https://taksi-astana.kz/news/poezdki-astana-komfortnye-poezdki-mezhdu-gorodami</loc><lastmod>2025-08-31</lastmod></url>
+  <url><loc>https://taksi-astana.kz/news/taksi-astana-borovoe-bystrye-i-komfortnye-poezdki</loc><lastmod>2025-08-24</lastmod></url>
+  <url><loc>https://taksi-astana.kz/news/taksi-astana-komfort-mezhdugorodnee-taksi-s-udobstvom</loc><lastmod>2025-08-24</lastmod></url>
+  <url><loc>https://taksi-astana.kz/news/bezopasnost-v-taksi-kak-sdelat-poezdku-spokoynoy-i-nadezhnoy</loc><lastmod>2025-08-24</lastmod></url>
+  <url><loc>https://taksi-astana.kz/news/avtobus-sprinter-astana-karaganda-zakazat-transfer-dlya-gruppy</loc><lastmod>2025-08-24</lastmod></url>
+  <url><loc>https://taksi-astana.kz/news/taksi-astana-almaty-bystryy-i-udobnyy-mezhdugorodniy-transfer</loc><lastmod>2025-08-24</lastmod></url>
+  <url><loc>https://taksi-astana.kz/news/taksi-astana-pavlodar-mezhdugorodnee-taksi-s-komfortom</loc><lastmod>2025-08-24</lastmod></url>
+  <url><loc>https://taksi-astana.kz/news/poezdki-miniven-astana-karaganda-poezdki-dlya-semi-i-kompaniy</loc><lastmod>2025-08-24</lastmod></url>
+  <url><loc>https://taksi-astana.kz/news/kak-vybrat-mezhdugorodnee-taksi-sovety-passazhiram</loc><lastmod>2025-08-24</lastmod></url>
+  <url><loc>https://taksi-astana.kz/news/sovety-dlya-puteshestvennikov-komfortnaya-poezdka-na-taksi</loc><lastmod>2025-08-24</lastmod></url>
+  <url><loc>https://taksi-astana.kz/kontakty</loc><lastmod>2026-12-02</lastmod></url>
 </urlset>

@@ -1,0 +1,14 @@
+taksi-astana.kz — ПРЕДПРОСМОТР по эталону (02.12.2026), new.taksi-astana.kz, noindex.
+
+Собрано: oleg1211110-ops/avtoelektrik-src, коммит 4b04f03
+  python tools/site_new.py --project sites/taksi-astana/project.json --out <sites-www>/taksi-astana.kz/site
+Контент: снимок Тильды (frost18/masterkit-export/tilda/taksi-astana.kz) через tools/tilda2content.py,
+сверка tools/tilda2content_check.py — 0 потерь (1139 фрагментов текста, 64 картинки, 32 адреса, tilda=0, битых ссылок 0).
+Междугороднее такси Астана — Караганда (и трансфер аэропорт/вокзал). Направления оформлены как услуги
+БЕЗ цен: на сайте цен нет (везде «стоимость согласуем до поездки») — цены не выдумывали, цена подана словами.
+FAQ, помощник водителя и перелинковка — авторские по фактам снимка (2,5–3 ч в пути, 24/7, встреча по номеру рейса/поезда).
+
+ВНИМАНИЕ (Сергею): это НЕ боевая сборка — robots.txt «Disallow: /» и meta noindex. Домен taksi-astana.kz
+сюда НЕ переключать, пока Олег не скажет «да» и не будет собрана боевая версия (AEP_PROD=1).
+Прежняя 1:1-копия Тильды (tilda_freeze) — в истории этого репозитория, коммит 8bd3bcc (откат: git revert).
+redirects-nginx.conf — 27 штук 301 со старых /tpost/… на /news/… (нужны при переключении домена).

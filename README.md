@@ -32,3 +32,4 @@ python tools/sites_publish.py <выгрузка>/<домен> --built build/<д�
 | Домен | Сайт | Предпросмотр | Статус |
 |---|---|---|---|
 | remont-far.kz | Ремонт фар Алматы | предпросмотр: new.remont-far.kz | предпросмотр (noindex) |
+| taksi-astana.kz | Такси Астана — Караганда | предпросмотр: new.taksi-astana.kz | предпросмотр (noindex), по эталону |
