@@ -1,0 +1,17 @@
+prochistka-kanalizacii.kz — ПРЕДПРОСМОТР по эталону (02.12.2026), new.prochistka-kanalizacii.kz, noindex.
+
+Собрано: oleg1211110-ops/avtoelektrik-src, коммит 8b09963
+  python tools/site_new.py --project sites/prochistka-kanalizacii/project.json --out <sites-www>/prochistka-kanalizacii.kz/site
+Контент: снимок Тильды (frost18/masterkit-export/tilda/prochistka-kanalizacii.kz) через tools/tilda2content.py,
+сверка tools/tilda2content_check.py — 0 потерь (1692 фрагмента текста, 158 картинок, 40 адресов, tilda=0, битых ссылок 0).
+390px (tools/check390.py на локальном сервере) — 0 проблем на всех 41 страницах.
+
+Мультиуслуговый сайт: прочистка канализации, гидродинамика, унитаз, частный дом, септик, сантехник, муж на час.
+Фиксированных цен на сайте НЕТ (везде «назовём стоимость до начала работ») — цены не выдумывали, цена подана словами.
+Разные мастера по страницам (как в оригинале, через niche.page_contacts): прочистка — Мейрамбек +7 777 563 10 78;
+монтаж септика — Данат +7 700 210 03 00; сантехник — Андрей +7 747 062 71 92; муж на час — Владимир +7 701 323 42 16.
+
+ВНИМАНИЕ (Сергею): это НЕ боевая сборка — robots.txt «Disallow: /» и meta noindex. Домен prochistka-kanalizacii.kz
+сюда НЕ переключать, пока Олег не скажет «да» и не будет собрана боевая версия (AEP_PROD=1).
+Прежняя 1:1-копия Тильды (tilda_freeze) — в истории этого репозитория, коммит 8bd3bcc (откат: git revert).
+redirects-nginx.conf — 32 штуки 301 со старых /tpost/… на /news/… (нужны при переключении домена).
