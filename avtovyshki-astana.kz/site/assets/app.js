@@ -1,4 +1,4 @@
-window.__AVX={"fleet": [{"h": 16, "floors": "примерно до 5–6-го этажа"}, {"h": 25, "floors": "примерно до 8–9-го этажа"}, {"h": 28, "floors": "примерно до 9–10-го этажа"}, {"h": 35, "floors": "примерно до 11–12-го этажа"}, {"h": 40, "floors": "примерно до 13–14-го этажа"}, {"h": 45, "floors": "примерно до 14–15-го этажа"}, {"h": 52, "floors": "примерно до 17–18-го этажа"}, {"h": 55, "floors": "примерно до 18–19-го этажа"}]};
+window.__AVX={"fleet": [{"h": 16, "floors": "примерно до 5–6-го этажа", "price": "от 10 000 ₸"}, {"h": 25, "floors": "примерно до 8–9-го этажа", "price": "от 12 000 ₸"}, {"h": 28, "floors": "примерно до 9–10-го этажа", "price": "от 12 000 ₸"}, {"h": 35, "floors": "примерно до 11–12-го этажа", "price": "от 13 000 ₸"}, {"h": 40, "floors": "примерно до 13–14-го этажа", "price": "от 15 000 ₸"}, {"h": 45, "floors": "примерно до 14–15-го этажа", "price": "от 15 000 ₸"}, {"h": 52, "floors": "примерно до 17–18-го этажа", "price": "от 16 000 ₸"}, {"h": 55, "floors": "примерно до 18–19-го этажа", "price": "от 17 000 ₸"}]};
 /* avtovyshki-astana.kz — лёгкие интерактивы ниши: подбор вышки, помощник, формы → WhatsApp (движок site_new + site_niche). */
 (function(){
 'use strict';
@@ -109,7 +109,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 var NS='http://www.w3.org/2000/svg',G=300,PV={x:164,y:250},REST={x:66,y:238};
 var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var F=(window.__AVX&&window.__AVX.fleet)||[{h:18,floors:'примерно до 6-го этажа'},{h:22,floors:'примерно до 7–8-го этажа'},{h:28,floors:'примерно до 9–10-го этажа'}];
-var LBL={18:'примерно до 6-го этажа',22:'примерно до 7–8-го этажа'};F.forEach(function(x){LBL[x.h]=x.floors;});
+var LBL={18:'примерно до 6-го этажа',22:'примерно до 7–8-го этажа'},PR={};F.forEach(function(x){LBL[x.h]=x.floors;if(x.price)PR[x.h]=x.price;});
 var MAXH=Math.max(30,Math.max.apply(null,F.map(function(x){return x.h;}))),K=262/(MAXH+3),FH=3*K,NF=Math.ceil(MAXH/3)+1,BASE=FH/2;
 function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
 function tipFor(h){return{x:232,y:G-h*K-22}}
@@ -118,31 +118,31 @@ function init(box){
  var H0=+box.dataset.h||F[0].h,showBtns=box.dataset.buttons!=='0',wa=box.dataset.wa||'';
  var s=el('svg',{viewBox:'0 0 360 320',role:'img','aria-label':'Автовышка поднимает люльку на выбранную высоту'});
  box.appendChild(s);
- el('rect',{x:0,y:G,width:360,height:10,fill:'#d1d5db'},s);
+ el('rect',{x:0,y:G,width:360,height:10,'class':'cz-g'},s);
  var HH=BASE+NF*FH;
- el('rect',{x:258,y:G-HH,width:90,height:HH,fill:'#e5e7eb',stroke:'#9ca3af'},s);el('rect',{x:258,y:G-BASE,width:90,height:BASE,fill:'#cbd5e1'},s);
+ el('rect',{x:258,y:G-HH,width:90,height:HH,'class':'cz-h'},s);el('rect',{x:258,y:G-BASE,width:90,height:BASE,'class':'cz-h2'},s);
  var wins=[],fs=Math.max(6,Math.min(9,FH*.62));
  for(var f=1;f<=NF;f++){var y=G-BASE-FH*f;
-  var r=[el('rect',{x:270,y:y+FH*.26,width:24,height:FH*.48,rx:1.5,fill:'#bfdbfe'},s),el('rect',{x:312,y:y+FH*.26,width:24,height:FH*.48,rx:1.5,fill:'#bfdbfe'},s)];wins.push(r);
-  if(NF<=12||f%2===1||f===NF){var t=el('text',{x:354,y:y+FH*.5+fs*.35,'font-size':fs,'text-anchor':'middle',fill:'#6b7280'},s);t.textContent=f;}
-  if(f<NF)el('line',{x1:258,y1:y,x2:348,y2:y,stroke:'#d1d5db'},s)}
- var mk=el('line',{x1:8,x2:256,stroke:'#f59e0b','stroke-dasharray':'5 4','stroke-width':1.5,visibility:'hidden'},s);
- var mt=el('text',{x:10,'font-size':14,'font-weight':700,fill:'#c25e00'},s);
- el('rect',{x:30,y:272,width:160,height:10,rx:2,fill:'#374151'},s);
- el('path',{d:'M30 282 V252 Q30 240 42 240 H62 Q72 240 74 252 L76 282 Z',fill:'#f8fafc',stroke:'#374151','stroke-width':2},s);
- el('path',{d:'M38 256 V248 Q38 245 41 245 H60 Q65 245 67 250 L68 256 Z',fill:'#93c5fd'},s);
- el('rect',{x:76,y:262,width:114,height:12,rx:2,fill:'#f59e0b'},s);
- [[88,'l'],[184,'r']].forEach(function(o){el('rect',{x:o[0]-2,y:274,width:4,height:24,fill:'#6b7280'},s);el('rect',{x:o[0]-8,y:297,width:16,height:3,fill:'#374151'},s)});
- [52,140,166].forEach(function(x){el('circle',{cx:x,cy:289,r:11,fill:'#1f2328'},s);el('circle',{cx:x,cy:289,r:4,fill:'#9ca3af'},s)});
- el('rect',{x:150,y:244,width:28,height:18,rx:4,fill:'#d97706'},s);
- var b1=el('line',{stroke:'#d97706','stroke-width':10,'stroke-linecap':'round'},s);
- var b2=el('line',{stroke:'#f59e0b','stroke-width':7,'stroke-linecap':'round'},s);
- var b3=el('line',{stroke:'#fbbf24','stroke-width':5,'stroke-linecap':'round'},s);
- el('circle',{cx:PV.x,cy:PV.y,r:5,fill:'#374151'},s);
- var bk=el('g',{},s);
- el('rect',{x:-2,y:4,width:24,height:18,rx:2,fill:'#fff',stroke:'#c25e00','stroke-width':2},bk);
- el('circle',{cx:12,cy:-2,r:4,fill:'#374151'},bk);
- el('rect',{x:9,y:2,width:6,height:8,fill:'#2563eb'},bk);
+  var r=[el('rect',{x:270,y:y+FH*.26,width:24,height:FH*.48,rx:1.5,'class':'cz-w'},s),el('rect',{x:312,y:y+FH*.26,width:24,height:FH*.48,rx:1.5,'class':'cz-w'},s)];wins.push(r);
+  if(NF<=12||f%2===1||f===NF){var t=el('text',{x:354,y:y+FH*.5+fs*.35,'font-size':fs,'text-anchor':'middle','class':'cz-lb2'},s);t.textContent=f;}
+  if(f<NF)el('line',{x1:258,y1:y,x2:348,y2:y,'class':'cz-ln'},s)}
+ var mk=el('line',{x1:8,x2:256,'class':'cz-mk',visibility:'hidden'},s);
+ var mt=el('text',{x:10,'class':'cz-mkt'},s);
+ el('rect',{x:30,y:272,width:160,height:10,rx:2,'class':'cz-t'},s);
+ el('path',{d:'M30 282 V252 Q30 240 42 240 H62 Q72 240 74 252 L76 282 Z','class':'cz-cab'},s);
+ el('path',{d:'M38 256 V248 Q38 245 41 245 H60 Q65 245 67 250 L68 256 Z','class':'cz-glass'},s);
+ el('rect',{x:76,y:262,width:114,height:12,rx:2,'class':'cz-plat'},s);
+ [[88,'l'],[184,'r']].forEach(function(o){el('rect',{x:o[0]-2,y:274,width:4,height:24,'class':'cz-leg'},s);el('rect',{x:o[0]-8,y:297,width:16,height:3,'class':'cz-t'},s)});
+ [52,140,166].forEach(function(x){el('circle',{cx:x,cy:289,r:9,'class':'cz-wh'},s)});
+ el('rect',{x:150,y:244,width:28,height:18,rx:4,'class':'cz-tur'},s);
+ var b1=el('line',{'class':'cz-b1'},s);
+ var b2=el('line',{'class':'cz-b2'},s);
+ var b3=el('line',{'class':'cz-b3'},s);
+ el('circle',{cx:PV.x,cy:PV.y,r:5,'class':'cz-pv'},s);
+ var bk=el('g',{'class':'cz-bkl'},s);
+ el('rect',{x:-2,y:4,width:24,height:18,rx:2,'class':'cz-bkr'},bk);
+ el('circle',{cx:12,cy:-2,r:4,'class':'cz-man'},bk);
+ el('rect',{x:9,y:2,width:6,height:8,'class':'cz-vest'},bk);
  var rd=document.createElement('div');rd.className='avx-read';
  var bt=document.createElement('div');bt.className='avx-hbtns';
  if(showBtns){F.forEach(function(x){var h=x.h,b=document.createElement('button');b.type='button';b.textContent=h+' м';b.onclick=function(){go(h)};b.dataset.h=h;bt.appendChild(b)});box.appendChild(bt)}
@@ -161,8 +161,8 @@ function init(box){
    cur={a:fa+(ta-fa)*e,l:fl+(tl-fl)*e};draw(cur);if(p<1)raf=requestAnimationFrame(step)}
   raf=requestAnimationFrame(step);
   var yf=G-h*K;mk.setAttribute('y1',yf);mk.setAttribute('y2',yf);mt.setAttribute('y',yf-5);mt.textContent=h+' м';
-  mk.setAttribute('visibility','visible');var hf=floor||Math.max(1,Math.floor((h+2)/3));wins.forEach(function(r,i){var c=(i+1)===hf?'#f59e0b':((i+1)<hf?'#bfdbfe':'#dbeafe');r[0].setAttribute('fill',c);r[1].setAttribute('fill',c)});
-  rd.innerHTML='<b>'+h+' м</b> — '+(LBL[h]||'')+(wa&&!floor?' · <a href="https://wa.me/'+wa+'?text='+encodeURIComponent('Здравствуйте! Нужна автовышка '+h+' м')+'" target="_blank" rel="noopener">заказать '+h+' м</a>':'');
+  mk.setAttribute('visibility','visible');var hf=floor||Math.max(1,Math.floor((h+2)/3));wins.forEach(function(r,i){var c=(i+1)===hf?'cz-w on':((i+1)<hf?'cz-w':'cz-w lo');r[0].setAttribute('class',c);r[1].setAttribute('class',c)});
+  rd.innerHTML='<b>'+h+' м</b> — '+(LBL[h]||'')+(PR[h]?' · <b>'+PR[h]+'/час</b>':'')+(wa&&!floor?' · <a href="https://wa.me/'+wa+'?text='+encodeURIComponent('Здравствуйте! Нужна автовышка '+h+' м')+'" target="_blank" rel="noopener">заказать '+h+' м</a>':'');
   [].forEach.call(bt.children,function(b){b.className=(+b.dataset.h===h)?'on':''})}
  box._go=go;
  draw(cur);
@@ -209,6 +209,49 @@ if(document.readyState!=='loading')all();else document.addEventListener('DOMCont
     if(b.classList.contains('on')){st.add=+b.getAttribute('data-add');st.acc=b.textContent;}
     b.addEventListener('click',function(){st.add=+b.getAttribute('data-add');st.acc=b.textContent;on('[data-add]',b);calc();});});
  });
+})();
+
+/* Калькулятор-кубик (tools/niche_widgets.py): поля из data-calc, расчёт по виду (kind), картинка, WhatsApp. */
+(function(){
+var KINDS={
+ fleet_height:function(c,v){var F=c.formula,t=c.tasks[v.task]||c.tasks[0],d=c.dist[v.dist]||c.dist[0];
+  var T=v.floors*F.floor_h+F.base+(t.add||0),B=Math.max(0,T-F.reach);
+  var need=d.d?Math.sqrt(B*B+d.d*d.d)*F.margin:B,main=null,alt=null;
+  for(var i=0;i<c.fleet.length;i++){if(c.fleet[i].h>=need-1e-9){main=c.fleet[i];alt=c.fleet[i+1]||null;break;}}
+  return {T:T,B:B,need:need,main:main,alt:alt,task:t,dist:d};}
+};
+function fm(v){return (Math.round(v*10)/10).toString().replace('.',',');}
+var G=282,W0=196,HW=84,PV=[56,248];
+function K(c){var mx=0;c.tasks.forEach(function(t){mx=Math.max(mx,t.add||0);});return 246/(c.floors.max*c.formula.floor_h+c.formula.base+mx);}
+function house(c,r,n){var k=K(c),F=c.formula,wx=W0+r.dist.d*k*2,hm=n*F.floor_h+F.base,top=G-hm*k,fh=F.floor_h*k,s='';
+ s+='<rect class="cz-h" x="'+wx.toFixed(1)+'" y="'+top.toFixed(1)+'" width="'+HW+'" height="'+(hm*k).toFixed(1)+'"/>';
+ for(var f=0;f<n;f++){var y=G-F.base*k-fh*(f+1),on=f===n-1?' on':'';[14,50].forEach(function(xo){s+='<rect class="cz-w'+on+'" x="'+(wx+xo).toFixed(1)+'" y="'+(y+fh*.28).toFixed(1)+'" width="20" height="'+Math.max(2,fh*.44).toFixed(1)+'" rx="1.5"/>';});}
+ if(r.task.add)s+='<rect class="cz-roof" x="'+(wx-4).toFixed(1)+'" y="'+(top-r.task.add*k).toFixed(1)+'" width="'+(HW+8)+'" height="'+(r.task.add*k).toFixed(1)+'"/>';
+ var ty=G-r.T*k;s+='<line class="cz-mk" x1="150" x2="'+wx.toFixed(1)+'" y1="'+ty.toFixed(1)+'" y2="'+ty.toFixed(1)+'"/>';
+ s+='<text class="cz-lb" x="'+(wx+HW/2).toFixed(1)+'" y="'+(Math.min(ty,top)-6).toFixed(1)+'" text-anchor="middle">'+n+' эт. · ≈'+fm(r.T)+' м</text>';
+ return {html:s,tx:wx-4,ty:G-r.B*k};}
+function out(c,r,n){if(!r.main)return '<p class="calc-over">'+c.over+'</p>';
+ var m=r.main,a=r.alt,txt=c.wa.replace('{floors}',n).replace('{task}',r.task.name.toLowerCase()).replace('{dist}',r.dist.name.toLowerCase()).replace('{h}',m.h);
+ return '<p class="calc-need">Точка работ ≈ <b>'+fm(r.T)+' м</b> · нужна вышка ≈ <b>'+fm(r.need)+' м</b></p>'+
+  '<p class="calc-main">Подойдёт <a href="'+(m.url||'#')+'"><b>автовышка '+m.h+' м</b></a> — <b class="calc-price">'+m.price+'/час</b></p>'+
+  (a?'<p class="calc-alt">Запас: <a href="'+(a.url||'#')+'">'+a.h+' м</a> — '+a.price+'/час, '+c.alt_note+'.</p>':'')+
+  '<a class="btn wa calc-wa" href="https://wa.me/'+c.phone+'?text='+encodeURIComponent(txt)+'" target="_blank" rel="noopener">Заказать '+m.h+' м в WhatsApp</a>';}
+[].forEach.call(document.querySelectorAll('.calc[data-calc]'),function(box){
+ var c;try{c=JSON.parse(box.getAttribute('data-calc'));}catch(e){return;}
+ var calc=KINDS[c.kind];if(!calc)return;
+ var rng=box.querySelector('.calc-floors'),fv=box.querySelector('.calc-fv'),o=box.querySelector('.calc-out'),svg=box.querySelector('svg.cz'),
+     hs=svg.querySelector('.cz-house'),boom=svg.querySelector('.cz-boom'),bk=svg.querySelector('.cz-bk'),lbl=bk.querySelector('text');
+ var v={floors:+rng.value,task:0,dist:0};
+ function upd(){var r=calc(c,v),h=house(c,r,v.floors);fv.textContent=v.floors;hs.innerHTML=h.html;
+  var L=Math.hypot(h.tx-PV[0],h.ty-PV[1]),a=Math.atan2(h.ty-PV[1],h.tx-PV[0])*180/Math.PI;
+  boom.style.transform='rotate('+a.toFixed(2)+'deg) scaleX('+(L/100).toFixed(4)+')';bk.style.transform='translate('+h.tx.toFixed(1)+'px,'+h.ty.toFixed(1)+'px)';
+  lbl.textContent=r.main?(r.main.h+' м'):'нет';svg.setAttribute('aria-label','Схема: дом '+v.floors+' эт., автовышка '+(r.main?r.main.h+' м':'нет'));
+  o.innerHTML=out(c,r,v.floors);}
+ rng.addEventListener('input',function(){v.floors=+rng.value;upd();});
+ function chips(sel,key){[].forEach.call(box.querySelectorAll(sel+' .chip'),function(b){b.addEventListener('click',function(){v[key]=+b.getAttribute('data-i');
+  [].forEach.call(box.querySelectorAll(sel+' .chip'),function(x){x.classList.toggle('on',x===b);});upd();});});}
+ chips('.calc-task','task');chips('.calc-dist','dist');
+});
 })();
 
 /* ── помощник ниши (база ответов — project.json → niche.assistant) ── */

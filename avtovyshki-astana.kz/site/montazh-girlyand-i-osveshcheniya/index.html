@@ -559,6 +559,57 @@ a{color:var(--link)}a:hover{color:var(--acc2)}
 .rayony{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 .foot-dev{font-size:12.5px;color:var(--mut);margin-top:8px}
 @media (max-width:760px){.vpick .floors{grid-template-columns:repeat(6,1fr)}.shots img{width:72vw}}
+
+.calc{background:var(--panel);border:1px solid var(--ln);border-radius:18px;padding:16px;box-shadow:0 6px 24px rgba(30,20,0,.06)}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
+@media (max-width:760px){.calc-grid{grid-template-columns:1fr}}
+.calc-l{display:block;font-weight:800;margin:10px 0 8px;font-size:15px}.calc-l b{color:var(--acc2);font-size:20px}
+.calc-floors{width:100%;accent-color:var(--acc);height:28px}
+.calc .chips{display:flex;flex-wrap:wrap;gap:7px}
+.calc .chip{border:1.5px solid var(--ln);background:var(--bg);color:var(--tx);border-radius:999px;padding:8px 12px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+.calc .chip.on{border-color:var(--acc);background:var(--acc);color:#111}
+.calc-out{border-top:1px dashed var(--ln);margin-top:12px;padding-top:12px}
+.calc-need{margin:0 0 4px;color:var(--mut);font-size:14px}.calc-need b{color:var(--tx)}
+.calc-main{font-size:18px;margin:0 0 6px}.calc-price{color:var(--acc2)}
+.calc-alt{font-size:14px;color:var(--mut);margin:0 0 10px}
+.calc-over{font-weight:800;color:var(--acc2)}
+.calc-wa{width:100%;justify-content:center}
+.calc-note{font-size:12.5px;color:var(--mut);margin:10px 0 6px}
+.calc-tab summary{cursor:pointer;font-weight:700;color:var(--link,var(--acc2));font-size:14px;margin-top:6px}
+.calc-tab .ptab td{text-align:center;font-weight:700}
+/* общие классы SVG-сцен и схем — только токены, работает в светлой и тёмной теме */
+.cz,.scn{width:100%;height:auto;display:block}
+.cz-g{fill:var(--ln)}.cz-h{fill:var(--panel2);stroke:var(--mut);stroke-width:1}.cz-h2{fill:var(--ln)}
+.cz-w{fill:var(--panel)}.cz-w.lo{fill:var(--panel2)}.cz-w.on{fill:var(--acc)}
+.cz-ln{stroke:var(--ln);stroke-width:1}
+.cz-roof{fill:var(--mut);opacity:.55}
+.cz-mk{stroke:var(--acc2);stroke-width:1.5;stroke-dasharray:5 4}
+.cz-lb{fill:var(--tx);font:700 11px Arial,Helvetica,sans-serif}.cz-lb2{fill:var(--mut);font:700 10px Arial,Helvetica,sans-serif}
+.cz-mkt{fill:var(--acc2);font:700 13px Arial,Helvetica,sans-serif}
+.cz-t{fill:var(--tx)}.cz-cab{fill:var(--panel);stroke:var(--tx);stroke-width:2}.cz-glass{fill:var(--ln)}
+.cz-leg{fill:var(--mut)}.cz-wh{fill:var(--tx);stroke:var(--mut);stroke-width:3}.cz-tur{fill:var(--acc2)}.cz-plat{fill:var(--acc)}
+.cz-b1{stroke:var(--acc2);stroke-width:8;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.cz-b2{stroke:var(--acc);stroke-width:6;stroke-linecap:round}.cz-b3{stroke:var(--acc);stroke-width:4;stroke-linecap:round;opacity:.8}
+.cz-pv{fill:var(--tx)}
+.cz-bk rect{fill:var(--panel);stroke:var(--acc2);stroke-width:2}.cz-bkr{fill:var(--panel);stroke:var(--acc2);stroke-width:2}.cz-man{fill:var(--tx)}.cz-vest{fill:var(--acc)}
+.cz-boom{transform-box:view-box;transform-origin:56px 248px;transition:transform .7s ease}
+.cz-bk{transform-box:view-box;transition:transform .7s ease}
+.scn-snow{fill:#fff;stroke:var(--ln);stroke-width:1}.scn-ice{fill:#dbeafe;stroke:var(--ln);stroke-width:.6}
+.scn-paint{fill:var(--acc);opacity:.35}
+.scn-cap{fill:var(--tx);font:700 12px Arial,Helvetica,sans-serif}
+.scn-wrap{background:var(--panel);border:1px solid var(--ln);border-radius:16px;padding:10px 10px 6px;margin:4px 0 14px}
+.scn-wrap figcaption{font-size:13px;color:var(--mut);text-align:center;margin-top:6px;line-height:1.45}.scn-wrap figcaption b{color:var(--tx);font-size:14px}
+@keyframes scn-boom{0%{transform:rotate(-51.6deg) scaleX(1.609)}25%{transform:rotate(-45deg) scaleX(1.414)}50%{transform:rotate(-37.2deg) scaleX(1.256)}75%{transform:rotate(-27deg) scaleX(1.13)}100%{transform:rotate(-14.6deg) scaleX(1.033)}}
+@keyframes scn-bk{0%{transform:translate(160px,60px)}25%{transform:translate(160px,86px)}50%{transform:translate(160px,110px)}75%{transform:translate(160px,135px)}100%{transform:translate(160px,160px)}}
+@keyframes scn-paint{0%{transform:scaleY(.05)}100%{transform:scaleY(1)}}
+@keyframes scn-fall{0%{transform:translate(0,0);opacity:0}10%{opacity:1}100%{transform:translate(6px,116px);opacity:0}}
+@keyframes scn-shovel{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(18deg)}}
+.scn-f .cz-boom{animation:scn-boom 6s ease-in-out infinite alternate;transition:none}
+.scn-f .cz-bk{animation:scn-bk 6s ease-in-out infinite alternate;transition:none}
+.scn-f .scn-paint{transform-box:view-box;transform-origin:170px 62px;animation:scn-paint 6s ease-in-out infinite alternate}
+.scn-s .scn-drop{animation:scn-fall 2.6s ease-in infinite}
+.scn-s .scn-shovel{transform-box:view-box;transform-origin:170px 70px;animation:scn-shovel 1.3s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.cz-boom,.cz-bk{transition:none}.scn-f .cz-boom,.scn-f .cz-bk,.scn-f .scn-paint,.scn-s .scn-drop,.scn-s .scn-shovel{animation:none}.scn-s .scn-drop{opacity:0}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://avtovyshki-astana.kz/"}, {"@type": "ListItem", "position": 2, "name": "Услуги автовышки", "item": "https://avtovyshki-astana.kz/uslugi-avtovyshki"}, {"@type": "ListItem", "position": 3, "name": "Гирлянды и освещение", "item": "https://avtovyshki-astana.kz/montazh-girlyand-i-osveshcheniya"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Монтаж гирлянд и освещения Астана Олег +7(702)85-80-636", "description": "Монтаж гирлянд, подсветки и уличного освещения автовышкой в Астане: фасады, деревья, фонари. Цена от 10 000 ₸/час, оператор управляет стрелой.", "provider": {"@type": "LocalBusiness", "name": "Автовышка Астана", "telephone": "+77028580636"}, "areaServed": {"@type": "City", "name": "Астана"}, "url": "https://avtovyshki-astana.kz/montazh-girlyand-i-osveshcheniya"}</script>
