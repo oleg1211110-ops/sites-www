@@ -667,6 +667,9 @@ a{color:var(--link)}a:hover{color:var(--acc2)}
 .gx-self{background:var(--panel2);border-left:4px solid var(--acc);border-radius:8px;padding:8px 10px}
 .gx-cta{margin-top:10px}
 .cv-cone{fill:var(--panel2)}
+.st-col{fill:none;stroke:var(--tx);stroke-width:5;stroke-linecap:round}.st-rod{stroke:var(--tx);stroke-width:4;stroke-linecap:round}
+.st-boot{fill:none;stroke:var(--mut);stroke-width:3;stroke-linejoin:round}.st-arm{stroke-width:3}
+.gx-n.on .st-col,.gx-n.on .st-rod,.gx-n.on .st-boot{stroke:var(--acc2)}
 .cv-belt{fill:none;stroke:var(--tx);stroke-width:5;stroke-linejoin:round}
 .gx-n.on .cv-belt{stroke:var(--acc2)}
 .ad-svg{max-width:560px;margin:0 auto}
@@ -698,6 +701,11 @@ a{color:var(--link)}a:hover{color:var(--acc2)}
 .helpapp .i{font-size:28px;line-height:1}.helpapp b{display:block;font-size:16px}.helpapp p{margin:6px 0;font-size:14.5px;color:var(--tx2)}
 .helpapp q{display:block;font-size:14px;color:var(--mut);quotes:none;margin:6px 0 10px}
 .helpapp .cta{margin-top:6px}
+.wh-tire{fill:var(--tx)}.wh-blk{fill:var(--mut)}.wh-side{fill:var(--panel2)}.wh-rim{fill:var(--panel)}.wh-spoke{stroke:var(--mut);stroke-width:9;stroke-linecap:round;fill:none}
+.wh-ring{fill:none;stroke:var(--mut);stroke-width:2;stroke-dasharray:3 3}.wh-nail{stroke:#c9ced6;stroke-width:3;stroke-linecap:round}.wh-nailh{fill:#c9ced6}
+.gx-n.on .wh-tire{fill:var(--acc2)}.gx-n.on .wh-blk{fill:var(--acc)}.gx-n.on .wh-ring{stroke:var(--acc2)}
+.sz-svg{max-width:260px;margin:0 auto}.sz-tube{fill:var(--panel2);stroke:var(--mut);stroke-width:1.5}.sz-lim{stroke:var(--tx);stroke-width:2;stroke-dasharray:4 3}
+.sz-merc,.sz-bulb{fill:#e07a1f;transition:y .3s,height .3s,fill .3s}.sz-merc.cold,.sz-bulb.cold{fill:#2f7fd1}
 @media (prefers-reduced-motion: reduce){.gx-spin,.gx-plan,.gx-n.on,.ad .ad-line,.ad-kick{animation:none}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoRepair", "name": "Ремонт АКПП Алматы", "image": "https://remont-akpp-almaty.kz/assets/icon-512.png", "@id": "https://remont-akpp-almaty.kz", "url": "https://remont-akpp-almaty.kz", "telephone": "+77072635520", "address": {"@type": "PostalAddress", "streetAddress": "Садовый бульвар, 1ж", "addressLocality": "Алматы", "addressCountry": "KZ"}, "areaServed": {"@type": "City", "name": "Алматы"}}</script>
@@ -762,6 +770,7 @@ a{color:var(--link)}a:hover{color:var(--acc2)}
       </div></div>
   </div>
 </section>
+
 <section class="sec" id="maslo"><div class="wrap"><div class="sec-head"><span class="tag">Калькулятор</span><h2>Когда менять масло в АКПП</h2></div><p class="muted" style="margin:-8px 0 16px;max-width:640px">Отметьте пробег с последней замены и как ездите — покажу, пора ли менять масло, и соберу запись в WhatsApp.</p><div class="calc oc reveal" id="calc-home" data-oil="{&quot;kind&quot;: &quot;oil_interval&quot;, &quot;anchor&quot;: &quot;maslo&quot;, &quot;title&quot;: &quot;Когда менять масло в АКПП&quot;, &quot;intro&quot;: &quot;Отметьте пробег с последней замены и как ездите — покажу, пора ли менять масло, и соберу запись в WhatsApp.&quot;, &quot;km&quot;: {&quot;label&quot;: &quot;Пробег с последней замены масла&quot;, &quot;min&quot;: 0, &quot;max&quot;: 120, &quot;step&quot;: 5, &quot;default&quot;: 45}, &quot;mode_label&quot;: &quot;Как ездите&quot;, &quot;modes&quot;: [{&quot;name&quot;: &quot;Трасса, спокойно&quot;, &quot;km&quot;: 60}, {&quot;name&quot;: &quot;Смешанно&quot;, &quot;km&quot;: 50}, {&quot;name&quot;: &quot;Пробки, прицеп, резкие старты&quot;, &quot;km&quot;: 40}], &quot;mode_default&quot;: 1, &quot;sym_label&quot;: &quot;Есть пинки, пробуксовка или запах гари?&quot;, &quot;sym&quot;: [{&quot;name&quot;: &quot;Нет, едет нормально&quot;}, {&quot;name&quot;: &quot;Да, есть&quot;, &quot;diag&quot;: true}], &quot;price_line&quot;: &quot;Замена масла и фильтра в АКПП — от 15 000 тг. Точную цену назовём по модели коробки.&quot;, &quot;wa_btn&quot;: &quot;Записаться на замену масла&quot;, &quot;wa&quot;: &quot;Здравствуйте! Пишу с сайта. Пробег с последней замены масла в АКПП ≈ {km} тыс. км, езжу: {mode}. Хочу записаться на замену масла. Машина: &quot;, &quot;diag_head&quot;: &quot;Сначала — диагностика, а не просто замена масла&quot;, &quot;diag_text&quot;: &quot;При пинках, пробуксовке или запахе гари масло вслепую менять не спешите: сначала найдём причину. Компьютерная диагностика АКПП — от 5 000 тг.&quot;, &quot;wa_diag&quot;: &quot;Здравствуйте! Пишу с сайта. Коробка: {sym}. Пробег с замены масла ≈ {km} тыс. км, езжу: {mode}. Хочу на диагностику АКПП. Машина: &quot;, &quot;assumptions&quot;: &quot;Как считаем: мастера советуют менять масло в АКПП каждые 40–60 тыс. км. Пробки, прицеп и резкие старты греют коробку — тогда ближе к 40 тыс., спокойно по трассе — 60 тыс., смешанно — середина, 50 тыс. Для вариатора — по регламенту производителя вашей модели. Свежее масло — светлое или красноватое, тёмное и с запахом гари — признак износа.&quot;, &quot;wa_phone&quot;: &quot;77072635520&quot;}">
   <div class="calc-grid">
     <div class="calc-in">
@@ -845,6 +854,7 @@ a{color:var(--link)}a:hover{color:var(--acc2)}
     <p class="muted" style="margin-top:12px">Марка со ссылкой — есть статья о ремонте коробки этой марки.</p>
   </div>
 </section>
+
 <section class="sec" id="stati">
   <div class="wrap">
     <div class="sec-head"><span class="tag">Статьи и случаи</span><h2>Статьи и случаи из работы</h2></div>

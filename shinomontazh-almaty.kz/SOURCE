@@ -1,0 +1,14 @@
+shinomontazh-almaty.kz — ПРЕДПРОСМОТР новой версии по эталону (02.12.2026), new.shinomontazh-almaty.kz, noindex.
+
+Собрано: oleg1211110-ops/avtoelektrik-src, коммит d1130d9ea
+  python tools/site_new.py --project sites/shinomontazh-almaty/project.json --out <sites-www>/shinomontazh-almaty.kz/site
+Универсальный слой сайтов услуг (tools/site_shop.py), схема «колесо».
+Контент: снимок Тильды 23.11 (frost18/masterkit-export/tilda/shinomontazh-almaty.kz) через tools/tilda2content.py,
+сверка tools/tilda2content_check.py — 0 потерь. 34 страницы, на 390px без ошибок (tools/check390.py).
+Интерактив: «Что с колесом?» (симптом → узел колеса, что проверить самому), схема колеса с ценами на главной, калькулятор
+«Пора переобуваться?» (правило сайта: ниже +7 °C), районы Алматы → статьи; помощник; места под фото; подвал OneService.
+Раньше этот сайт в sites-www не выкладывался (1:1-копия была отложена из-за дефектов снимка) — это первая версия здесь.
+
+ВНИМАНИЕ (Сергею): это НЕ боевая сборка — robots.txt «Disallow: /» и meta noindex. Домен shinomontazh-almaty.kz
+сюда НЕ переключать, пока Олег не скажет «да» и не будет собрана боевая версия (AEP_PROD=1).
+redirects-nginx.conf — 26 штук 301 со старых /tpost/… на /news/… (нужны при переключении домена).

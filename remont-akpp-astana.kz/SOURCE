@@ -1,6 +1,6 @@
 remont-akpp-astana.kz — ПРЕДПРОСМОТР новой версии по эталону (02.12.2026), new.remont-akpp-astana.kz, noindex.
 
-Собрано: oleg1211110-ops/avtoelektrik-src, коммит d29913dc2
+Собрано: oleg1211110-ops/avtoelektrik-src, коммит d1130d9ea
   python tools/site_new.py --project sites/remont-akpp-astana/project.json --out <sites-www>/remont-akpp-astana.kz/site
 Универсальный слой сайтов услуг (tools/site_shop.py), по образцу remont-akpp-almaty.kz.
 Контент: снимок Тильды 23.11 (frost18/masterkit-export/tilda/remont-akpp-astana.kz) через tools/tilda2content.py,
