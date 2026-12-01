@@ -558,7 +558,6 @@ a{color:var(--link)}a:hover{color:var(--acc2)}
 .fold-b{display:inline-flex;margin-top:10px;font-weight:800;color:var(--link);cursor:pointer}
 .fold-t:checked~.fold-b .more,.fold-t:not(:checked)~.fold-b .less{display:none}
 .rayony{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.foot-dev{font-size:12.5px;color:var(--mut);margin-top:8px}
 @media (max-width:760px){.vpick .floors{grid-template-columns:repeat(6,1fr)}.shots img{width:72vw}}
 
 .calc{background:var(--panel);border:1px solid var(--ln);border-radius:18px;padding:16px;box-shadow:0 6px 24px rgba(30,20,0,.06)}
@@ -741,7 +740,10 @@ a{color:var(--link)}a:hover{color:var(--acc2)}
 <footer>
   <div class="wrap">
     <div class="sm">© Автовышка Астана · Астана · <a href="tel:+77028580636">+7 702 858 06 36</a>
-      <div class="foot-dev">Создание сайтов и размещение рекламы · <a href="mailto:8-8.8-8@mail.ru">8-8.8-8@mail.ru</a></div>
+      <!-- «OneService» позже станет ссылкой на общий сайт по рекламе -->
+      <details class="dev"><summary>Разработка — <b>OneService</b></summary>
+        <div class="dev-body">Создание сайтов · создание приложений · разработка и ведение Google-рекламы.<br><a href="mailto:8-8.8-8@mail.ru">8-8.8-8@mail.ru</a></div>
+      </details>
     </div>
   </div>
 </footer>
