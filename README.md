@@ -34,3 +34,8 @@ python tools/sites_publish.py <выгрузка>/<домен> --built build/<д�
 | remont-far.kz | Ремонт фар Алматы | предпросмотр: new.remont-far.kz | предпросмотр (noindex) |
 | taksi-astana.kz | Такси Астана — Караганда | предпросмотр: new.taksi-astana.kz | предпросмотр (noindex), по эталону |
 | prochistka-kanalizacii.kz | Прочистка канализации Астана | предпросмотр: new.prochistka-kanalizacii.kz | предпросмотр (noindex), по эталону |
+| avtovyshki-astana.kz | Автовышка Астана | предпросмотр: new.avtovyshki-astana.kz | предпросмотр (noindex), по эталону |
+| remont-akpp-almaty.kz | Ремонт АКПП Алматы | предпросмотр: new.remont-akpp-almaty.kz | предпросмотр (noindex), по эталону |
+| remont-akpp-astana.kz | Ремонт АКПП Астана | предпросмотр: new.remont-akpp-astana.kz | предпросмотр (noindex), по эталону |
+| remont-rulevoj-rejki.kz | Ремонт рулевых реек Алматы | предпросмотр: new.remont-rulevoj-rejki.kz | предпросмотр (noindex), по эталону |
+| shinomontazh-almaty.kz | Шиномонтаж на выезд Алматы | предпросмотр: new.shinomontazh-almaty.kz | предпросмотр (noindex), по эталону |
