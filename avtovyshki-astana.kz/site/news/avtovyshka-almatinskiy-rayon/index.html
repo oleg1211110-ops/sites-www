@@ -300,6 +300,7 @@ picture{display:contents}
 .abadge{background:var(--panel);border:1px solid var(--ln);border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:600;white-space:nowrap}
 .eqh{font-size:15px;color:var(--acc);margin:16px 0 6px;display:flex;align-items:center;gap:8px}
 .eqph{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:6px 0 12px}
+.phrow{display:grid;grid-template-columns:1fr;gap:12px;margin:10px 0 20px}.phrow figure{margin:0;border:1px solid var(--ln);border-radius:12px;overflow:hidden;background:var(--panel)}.phrow img{display:block;width:100%;height:auto}.phrow figcaption{padding:8px 12px;font-size:14px;color:var(--mut);line-height:1.45}@media(min-width:760px){.phrow{grid-template-columns:repeat(3,1fr)}.phrow img{aspect-ratio:4/3;object-fit:cover}}
 .eqp{background:var(--panel2);border:1px solid var(--ln);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 .eqp img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block;background:#0b0c0e;margin:0;border-radius:0}
 .eqp .ph{aspect-ratio:1/1;display:grid;place-items:center;font-size:46px;background:var(--panel)}
@@ -610,6 +611,31 @@ a{color:var(--link)}a:hover{color:var(--acc2)}
 .scn-s .scn-drop{animation:scn-fall 2.6s ease-in infinite}
 .scn-s .scn-shovel{transform-box:view-box;transform-origin:170px 70px;animation:scn-shovel 1.3s ease-in-out infinite}
 @media (prefers-reduced-motion: reduce){.cz-boom,.cz-bk{transition:none}.scn-f .cz-boom,.scn-f .cz-bk,.scn-f .scn-paint,.scn-s .scn-drop,.scn-s .scn-shovel{animation:none}.scn-s .scn-drop{opacity:0}}
+.scn-sign{fill:var(--panel);stroke:var(--tx);stroke-width:1.5}.scn-lt{fill:var(--panel2);stroke:var(--ln);stroke-width:.6}
+@keyframes scn-lit{0%,12%{fill:var(--panel2)}22%,86%{fill:var(--acc)}100%{fill:var(--panel2)}}
+.scn-bn .scn-lt{animation:scn-lit 4.2s linear infinite}
+@keyframes scn-spark{0%,100%{opacity:0}40%,60%{opacity:1}}
+.scn-spark{fill:var(--acc);opacity:0}.scn-bn .scn-spark{animation:scn-spark .7s linear infinite}
+.scn-trunk{fill:#8a5a32}.scn-leaf{fill:#4f9a35}.scn-leaf2{fill:#3f8429}
+.scn-dry{fill:none;stroke:#8a5a32;stroke-width:4;stroke-linecap:round}
+@keyframes scn-cut{0%,30%{transform:translate(0,0) rotate(0);opacity:1}85%{transform:translate(-6px,118px) rotate(-55deg);opacity:1}100%{transform:translate(-6px,118px) rotate(-55deg);opacity:0}}
+.scn-cut{transform-box:view-box;transform-origin:198px 78px}.scn-tr .scn-cut{animation:scn-cut 3.2s ease-in infinite}
+@keyframes scn-saw{0%,100%{transform:translate(0,0)}50%{transform:translate(4px,-1px)}}
+.scn-saw{stroke:var(--tx);stroke-width:2.5;stroke-linecap:round}.scn-tr .scn-saw{animation:scn-saw .35s linear infinite}
+.scn-wire{fill:none;stroke:var(--mut);stroke-width:1.2}
+@keyframes scn-bulb{0%,100%{fill:var(--panel2)}30%,70%{fill:var(--acc)}}
+.scn-bulb{fill:var(--panel2);stroke:var(--mut);stroke-width:.6}.scn-gl .scn-bulb{animation:scn-bulb 2.4s linear infinite}
+@keyframes scn-gl-b{0%{transform:rotate(-44.17deg) scaleX(1.9518)}16.7%{transform:rotate(-40.36deg) scaleX(2.0999)}33.3%{transform:rotate(-37.07deg) scaleX(2.2560)}50%{transform:rotate(-34.22deg) scaleX(2.4186)}66.7%{transform:rotate(-31.72deg) scaleX(2.5864)}83.3%{transform:rotate(-29.54deg) scaleX(2.7586)}100%{transform:rotate(-27.61deg) scaleX(2.9342)}}
+@keyframes scn-gl-k{0%{transform:translate(200.0px,50.0px)}16.7%{transform:translate(220.0px,50.0px)}33.3%{transform:translate(240.0px,50.0px)}50%{transform:translate(260.0px,50.0px)}66.7%{transform:translate(280.0px,50.0px)}83.3%{transform:translate(300.0px,50.0px)}100%{transform:translate(320.0px,50.0px)}}
+.scn-gl .cz-boom{animation:scn-gl-b 7s linear infinite alternate;transition:none}.scn-gl .cz-bk{animation:scn-gl-k 7s linear infinite alternate;transition:none}
+.scn-chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:2px 0 8px}
+.scn-chips .chip{border:1.5px solid var(--ln);background:var(--bg);color:var(--tx);border-radius:999px;padding:8px 12px;font-size:14px;font-weight:600;text-decoration:none}
+.scn-chips .chip.on{border-color:var(--acc);background:var(--acc);color:#111}
+.scn-hub .scn-mk{opacity:0;transition:opacity .4s}.scn-hub .scn-mk.on{opacity:1}
+.scn-hub svg[data-on=sign] .hub-lt,.scn-hub svg[data-on=garl] .hub-b{fill:var(--acc)}
+.scn-more{font-weight:700}
+.phrow{display:grid;grid-template-columns:1fr;gap:12px;margin:10px 0 20px}.phrow figure{margin:0;border:1px solid var(--ln);border-radius:12px;overflow:hidden;background:var(--panel)}.phrow img{display:block;width:100%;height:auto}.phrow figcaption{padding:8px 12px;font-size:14px;color:var(--mut);line-height:1.45}@media(min-width:760px){.phrow{grid-template-columns:repeat(3,1fr)}.phrow img{aspect-ratio:4/3;object-fit:cover}}
+@media (prefers-reduced-motion: reduce){.scn-bn .scn-lt,.scn-bn .scn-spark,.scn-tr .scn-cut,.scn-tr .scn-saw,.scn-gl .scn-bulb,.scn-gl .cz-boom,.scn-gl .cz-bk,.scn-hub .scn-mk{animation:none;transition:none}.scn-bn .scn-lt,.scn-gl .scn-bulb{fill:var(--acc)}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://avtovyshki-astana.kz/"}, {"@type": "ListItem", "position": 2, "name": "Новости", "item": "https://avtovyshki-astana.kz/news"}, {"@type": "ListItem", "position": 3, "name": "Автовышка Алматинский район — применение спецтехники для высотных работ", "item": "https://avtovyshki-astana.kz/news/avtovyshka-almatinskiy-rayon"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Автовышка Алматинский район — применение спецтехники для высотных работ", "datePublished": "2026-03-07", "dateModified": "2026-03-07", "author": {"@type": "Organization", "name": "Автовышка Астана", "url": "https://avtovyshki-astana.kz"}, "publisher": {"@type": "Organization", "name": "Автовышка Астана", "logo": {"@type": "ImageObject", "url": "https://avtovyshki-astana.kz/assets/icon-512.png"}}, "image": ["https://avtovyshki-astana.kz/assets/img/e0013cbe31cf3be433ec.jpg"], "mainEntityOfPage": "https://avtovyshki-astana.kz/news/avtovyshka-almatinskiy-rayon"}</script>
@@ -673,7 +699,8 @@ a{color:var(--link)}a:hover{color:var(--acc2)}
     </aside>
   </div>
 </section>
-<section class="sec"><div class="wrap"><div class="sec-head"><span class="tag">Ещё</span><h2>Ещё по теме</h2></div><div class="hscroll" role="list"><a class="post-card reveal" href="/news/spasenie-kotenka-s-dereva-central-park"><picture><source type="image/webp" srcset="/assets/img/1f48625a8228284eb285.webp"><img width="1536" height="1024" src="/assets/img/1f48625a8228284eb285.png" alt="Автовышка  — спасение котёнка" loading="lazy" decoding="async"></picture><div class="b"><div class="t">Спасение котёнка с высокого дерева возле ЖК Central Park</div><div class="d">📅 2026-09-30</div></div></a>
+<section class="sec band-s"><div class="wrap"><div class="sec-head"><span class="tag">По теме</span><h2>Техника и работы по теме статьи</h2></div><div class="tasks"><a class="task reveal" href="/arenda-avtovyshki"><span class="i">🏗</span><span><b>Аренда автовышки</b><span>8 машин от 16 до 55 м, цены за час</span></span></a><a class="task reveal" href="/avtovyshka-dlya-fasadnyh-rabot"><span class="i">🏢</span><span><b>Фасад и окна</b><span>ремонт, покраска, швы, мойка окон</span></span></a><a class="task reveal" href="/uslugi-avtovyshki"><span class="i">🛠</span><span><b>Услуги автовышки</b><span>все работы на высоте — по задачам</span></span></a></div></div></section>
+<section class="sec"><div class="wrap"><div class="sec-head"><span class="tag">Ещё</span><h2>Ещё статьи</h2></div><div class="hscroll" role="list"><a class="post-card reveal" href="/news/spasenie-kotenka-s-dereva-central-park"><picture><source type="image/webp" srcset="/assets/img/1f48625a8228284eb285.webp"><img width="1536" height="1024" src="/assets/img/1f48625a8228284eb285.png" alt="Автовышка  — спасение котёнка" loading="lazy" decoding="async"></picture><div class="b"><div class="t">Спасение котёнка с высокого дерева возле ЖК Central Park</div><div class="d">📅 2026-09-30</div></div></a>
 <a class="post-card reveal" href="/news/kafe-funtown-zamena-bannera"><picture><source type="image/webp" srcset="/assets/img/8dfa7a43d1b5006c4a05.webp"><img width="1672" height="941" src="/assets/img/8dfa7a43d1b5006c4a05.png" alt="Автовышка для кафе Funtown — замена баннера" loading="lazy" decoding="async"></picture><div class="b"><div class="t">Автовышка для кафе Funtown — замена баннера</div><div class="d">📅 2026-09-26</div></div></a>
 <a class="post-card reveal" href="/news/avtovyshka-ne-zapuskaetsya"><picture><source type="image/webp" srcset="/assets/img/d10d8e4cfc6cf26a7e1f.webp"><img width="1672" height="941" src="/assets/img/d10d8e4cfc6cf26a7e1f.png" alt="Автовышка не запускается или показывает ошибку" loading="lazy" decoding="async"></picture><div class="b"><div class="t">Автовышка не запускается или показывает ошибку</div><div class="d">📅 2026-09-10</div></div></a>
 <a class="post-card reveal" href="/news/avtovyshka-koktal-ilinka"><picture><source type="image/webp" srcset="/assets/img/e175dd26cc06e25fd14e.webp"><img width="1536" height="1024" src="/assets/img/e175dd26cc06e25fd14e.png" alt="втовышка в Коктале Ильинке Железнодорожном и Промышленном" loading="lazy" decoding="async"></picture><div class="b"><div class="t">Автовышка в Коктале, Ильинке, Железнодорожном и Промышленном</div><div class="d">📅 2026-07-18</div></div></a></div></div></section>

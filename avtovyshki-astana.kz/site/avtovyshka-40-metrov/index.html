@@ -300,6 +300,7 @@ picture{display:contents}
 .abadge{background:var(--panel);border:1px solid var(--ln);border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:600;white-space:nowrap}
 .eqh{font-size:15px;color:var(--acc);margin:16px 0 6px;display:flex;align-items:center;gap:8px}
 .eqph{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:6px 0 12px}
+.phrow{display:grid;grid-template-columns:1fr;gap:12px;margin:10px 0 20px}.phrow figure{margin:0;border:1px solid var(--ln);border-radius:12px;overflow:hidden;background:var(--panel)}.phrow img{display:block;width:100%;height:auto}.phrow figcaption{padding:8px 12px;font-size:14px;color:var(--mut);line-height:1.45}@media(min-width:760px){.phrow{grid-template-columns:repeat(3,1fr)}.phrow img{aspect-ratio:4/3;object-fit:cover}}
 .eqp{background:var(--panel2);border:1px solid var(--ln);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 .eqp img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block;background:#0b0c0e;margin:0;border-radius:0}
 .eqp .ph{aspect-ratio:1/1;display:grid;place-items:center;font-size:46px;background:var(--panel)}
@@ -610,6 +611,31 @@ a{color:var(--link)}a:hover{color:var(--acc2)}
 .scn-s .scn-drop{animation:scn-fall 2.6s ease-in infinite}
 .scn-s .scn-shovel{transform-box:view-box;transform-origin:170px 70px;animation:scn-shovel 1.3s ease-in-out infinite}
 @media (prefers-reduced-motion: reduce){.cz-boom,.cz-bk{transition:none}.scn-f .cz-boom,.scn-f .cz-bk,.scn-f .scn-paint,.scn-s .scn-drop,.scn-s .scn-shovel{animation:none}.scn-s .scn-drop{opacity:0}}
+.scn-sign{fill:var(--panel);stroke:var(--tx);stroke-width:1.5}.scn-lt{fill:var(--panel2);stroke:var(--ln);stroke-width:.6}
+@keyframes scn-lit{0%,12%{fill:var(--panel2)}22%,86%{fill:var(--acc)}100%{fill:var(--panel2)}}
+.scn-bn .scn-lt{animation:scn-lit 4.2s linear infinite}
+@keyframes scn-spark{0%,100%{opacity:0}40%,60%{opacity:1}}
+.scn-spark{fill:var(--acc);opacity:0}.scn-bn .scn-spark{animation:scn-spark .7s linear infinite}
+.scn-trunk{fill:#8a5a32}.scn-leaf{fill:#4f9a35}.scn-leaf2{fill:#3f8429}
+.scn-dry{fill:none;stroke:#8a5a32;stroke-width:4;stroke-linecap:round}
+@keyframes scn-cut{0%,30%{transform:translate(0,0) rotate(0);opacity:1}85%{transform:translate(-6px,118px) rotate(-55deg);opacity:1}100%{transform:translate(-6px,118px) rotate(-55deg);opacity:0}}
+.scn-cut{transform-box:view-box;transform-origin:198px 78px}.scn-tr .scn-cut{animation:scn-cut 3.2s ease-in infinite}
+@keyframes scn-saw{0%,100%{transform:translate(0,0)}50%{transform:translate(4px,-1px)}}
+.scn-saw{stroke:var(--tx);stroke-width:2.5;stroke-linecap:round}.scn-tr .scn-saw{animation:scn-saw .35s linear infinite}
+.scn-wire{fill:none;stroke:var(--mut);stroke-width:1.2}
+@keyframes scn-bulb{0%,100%{fill:var(--panel2)}30%,70%{fill:var(--acc)}}
+.scn-bulb{fill:var(--panel2);stroke:var(--mut);stroke-width:.6}.scn-gl .scn-bulb{animation:scn-bulb 2.4s linear infinite}
+@keyframes scn-gl-b{0%{transform:rotate(-44.17deg) scaleX(1.9518)}16.7%{transform:rotate(-40.36deg) scaleX(2.0999)}33.3%{transform:rotate(-37.07deg) scaleX(2.2560)}50%{transform:rotate(-34.22deg) scaleX(2.4186)}66.7%{transform:rotate(-31.72deg) scaleX(2.5864)}83.3%{transform:rotate(-29.54deg) scaleX(2.7586)}100%{transform:rotate(-27.61deg) scaleX(2.9342)}}
+@keyframes scn-gl-k{0%{transform:translate(200.0px,50.0px)}16.7%{transform:translate(220.0px,50.0px)}33.3%{transform:translate(240.0px,50.0px)}50%{transform:translate(260.0px,50.0px)}66.7%{transform:translate(280.0px,50.0px)}83.3%{transform:translate(300.0px,50.0px)}100%{transform:translate(320.0px,50.0px)}}
+.scn-gl .cz-boom{animation:scn-gl-b 7s linear infinite alternate;transition:none}.scn-gl .cz-bk{animation:scn-gl-k 7s linear infinite alternate;transition:none}
+.scn-chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:2px 0 8px}
+.scn-chips .chip{border:1.5px solid var(--ln);background:var(--bg);color:var(--tx);border-radius:999px;padding:8px 12px;font-size:14px;font-weight:600;text-decoration:none}
+.scn-chips .chip.on{border-color:var(--acc);background:var(--acc);color:#111}
+.scn-hub .scn-mk{opacity:0;transition:opacity .4s}.scn-hub .scn-mk.on{opacity:1}
+.scn-hub svg[data-on=sign] .hub-lt,.scn-hub svg[data-on=garl] .hub-b{fill:var(--acc)}
+.scn-more{font-weight:700}
+.phrow{display:grid;grid-template-columns:1fr;gap:12px;margin:10px 0 20px}.phrow figure{margin:0;border:1px solid var(--ln);border-radius:12px;overflow:hidden;background:var(--panel)}.phrow img{display:block;width:100%;height:auto}.phrow figcaption{padding:8px 12px;font-size:14px;color:var(--mut);line-height:1.45}@media(min-width:760px){.phrow{grid-template-columns:repeat(3,1fr)}.phrow img{aspect-ratio:4/3;object-fit:cover}}
+@media (prefers-reduced-motion: reduce){.scn-bn .scn-lt,.scn-bn .scn-spark,.scn-tr .scn-cut,.scn-tr .scn-saw,.scn-gl .scn-bulb,.scn-gl .cz-boom,.scn-gl .cz-bk,.scn-hub .scn-mk{animation:none;transition:none}.scn-bn .scn-lt,.scn-gl .scn-bulb{fill:var(--acc)}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://avtovyshki-astana.kz/"}, {"@type": "ListItem", "position": 2, "name": "Аренда автовышки", "item": "https://avtovyshki-astana.kz/arenda-avtovyshki"}, {"@type": "ListItem", "position": 3, "name": "Автовышка 40 м", "item": "https://avtovyshki-astana.kz/avtovyshka-40-metrov"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Автовышка 40 метров Астана Олег +7(702)85-80-636", "description": "Аренда автовышки 40 метров в Астане с оператором от 15 000 ₸ в час. Достаёт примерно до 13–14-го этажа. Цену назовём до выезда. Ежедневно с 8:00 до 20:00.", "provider": {"@type": "LocalBusiness", "name": "Автовышка Астана", "telephone": "+77028580636"}, "areaServed": {"@type": "City", "name": "Астана"}, "url": "https://avtovyshki-astana.kz/avtovyshka-40-metrov", "offers": {"@type": "Offer", "priceCurrency": "KZT", "price": "15000", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "15000", "priceCurrency": "KZT", "unitText": "час"}}}</script>
@@ -680,6 +706,7 @@ a{color:var(--link)}a:hover{color:var(--acc2)}
 <p>Мы работаем только с оператором: стрелой управляет обученный машинист, вы работаете в люльке. Оператор ставит вышку на опоры и решает на месте, можно ли поднимать люльку.</p><p>В сильный ветер и грозу люльку не поднимают — работу переносим. На высоте ветер сильнее, чем внизу, а большой баннер в ветер работает как парус.</p><p>О допусках оператора и документах на технику — спросите, расскажем.<!--ЖДЁМ:permits--></p>
 <h2>Где работаем</h2>
 <p>Каждый день с 8:00 до 20:00 выезжаем по районам Астаны: Алматинский, Байконур, Есиль, Нура, Сарайшык, Сарыарка. Ездим также в Коктал, Ильинку, Железнодорожный и Промышленный. Пригород — по согласованию.</p><p>Назовите адрес, и мы сразу скажем, как подъехать и что с подачей. Или откройте <a href="/#podbor">подбор вышки</a>: выберите работу и этаж, заявка уйдёт в WhatsApp.</p></div>
+      
       <p class="muted" style="margin-top:18px">Автовышки по высоте: <a href="/avtovyshka-16-metrov">16 м</a> · <a href="/avtovyshka-25-metrov">25 м</a> · <a href="/avtovyshka-28-metrov">28 м</a> · <a href="/avtovyshka-35-metrov">35 м</a> · <a href="/avtovyshka-40-metrov">40 м</a> · <a href="/avtovyshka-45-metrov">45 м</a> · <a href="/avtovyshka-52-metra">52 м</a> · <a href="/avtovyshka-55-metrov">55 м</a></p>
       <div class="cta" style="margin-top:18px"><button type="button" class="btn primary ao-share" data-sh-t="Автовышка 40 метров Астана Олег +7(702)85-80-636" data-sh-u="https://avtovyshki-astana.kz/avtovyshka-40-metrov">Поделиться</button></div>
     </div>

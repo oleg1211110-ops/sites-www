@@ -300,6 +300,7 @@ picture{display:contents}
 .abadge{background:var(--panel);border:1px solid var(--ln);border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:600;white-space:nowrap}
 .eqh{font-size:15px;color:var(--acc);margin:16px 0 6px;display:flex;align-items:center;gap:8px}
 .eqph{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:6px 0 12px}
+.phrow{display:grid;grid-template-columns:1fr;gap:12px;margin:10px 0 20px}.phrow figure{margin:0;border:1px solid var(--ln);border-radius:12px;overflow:hidden;background:var(--panel)}.phrow img{display:block;width:100%;height:auto}.phrow figcaption{padding:8px 12px;font-size:14px;color:var(--mut);line-height:1.45}@media(min-width:760px){.phrow{grid-template-columns:repeat(3,1fr)}.phrow img{aspect-ratio:4/3;object-fit:cover}}
 .eqp{background:var(--panel2);border:1px solid var(--ln);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 .eqp img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block;background:#0b0c0e;margin:0;border-radius:0}
 .eqp .ph{aspect-ratio:1/1;display:grid;place-items:center;font-size:46px;background:var(--panel)}
@@ -610,9 +611,35 @@ a{color:var(--link)}a:hover{color:var(--acc2)}
 .scn-s .scn-drop{animation:scn-fall 2.6s ease-in infinite}
 .scn-s .scn-shovel{transform-box:view-box;transform-origin:170px 70px;animation:scn-shovel 1.3s ease-in-out infinite}
 @media (prefers-reduced-motion: reduce){.cz-boom,.cz-bk{transition:none}.scn-f .cz-boom,.scn-f .cz-bk,.scn-f .scn-paint,.scn-s .scn-drop,.scn-s .scn-shovel{animation:none}.scn-s .scn-drop{opacity:0}}
+.scn-sign{fill:var(--panel);stroke:var(--tx);stroke-width:1.5}.scn-lt{fill:var(--panel2);stroke:var(--ln);stroke-width:.6}
+@keyframes scn-lit{0%,12%{fill:var(--panel2)}22%,86%{fill:var(--acc)}100%{fill:var(--panel2)}}
+.scn-bn .scn-lt{animation:scn-lit 4.2s linear infinite}
+@keyframes scn-spark{0%,100%{opacity:0}40%,60%{opacity:1}}
+.scn-spark{fill:var(--acc);opacity:0}.scn-bn .scn-spark{animation:scn-spark .7s linear infinite}
+.scn-trunk{fill:#8a5a32}.scn-leaf{fill:#4f9a35}.scn-leaf2{fill:#3f8429}
+.scn-dry{fill:none;stroke:#8a5a32;stroke-width:4;stroke-linecap:round}
+@keyframes scn-cut{0%,30%{transform:translate(0,0) rotate(0);opacity:1}85%{transform:translate(-6px,118px) rotate(-55deg);opacity:1}100%{transform:translate(-6px,118px) rotate(-55deg);opacity:0}}
+.scn-cut{transform-box:view-box;transform-origin:198px 78px}.scn-tr .scn-cut{animation:scn-cut 3.2s ease-in infinite}
+@keyframes scn-saw{0%,100%{transform:translate(0,0)}50%{transform:translate(4px,-1px)}}
+.scn-saw{stroke:var(--tx);stroke-width:2.5;stroke-linecap:round}.scn-tr .scn-saw{animation:scn-saw .35s linear infinite}
+.scn-wire{fill:none;stroke:var(--mut);stroke-width:1.2}
+@keyframes scn-bulb{0%,100%{fill:var(--panel2)}30%,70%{fill:var(--acc)}}
+.scn-bulb{fill:var(--panel2);stroke:var(--mut);stroke-width:.6}.scn-gl .scn-bulb{animation:scn-bulb 2.4s linear infinite}
+@keyframes scn-gl-b{0%{transform:rotate(-44.17deg) scaleX(1.9518)}16.7%{transform:rotate(-40.36deg) scaleX(2.0999)}33.3%{transform:rotate(-37.07deg) scaleX(2.2560)}50%{transform:rotate(-34.22deg) scaleX(2.4186)}66.7%{transform:rotate(-31.72deg) scaleX(2.5864)}83.3%{transform:rotate(-29.54deg) scaleX(2.7586)}100%{transform:rotate(-27.61deg) scaleX(2.9342)}}
+@keyframes scn-gl-k{0%{transform:translate(200.0px,50.0px)}16.7%{transform:translate(220.0px,50.0px)}33.3%{transform:translate(240.0px,50.0px)}50%{transform:translate(260.0px,50.0px)}66.7%{transform:translate(280.0px,50.0px)}83.3%{transform:translate(300.0px,50.0px)}100%{transform:translate(320.0px,50.0px)}}
+.scn-gl .cz-boom{animation:scn-gl-b 7s linear infinite alternate;transition:none}.scn-gl .cz-bk{animation:scn-gl-k 7s linear infinite alternate;transition:none}
+.scn-chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:2px 0 8px}
+.scn-chips .chip{border:1.5px solid var(--ln);background:var(--bg);color:var(--tx);border-radius:999px;padding:8px 12px;font-size:14px;font-weight:600;text-decoration:none}
+.scn-chips .chip.on{border-color:var(--acc);background:var(--acc);color:#111}
+.scn-hub .scn-mk{opacity:0;transition:opacity .4s}.scn-hub .scn-mk.on{opacity:1}
+.scn-hub svg[data-on=sign] .hub-lt,.scn-hub svg[data-on=garl] .hub-b{fill:var(--acc)}
+.scn-more{font-weight:700}
+.phrow{display:grid;grid-template-columns:1fr;gap:12px;margin:10px 0 20px}.phrow figure{margin:0;border:1px solid var(--ln);border-radius:12px;overflow:hidden;background:var(--panel)}.phrow img{display:block;width:100%;height:auto}.phrow figcaption{padding:8px 12px;font-size:14px;color:var(--mut);line-height:1.45}@media(min-width:760px){.phrow{grid-template-columns:repeat(3,1fr)}.phrow img{aspect-ratio:4/3;object-fit:cover}}
+@media (prefers-reduced-motion: reduce){.scn-bn .scn-lt,.scn-bn .scn-spark,.scn-tr .scn-cut,.scn-tr .scn-saw,.scn-gl .scn-bulb,.scn-gl .cz-boom,.scn-gl .cz-bk,.scn-hub .scn-mk{animation:none;transition:none}.scn-bn .scn-lt,.scn-gl .scn-bulb{fill:var(--acc)}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://avtovyshki-astana.kz/"}, {"@type": "ListItem", "position": 2, "name": "Аренда автовышки", "item": "https://avtovyshki-astana.kz/arenda-avtovyshki"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Аренда автовышки Астана Олег +7(702)85-80-636", "description": "Аренда и прокат автовышки в Астане с оператором: 18, 22 и 28 метров. На час, несколько часов или смену, подача по всем районам. +7 702 858 06 36", "provider": {"@type": "LocalBusiness", "name": "Автовышка Астана", "telephone": "+77028580636"}, "areaServed": {"@type": "City", "name": "Астана"}, "url": "https://avtovyshki-astana.kz/arenda-avtovyshki"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько стоит аренда автовышки в Астане?", "acceptedAnswer": {"@type": "Answer", "text": "От 10 000 ₸ в час за 16 м до 17 000 ₸ в час за 55 м — цена по каждой высоте в таблице на этой странице. Это цена «от»: итог зависит от высоты и вылета стрелы, адреса, времени и сложности. Назовём до выезда."}}, {"@type": "Question", "name": "Какой минимальный заказ?", "acceptedAnswer": {"@type": "Answer", "text": "Минимальный заказ — от 1 часа плюс подача. Стоимость подачи по вашему адресу назовём сразу — по телефону или в WhatsApp."}}, {"@type": "Question", "name": "Как заказать автовышку?", "acceptedAnswer": {"@type": "Answer", "text": "Позвоните или напишите в WhatsApp: что нужно сделать, адрес, этаж или высота. Подберём машину, согласуем время и стоимость до выезда."}}, {"@type": "Question", "name": "Какую высоту выбрать?", "acceptedAnswer": {"@type": "Answer", "text": "Один этаж — около 3 метров. 16 м достаёт примерно до 5–6-го этажа, 28 м — до 9–10-го этажа, 55 м — до 18–19-го этажа. Если к стене не подъехать вплотную, берите на ступень выше. Точнее посчитает калькулятор ниже на странице."}}, {"@type": "Question", "name": "Автовышка сдаётся с оператором?", "acceptedAnswer": {"@type": "Answer", "text": "Да, всегда с оператором: стрелой управляет только наш оператор, вы или ваша бригада работаете в люльке."}}, {"@type": "Question", "name": "Какие характеристики у машин?", "acceptedAnswer": {"@type": "Answer", "text": "Точные характеристики машины — вылет стрелы и грузоподъёмность люльки — уточним по телефону."}}, {"@type": "Question", "name": "В какое время работаете?", "acceptedAnswer": {"@type": "Answer", "text": "Работаем каждый день с 8:00 до 20:00; другое время — по договорённости, уточните."}}, {"@type": "Question", "name": "Можно взять автовышку на целый день?", "acceptedAnswer": {"@type": "Answer", "text": "Если работы на целый день — спросите цену смены, подскажем, как выгоднее."}}, {"@type": "Question", "name": "Работаете с организациями?", "acceptedAnswer": {"@type": "Answer", "text": "Для организаций подскажем по документам и оплате — напишите в WhatsApp."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#content">К содержимому</a>
@@ -668,6 +695,7 @@ a{color:var(--link)}a:hover{color:var(--acc2)}
 <p>Цена зависит от высоты и вылета стрелы, адреса, времени работы и сложности. Напишите, что нужно сделать и где, — назовём стоимость до выезда.</p>
 <h2>Где работаем</h2>
 <p>Работаем во всех районах Астаны: Алматинский, Байконур, Есиль, Нура, Сарайшык, Сарыарка. Выезжаем в Коктал, Ильинку, Железнодорожный и Промышленный. Пригород — по согласованию.</p><div class="avx-links"><b>Смотрите также:</b> <a href="/arenda-avtovyshki">Аренда автовышки</a> · <a href="/uslugi-avtovyshki">Услуги автовышки</a> · <a href="/avtovyshka-18-metrov">18 м</a> · <a href="/avtovyshka-22-metra">22 м</a> · <a href="/avtovyshka-28-metrov">28 м</a></div></div>
+      
       <div class="cta" style="margin-top:18px"><button type="button" class="btn primary ao-share" data-sh-t="Аренда автовышки Астана Олег +7(702)85-80-636" data-sh-u="https://avtovyshki-astana.kz/arenda-avtovyshki">Поделиться</button></div>
     </div>
     <aside>
@@ -679,7 +707,7 @@ a{color:var(--link)}a:hover{color:var(--acc2)}
     </div>
       <div class="aside reveal" style="margin-top:14px">
         <b>Не знаете, какая высота нужна?</b>
-        <p class="muted" style="margin:8px 0 12px;font-size:14px">Выберите работу и этаж — подскажу вышку и соберу заявку.</p>
+        <p class="muted" style="margin:8px 0 12px;font-size:14px">Выберите работу и этаж — подскажем вышку и соберём заявку.</p>
         <a class="btn primary" style="width:100%;justify-content:center" href="/#podbor">🏗 Подобрать вышку</a>
       </div>
       <div class="aside reveal" style="margin-top:14px">
@@ -695,7 +723,20 @@ a{color:var(--link)}a:hover{color:var(--acc2)}
   </div>
 </section>
 
-
+<section class="sec" id="faq"><div class="wrap"><div class="sec-head"><span class="tag">Вопросы</span><h2>Частые вопросы</h2></div><div class="faqx">
+<div class="fg"><span aria-hidden="true">💰</span> Цена и заказ</div>
+<details class="q" open><summary><span aria-hidden="true">💰</span> Сколько стоит аренда автовышки в Астане?</summary><div class="a">От 10 000 ₸ в час за 16 м до 17 000 ₸ в час за 55 м — цена по каждой высоте в таблице на этой странице. Это цена «от»: итог зависит от высоты и вылета стрелы, адреса, времени и сложности. Назовём до выезда.</div></details>
+<details class="q"><summary><span aria-hidden="true">⏱</span> Какой минимальный заказ?</summary><div class="a">Минимальный заказ — от 1 часа плюс подача.<!--ЖДЁМ:min_order--> Стоимость подачи по вашему адресу назовём сразу — по телефону или в WhatsApp.<!--ЖДЁМ:delivery--></div></details>
+<details class="q"><summary><span aria-hidden="true">📞</span> Как заказать автовышку?</summary><div class="a">Позвоните или напишите в WhatsApp: что нужно сделать, адрес, этаж или высота. Подберём машину, согласуем время и стоимость до выезда.</div></details>
+<div class="fg"><span aria-hidden="true">🏗</span> Техника</div>
+<details class="q"><summary><span aria-hidden="true">📏</span> Какую высоту выбрать?</summary><div class="a">Один этаж — около 3 метров. 16 м достаёт примерно до 5–6-го этажа, 28 м — до 9–10-го этажа, 55 м — до 18–19-го этажа. Если к стене не подъехать вплотную, берите на ступень выше. Точнее посчитает калькулятор ниже на странице.</div></details>
+<details class="q"><summary><span aria-hidden="true">👷</span> Автовышка сдаётся с оператором?</summary><div class="a">Да, всегда с оператором: стрелой управляет только наш оператор, вы или ваша бригада работаете в люльке.</div></details>
+<details class="q"><summary><span aria-hidden="true">🔧</span> Какие характеристики у машин?</summary><div class="a">Точные характеристики машины — вылет стрелы и грузоподъёмность люльки — уточним по телефону.<!--ЖДЁМ:specs--></div></details>
+<div class="fg"><span aria-hidden="true">🕗</span> Время и документы</div>
+<details class="q"><summary><span aria-hidden="true">🕗</span> В какое время работаете?</summary><div class="a">Работаем каждый день с 8:00 до 20:00; другое время — по договорённости, уточните.<!--ЖДЁМ:night--></div></details>
+<details class="q"><summary><span aria-hidden="true">📅</span> Можно взять автовышку на целый день?</summary><div class="a">Если работы на целый день — спросите цену смены, подскажем, как выгоднее.<!--ЖДЁМ:shift--></div></details>
+<details class="q"><summary><span aria-hidden="true">🧾</span> Работаете с организациями?</summary><div class="a">Для организаций подскажем по документам и оплате — напишите в WhatsApp.<!--ЖДЁМ:legal--></div></details>
+</div></div></section>
 
 <section class="sec band-s" id="kalkulyator"><div class="wrap"><div class="sec-head"><span class="tag">Калькулятор</span><h2>Калькулятор: высота дома → какая автовышка</h2></div><div class="calc reveal" id="calc-a" data-calc="{&quot;kind&quot;: &quot;fleet_height&quot;, &quot;formula&quot;: {&quot;floor_h&quot;: 3, &quot;base&quot;: 1, &quot;reach&quot;: 1.7, &quot;margin&quot;: 1.1}, &quot;tasks&quot;: [{&quot;id&quot;: &quot;facade&quot;, &quot;name&quot;: &quot;Фасад / окна&quot;, &quot;add&quot;: 0}, {&quot;id&quot;: &quot;roof&quot;, &quot;name&quot;: &quot;Кровля / водосток&quot;, &quot;add&quot;: 2.5}, {&quot;id&quot;: &quot;banner&quot;, &quot;name&quot;: &quot;Баннер на фасаде&quot;, &quot;add&quot;: 0}, {&quot;id&quot;: &quot;tree&quot;, &quot;name&quot;: &quot;Дерево (в этажах)&quot;, &quot;add&quot;: 0}, {&quot;id&quot;: &quot;garland&quot;, &quot;name&quot;: &quot;Гирлянды&quot;, &quot;add&quot;: 0}], &quot;dist&quot;: [{&quot;name&quot;: &quot;Вплотную&quot;, &quot;d&quot;: 0}, {&quot;name&quot;: &quot;3–5 м (газон, парковка)&quot;, &quot;d&quot;: 4}, {&quot;name&quot;: &quot;6–10 м&quot;, &quot;d&quot;: 8}], &quot;floors&quot;: {&quot;label&quot;: &quot;Этажей в доме&quot;, &quot;min&quot;: 1, &quot;max&quot;: 20, &quot;default&quot;: 5}, &quot;wa&quot;: &quot;Здравствуйте! Пишу с сайта. Дом {floors} эт., работа: {task}, машина встанет: {dist}. Нужна автовышка {h} м. Адрес и время: &quot;, &quot;over&quot;: &quot;Выше 55 метров техники у нас нет — позвоните, подскажем, как решить задачу.&quot;, &quot;alt_note&quot;: &quot;если мешают ветер, деревья или козырёк&quot;, &quot;phone&quot;: &quot;77028580636&quot;, &quot;fleet&quot;: [{&quot;h&quot;: 16, &quot;price&quot;: &quot;от 10 000 ₸&quot;, &quot;url&quot;: &quot;/avtovyshka-16-metrov&quot;}, {&quot;h&quot;: 25, &quot;price&quot;: &quot;от 12 000 ₸&quot;, &quot;url&quot;: &quot;/avtovyshka-25-metrov&quot;}, {&quot;h&quot;: 28, &quot;price&quot;: &quot;от 12 000 ₸&quot;, &quot;url&quot;: &quot;/avtovyshka-28-metrov&quot;}, {&quot;h&quot;: 35, &quot;price&quot;: &quot;от 13 000 ₸&quot;, &quot;url&quot;: &quot;/avtovyshka-35-metrov&quot;}, {&quot;h&quot;: 40, &quot;price&quot;: &quot;от 15 000 ₸&quot;, &quot;url&quot;: &quot;/avtovyshka-40-metrov&quot;}, {&quot;h&quot;: 45, &quot;price&quot;: &quot;от 15 000 ₸&quot;, &quot;url&quot;: &quot;/avtovyshka-45-metrov&quot;}, {&quot;h&quot;: 52, &quot;price&quot;: &quot;от 16 000 ₸&quot;, &quot;url&quot;: &quot;/avtovyshka-52-metra&quot;}, {&quot;h&quot;: 55, &quot;price&quot;: &quot;от 17 000 ₸&quot;, &quot;url&quot;: &quot;/avtovyshka-55-metrov&quot;}]}">
   <div class="calc-grid">
