@@ -1,0 +1,14 @@
+remont-akpp-astana.kz — ПРЕДПРОСМОТР новой версии по эталону (02.12.2026), new.remont-akpp-astana.kz, noindex.
+
+Собрано: oleg1211110-ops/avtoelektrik-src, коммит d29913dc2
+  python tools/site_new.py --project sites/remont-akpp-astana/project.json --out <sites-www>/remont-akpp-astana.kz/site
+Универсальный слой сайтов услуг (tools/site_shop.py), по образцу remont-akpp-almaty.kz.
+Контент: снимок Тильды 23.11 (frost18/masterkit-export/tilda/remont-akpp-astana.kz) через tools/tilda2content.py,
+сверка tools/tilda2content_check.py — 0 потерь. 40 страниц, на 390px без ошибок (tools/check390.py).
+Интерактив: «Как ведёт себя коробка?» (симптом → узлы АКПП, что проверить самому) на главной и страницах услуг, карта коробки
+с ценами на главной, калькулятор «когда менять масло»; помощник с кодами ошибок; места под фото «Из практики»; подвал OneService.
+
+ВНИМАНИЕ (Сергею): это НЕ боевая сборка — robots.txt «Disallow: /» и meta noindex. Домен remont-akpp-astana.kz
+сюда НЕ переключать, пока Олег не скажет «да» и не будет собрана боевая версия (AEP_PROD=1).
+Прежняя 1:1-копия Тильды (tilda_freeze) — в истории этого репозитория, коммит 8bd3bcc (откат: git revert).
+redirects-nginx.conf — 34 штуки 301 со старых /tpost/… на /news/… (нужны при переключении домена).
