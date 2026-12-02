@@ -1,9 +1,10 @@
 oneservice — ПРЕДПРОСМОТР сайта агентства OneService / Ван Сервис (ЭТАП 1, ru), noindex. Домена пока нет.
 
-Собрано: oleg1211110-ops/avtoelektrik-src, коммит 426737f
+Собрано: oleg1211110-ops/avtoelektrik-src, коммит 264b8af
   python tools/site_new.py --project sites/oneservice/project.json --out <sites-www>/oneservice/site
 Контент — авторский, из teksty-oneservice-sayt.md (Главная, 27.11). Движок — generic-слой (tools/site_shop.py).
-Фирменный стиль — тёмный жёлто-чёрный (память one-brand-style: #0E1419/#F5B526).
+Фирменный стиль — тёмный жёлто-чёрный (память one-brand-style: #0E1419/#F5B526), шрифты Unbounded/Golos Text/JetBrains Mono (niche.fonts).
+Правки вычитки Главной (niche.head_html): контраст .band-y .price-box (светлые токены), скрыта пустая карта (.map), плашки [от Олега] оформлены жёлтым «уточняется».
 15 страниц: главная, услуги-хаб + 4 услуги (Google Реклама — флагман, Приложения, Сайты, Сопровождение),
 кейсы, цены, как работаем, о нас, доверие×3 (политика/условия/безопасность), контакты, новости.
 Кейсы — только реальные факты: АвтоЭлектрик PRO (Google Play + App Store, ~8300 стр, ru/kk/en),
