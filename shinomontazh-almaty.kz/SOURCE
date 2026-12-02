@@ -1,6 +1,6 @@
 shinomontazh-almaty.kz — ПРЕДПРОСМОТР новой версии по эталону (02.12.2026), new.shinomontazh-almaty.kz, noindex.
 
-Собрано: oleg1211110-ops/avtoelektrik-src, коммит d1130d9ea
+Собрано: oleg1211110-ops/avtoelektrik-src, коммит 22e262e41
   python tools/site_new.py --project sites/shinomontazh-almaty/project.json --out <sites-www>/shinomontazh-almaty.kz/site
 Универсальный слой сайтов услуг (tools/site_shop.py), схема «колесо».
 Контент: снимок Тильды 23.11 (frost18/masterkit-export/tilda/shinomontazh-almaty.kz) через tools/tilda2content.py,
