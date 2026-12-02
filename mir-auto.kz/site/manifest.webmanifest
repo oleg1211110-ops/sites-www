@@ -1,0 +1,31 @@
+{
+ "name": "Мир Авто — Астана",
+ "short_name": "Мир Авто",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
+ "lang": "ru",
+ "description": "⚡ Срочное вскрытие автомобилей в Астане от 7000. ⚡ Круглосуточный выезд мастера за 15–30 минут. Открываем авто без ключей и повреждений. Звоните прямо сейчас!",
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

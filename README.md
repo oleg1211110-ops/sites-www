@@ -39,3 +39,4 @@ python tools/sites_publish.py <выгрузка>/<домен> --built build/<д�
 | remont-akpp-astana.kz | Ремонт АКПП Астана | предпросмотр: new.remont-akpp-astana.kz | предпросмотр (noindex), по эталону |
 | remont-rulevoj-rejki.kz | Ремонт рулевых реек Алматы | предпросмотр: new.remont-rulevoj-rejki.kz | предпросмотр (noindex), по эталону |
 | shinomontazh-almaty.kz | Шиномонтаж на выезд Алматы | предпросмотр: new.shinomontazh-almaty.kz | предпросмотр (noindex), по эталону |
+| mir-auto.kz | Вскрытие авто и помощь на дороге Астана | предпросмотр: new.mir-auto.kz | предпросмотр (noindex), по эталону |
