@@ -1,7 +1,11 @@
 oneservice — ПРЕДПРОСМОТР сайта агентства OneService / Ван Сервис (ЭТАП 1, ru), noindex. Домена пока нет.
 
-Собрано: oleg1211110-ops/avtoelektrik-src, коммит b5b7d25
-  python tools/site_new.py --project sites/oneservice/project.json --out <sites-www>/oneservice/site
+Собрано: oleg1211110-ops/avtoelektrik-src, коммит ac97e9b
+  ru: python tools/site_new.py --project sites/oneservice/project.json    --out <sites-www>/oneservice/site
+  kk: python tools/site_new.py --project sites/oneservice/project_kk.json --out <sites-www>/oneservice/site/kk
+  en: python tools/site_new.py --project sites/oneservice/project_en.json --out <sites-www>/oneservice/site/en
+
+ТРИ ЯЗЫКА (i18n generic-слоя): ru (/), kk (/kk), en (/en). hreflang ru/kk/en + x-default=ru и переключатель Рус/Қаз/Eng — на каждой странице (ставит движок). check390 390px: 0 проблем на каждом языке (16/16). kk — черновик, ревизует Манат; en — под англоязычные запросы, вычитывает Главная.
 Контент — авторский, из teksty-oneservice-sayt.md (Главная, 27.11). Движок — generic-слой (tools/site_shop.py).
 Фирменный стиль — тёмный жёлто-чёрный (память one-brand-style: #0E1419/#F5B526), шрифты Unbounded/Golos Text/JetBrains Mono (niche.fonts).
 Контраст прайс-карточки в жёлтой секции на тёмной теме и скрытие пустой карты — чинит сам движок (972477e). niche.head_html — только плашка [от Олega] «уточняется».

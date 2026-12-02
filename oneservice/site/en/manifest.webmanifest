@@ -1,0 +1,31 @@
+{
+ "name": "OneService — Алматы",
+ "short_name": "OneService",
+ "start_url": "/en/",
+ "scope": "/en/",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#0E1419",
+ "lang": "en",
+ "description": "Full-cycle agency in Kazakhstan: mobile app development, website development and Google Ads management focused on leads and sales. Not promises — live products in Google Play and the App Store.",
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
