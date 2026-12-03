@@ -1,6 +1,6 @@
 remont-far.kz — ПРЕДПРОСМОТР новой версии по эталону (03.12.2026), new.remont-far.kz, noindex.
 
-Собрано: oleg1211110-ops/avtoelektrik-src, коммит 3c5b28e3b (универсальный слой site_shop + схема «фара» lamp_widgets; дубли убраны 03.12;
+Собрано: oleg1211110-ops/avtoelektrik-src, коммит 9a32afdc1 (универсальный слой site_shop + схема «фара» lamp_widgets; дубли убраны 03.12;
   03.12 вечер — помощник на наборе tools/pomoshnik.py: база sites/remont-far/pomoshnik.json, блок «Что беспокоит?» на 8 страницах; палитра и подвал по эталону)
   python tools/site_new.py --project sites/remont-far/project.json --out <sites-www>/remont-far.kz/site
 Контент: снимок Тильды 27.10 + блок 23.11 (frost18/masterkit-export/tilda/remont-far.kz) через

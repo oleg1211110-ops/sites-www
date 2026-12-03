@@ -185,7 +185,7 @@ function col(fr){var S=[[0,[200,40,40]],[.6,[150,60,25]],[1,[95,45,20]],[1.3,[40
   function addUser(t){log.appendChild(el('pbot-msg pbot-u',t));toBottom();}
   function addBot(t){if(t){var d=el('pbot-msg pbot-b',t);d.style.whiteSpace='pre-line';log.appendChild(d);toBottom();}}
   function waText(){var L=[D.wa.hello+(location.pathname!=='/'?' (стр. '+location.pathname+')':'')];
-    if(X.what)L.push('Что беспокоит: '+X.what);if(X.after)L.push('После чего: '+X.after);if(X.it&&X.it.type!=='faq')L.push('Похоже на: '+X.it.title);return L.join('\n');}
+    if(X.what)L.push(D.ui.wa_what+': '+X.what);if(X.after)L.push(D.ui.wa_after+': '+X.after);if(X.it&&X.it.type!=='faq')L.push(D.ui.wa_like+': '+X.it.title);return L.join('\n');}
   function mLine(it){return it.m?'📞 Мастер — '+it.m.n+': '+it.m.p:'';}
   function waBtn(){var w=(X.it&&X.it.m&&X.it.m.w)||WA,a=document.createElement('a');a.className='pbot-wa';a.href='https://wa.me/'+w+'?text='+encodeURIComponent(waText());
     a.target='_blank';a.rel='noopener';a.textContent=D.wa.btn;log.appendChild(a);toBottom();}
@@ -193,13 +193,14 @@ function col(fr){var S=[[0,[200,40,40]],[.6,[150,60,25]],[1,[95,45,20]],[1.3,[40
     if(/^https?:/.test(href)){a.target='_blank';a.rel='noopener';}log.appendChild(a);toBottom();}
   function chips(list){var wrap=el('pbot-chips');list.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='pbot-chip';
     b.textContent=c[0];b.addEventListener('click',function(){pick(c[0],c[1]);});wrap.appendChild(b);});log.appendChild(wrap);toBottom();}
-  function afterIn(t){var m=norm(t).match(/(?:^|\s)(после\s.+)$/);return m?m[1]:'';}
+  function afterIn(t){var n=norm(t),d=D.after.detect||[];for(var i=0;i<d.length;i++)if(n.indexOf(d[i])>=0)return d[i];
+    var m=n.match(/(?:^|\s)(после\s.+)$/);return m?m[1]:'';}
   function askAfter(){X.ask=true;addBot(D.after.ask);chips(D.after.chips.map(function(c){return [c,'@after'];}));}
   function answer(it){
     if(it.type==='faq'){addBot(it.a+(it.m?'\n\n'+mLine(it):''));if(it.l)linkBtn(it.l[1]+' →',it.l[0]);waBtn();return;}
-    var t=['Похоже на: '+it.title+'.'];if(it.why)t.push(it.why);
+    var t=[D.ui.like+': '+it.title+'.'];if(it.why)t.push(it.why);
     var ex=X.after&&it.after?(it.after[norm(X.after)]||''):'';if(ex)t.push(ex);
-    t.push('🔍 Что проверить самому:\n'+it.self.map(function(s){return '• '+s;}).join('\n'));
+    t.push(D.ui.self+':\n'+it.self.map(function(s){return '• '+s;}).join('\n'));
     if(it.do)t.push('🛠 '+it.do);if(it.stop)t.push('🛑 '+it.stop);if(it.m)t.push(mLine(it));
     addBot(t.join('\n\n'));if(it.svc)linkBtn('→ '+it.svc[1],it.svc[0]);waBtn();
   }
@@ -214,10 +215,10 @@ function col(fr){var S=[[0,[200,40,40]],[.6,[150,60,25]],[1,[95,45,20]],[1.3,[40
   function heightReply(t){var P=D.plugins.height;if(!P)return false;
     var n=norm(t),m=n.match(/(\d{1,2})\s*(?:-?й|-?ой|-?ий)?\s*эт/),need=null,what='';
     if(m){var f=+m[1],roof=P.roof&&/крыш|кровл|снег|сосул|водосток|парапет/.test(n);need=P.f?Math.max(0,f*P.f.floor_h+P.f.base+(roof?P.roof:0)-P.f.reach):f*3-P.margin;what=f+' этаж'+(roof?', кровля':'');}
-    else{m=n.match(/(\d{1,2})\s*(?:м\b|метр)/);if(m){need=+m[1];what=m[1]+' м';}}
+    else{m=n.match(/(\d{1,2})\s*(?:м(?![а-яa-z0-9])|метр)/);if(m){need=+m[1];what=m[1]+' м';}}
     if(need===null)return false;var pk=null;for(var i=0;i<P.fleet.length;i++){if(P.fleet[i].h>=need){pk=P.fleet[i];break;}}
     X={what:t,after:'',it:pk?{title:'автовышка '+pk.h+' м'}:null,ask:false};
-    if(pk){addBot('Для «'+what+'» подойдёт автовышка '+pk.h+' м — '+pk.floors+'.'+(pk.price?(' Цена — '+pk.price+'/час.'):''));linkBtn('🏗 Автовышка '+pk.h+' м — подробнее',pk.url);}
+    if(pk){addBot('Для «'+what+'» подойдёт автовышка '+pk.h+' м — '+pk.floors+'.'+(pk.price?(' Цена — '+pk.price+'/час.'):'')+(P.note?'\n'+P.note:'')+(P.price?'\n\n'+P.price:''));linkBtn('🏗 Автовышка '+pk.h+' м — подробнее',pk.url);}
     else addBot(P.over);waBtn();return true;}
   function brand(t){var w=norm(t).match(/[a-zа-я0-9]+/g)||[];for(var i=0;i<w.length;i++)if(D.brands.indexOf(w[i])>=0)return true;return false;}
   function respond(t){
