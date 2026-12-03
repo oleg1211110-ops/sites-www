@@ -1,6 +1,6 @@
 mir-auto.kz — ПРЕДПРОСМОТР по эталону (02.12.2026), new.mir-auto.kz, noindex.
 
-Собрано: oleg1211110-ops/avtoelektrik-src, коммит e35c4b4
+Собрано: oleg1211110-ops/avtoelektrik-src, коммит 455953904 (пересборка 03.12: счётчики только владельца + гейт, шрифты своими файлами, интерфейс kk/en)
   python tools/site_new.py --project sites/mir-auto/project.json --out <sites-www>/mir-auto.kz/site
 Контент: снимок Тильды (frost18/masterkit-export/tilda/mir-auto.kz) через tools/tilda2content.py,
 сверка tools/tilda2content_check.py — 0 потерь (2040 фрагментов текста, 153 картинки, 44 адреса, tilda=0, битых ссылок 0).

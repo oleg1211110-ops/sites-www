@@ -1,6 +1,6 @@
 oneservice — ПРЕДПРОСМОТР сайта агентства OneService / Ван Сервис (ЭТАП 1, ru), noindex. Домена пока нет.
 
-Собрано: oleg1211110-ops/avtoelektrik-src, коммит ac97e9b
+Собрано: oleg1211110-ops/avtoelektrik-src, коммит 455953904 (пересборка 03.12: счётчики только владельца + гейт, шрифты своими файлами, интерфейс kk/en)
   ru: python tools/site_new.py --project sites/oneservice/project.json    --out <sites-www>/oneservice/site
   kk: python tools/site_new.py --project sites/oneservice/project_kk.json --out <sites-www>/oneservice/site/kk
   en: python tools/site_new.py --project sites/oneservice/project_en.json --out <sites-www>/oneservice/site/en

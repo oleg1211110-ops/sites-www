@@ -691,6 +691,8 @@ a{color:var(--link)}a:hover{color:var(--acc2)}
 .svc-c .b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
 .svc-c b{font-size:17px}.svc-c .p{font-weight:900;color:var(--acc2)}.svc-c span{font-size:14px;color:var(--mut)}
 .plist .price-row a{color:var(--tx);font-weight:700}
+/* прайс-карточка внутри жёлтой секции — текст на токенах (на тёмной теме карточка тёмная: иначе тёмное на тёмном) */
+.band-y .price-box{color:var(--tx)}.band-y .price-box b{color:var(--tx)}.band-y .price-box .muted{color:var(--mut);font-weight:400}.band-y .price-box .sec-head .tag{color:var(--acc2)}.band-y .price-box a{text-decoration:none}
 .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .why div{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--ln);border-radius:14px;padding:12px 14px}
 .why img{width:40px;height:40px;flex:none}.why b{display:block;margin-bottom:2px;color:var(--tx);font-size:16px}.why span span{display:block;font-size:14.5px;color:var(--mut)}
@@ -798,10 +800,7 @@ a{color:var(--link)}a:hover{color:var(--acc2)}
           <a class="btn wa" href="https://wa.me/77013239999?text=Здравствуйте!%20Пишу%20с%20сайта%20taksi-astana.kz.%20Нужно%20междугороднее%20такси.">WhatsApp</a>
         </div>
       </div>
-      <a class="map" href="https://www.google.com/maps/search/?api=1&query=" aria-label="Открыть карту: ">
-        <span class="pulse" aria-hidden="true"></span>
-        <span class="mcard"><span class="e">📍</span><b></b><span class="go">Открыть на карте →</span></span>
-      </a>
+      
     </div>
     <nav class="quick-nav" aria-label="Разделы сайта">
       <a href="/#napravleniya">Направления</a><a href="/taksi-karaganda-astana">Караганда</a><a href="/taksi-aeroport-astana-karaganda">Аэропорт</a><a href="/taksi-vokzal-astana-karaganda">Вокзал</a><a href="/news">Новости</a><a href="/kontakty">Контакты</a>

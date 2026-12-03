@@ -7,17 +7,17 @@ function $(s,r){return (r||document).querySelector(s);}
 function $all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
 function wa(text){return 'https://wa.me/'+WA+(text?'?text='+encodeURIComponent(text):'');}
 function fireLead(){}
-/* «Поделиться» — системный шэринг (все приложения телефона); запасной вариант — копирование ссылки или WhatsApp */
+/* «Share» — системный шэринг (все приложения телефона); запасной вариант — копирование ссылки или WhatsApp */
 document.addEventListener('click',function(e){
   var b=e.target&&e.target.closest?e.target.closest('.ao-share'):null; if(!b)return;
   e.preventDefault();
   var t=b.getAttribute('data-sh-t')||document.title, u=b.getAttribute('data-sh-u')||location.href, full=t+' '+u;
   if(navigator.share){ navigator.share({title:t,text:t,url:u}).catch(function(){}); return; }
-  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(full).then(function(){ var o=b.textContent; b.textContent='Ссылка скопирована ✓'; setTimeout(function(){b.textContent=o;},2500); },function(){ window.open('https://wa.me/?text='+encodeURIComponent(full),'_blank','noopener'); }); }
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(full).then(function(){ var o=b.textContent; b.textContent='Link copied ✓'; setTimeout(function(){b.textContent=o;},2500); },function(){ window.open('https://wa.me/?text='+encodeURIComponent(full),'_blank','noopener'); }); }
   else { window.open('https://wa.me/?text='+encodeURIComponent(full),'_blank','noopener'); }
 });
 
-/* кнопка «Top» — появляется при прокрутке, плавно поднимает страницу */
+/* кнопка «Back to top» — появляется при прокрутке, плавно поднимает страницу */
 (function(){var b=document.querySelector('.to-top'); if(!b) return;
   var on=function(){ b.classList.toggle('show',(window.scrollY||document.documentElement.scrollTop)>500); };
   window.addEventListener('scroll',on,{passive:true}); on();
@@ -25,7 +25,7 @@ document.addEventListener('click',function(e){
 })();
 
 
-/* Мобильное меню: закрываем при клике по пункту. Иначе якорь («FAQ» → #faq, «Отзывы» → #otzyvy)
+/* Мобильное меню: закрываем при клике по пункту. Иначе якорь («Questions» → #faq, «Reviews» → #otzyvy)
    открывается ПОД полноэкранным оверлеем меню — выглядит, будто ссылка «тупит». Якорь на этой же
    странице доводим скроллом сами (с учётом scroll-margin под шапкой). */
 (function(){
@@ -87,7 +87,7 @@ $all('form.form').forEach(function(f){
     });
     if(!ok)return;
     var name=(f.querySelector('[name=name]')||{}).value||'', phone=(f.querySelector('[name=phone]')||{}).value||'', msg=(f.querySelector('[name=msg]')||{}).value||'';
-    var txt='Request с сайта:\nName: '+name+'\nPhone: '+phone+(msg?('\nВопрос: '+msg):'');
+    var txt='Request from the website:\nName: '+name+'\nPhone: '+phone+(msg?('\nQuestion: '+msg):'');
     window.open(wa(txt),'_blank');
     toast("Opening WhatsApp \u2014 tell us what you need and we'll reply");
     f.reset();
