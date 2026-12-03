@@ -1,3 +1,14 @@
-Собрано из frost18/masterkit-export, папка remont-far.kz/ (выгрузка 2026-11-25 14:48, коммит e72da79).
-Генератор: avtoelektrik-src/tools/sites_static.py (предпросмотр, noindex).
-Гейт: tools/sites_check.py — пройден.
+remont-far.kz — ПРЕДПРОСМОТР новой версии по эталону (03.12.2026), new.remont-far.kz, noindex.
+
+Собрано: oleg1211110-ops/avtoelektrik-src, коммит 996a3b4b2 (универсальный слой site_shop + схема «фара» lamp_widgets)
+  python tools/site_new.py --project sites/remont-far/project.json --out <sites-www>/remont-far.kz/site
+Контент: снимок Тильды 27.10 + блок 23.11 (frost18/masterkit-export/tilda/remont-far.kz) через
+  tools/tilda2content.py --sections; сверка tools/tilda2content_check.py --strict — 0 потерь
+  (1436 фрагментов текста, 81 картинка, 22 адреса, все номера-ссылки старого сайта на месте).
+Новое: «Что с фарой?» по симптому со схемой фары, сцены на каждой странице услуг, хаб /uslugi со схемой и ценами,
+  3 посадочные (замена стекла, корпус и крепления, бронь плёнкой), FAQ по группам + FAQPage, марки, места под фото.
+
+ВНИМАНИЕ (Сергею): это НЕ боевая сборка — robots.txt «Disallow: /» и meta noindex. Домен remont-far.kz
+сюда НЕ переключать, пока Олег не скажет «да» и не будет собрана боевая версия (AEP_PROD=1, счётчик — только GA4 владельца G-48BPJ3RNG9).
+Прежний предпросмотр (sites_static, родная тема WP-выгрузки) — в истории этого репозитория, коммит e4cb14f (откат: git revert).
+redirects-nginx.conf — 16 штук 301 со старых /tpost/… на /news/… (нужны при переключении домена).
