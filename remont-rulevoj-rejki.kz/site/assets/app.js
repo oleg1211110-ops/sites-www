@@ -188,7 +188,7 @@ function col(fr){var S=[[0,[200,40,40]],[.6,[150,60,25]],[1,[95,45,20]],[1.3,[40
     if(R){var P=D.plugins.route,f=P.f,b=P.blank,nt=[X.typed?X.what:'',R.extra||''].filter(Boolean).join('; ');
       L.push(f.from+': '+(R.from||b));L.push(f.to+': '+(R.to||b));L.push(f.when+': '+(R.when||b));L.push(f.people+': '+(R.people||b));
       if(nt)L.push(f.note+': '+nt);return L.join('\n');}
-    if(X.what)L.push(D.ui.wa_what+': '+X.what);if(X.after)L.push(D.ui.wa_after+': '+X.after);if(X.it&&X.it.type!=='faq')L.push(D.ui.wa_like+': '+X.it.title);return L.join('\n');}
+    if(X.what)L.push(D.ui.wa_what+': '+X.what);if(X.after&&X.after!==X.what)L.push(D.ui.wa_after+': '+X.after);if(X.it&&X.it.type!=='faq')L.push(D.ui.wa_like+': '+X.it.title);return L.join('\n');}
   function mLine(it){return it.m?'📞 Мастер — '+it.m.n+': '+it.m.p:'';}
   function waBtn(){var w=(X.it&&X.it.m&&X.it.m.w)||WA,a=document.createElement('a');a.className='pbot-wa';a.href='https://wa.me/'+w+'?text='+encodeURIComponent(waText());
     a.target='_blank';a.rel='noopener';a.textContent=D.wa.btn;log.appendChild(a);toBottom();}
