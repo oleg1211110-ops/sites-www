@@ -1,0 +1,34 @@
+name: nginx — проверка редиректов
+
+# Брак в redirects-nginx.conf должен быть виден до дня переезда, а не на сервере Сергея.
+# nginx -t в официальном образе nginx:stable + дым «каждое правило → 301 сразу на статью».
+on:
+  push:
+    branches: [main]
+    paths:
+      - '*/redirects-nginx.conf'
+      - '.github/nginx-check/**'
+      - '.github/workflows/nginx-redirects.yml'
+  pull_request:
+    paths:
+      - '*/redirects-nginx.conf'
+      - '.github/nginx-check/**'
+      - '.github/workflows/nginx-redirects.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  nginx-t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /*/redirects-nginx.conf
+            /.github/
+          sparse-checkout-cone-mode: false
+      - name: nginx -t и дым по всем сайтам
+        run: bash .github/nginx-check/check.sh
