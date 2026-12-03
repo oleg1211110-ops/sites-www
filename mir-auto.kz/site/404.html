@@ -786,6 +786,8 @@ a{color:var(--link)}a:hover{color:var(--acc2)}
 @media (prefers-reduced-motion: reduce){.cw *{animation:none!important}
  .cw .cw-lb-a,.cw .cw-va,.cw-elec .cw-bad,.cw-ecu .cw-fault{opacity:0}.cw .cw-lb-b,.cw .cw-vb,.cw-ecu .cw-fixed,.cw-diag .cw-code,.cw-flash .cw-ok{opacity:1}
  .cw-open .cw-tool{transform:none}.cw-open .cw-shk{transform:translateY(-10px)}.cw-ecu .cw-iron{transform:translate(40px,-40px)}}
+/* карточки услуг «.task» на телефоне: значок над названием — длинное слово (иммобилайзера, Компьютерная) целиком влезает в карточку */
+@media (max-width:440px){.task{flex-direction:column;gap:6px}.task>span:last-child{min-width:0}}
 </style>
 </head>
 <body>
