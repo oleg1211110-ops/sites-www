@@ -168,47 +168,83 @@ function col(fr){var S=[[0,[200,40,40]],[.6,[150,60,25]],[1,[95,45,20]],[1.3,[40
 });
 })();
 
-/* ── помощник (база — project.json → niche.assistant, симптомы — niche.symptoms) ── */
+/* ── набор помощника: база /assets/pomoshnik.json (tools/pomoshnik.py), разговор от симптома ── */
 (function(){
-var C={"kb": [{"k": ["цен", "стоим", "сколько стоит", "почем", "прайс"], "t": "цены", "a": "Цены «от» с сайта: полировка — от 12 000 ₸, устранение запотевания — от 8 000 ₸ (легковые; внедорожники — от 10 000 ₸, грузовые — от 12 000 ₸), Bi-LED линзы — от 35 000 ₸, регулировка — от 5 000 ₸. Точная цена зависит от модели авто и состояния фар.", "l": ["/#ceny", "💰 Все цены"]}, {"k": ["мутн", "желт", "пожелт", "царапин", "полиров"], "t": "Мутная, жёлтая", "l": ["/polirovka", "Полировка фар"], "a": "Со временем наружная поверхность фар теряет прозрачность: желтизна, помутнение, мелкие царапины, следы ультрафиолета, песка и дорожной пыли.\n\n🔍 Что проверить самому: Помойте фару и посмотрите на просвет: если муть снаружи — поможет полировка; если пятна или налёт внутри — это уже влага или выгоревший отражатель.\n\n🛠 Полировка возвращает прозрачность — 1–2 часа, от 12 000 ₸. Результат в среднем держится 1–2 года, с защитным покрытием или плёнкой — дольше."}, {"k": ["поте", "запотев", "конденсат", "влаг", "капл", "вода внутри"], "t": "Потеет, вода внутри", "l": ["/ustranenie-zapotevaniya-far-almaty", "Устранение запотевания"], "a": "Нарушена герметичность корпуса, износ уплотнителей, микротрещины в стекле или корпусе, неправильная предыдущая сборка, последствия ремонта или ДТП.\n\n🔍 Что проверить самому: Небольшой конденсат после мойки или в сырую погоду бывает и проходит сам. Если капли или вода держатся постоянно — фару нужно проверить на герметичность. Сушить феном или сверлить отверстия — временное решение.\n\n🛠 Находим, где заходит влага, сушим и заново герметизируем — от 1 часа. Легковые — от 8 000 ₸, кроссоверы и внедорожники — от 10 000 ₸, грузовики и спецтехника — от 12 000 ₸."}, {"k": ["плохо свет", "тускл", "слабо свет", "ярче", "линз", "би лед", "bi-led", "bi led"], "t": "Плохо светит", "l": ["/ustanovka-bi-led-linz-almaty", "Установка Bi-LED линз"], "a": "Выгоревшие отражатели, изношенные линзы, мутное наружное стекло, неправильное положение фары или регулировка, неисправность светового модуля.\n\n🔍 Что проверить самому: Сначала проверьте, чистое ли стекло снаружи и правильно ли выставлены фары. Плохой свет не всегда лечится более мощной лампой.\n\n🛠 Определяем, почему ухудшился свет. Если дело в линзах — установка Bi-LED линз: до одного дня, от 35 000 ₸, с настройкой светотеневой границы."}, {"k": ["слеп", "моргают", "криво", "высоко", "низко", "в сторону", "регулиров", "настро"], "t": "Слепит встречных, светит криво", "l": ["/regulirovka-far-almaty", "Регулировка фар"], "a": "Свет сбивается после замены ламп, линз или фар, ремонта бампера или подвески; фара может сместиться из-за сломанного крепления.\n\n🔍 Что проверить самому: Вспомните, что меняли недавно: лампы, фару, бампер, подвеску. Покачайте фару рукой — если шатается, сначала нужен ремонт креплений.\n\n🛠 Регулировка фар на стенде — 15–30 минут, от 5 000 ₸. Галоген, ксенон и LED."}, {"k": ["трещин", "треснул", "скол", "разбил", "камн"], "t": "Трещина, скол стекла", "l": ["/zamena-stekla-fary-almaty", "Замена стекла фары"], "a": "Трещина после удара или камня, сильное выгорание, неудачный предыдущий ремонт. Через повреждённое стекло внутрь заходит влага.\n\n🔍 Что проверить самому: Заклейте трещину прозрачным скотчем, чтобы внутрь не попадала вода, и не мойте фару под сильным напором до ремонта.\n\n🛠 Меняем стекло, если для модели есть подходящее: разбираем фару, ставим новое стекло на герметик и проверяем герметичность. Цену назовём после осмотра."}, {"k": ["ушк", "креплен", "шатает", "болтает", "отломал", "корпус", "дтп"], "t": "Фара шатается, сломано ушко", "l": ["/remont-korpusa-i-krepleniy-far-almaty", "Ремонт корпуса и креплений"], "a": "Сломанные крепления — частая проблема после небольших ДТП, демонтажа бампера или неаккуратного снятия фары; бывает и трещина корпуса.\n\n🔍 Что проверить самому: Откройте капот и покачайте фару рукой: если она двигается — крепление сломано, свет будет «гулять».\n\n🛠 Восстанавливаем крепления и корпус, часто без покупки новой фары. Герметизация и ремонт корпуса — от 3 до 5 часов, цену назовём после осмотра."}, {"k": ["светодиод", "диод", "дхо", "матрич", "мерца", "led"], "t": "Погасла часть светодиодов", "l": ["/news/remont-svetodiodnyh-far", "Про ремонт LED-фар"], "a": "Неисправность светового модуля, драйвера или охлаждения LED-фары; иногда — влага внутри.\n\n🔍 Что проверить самому: Если не горит вся фара или ДХО целиком, сначала проверьте предохранитель, реле и разъём. Если погасла только часть диодов — нужна проверка самой фары.\n\n🛠 Диагностика LED и матричных фар, замена LED-модулей и драйверов при наличии запчастей."}, {"k": ["пленк", "плёнк", "бронир", "защит"], "t": "Хочу защитить фары", "l": ["/bronirovanie-far-plenkoy-almaty", "Бронирование фар плёнкой"], "a": "Стекло фар каждый день принимает песок, мелкие камни и дорожную химию.\n\n🔍 Что проверить самому: Плёнку клеят на чистое прозрачное стекло — если фары уже мутные, сначала полировка.\n\n🛠 Оклеиваем фары защитной полиуретановой плёнкой — после полировки или замены стекла."}, {"k": ["адрес", "где наход", "куда ехать", "график", "во сколько", "выходн", "выезд", "приехать"], "t": "адрес и график", "a": "Алматы, ул. Помяловского, 17 / Жансугурова, 478. Работаем с 9:00 до 20:00 без выходных, WhatsApp — 24/7. Лучше заранее позвонить или написать, чтобы согласовать время. Возможен выезд по Алматы и Алматинской области.", "l": ["/kontakty", "📍 Контакты"]}, {"k": ["гарант"], "t": "гарантия", "a": "Да, на все виды работ даём гарантию. Срок зависит от конкретного ремонта: полировка, линзы, герметизация.", "l": null}, {"k": ["грузов", "спецтех", "камаз", "фура", "внедорож", "кроссовер"], "t": "грузовые", "a": "Да, работаем с легковыми, кроссоверами, внедорожниками и коммерческим транспортом, грузовиками и спецтехникой.", "l": null}, {"k": ["тюнинг", "ангельск", "глазк", "черный хром", "чёрный хром"], "t": "тюнинг", "a": "Да, делаем тюнинг фар: Bi-LED модули, «ангельские глазки», дневные ходовые огни (ДХО), чёрный хром внутри.", "l": null}], "greet": "Здравствуйте! Напишите, что с фарой и после чего началось — например, «потеет после мойки» или «слепит встречных». Подскажу, что проверить самому и какая работа нужна. Или выберите:", "chips": ["Сколько стоит?", "Фара потеет", "Мутная, жёлтая", "Плохо светит", "Слепит встречных", "Треснуло стекло"], "fallback": "Понял. Напишите марку машины, что с фарой и после чего началось — подскажем. Или отправьте вопрос сразу в WhatsApp, можно с фото.", "wa_btn": "📲 Отправить в WhatsApp", "wa_hello": "Здравствуйте! Пишу с сайта remont-far.kz.", "codes": "", "code_txt": ""};
-
   var openers=document.querySelectorAll('.pbot-open'), panel=document.getElementById('pbotPanel'),
       log=document.getElementById('pbotLog'), inp=document.getElementById('pbotInput'),
       sendBtn=document.getElementById('pbotSend'), mic=document.getElementById('pbotMic'),
       closeBtn=document.getElementById('pbotClose');
   if(!openers.length||!panel) return;
-  var WA=(window.__SITE_WA||"77479656980"), started=false;
+  var WA=(window.__SITE_WA||"77479656980"), D=null, wait=null, started=false, shown={}, X={what:'',after:'',it:null,ask:false};
   function norm(s){return (s||'').toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim();}
-  function match(t){var n=norm(t),best=null,bs=0;for(var i=0;i<C.kb.length;i++){var sc=0,ks=C.kb[i].k;for(var j=0;j<ks.length;j++){if(n.indexOf(ks[j])>=0)sc++;}if(sc>bs){bs=sc;best=C.kb[i];}}return bs>0?best:null;}
+  function match(t){var n=norm(t),b=n.replace(/(?:^|\s)после\s.+$/,'').trim();return (b&&b!==n?match0(b):null)||match0(n);}
+  function match0(n){var best=null,bs=0,bl=0;for(var i=0;i<D.items.length;i++){var it=D.items[i],sc=0,ln=0;for(var j=0;j<it.keys.length;j++){if(n.indexOf(it.keys[j])>=0){sc++;ln+=it.keys[j].length;}}if(sc>bs||(sc===bs&&sc>0&&ln>bl)){best=it;bs=sc;bl=ln;}}return best;}
+  function byId(id){for(var i=0;i<D.items.length;i++)if(D.items[i].id===id)return D.items[i];return null;}
   function el(cls,txt){var d=document.createElement('div');d.className=cls;if(txt!=null)d.textContent=txt;return d;}
   function toBottom(){log.scrollTop=log.scrollHeight;}
   function addUser(t){log.appendChild(el('pbot-msg pbot-u',t));toBottom();}
-  function addBot(t){log.appendChild(el('pbot-msg pbot-b',t));toBottom();}
-  function waBtn(userText,title){
-    var msg=C.wa_hello+'\n'+userText+(title?'\n('+title+')':'');
-    var a=document.createElement('a');a.className='pbot-wa';a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
-    a.target='_blank';a.rel='noopener';a.textContent=C.wa_btn;log.appendChild(a);toBottom();
+  function addBot(t){if(t){var d=el('pbot-msg pbot-b',t);d.style.whiteSpace='pre-line';log.appendChild(d);toBottom();}}
+  function waText(){var L=[D.wa.hello+(location.pathname!=='/'?' (стр. '+location.pathname+')':'')];
+    if(X.what)L.push('Что беспокоит: '+X.what);if(X.after)L.push('После чего: '+X.after);if(X.it&&X.it.type!=='faq')L.push('Похоже на: '+X.it.title);return L.join('\n');}
+  function mLine(it){return it.m?'📞 Мастер — '+it.m.n+': '+it.m.p:'';}
+  function waBtn(){var w=(X.it&&X.it.m&&X.it.m.w)||WA,a=document.createElement('a');a.className='pbot-wa';a.href='https://wa.me/'+w+'?text='+encodeURIComponent(waText());
+    a.target='_blank';a.rel='noopener';a.textContent=D.wa.btn;log.appendChild(a);toBottom();}
+  function linkBtn(txt,href){var a=document.createElement('a');a.className='pbot-lnk';a.href=href;a.textContent=txt;
+    if(/^https?:/.test(href)){a.target='_blank';a.rel='noopener';}log.appendChild(a);toBottom();}
+  function chips(list){var wrap=el('pbot-chips');list.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='pbot-chip';
+    b.textContent=c[0];b.addEventListener('click',function(){pick(c[0],c[1]);});wrap.appendChild(b);});log.appendChild(wrap);toBottom();}
+  function afterIn(t){var m=norm(t).match(/(?:^|\s)(после\s.+)$/);return m?m[1]:'';}
+  function askAfter(){X.ask=true;addBot(D.after.ask);chips(D.after.chips.map(function(c){return [c,'@after'];}));}
+  function answer(it){
+    if(it.type==='faq'){addBot(it.a+(it.m?'\n\n'+mLine(it):''));if(it.l)linkBtn(it.l[1]+' →',it.l[0]);waBtn();return;}
+    var t=['Похоже на: '+it.title+'.'];if(it.why)t.push(it.why);
+    var ex=X.after&&it.after?(it.after[norm(X.after)]||''):'';if(ex)t.push(ex);
+    t.push('🔍 Что проверить самому:\n'+it.self.map(function(s){return '• '+s;}).join('\n'));
+    if(it.do)t.push('🛠 '+it.do);if(it.stop)t.push('🛑 '+it.stop);if(it.m)t.push(mLine(it));
+    addBot(t.join('\n\n'));if(it.svc)linkBtn('→ '+it.svc[1],it.svc[0]);waBtn();
   }
-  function linkBtn(txt,href){var a=document.createElement('a');a.className='pbot-lnk';a.href=href;a.textContent=txt;log.appendChild(a);toBottom();}
-
-  /* код ошибки в тексте («P0730», «р0741», «U0101») → расшифровка в бесплатном помощнике водителя + заявка мастеру */
-  function codeReply(t){
-    var m=(t||'').toUpperCase().replace(/Р/g,'P').replace(/У/g,'U').match(/(?:^|[^A-Z0-9])([PUBC])\s?-?([0-9][0-9A-F]{3})(?![0-9A-Z])/);
-    if(!m||!C.codes) return false; var code=m[1]+m[2];
-    addBot('Код '+code+(/^P0[7-9]|^P1[7-9]|^P27/.test(code)?' — это по коробке передач.':' — код ошибки.')+' '+C.code_txt);
-    linkBtn('🔎 '+code+' — расшифровка и что проверить самому',C.codes.replace('{code}',code.toLowerCase()));
-    waBtn(t,'код '+code); return true;
-  }
-  function chips(items){var wrap=el('pbot-chips');items.forEach(function(it){var b=document.createElement('button');b.type='button';b.className='pbot-chip';b.textContent=it;b.addEventListener('click',function(){userSay(it);});wrap.appendChild(b);});log.appendChild(wrap);toBottom();}
+  function start(text,it){X={what:text,after:afterIn(text),it:it,ask:false};if(it.type==='sym'&&!X.after)askAfter();else answer(it);}
+  function setAfter(t){X.after=t;X.ask=false;if(X.it)answer(X.it);else{addBot(D.after.next);chips(D.chips);waBtn();}}
+  /* плагины ниши: код ошибки (только по индексу help), этаж/метры → вышка */
+  function codeReply(t){var P=D.plugins.codes;if(!P)return false;
+    var m=(t||'').toUpperCase().replace(/Р/g,'P').replace(/У/g,'U').match(/(?:^|[^A-Z0-9])([PUBC])\s?-?([0-9][0-9A-F]{3})(?![0-9A-Z])/);if(!m)return false;
+    var code=m[1]+m[2],lc=code.toLowerCase();X={what:t,after:'',it:{title:'код '+code},ask:false};
+    if(P.index.indexOf(lc)>=0){addBot('Код '+code+'. '+P.txt);linkBtn('🔎 '+code+' — разбор',P.url.replace('{code}',lc));}else addBot('Код '+code+'. '+P.no);
+    waBtn();return true;}
+  function heightReply(t){var P=D.plugins.height;if(!P)return false;
+    var n=norm(t),m=n.match(/(\d{1,2})\s*(?:-?й|-?ой|-?ий)?\s*эт/),need=null,what='';
+    if(m){var f=+m[1],roof=P.roof&&/крыш|кровл|снег|сосул|водосток|парапет/.test(n);need=P.f?Math.max(0,f*P.f.floor_h+P.f.base+(roof?P.roof:0)-P.f.reach):f*3-P.margin;what=f+' этаж'+(roof?', кровля':'');}
+    else{m=n.match(/(\d{1,2})\s*(?:м\b|метр)/);if(m){need=+m[1];what=m[1]+' м';}}
+    if(need===null)return false;var pk=null;for(var i=0;i<P.fleet.length;i++){if(P.fleet[i].h>=need){pk=P.fleet[i];break;}}
+    X={what:t,after:'',it:pk?{title:'автовышка '+pk.h+' м'}:null,ask:false};
+    if(pk){addBot('Для «'+what+'» подойдёт автовышка '+pk.h+' м — '+pk.floors+'.'+(pk.price?(' Цена — '+pk.price+'/час.'):''));linkBtn('🏗 Автовышка '+pk.h+' м — подробнее',pk.url);}
+    else addBot(P.over);waBtn();return true;}
+  function brand(t){var w=norm(t).match(/[a-zа-я0-9]+/g)||[];for(var i=0;i<w.length;i++)if(D.brands.indexOf(w[i])>=0)return true;return false;}
   function respond(t){
-    if(codeReply(t)) return;
-    var m=match(t);
-    if(m){addBot(m.a);if(m.l)linkBtn(m.l[1]+' →',m.l[0]);waBtn(t,m.t);}
-    else{addBot(C.fallback);waBtn(t,null);}
+    if(X.ask){var m2=match(t);if(!m2||m2===X.it||/^после\s/.test(norm(t))){setAfter(t);return;}}
+    if(codeReply(t)||heightReply(t))return;
+    var it=match(t);if(it){start(t,it);return;}
+    X={what:t,after:afterIn(t),it:null,ask:false};
+    if(brand(t)){addBot(D.brand_ask);chips(D.chips);return;}
+    addBot(D.fallback);waBtn();
   }
-  function userSay(t){t=(t||'').trim();if(!t)return;addUser(t);inp.value='';setTimeout(function(){respond(t);},260);}
-  function greet(){addBot(C.greet);chips(C.chips);}
-  function openP(opener){panel.classList.add('open');if(!started){started=true;greet();}setTimeout(function(){try{inp.focus();}catch(e){}},80);}
+  function act(label,ref){
+    if(ref==='@after'){setAfter(label);return;}
+    if(ref==='after'){X={what:'',after:'',it:null,ask:false};askAfter();return;}
+    var m=/^(sym|faq):(.+)$/.exec(ref||'');var it=m&&byId(m[2]);
+    if(it){start(label,it);return;}respond(label);
+  }
+  function pick(label,ref){addUser(label);setTimeout(function(){act(label,ref);},260);}
+  function userSay(t){t=(t||'').trim();if(!t||!D)return;addUser(t);inp.value='';setTimeout(function(){respond(t);},260);}
+  function load(cb){if(D)return cb();if(wait){wait.push(cb);return;}wait=[cb];
+    fetch('/assets/pomoshnik.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){D=j;var w=wait;wait=null;w.forEach(function(f){f();});})
+    .catch(function(){wait=null;log.appendChild(el('pbot-msg pbot-b','Не загрузилось — напишите мастеру напрямую.'));var a=document.createElement('a');a.className='pbot-wa';
+      a.href='https://wa.me/'+WA;a.target='_blank';a.rel='noopener';a.textContent='WhatsApp';log.appendChild(a);});}
+  function openP(opener){panel.classList.add('open');
+    load(function(){var k=(opener&&opener.dataset&&opener.dataset.page)||'',pg=k&&D.pages[k];
+      if(pg&&!shown[k]){shown[k]=1;started=true;addBot(pg.intro);chips(pg.chips.length?pg.chips:D.chips);}
+      else if(!started){started=true;addBot(D.greet);chips(D.chips);}});
+    setTimeout(function(){try{inp.focus();}catch(e){}},80);}
   function closeP(){panel.classList.remove('open');}
   for(var oi=0;oi<openers.length;oi++)openers[oi].addEventListener('click',function(ev){openP(ev.currentTarget);});
   closeBtn.addEventListener('click',closeP);
@@ -219,5 +255,4 @@ var C={"kb": [{"k": ["цен", "стоим", "сколько стоит", "по�
     mic.addEventListener('click',function(){if(on){rec.stop();return;}try{rec.start();}catch(e){}});
     rec.onstart=function(){on=true;mic.classList.add('rec');};rec.onend=function(){on=false;mic.classList.remove('rec');};
     rec.onerror=function(){on=false;mic.classList.remove('rec');};rec.onresult=function(e){userSay(e.results[0][0].transcript);};}
-
 })();
