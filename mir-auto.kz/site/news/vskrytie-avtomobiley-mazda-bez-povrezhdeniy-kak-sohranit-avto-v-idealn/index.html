@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/assets/icon-192.png">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <style>
-:root{--bg:#ffffff;--panel:#ffffff;--panel2:#fff6ef;--acc:#FB8C00;--acc2:#C64600;--tx:#1f2328;--mut:#5f6670;--ln:#efe2d4;--ok:#1a9e4b;--grad1:#ffffff;--grad2:#fff6ef;--heroA:#ffe7cf;--heroB:#ffffff;--barbg:rgba(255,255,255,.92);--mbarbg:rgba(255,255,255,.97);--tx2:#30343a;--prose:#24272b;--mapln1:#f5e9db;--mapln2:#faf2e9;--maproad:rgba(0,0,0,.06);--maproad2:rgba(0,0,0,.03);--mapaccent:rgba(251,140,0,.18);--link:#C64600;--onacc:#1C1400;--onacc2:#543200;--accb:#FCA940}
+:root{--bg:#ffffff;--panel:#ffffff;--panel2:#fff6ef;--acc:#FB8C00;--acc2:#C64600;--tx:#1f2328;--mut:#5f6670;--ln:#efe2d4;--ok:#1a9e4b;--grad1:#ffffff;--grad2:#fff6ef;--heroA:#ffe7cf;--heroB:#ffffff;--barbg:rgba(255,255,255,.92);--mbarbg:rgba(255,255,255,.97);--tx2:#30343a;--prose:#24272b;--mapln1:#f5e9db;--mapln2:#faf2e9;--maproad:rgba(0,0,0,.06);--maproad2:rgba(0,0,0,.03);--mapaccent:rgba(251,140,0,.18);--link:#C64600;--onacc:#1C1400;--onacc2:#543200;--accb:#FCA940;--acct:#C64600}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px;overflow-x:clip;color-scheme:dark}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
 .skip{position:absolute;left:-9999px;top:0;background:var(--acc);color:var(--onacc);padding:10px 16px;z-index:200;border-radius:0 0 8px 0;font-weight:700}.skip:focus{left:0}
@@ -470,6 +470,7 @@ label.burger{user-select:none}
 /* Плавные переходы между страницами (прогрессивно, с деградацией) */
 @view-transition{navigation:auto}
 
+.faqx .fg{color:var(--acct)}details.q summary{justify-content:flex-start}details.q summary::after{margin-left:auto;flex:none;color:var(--acct)}
 html{color-scheme:light}
 .prose .rev-links .pill{color:var(--tx);text-decoration:none}
 .logo .spark{background:var(--acc);color:var(--onacc)}
