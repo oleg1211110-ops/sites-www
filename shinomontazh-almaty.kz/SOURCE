@@ -3,8 +3,8 @@ shinomontazh-almaty.kz — ПРЕДПРОСМОТР новой версии по
 Собрано: oleg1211110-ops/avtoelektrik-src, коммит 05635bcc4 (универсальный слой site_shop;
   04.12 — помощник на наборе tools/pomoshnik.py: база sites/shinomontazh-almaty/pomoshnik.json, «Где вы?» вместо «после чего»,
   блок «Что беспокоит?» на 5 страницах; FAQ по группам со значками + FAQPage на 5 страницах услуг; схема колеса на грузовом)
-  04.12 вечер — пересобрано на движке 34a85bb57: заголовки групп FAQ читаемым цветом, вопрос FAQ слева, «+» справа;
-  помощник «Где вы» — after.mode "place" (место из первой фразы, «после …» местом не считается)
+  04.12 вечер — пересобрано на движке 73a6e6444: заголовки групп FAQ и значок «+» читаемым цветом, вопрос FAQ слева, «+» справа;
+  помощник «Где вы» — after.mode "place" (место из первой фразы, «после …» местом не считается; без повтора фразы в WhatsApp)
   python tools/site_new.py --project sites/shinomontazh-almaty/project.json --out <sites-www>/shinomontazh-almaty.kz/site
 Универсальный слой сайтов услуг (tools/site_shop.py), схема «колесо».
 Контент: снимок Тильды 23.11 (frost18/masterkit-export/tilda/shinomontazh-almaty.kz) через tools/tilda2content.py,
