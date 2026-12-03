@@ -168,47 +168,114 @@ function col(fr){var S=[[0,[200,40,40]],[.6,[150,60,25]],[1,[95,45,20]],[1.3,[40
 });
 })();
 
-/* ── помощник (база — project.json → niche.assistant, симптомы — niche.symptoms) ── */
+/* ── набор помощника: база /assets/pomoshnik.json (tools/pomoshnik.py), разговор от симптома ── */
 (function(){
-var C={"kb": [{"k": ["цен", "стоим", "сколько стоит", "почем", "прайс", "сколько будет"], "t": "цена", "a": "Цены «от»: компьютерная диагностика АКПП — от 5 000 ₸, замена масла и фильтра — от 15 000 ₸, замена соленоидов — от 25 000 ₸, капитальный ремонт — от 120 000 ₸. Ремонт гидроблока — после диагностики. Точную стоимость определяем после диагностики.", "l": ["/#ceny", "Цены"]}, {"k": ["сколько длит", "срок", "как долго", "сколько дней", "за сколько"], "t": "сроки", "a": "Срок зависит от сложности. Замена масла и фильтров — в течение дня. Капитальный ремонт — от 2 до 5 рабочих дней.", "l": null}, {"k": ["гарант"], "t": "гарантия", "a": "Да, на все работы по ремонту АКПП даём гарантию от 3 до 12 месяцев — в зависимости от объёма ремонта.", "l": null}, {"k": ["эвакуат", "выезд", "на дом", "приехать к", "не едет вообще"], "t": "эвакуатор", "a": "Да, при необходимости предоставляем эвакуатор по Астане и области, возможен выезд специалиста для первичной оценки состояния автомобиля. Позвоните или напишите в WhatsApp: +7 701 299 65 99.", "l": null}, {"k": ["запис", "когда можно", "график", "работаете", "во сколько", "выходн", "адрес", "где вы"], "t": "запись", "a": "Работаем без выходных, с 9:00 до 20:00. Позвоните или напишите в WhatsApp: +7 701 299 65 99 — мастер Дмитрий проконсультирует и назначит удобное время.", "l": ["/kontakty", "Контакты"]}, {"k": ["масл", "жидкост", "atf", "щуп"], "t": "масло", "a": "Масло и фильтр в АКПП меняют каждые 40–60 тыс. км, уровень проверяют каждые 10–15 тыс. км — только рекомендованной ATF, не «на глаз». Замена масла и фильтра — от 15 000 ₸, в течение дня.", "l": ["/#maslo", "Калькулятор: когда менять масло"]}, {"k": ["гидроблок", "соленоид", "клапан"], "t": "гидроблок", "a": "Гидроблок: диагностика, очистка, проверка соленоидов, замена неисправных элементов. Замена соленоидов — от 25 000 ₸, но сначала проверяем, действительно ли виноват соленоид, — иначе можно потратиться впустую.", "l": ["/remont-gidrobloka-akpp-astana", "Гидроблок и соленоиды"]}, {"k": ["капитальн", "капремонт", "переборк", "контрактн"], "t": "капремонт", "a": "Капитальный ремонт — при серьёзном износе фрикционов, планетарных механизмов, валов, насоса. Сначала диагностика и дефектовка, потом расчёт до начала работ. От 120 000 ₸, от 2 до 5 рабочих дней.", "l": ["/kapitalnyj-remont-akpp-astana", "Капитальный ремонт"]}, {"k": ["вариатор", "cvt", "робот", "dsg", "amt"], "t": "типы коробок", "a": "Ремонтируем классические гидротрансформаторные АКПП, вариаторы (CVT), роботизированные коробки (DSG, AMT) на автомобилях разных марок.", "l": null}, {"k": ["пина", "пинок", "пинки", "толч", "удар", "дерга", "дёрга", "рывк", "рывок", "бьёт", "бьет"], "t": "Пинки при переключении", "l": ["/remont-gidrobloka-akpp-astana", "Гидроблок и соленоиды"], "a": "Толчки при 1–2, 2–3, при снижении передачи или D–R. Возможные причины: гидроблок, соленоиды, жидкость, датчики, износ фрикционов.\n\n🔍 Что проверить самому: Запомните, когда толкает: при 1–2 или 2–3, при снижении передачи, при D–R, после прогрева или на холодную — так причину найти быстрее. Проверьте уровень масла, если есть щуп: на прогретой машине, по меткам HOT/COLD.\n\n🛠 Сначала диагностика — она покажет, какой узел виноват."}, {"k": ["задерж", "долго думает", "не включается", "задняя", "заднюю", "включении d", "включении r"], "t": "Задержка при включении D/R", "l": ["/remont-gidrobloka-akpp-astana", "Гидроблок и соленоиды"], "a": "Машина дёргается или долго думает при включении D или R. Частые причины: гидроблок, соленоиды, уровень и состояние масла.\n\n🔍 Что проверить самому: Проверьте уровень масла: прогрейте двигатель, переведите селектор по всем режимам P-R-N-D, поставьте в P или N и посмотрите щуп по меткам HOT/COLD. Низкий уровень как раз даёт задержку D или R.\n\n🛠 Проверим давление, соленоиды и масло."}, {"k": ["буксу", "пробукс", "обороты раст", "не разгоня", "не едет", "не тянет", "вяло"], "t": "Пробуксовка", "l": ["/diagnostika-akpp-astana", "Диагностика АКПП"], "a": "Обороты растут, а скорость почти не прибавляется. Возможные причины: уровень масла, износ фрикционов, проблемы гидравлики.\n\n🔍 Что проверить самому: Проверьте уровень масла по щупу, если он есть: низкий уровень даёт пробуксовку и перегрев. Не доливайте «на глаз» без проверки температуры.\n\n🛠 Лучше не ездить: пробуксовка быстро добивает коробку."}, {"k": ["аварийн", "одной передач", "check", "чек", "ошибк", "горит"], "t": "Аварийный режим", "l": ["/diagnostika-akpp-astana", "Компьютерная диагностика"], "a": "Коробка держит одну передачу, горит Check Engine или предупреждение по трансмиссии.\n\n🔍 Что проверить самому: Едет только на 2-й или 3-й, нет переключений, горит Check Engine — это аварийный режим, защита коробки. Не гоняйте так. Что значит код — в бесплатном помощнике водителя, но код ошибки ещё не диагноз.\n\n🛠 Считаем ошибки и проверим питание, датчики и соленоиды — код ошибки ещё не диагноз."}, {"k": ["гул", "шум", "вибрац", "щелч", "гудит", "стук"], "t": "Гул или шум", "l": ["/kapitalnyj-remont-akpp-astana", "Капитальный ремонт"], "a": "Посторонний шум часто говорит о механическом износе: подшипники, насос, планетарные механизмы.\n\n🔍 Что проверить самому: Заметьте, когда шумит: на месте, при включении D или R, на ходу. Гул бывает и при низком уровне масла — проверьте щуп.\n\n🛠 Без разборки точно не сказать — начнём с диагностики."}, {"k": ["теч", "подтек", "подтёк", "гарь", "гарью", "потемн"], "t": "Течь или гарь масла", "l": ["/diagnostika-akpp-astana", "Диагностика АКПП"], "a": "Масло течёт, потемнело или пахнет гарью — коробка работает на износ.\n\n🔍 Что проверить самому: Проверьте уровень по щупу и осмотрите коробку на подтёки. Тёмное масло с запахом гари — признак износа.\n\n🛠 Проверим уровень, состояние жидкости и найдём место течи."}, {"k": ["марк", "toyota", "тойот", "lexus", "лексус", "bmw", "бмв", "мерседес", "mercedes", "hyundai", "хендай", "хюндай", "kia", "киа", "nissan", "ниссан", "honda", "хонда", "ford", "форд", "audi", "ауди", "volkswagen", "фольксваген", "skoda", "шкода", "opel", "опель", "mitsubishi", "мицубиси"], "t": "марки", "a": "Ремонтируем АКПП на автомобилях Toyota, Lexus, BMW, Audi, Mercedes, Volkswagen, Hyundai, Kia, Nissan, Honda, Ford и других марках. Расскажите, что происходит с коробкой и после чего началось — подскажем, с чего начать.", "l": null}], "greet": "Здравствуйте! Подскажу по коробке. Напишите, что происходит с машиной и после чего началось — например, «пинается при 2–3» или «горит ошибка P0700». Или выберите:", "chips": ["Сколько стоит?", "Пинки при переключении", "Задержка при включении D/R", "Аварийный режим", "Эвакуатор", "Гарантия"], "fallback": "Понял. Расскажите, что происходит с коробкой и после чего началось (замена масла, ремонт, удар) — подскажу, с чего начать. Или отправьте вопрос сразу мастеру в WhatsApp.", "wa_btn": "📲 Отправить мастеру в WhatsApp", "wa_hello": "Здравствуйте! Пишу с сайта remont-akpp-astana.kz.", "codes": "https://help.avtoelektrik-pro.kz/kody/{code}/?utm_source=remont-akpp-astana.kz&utm_medium=referral&utm_campaign=sites&utm_content=remont-akpp-astana.kz", "code_txt": "Расшифровка и что проверить самому — в бесплатном помощнике водителя. Код ошибки ещё не диагноз: причиной бывает проводка, разъём, питание или гидравлика — точную причину найдём на диагностике."};
-
   var openers=document.querySelectorAll('.pbot-open'), panel=document.getElementById('pbotPanel'),
       log=document.getElementById('pbotLog'), inp=document.getElementById('pbotInput'),
       sendBtn=document.getElementById('pbotSend'), mic=document.getElementById('pbotMic'),
       closeBtn=document.getElementById('pbotClose');
   if(!openers.length||!panel) return;
-  var WA=(window.__SITE_WA||"77012996599"), started=false;
+  var WA=(window.__SITE_WA||"77012996599"), D=null, wait=null, started=false, shown={}, X={what:'',after:'',it:null,ask:false};
   function norm(s){return (s||'').toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim();}
-  function match(t){var n=norm(t),best=null,bs=0;for(var i=0;i<C.kb.length;i++){var sc=0,ks=C.kb[i].k;for(var j=0;j<ks.length;j++){if(n.indexOf(ks[j])>=0)sc++;}if(sc>bs){bs=sc;best=C.kb[i];}}return bs>0?best:null;}
+  function match(t){var n=norm(t),b=n.replace(/(?:^|\s)после\s.+$/,'').trim();return (b&&b!==n?match0(b):null)||match0(n);}
+  function match0(n){var best=null,bs=0,bl=0;for(var i=0;i<D.items.length;i++){var it=D.items[i],sc=0,ln=0;for(var j=0;j<it.keys.length;j++){if(n.indexOf(it.keys[j])>=0){sc++;ln+=it.keys[j].length;}}if(sc>bs||(sc===bs&&sc>0&&ln>bl)){best=it;bs=sc;bl=ln;}}return best;}
+  function byId(id){for(var i=0;i<D.items.length;i++)if(D.items[i].id===id)return D.items[i];return null;}
   function el(cls,txt){var d=document.createElement('div');d.className=cls;if(txt!=null)d.textContent=txt;return d;}
   function toBottom(){log.scrollTop=log.scrollHeight;}
   function addUser(t){log.appendChild(el('pbot-msg pbot-u',t));toBottom();}
-  function addBot(t){log.appendChild(el('pbot-msg pbot-b',t));toBottom();}
-  function waBtn(userText,title){
-    var msg=C.wa_hello+'\n'+userText+(title?'\n('+title+')':'');
-    var a=document.createElement('a');a.className='pbot-wa';a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
-    a.target='_blank';a.rel='noopener';a.textContent=C.wa_btn;log.appendChild(a);toBottom();
+  function addBot(t){if(t){var d=el('pbot-msg pbot-b',t);d.style.whiteSpace='pre-line';log.appendChild(d);toBottom();}}
+  function waText(){var L=[D.wa.hello+(location.pathname!=='/'?' (стр. '+location.pathname+')':'')],R=X.r;
+    if(R){var P=D.plugins.route,f=P.f,b=P.blank,nt=[X.typed?X.what:'',R.extra||''].filter(Boolean).join('; ');
+      L.push(f.from+': '+(R.from||b));L.push(f.to+': '+(R.to||b));L.push(f.when+': '+(R.when||b));L.push(f.people+': '+(R.people||b));
+      if(nt)L.push(f.note+': '+nt);return L.join('\n');}
+    if(X.what)L.push(D.ui.wa_what+': '+X.what);if(X.after)L.push(D.ui.wa_after+': '+X.after);if(X.it&&X.it.type!=='faq')L.push(D.ui.wa_like+': '+X.it.title);return L.join('\n');}
+  function mLine(it){return it.m?'📞 Мастер — '+it.m.n+': '+it.m.p:'';}
+  function waBtn(){var w=(X.it&&X.it.m&&X.it.m.w)||WA,a=document.createElement('a');a.className='pbot-wa';a.href='https://wa.me/'+w+'?text='+encodeURIComponent(waText());
+    a.target='_blank';a.rel='noopener';a.textContent=D.wa.btn;log.appendChild(a);toBottom();}
+  function linkBtn(txt,href){var a=document.createElement('a');a.className='pbot-lnk';a.href=href;a.textContent=txt;
+    if(/^https?:/.test(href)){a.target='_blank';a.rel='noopener';}log.appendChild(a);toBottom();}
+  function chips(list){var wrap=el('pbot-chips');list.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='pbot-chip';
+    b.textContent=c[0];b.addEventListener('click',function(){pick(c[0],c[1]);});wrap.appendChild(b);});log.appendChild(wrap);toBottom();}
+  function afterIn(t){var n=norm(t),d=D.after.detect||[];for(var i=0;i<d.length;i++)if(n.indexOf(d[i])>=0)return d[i];
+    var m=n.match(/(?:^|\s)(после\s.+)$/);return m?m[1]:'';}
+  function askAfter(){X.ask=true;addBot(D.after.ask);chips(D.after.chips.map(function(c){return [c,'@after'];}));}
+  function answer(it){var R=X.r,P=D.plugins.route,hd='';
+    if(R){if(X.after&&!R.af){R.af=1;var w=routeWhen(P,norm(X.after)),pp=routePeople(P,norm(X.after));if(w&&!R.when)R.when=w;if(pp&&!R.people)R.people=pp;if(!w&&!pp)R.extra=X.after;}
+      if(R.from||R.to)hd=P.title+': '+(R.from||P.blank)+' → '+(R.to||P.blank)+'.';}
+    if(it.type==='faq'){addBot((hd?hd+'\n\n':'')+it.a+(it.m?'\n\n'+mLine(it):''));if(it.l)linkBtn(it.l[1]+' →',it.l[0]);waBtn();return;}
+    var t=[];if(hd)t.push(hd);if(!hd||P.ids.indexOf(it.id)<0)t.push(D.ui.like+': '+it.title+'.');if(it.why)t.push(it.why);
+    var ex=X.after&&it.after?(it.after[norm(X.after)]||''):'';if(ex)t.push(ex);
+    t.push(D.ui.self+':\n'+it.self.map(function(s){return '• '+s;}).join('\n'));
+    if(it.do)t.push('🛠 '+it.do);if(it.stop)t.push('🛑 '+it.stop);if(it.m)t.push(mLine(it));if(R&&P.note)t.push(P.note);
+    addBot(t.join('\n\n'));if(it.svc)linkBtn('→ '+it.svc[1],it.svc[0]);waBtn();
   }
-  function linkBtn(txt,href){var a=document.createElement('a');a.className='pbot-lnk';a.href=href;a.textContent=txt;log.appendChild(a);toBottom();}
-
-  /* код ошибки в тексте («P0730», «р0741», «U0101») → расшифровка в бесплатном помощнике водителя + заявка мастеру */
-  function codeReply(t){
-    var m=(t||'').toUpperCase().replace(/Р/g,'P').replace(/У/g,'U').match(/(?:^|[^A-Z0-9])([PUBC])\s?-?([0-9][0-9A-F]{3})(?![0-9A-Z])/);
-    if(!m||!C.codes) return false; var code=m[1]+m[2];
-    addBot('Код '+code+(/^P0[7-9]|^P1[7-9]|^P27/.test(code)?' — это по коробке передач.':' — код ошибки.')+' '+C.code_txt);
-    linkBtn('🔎 '+code+' — расшифровка и что проверить самому',C.codes.replace('{code}',code.toLowerCase()));
-    waBtn(t,'код '+code); return true;
-  }
-  function chips(items){var wrap=el('pbot-chips');items.forEach(function(it){var b=document.createElement('button');b.type='button';b.className='pbot-chip';b.textContent=it;b.addEventListener('click',function(){userSay(it);});wrap.appendChild(b);});log.appendChild(wrap);toBottom();}
+  function start(text,it,typed,R){var P=D.plugins.route;if(!R&&P&&it.type==='sym')R=routeParse(text)||{from:'',to:'',when:'',people:''};
+    X={what:text,after:R?'':afterIn(text),it:it,ask:false,r:R||null,typed:!!typed};if(it.type==='sym'&&!(R?R.when:X.after))askAfter();else answer(it);}
+  function setAfter(t){X.after=t;X.ask=false;if(X.it)answer(X.it);else{addBot(D.after.next);chips(D.chips);waBtn();}}
+  /* плагины ниши: код ошибки (только по индексу help), этаж/метры → вышка */
+  function codeReply(t){var P=D.plugins.codes;if(!P)return false;
+    var m=(t||'').toUpperCase().replace(/Р/g,'P').replace(/У/g,'U').match(/(?:^|[^A-Z0-9])([PUBC])\s?-?([0-9][0-9A-F]{3})(?![0-9A-Z])/);if(!m)return false;
+    var code=m[1]+m[2],lc=code.toLowerCase();X={what:t,after:'',it:{title:'код '+code},ask:false};
+    if(P.index.indexOf(lc)>=0){addBot('Код '+code+'. '+P.txt);linkBtn('🔎 '+code+' — разбор',P.url.replace('{code}',lc));}else addBot('Код '+code+'. '+P.no);
+    waBtn();return true;}
+  function heightReply(t){var P=D.plugins.height;if(!P)return false;
+    var n=norm(t),m=n.match(/(\d{1,2})\s*(?:-?й|-?ой|-?ий)?\s*эт/),need=null,what='';
+    if(m){var f=+m[1],roof=P.roof&&/крыш|кровл|снег|сосул|водосток|парапет/.test(n);need=P.f?Math.max(0,f*P.f.floor_h+P.f.base+(roof?P.roof:0)-P.f.reach):f*3-P.margin;what=f+' этаж'+(roof?', кровля':'');}
+    else{m=n.match(/(\d{1,2})\s*(?:м(?![а-яa-z0-9])|метр)/);if(m){need=+m[1];what=m[1]+' м';}}
+    if(need===null)return false;var pk=null;for(var i=0;i<P.fleet.length;i++){if(P.fleet[i].h>=need){pk=P.fleet[i];break;}}
+    X={what:t,after:'',it:pk?{title:'автовышка '+pk.h+' м'}:null,ask:false};
+    if(pk){addBot('Для «'+what+'» подойдёт автовышка '+pk.h+' м — '+pk.floors+'.'+(pk.price?(' Цена — '+pk.price+'/час.'):'')+(P.note?'\n'+P.note:'')+(P.price?'\n\n'+P.price:''));linkBtn('🏗 Автовышка '+pk.h+' м — подробнее',pk.url);}
+    else addBot(P.over);waBtn();return true;}
+  /* плагин route (поездки): места → откуда/куда, когда, сколько человек — ровно как route_parse в tools/pomoshnik.py */
+  function routeWhen(P,n){var m=n.match(new RegExp(P.wre,'g'))||[],o=[];m.forEach(function(x){if(o.indexOf(x)<0)o.push(x);});return o.join(', ');}
+  function routePeople(P,n){var m=n.match(new RegExp(P.pre));if(!m)return '';return m[1]||m[2]||String(P.pw[m[3]]||'');}
+  function routeParse(t){var P=D.plugins.route;if(!P)return null;var n=norm(t),L=[P.home].concat(P.places),hs=[],i,j;
+    for(i=0;i<L.length;i++){var b=-1;for(j=0;j<L[i].keys.length;j++){var x=n.indexOf(L[i].keys[j]);if(x>=0&&(b<0||x<b))b=x;}if(b>=0)hs.push({k:i,i:b});}
+    hs.sort(function(a,c){return (a.i-c.i)||(a.k-c.k);});
+    hs.forEach(function(h){h.s=n.lastIndexOf(' ',h.i-1)+1;var w=n.slice(0,h.s).replace(/\s+$/,'').split(' ').pop();h.d=P.pf.indexOf(w)>=0?'f':(P.pt.indexOf(w)>=0?'t':'');});
+    hs=hs.filter(function(h){if(h.k!==0)return true;for(var q=0;q<hs.length;q++){var l=hs[q];if(L[l.k].local&&l.i<h.i&&n.indexOf(' ',l.i)===h.s-1)return false;}return true;});
+    if(!hs.some(function(h){return h.k!==0;}))return null;
+    var fr=null,to=null,un=[];hs.forEach(function(h){if(h.d==='f'&&fr===null)fr=h.k;});hs.forEach(function(h){if(h.d==='t'&&to===null&&h.k!==fr)to=h.k;});
+    hs.forEach(function(h){if(h.k!==fr&&h.k!==to)un.push(h.k);});
+    if(fr===null&&to===null){if(un.length>=2){fr=un[0];to=un[1];}else to=un[0];}
+    else if(fr===null)fr=un.length?un[0]:null;else if(to===null)to=un.length?un[0]:null;
+    if(fr===null&&to!==null&&to!==0&&!L[to].local)fr=0;
+    if(to===null&&fr!==null&&fr!==0&&!L[fr].local)to=0;
+    var cand=[fr,to].filter(function(x){return x!==null&&x!==0;}),loc=null,pick;cand.forEach(function(x){if(loc===null&&L[x].local)loc=x;});
+    var city=cand.filter(function(x){return !L[x].local;});
+    if(!cand.length)pick=hs.filter(function(h){return h.k!==0;})[0].k;
+    else if(loc!==null&&city.every(function(c){return (L[loc].with||[]).indexOf(L[c].id)>=0;}))pick=loc;
+    else pick=city.indexOf(to)>=0?to:(city.indexOf(fr)>=0?fr:cand[0]);
+    var rest=n;L.forEach(function(p){p.keys.forEach(function(k){rest=rest.split(k).join(' ');});});
+    var it0=match(rest),it=(it0&&P.ids.indexOf(it0.id)<0&&P.weak.indexOf(it0.id)<0)?it0:byId(L[pick].id);
+    return {from:fr!==null?L[fr].name:'',to:to!==null?L[to].name:'',when:routeWhen(P,n),people:routePeople(P,n),it:it};}
+  function routeReply(t){var R=routeParse(t);if(!R)return false;start(t,R.it,1,R);return true;}
+  function brand(t){var w=norm(t).match(/[a-zа-я0-9]+/g)||[];for(var i=0;i<w.length;i++)if(D.brands.indexOf(w[i])>=0)return true;return false;}
   function respond(t){
-    if(codeReply(t)) return;
-    var m=match(t);
-    if(m){addBot(m.a);if(m.l)linkBtn(m.l[1]+' →',m.l[0]);waBtn(t,m.t);}
-    else{addBot(C.fallback);waBtn(t,null);}
+    if(X.ask){var m2=match(t);if(!m2||m2===X.it||/^после\s/.test(norm(t))){setAfter(t);return;}}
+    if(codeReply(t)||heightReply(t)||routeReply(t))return;
+    var it=match(t);if(it){start(t,it,1);return;}
+    X={what:t,after:afterIn(t),it:null,ask:false};
+    if(brand(t)){addBot(D.brand_ask);chips(D.chips);return;}
+    addBot(D.fallback);waBtn();
   }
-  function userSay(t){t=(t||'').trim();if(!t)return;addUser(t);inp.value='';setTimeout(function(){respond(t);},260);}
-  function greet(){addBot(C.greet);chips(C.chips);}
-  function openP(opener){panel.classList.add('open');if(!started){started=true;greet();}setTimeout(function(){try{inp.focus();}catch(e){}},80);}
+  function act(label,ref){
+    if(ref==='@after'){setAfter(label);return;}
+    if(ref==='after'){X={what:'',after:'',it:null,ask:false};askAfter();return;}
+    var m=/^(sym|faq):(.+)$/.exec(ref||'');var it=m&&byId(m[2]);
+    if(it){start(label,it);return;}respond(label);
+  }
+  function pick(label,ref){addUser(label);setTimeout(function(){act(label,ref);},260);}
+  function userSay(t){t=(t||'').trim();if(!t||!D)return;addUser(t);inp.value='';setTimeout(function(){respond(t);},260);}
+  function load(cb){if(D)return cb();if(wait){wait.push(cb);return;}wait=[cb];
+    fetch('/assets/pomoshnik.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){D=j;var w=wait;wait=null;w.forEach(function(f){f();});})
+    .catch(function(){wait=null;log.appendChild(el('pbot-msg pbot-b','Не загрузилось — напишите мастеру напрямую.'));var a=document.createElement('a');a.className='pbot-wa';
+      a.href='https://wa.me/'+WA;a.target='_blank';a.rel='noopener';a.textContent='WhatsApp';log.appendChild(a);});}
+  function openP(opener){panel.classList.add('open');
+    load(function(){var k=(opener&&opener.dataset&&opener.dataset.page)||'',pg=k&&D.pages[k];
+      if(pg&&!shown[k]){shown[k]=1;started=true;addBot(pg.intro);chips(pg.chips.length?pg.chips:D.chips);}
+      else if(!started){started=true;addBot(D.greet);chips(D.chips);}});
+    setTimeout(function(){try{inp.focus();}catch(e){}},80);}
   function closeP(){panel.classList.remove('open');}
   for(var oi=0;oi<openers.length;oi++)openers[oi].addEventListener('click',function(ev){openP(ev.currentTarget);});
   closeBtn.addEventListener('click',closeP);
@@ -219,5 +286,4 @@ var C={"kb": [{"k": ["цен", "стоим", "сколько стоит", "по�
     mic.addEventListener('click',function(){if(on){rec.stop();return;}try{rec.start();}catch(e){}});
     rec.onstart=function(){on=true;mic.classList.add('rec');};rec.onend=function(){on=false;mic.classList.remove('rec');};
     rec.onerror=function(){on=false;mic.classList.remove('rec');};rec.onresult=function(e){userSay(e.results[0][0].transcript);};}
-
 })();
