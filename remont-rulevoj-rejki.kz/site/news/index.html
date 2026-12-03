@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/assets/icon-192.png">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <style>
-:root{--bg:#ffffff;--panel:#ffffff;--panel2:#f5f8fa;--acc:#F2C24D;--acc2:#2F4A60;--tx:#1c2430;--mut:#5b6675;--ln:#e1e7ec;--ok:#1a9e4b;--grad1:#ffffff;--grad2:#f5f8fa;--heroA:#e6edf3;--heroB:#ffffff;--barbg:rgba(255,255,255,.92);--mbarbg:rgba(255,255,255,.97);--tx2:#2c3644;--prose:#222a35;--mapln1:#e8eef3;--mapln2:#f3f6f9;--maproad:rgba(0,0,0,.06);--maproad2:rgba(0,0,0,.03);--mapaccent:rgba(66,101,130,.16);--link:#2F5F86;--onacc:#1C1400;--onacc2:#524013;--accb:#F5D17A}
+:root{--bg:#ffffff;--panel:#ffffff;--panel2:#f5f8fa;--acc:#F2C24D;--acc2:#2F4A60;--tx:#1c2430;--mut:#5b6675;--ln:#e1e7ec;--ok:#1a9e4b;--grad1:#ffffff;--grad2:#f5f8fa;--heroA:#e6edf3;--heroB:#ffffff;--barbg:rgba(255,255,255,.92);--mbarbg:rgba(255,255,255,.97);--tx2:#2c3644;--prose:#222a35;--mapln1:#e8eef3;--mapln2:#f3f6f9;--maproad:rgba(0,0,0,.06);--maproad2:rgba(0,0,0,.03);--mapaccent:rgba(66,101,130,.16);--link:#2F5F86;--onacc:#1C1400;--onacc2:#524013;--accb:#F5D17A;--acct:#2F4A60}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px;overflow-x:clip;color-scheme:dark}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
 .skip{position:absolute;left:-9999px;top:0;background:var(--acc);color:var(--onacc);padding:10px 16px;z-index:200;border-radius:0 0 8px 0;font-weight:700}.skip:focus{left:0}
@@ -470,6 +470,7 @@ label.burger{user-select:none}
 /* Плавные переходы между страницами (прогрессивно, с деградацией) */
 @view-transition{navigation:auto}
 
+.faqx .fg{color:var(--acct)}details.q summary{justify-content:flex-start}details.q summary::after{margin-left:auto;flex:none}
 html{color-scheme:light}
 .prose .rev-links .pill{color:var(--tx);text-decoration:none}
 .logo .spark{background:var(--acc);color:var(--onacc)}

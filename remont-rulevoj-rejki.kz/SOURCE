@@ -1,8 +1,9 @@
 remont-rulevoj-rejki.kz — ПРЕДПРОСМОТР новой версии по эталону (04.12.2026), new.remont-rulevoj-rejki.kz, noindex.
 
-Собрано: oleg1211110-ops/avtoelektrik-src, коммит a08dc120b (универсальный слой site_shop;
+Собрано: oleg1211110-ops/avtoelektrik-src, коммит 05635bcc4 (универсальный слой site_shop;
   04.12 — помощник на наборе tools/pomoshnik.py: база sites/remont-rulevoj-rejki/pomoshnik.json, блок «Что беспокоит?» на 4 страницах;
   FAQ наконечников и шаровых — по группам со значками + FAQPage)
+  04.12 вечер — пересобрано на движке 34a85bb57: заголовки групп FAQ читаемым цветом, вопрос FAQ слева, «+» справа
   python tools/site_new.py --project sites/remont-rulevoj-rejki/project.json --out <sites-www>/remont-rulevoj-rejki.kz/site
 Универсальный слой сайтов услуг (tools/site_shop.py), схема «рулевое управление».
 Контент: снимок Тильды 23.11 (frost18/masterkit-export/tilda/remont-rulevoj-rejki.kz) через tools/tilda2content.py,
