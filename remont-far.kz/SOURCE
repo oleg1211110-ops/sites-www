@@ -1,9 +1,10 @@
 remont-far.kz — ПРЕДПРОСМОТР новой версии по эталону (03.12.2026), new.remont-far.kz, noindex.
 
-Собрано: oleg1211110-ops/avtoelektrik-src, коммит 996a3b4b2 (универсальный слой site_shop + схема «фара» lamp_widgets)
+Собрано: oleg1211110-ops/avtoelektrik-src, коммит 344fbc8e2 (универсальный слой site_shop + схема «фара» lamp_widgets; дубли убраны 03.12)
   python tools/site_new.py --project sites/remont-far/project.json --out <sites-www>/remont-far.kz/site
 Контент: снимок Тильды 27.10 + блок 23.11 (frost18/masterkit-export/tilda/remont-far.kz) через
-  tools/tilda2content.py --sections; сверка tools/tilda2content_check.py --strict — 0 потерь
+  tools/tilda2content.py --sections; сверка tools/tilda2content_check.py --strict --allow sites/remont-far/allowed-changes.json — 0 потерь,
+  намеренно убрано 11 дублей (контакты Тильды поверх контактов движка, повторы H1 в статьях, повтор вопроса FAQ)
   (1436 фрагментов текста, 81 картинка, 22 адреса, все номера-ссылки старого сайта на месте).
 Новое: «Что с фарой?» по симптому со схемой фары, сцены на каждой странице услуг, хаб /uslugi со схемой и ценами,
   3 посадочные (замена стекла, корпус и крепления, бронь плёнкой), FAQ по группам + FAQPage, марки, места под фото.
