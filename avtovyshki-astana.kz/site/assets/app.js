@@ -264,50 +264,84 @@ function out(c,r,n){if(!r.main)return '<p class="calc-over">'+c.over+'</p><a cla
   [].forEach.call(cs,function(x){x.classList.toggle('on',x===a);});[].forEach.call(mk,function(g){g.classList.toggle('on',g.getAttribute('data-k')===k);});});});
 });})();
 
-/* ── помощник ниши (база ответов — project.json → niche.assistant) ── */
+/* ── набор помощника: база /assets/pomoshnik.json (tools/pomoshnik.py), разговор от симптома ── */
 (function(){
-var C={"kb": [{"k": ["цен", "стоим", "сколько стоит", "почем", "прайс", "тариф", "за час", "минимальн", "мин. заказ", "подач"], "t": "цена", "a": "Цены за час: 16 м — от 10 000 ₸, 25 и 28 м — от 12 000 ₸, 35 м — от 13 000 ₸, 40 и 45 м — от 15 000 ₸, 52 м — от 16 000 ₸, 55 м — от 17 000 ₸. Минимальный заказ — от 1 часа плюс подача. Итог зависит от адреса и работы — назовём до выезда."}, {"k": ["высот", "какая вышк", "какую вышк", "сколько метр", "какая нужна"], "t": "высота", "a": "У нас 8 автовышек: 16, 25, 28, 35, 40, 45, 52 и 55 метров. 16 м — примерно до 5–6-го этажа, 28 м — до 9–10-го, 55 м — до 18–19-го. Напишите этаж (например, «7 этаж») — подскажу точнее. Если машину не поставить у стены — берите на ступень выше."}, {"k": ["оператор", "водител", "без оператор", "сам управ"], "t": "оператор", "a": "Автовышку сдаём только с оператором: стрелой управляет обученный машинист, а вы спокойно работаете наверху."}, {"k": ["график", "во сколько", "выходн", "воскресен", "суббот", "ночью", "ночь", "сегодня", "срочно", "завтра"], "t": "время работы", "a": "Работаем каждый день с 8:00 до 20:00. Нужно срочно или в другое время — напишите, уточним."}, {"k": ["район", "выезд", "пригород", "косшы", "коянды", "талапкер", "левый берег", "правый берег", "коктал", "ильинк"], "t": "районы", "a": "Работаем во всех районах Астаны: Алматинский, Байконур, Есиль, Нура, Сарайшык, Сарыарка. Выезжаем в Коктал, Ильинку, Железнодорожный и Промышленный. Пригород — по согласованию."}, {"k": ["дерев", "ветк", "спил", "обрез", "кронир", "тополь", "кошк", "котен"], "t": "деревья", "a": "Поднимаем к кроне для обрезки, удаления сухих и опасных веток над дорогой, крышей или проводами. Для деревьев во дворах обычно хватает 16 м, высокие тополя — 25–28 м. Напишите высоту дерева (можно в этажах) и есть ли подъезд."}, {"k": ["баннер", "вывеск", "реклам", "букв", "щит", "короб", "растяжк"], "t": "вывески и баннеры", "a": "Монтаж и демонтаж вывесок, световых коробов, баннеров и растяжек. На магазинах — обычно 16 м, на высоте 3–8 этажа — 25 м, крупные вывески на высоких зданиях — 28–55 м. В сильный ветер большой баннер работает как парус — монтаж могут перенести."}, {"k": ["фасад", "покрас", "утепл", "шов", "швы", "окн", "мойк", "витрин", "балкон", "козыр"], "t": "фасад и окна", "a": "Ремонт и покраска фасада, герметизация швов, мойка окон и витрин, работы на козырьках и балконах. Пятиэтажки — 25 м с запасом на вылет, девятиэтажки — 28 м, новостройки до 18–19 этажей — 52–55 м."}, {"k": ["снег", "налед", "сосульк", "крыш", "кровл", "водосток"], "t": "кровля и снег", "a": "Снимаем снег и наледь с края кровли, сосульки, чистим и ремонтируем водостоки. Частный дом — 16 м, пятиэтажка — 25 м, девятиэтажка — 28 м, выше — 35–55 м. Напишите адрес и этажность."}, {"k": ["фонар", "освещ", "прожектор", "гирлянд", "подсвет", "ламп", "кабел", "опор", "столб", "электр"], "t": "освещение", "a": "Замена ламп и светильников, фонари и прожекторы, кабель по фасаду и опорам, гирлянды и подсветка. Для фонарей и опор обычно хватает 16 м."}, {"k": ["камер", "видеонаблюд", "кондиционер", "антенн"], "t": "камеры и кондиционеры", "a": "Установка и обслуживание камер видеонаблюдения, монтаж наружных блоков кондиционеров. До 5–6 этажа — 16 м, выше — 25–55 м по этажу."}, {"k": ["ветер", "ветр", "дожд", "гроз", "мороз", "гололед", "погод"], "t": "погода", "a": "Решает оператор на месте: при сильном ветре и грозе поднимать люльку опасно — работу перенесём на удобное время."}, {"k": ["юрлиц", "безнал", "ндс", "договор", "счет", "счёт", "тоо", "организац", "оси", "кск"], "t": "организации", "a": "Работаем и с организациями: ОСИ и управляющими компаниями, магазинами, предприятиями и стройками. Напишите в WhatsApp, что нужно, — подскажем по документам и оплате."}, {"k": ["подготов", "место для", "провод", "опоры", "парковк"], "t": "подготовка", "a": "Нужно ровное место у объекта, чтобы поставить машину на опоры. По возможности освободите место от припаркованных машин. Если рядом провода — скажите заранее, подберём, как встать."}], "greet": "Здравствуйте! Подскажу, какая автовышка нужна. Напишите работу и этаж — например, «вывеска, 3 этаж» или «дерево, 20 метров». Или выберите:", "chips": ["Какая высота нужна?", "Сколько стоит?", "Дерево", "Вывеска / баннер", "Фасад и окна", "Снег с крыши"], "fallback": "Понял. Напишите, что нужно сделать, этаж или высоту и адрес — подберу вышку. Или отправьте вопрос сразу в WhatsApp — ответим.", "wa_btn": "📲 Отправить в WhatsApp", "wa_hello": "Здравствуйте! Пишу с сайта avtovyshki-astana.kz.", "fleet": [{"h": 16, "floors": "примерно до 5–6-го этажа", "url": "/avtovyshka-16-metrov", "price": "от 10 000 ₸"}, {"h": 25, "floors": "примерно до 8–9-го этажа", "url": "/avtovyshka-25-metrov", "price": "от 12 000 ₸"}, {"h": 28, "floors": "примерно до 9–10-го этажа", "url": "/avtovyshka-28-metrov", "price": "от 12 000 ₸"}, {"h": 35, "floors": "примерно до 11–12-го этажа", "url": "/avtovyshka-35-metrov", "price": "от 13 000 ₸"}, {"h": 40, "floors": "примерно до 13–14-го этажа", "url": "/avtovyshka-40-metrov", "price": "от 15 000 ₸"}, {"h": 45, "floors": "примерно до 14–15-го этажа", "url": "/avtovyshka-45-metrov", "price": "от 15 000 ₸"}, {"h": 52, "floors": "примерно до 17–18-го этажа", "url": "/avtovyshka-52-metra", "price": "от 16 000 ₸"}, {"h": 55, "floors": "примерно до 18–19-го этажа", "url": "/avtovyshka-55-metrov", "price": "от 17 000 ₸"}], "margin": 2, "over": "Нужно выше 55 метров — напишите адрес и высоту, подскажем, какая техника подойдёт.", "price": "Цена «от» — итог зависит от адреса, времени и сложности, назовём до выезда. Минимальный заказ — от 1 часа плюс подача.", "f": {"floor_h": 3, "base": 1, "reach": 1.7, "margin": 1.1}, "roof": 2.5};
-
   var openers=document.querySelectorAll('.pbot-open'), panel=document.getElementById('pbotPanel'),
       log=document.getElementById('pbotLog'), inp=document.getElementById('pbotInput'),
       sendBtn=document.getElementById('pbotSend'), mic=document.getElementById('pbotMic'),
       closeBtn=document.getElementById('pbotClose');
   if(!openers.length||!panel) return;
-  var WA=(window.__SITE_WA||"77028580636"), started=false;
+  var WA=(window.__SITE_WA||"77028580636"), D=null, wait=null, started=false, shown={}, X={what:'',after:'',it:null,ask:false};
   function norm(s){return (s||'').toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim();}
-  function match(t){var n=norm(t),best=null,bs=0;for(var i=0;i<C.kb.length;i++){var sc=0,ks=C.kb[i].k;for(var j=0;j<ks.length;j++){if(n.indexOf(ks[j])>=0)sc++;}if(sc>bs){bs=sc;best=C.kb[i];}}return bs>0?best:null;}
+  function match(t){var n=norm(t),b=n.replace(/(?:^|\s)после\s.+$/,'').trim();return (b&&b!==n?match0(b):null)||match0(n);}
+  function match0(n){var best=null,bs=0,bl=0;for(var i=0;i<D.items.length;i++){var it=D.items[i],sc=0,ln=0;for(var j=0;j<it.keys.length;j++){if(n.indexOf(it.keys[j])>=0){sc++;ln+=it.keys[j].length;}}if(sc>bs||(sc===bs&&sc>0&&ln>bl)){best=it;bs=sc;bl=ln;}}return best;}
+  function byId(id){for(var i=0;i<D.items.length;i++)if(D.items[i].id===id)return D.items[i];return null;}
   function el(cls,txt){var d=document.createElement('div');d.className=cls;if(txt!=null)d.textContent=txt;return d;}
   function toBottom(){log.scrollTop=log.scrollHeight;}
   function addUser(t){log.appendChild(el('pbot-msg pbot-u',t));toBottom();}
-  function addBot(t){log.appendChild(el('pbot-msg pbot-b',t));toBottom();}
-  function waBtn(userText,title){
-    var msg=C.wa_hello+'\n'+userText+(title?'\n('+title+')':'');
-    var a=document.createElement('a');a.className='pbot-wa';a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
-    a.target='_blank';a.rel='noopener';a.textContent=C.wa_btn;log.appendChild(a);toBottom();
+  function addBot(t){if(t){var d=el('pbot-msg pbot-b',t);d.style.whiteSpace='pre-line';log.appendChild(d);toBottom();}}
+  function waText(){var L=[D.wa.hello+(location.pathname!=='/'?' (стр. '+location.pathname+')':'')];
+    if(X.what)L.push(D.ui.wa_what+': '+X.what);if(X.after)L.push(D.ui.wa_after+': '+X.after);if(X.it&&X.it.type!=='faq')L.push(D.ui.wa_like+': '+X.it.title);return L.join('\n');}
+  function mLine(it){return it.m?'📞 Мастер — '+it.m.n+': '+it.m.p:'';}
+  function waBtn(){var w=(X.it&&X.it.m&&X.it.m.w)||WA,a=document.createElement('a');a.className='pbot-wa';a.href='https://wa.me/'+w+'?text='+encodeURIComponent(waText());
+    a.target='_blank';a.rel='noopener';a.textContent=D.wa.btn;log.appendChild(a);toBottom();}
+  function linkBtn(txt,href){var a=document.createElement('a');a.className='pbot-lnk';a.href=href;a.textContent=txt;
+    if(/^https?:/.test(href)){a.target='_blank';a.rel='noopener';}log.appendChild(a);toBottom();}
+  function chips(list){var wrap=el('pbot-chips');list.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='pbot-chip';
+    b.textContent=c[0];b.addEventListener('click',function(){pick(c[0],c[1]);});wrap.appendChild(b);});log.appendChild(wrap);toBottom();}
+  function afterIn(t){var n=norm(t),d=D.after.detect||[];for(var i=0;i<d.length;i++)if(n.indexOf(d[i])>=0)return d[i];
+    var m=n.match(/(?:^|\s)(после\s.+)$/);return m?m[1]:'';}
+  function askAfter(){X.ask=true;addBot(D.after.ask);chips(D.after.chips.map(function(c){return [c,'@after'];}));}
+  function answer(it){
+    if(it.type==='faq'){addBot(it.a+(it.m?'\n\n'+mLine(it):''));if(it.l)linkBtn(it.l[1]+' →',it.l[0]);waBtn();return;}
+    var t=[D.ui.like+': '+it.title+'.'];if(it.why)t.push(it.why);
+    var ex=X.after&&it.after?(it.after[norm(X.after)]||''):'';if(ex)t.push(ex);
+    t.push(D.ui.self+':\n'+it.self.map(function(s){return '• '+s;}).join('\n'));
+    if(it.do)t.push('🛠 '+it.do);if(it.stop)t.push('🛑 '+it.stop);if(it.m)t.push(mLine(it));
+    addBot(t.join('\n\n'));if(it.svc)linkBtn('→ '+it.svc[1],it.svc[0]);waBtn();
   }
-  function linkBtn(txt,href){var a=document.createElement('a');a.className='pbot-lnk';a.href=href;a.textContent=txt;log.appendChild(a);toBottom();}
-  /* этаж или метры в тексте («7 этаж», «на 20 метров», «высота 15 м») → подбор высоты из автопарка */
-  function heightReply(t){
-    var n=norm(t), m=n.match(/(\d{1,2})\s*(?:-?й|-?ой|-?ий)?\s*эт/), need=null, what='';
-    if(m){var f=+m[1], roof=C.roof&&/крыш|кровл|снег|сосул|водосток|парапет/.test(n);
-      need=C.f?Math.max(0,f*C.f.floor_h+C.f.base+(roof?C.roof:0)-C.f.reach):f*3-C.margin; what=f+' этаж'+(roof?', кровля':'');}
-    else{m=n.match(/(\d{1,2})\s*(?:м\b|метр)/); if(m){need=+m[1]; what=m[1]+' м';}}
-    if(need===null) return false;
-    var pick=null; for(var i=0;i<C.fleet.length;i++){if(C.fleet[i].h>=need){pick=C.fleet[i];break;}}
-    if(pick){addBot('Для «'+what+'» подойдёт автовышка '+pick.h+' м — '+pick.floors+'.'+(pick.price?(' Цена — '+pick.price+'/час.'):'')+'\nЕсли машину не поставить у самой стены (газон, забор, козырёк) — берите на ступень выше: часть высоты уйдёт на вылет стрелы.'+(C.price?('\n\n'+C.price):''));linkBtn('🏗 Автовышка '+pick.h+' м — подробнее',pick.url);}
-    else addBot(C.over);
-    waBtn(t,pick?('автовышка '+pick.h+' м'):null); return true;
-  }
-  function chips(items){var wrap=el('pbot-chips');items.forEach(function(it){var b=document.createElement('button');b.type='button';b.className='pbot-chip';b.textContent=it;b.addEventListener('click',function(){userSay(it);});wrap.appendChild(b);});log.appendChild(wrap);toBottom();}
+  function start(text,it){X={what:text,after:afterIn(text),it:it,ask:false};if(it.type==='sym'&&!X.after)askAfter();else answer(it);}
+  function setAfter(t){X.after=t;X.ask=false;if(X.it)answer(X.it);else{addBot(D.after.next);chips(D.chips);waBtn();}}
+  /* плагины ниши: код ошибки (только по индексу help), этаж/метры → вышка */
+  function codeReply(t){var P=D.plugins.codes;if(!P)return false;
+    var m=(t||'').toUpperCase().replace(/Р/g,'P').replace(/У/g,'U').match(/(?:^|[^A-Z0-9])([PUBC])\s?-?([0-9][0-9A-F]{3})(?![0-9A-Z])/);if(!m)return false;
+    var code=m[1]+m[2],lc=code.toLowerCase();X={what:t,after:'',it:{title:'код '+code},ask:false};
+    if(P.index.indexOf(lc)>=0){addBot('Код '+code+'. '+P.txt);linkBtn('🔎 '+code+' — разбор',P.url.replace('{code}',lc));}else addBot('Код '+code+'. '+P.no);
+    waBtn();return true;}
+  function heightReply(t){var P=D.plugins.height;if(!P)return false;
+    var n=norm(t),m=n.match(/(\d{1,2})\s*(?:-?й|-?ой|-?ий)?\s*эт/),need=null,what='';
+    if(m){var f=+m[1],roof=P.roof&&/крыш|кровл|снег|сосул|водосток|парапет/.test(n);need=P.f?Math.max(0,f*P.f.floor_h+P.f.base+(roof?P.roof:0)-P.f.reach):f*3-P.margin;what=f+' этаж'+(roof?', кровля':'');}
+    else{m=n.match(/(\d{1,2})\s*(?:м(?![а-яa-z0-9])|метр)/);if(m){need=+m[1];what=m[1]+' м';}}
+    if(need===null)return false;var pk=null;for(var i=0;i<P.fleet.length;i++){if(P.fleet[i].h>=need){pk=P.fleet[i];break;}}
+    X={what:t,after:'',it:pk?{title:'автовышка '+pk.h+' м'}:null,ask:false};
+    if(pk){addBot('Для «'+what+'» подойдёт автовышка '+pk.h+' м — '+pk.floors+'.'+(pk.price?(' Цена — '+pk.price+'/час.'):'')+(P.note?'\n'+P.note:'')+(P.price?'\n\n'+P.price:''));linkBtn('🏗 Автовышка '+pk.h+' м — подробнее',pk.url);}
+    else addBot(P.over);waBtn();return true;}
+  function brand(t){var w=norm(t).match(/[a-zа-я0-9]+/g)||[];for(var i=0;i<w.length;i++)if(D.brands.indexOf(w[i])>=0)return true;return false;}
   function respond(t){
-    if(heightReply(t)) return;
-    var m=match(t);
-    if(m){addBot(m.a);waBtn(t,m.t);}
-    else{addBot(C.fallback);waBtn(t,null);}
+    if(X.ask){var m2=match(t);if(!m2||m2===X.it||/^после\s/.test(norm(t))){setAfter(t);return;}}
+    if(codeReply(t)||heightReply(t))return;
+    var it=match(t);if(it){start(t,it);return;}
+    X={what:t,after:afterIn(t),it:null,ask:false};
+    if(brand(t)){addBot(D.brand_ask);chips(D.chips);return;}
+    addBot(D.fallback);waBtn();
   }
-  function userSay(t){t=(t||'').trim();if(!t)return;addUser(t);inp.value='';setTimeout(function(){respond(t);},260);}
-  function greet(){addBot(C.greet);chips(C.chips);}
-  function openP(opener){panel.classList.add('open');if(!started){started=true;greet();}setTimeout(function(){try{inp.focus();}catch(e){}},80);}
+  function act(label,ref){
+    if(ref==='@after'){setAfter(label);return;}
+    if(ref==='after'){X={what:'',after:'',it:null,ask:false};askAfter();return;}
+    var m=/^(sym|faq):(.+)$/.exec(ref||'');var it=m&&byId(m[2]);
+    if(it){start(label,it);return;}respond(label);
+  }
+  function pick(label,ref){addUser(label);setTimeout(function(){act(label,ref);},260);}
+  function userSay(t){t=(t||'').trim();if(!t||!D)return;addUser(t);inp.value='';setTimeout(function(){respond(t);},260);}
+  function load(cb){if(D)return cb();if(wait){wait.push(cb);return;}wait=[cb];
+    fetch('/assets/pomoshnik.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){D=j;var w=wait;wait=null;w.forEach(function(f){f();});})
+    .catch(function(){wait=null;log.appendChild(el('pbot-msg pbot-b','Не загрузилось — напишите мастеру напрямую.'));var a=document.createElement('a');a.className='pbot-wa';
+      a.href='https://wa.me/'+WA;a.target='_blank';a.rel='noopener';a.textContent='WhatsApp';log.appendChild(a);});}
+  function openP(opener){panel.classList.add('open');
+    load(function(){var k=(opener&&opener.dataset&&opener.dataset.page)||'',pg=k&&D.pages[k];
+      if(pg&&!shown[k]){shown[k]=1;started=true;addBot(pg.intro);chips(pg.chips.length?pg.chips:D.chips);}
+      else if(!started){started=true;addBot(D.greet);chips(D.chips);}});
+    setTimeout(function(){try{inp.focus();}catch(e){}},80);}
   function closeP(){panel.classList.remove('open');}
   for(var oi=0;oi<openers.length;oi++)openers[oi].addEventListener('click',function(ev){openP(ev.currentTarget);});
   closeBtn.addEventListener('click',closeP);
@@ -318,5 +352,4 @@ var C={"kb": [{"k": ["цен", "стоим", "сколько стоит", "по�
     mic.addEventListener('click',function(){if(on){rec.stop();return;}try{rec.start();}catch(e){}});
     rec.onstart=function(){on=true;mic.classList.add('rec');};rec.onend=function(){on=false;mic.classList.remove('rec');};
     rec.onerror=function(){on=false;mic.classList.remove('rec');};rec.onresult=function(e){userSay(e.results[0][0].transcript);};}
-
 })();
