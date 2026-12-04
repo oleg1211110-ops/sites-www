@@ -1,6 +1,6 @@
 avtovyshki-astana.kz — ПРЕДПРОСМОТР новой версии по эталону (01.12.2026), new.avtovyshki-astana.kz, noindex.
 
-Собрано: oleg1211110-ops/avtoelektrik-src, коммит ed29152d3 (восстановление текста, срезанного 03.12; ветка tmp/restore-0312)
+Собрано: oleg1211110-ops/avtoelektrik-src, коммит e1700f7b0 (восстановление текста, срезанного 03.12; ветка tmp/restore-0312)
   python tools/site_new.py --project sites/avtovyshki-astana/project.json --out <sites-www>/avtovyshki-astana.kz/site
 Контент: снимок Тильды 23.11 (frost18/masterkit-export/tilda/avtovyshki-astana.kz) через tools/tilda2content.py,
 сверка tools/tilda2content_check.py — 0 потерь; + автопарк и цены от Олега 01.12; + 13 новых страниц (высоты 16–55 м, задачи); сцены на всех страницах, кроме статей; места под фото «Из практики» (пока пустые); подвал «Разработка — OneService» как на эталоне.

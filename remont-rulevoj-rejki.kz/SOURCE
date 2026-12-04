@@ -1,6 +1,6 @@
 remont-rulevoj-rejki.kz — ПРЕДПРОСМОТР новой версии по эталону (04.12.2026), new.remont-rulevoj-rejki.kz, noindex.
 
-Собрано: oleg1211110-ops/avtoelektrik-src, коммит ed29152d3 (восстановление текста, срезанного 03.12; ветка tmp/restore-0312)
+Собрано: oleg1211110-ops/avtoelektrik-src, коммит e1700f7b0 (восстановление текста, срезанного 03.12; ветка tmp/restore-0312)
   04.12 — помощник на наборе tools/pomoshnik.py: база sites/remont-rulevoj-rejki/pomoshnik.json, блок «Что беспокоит?» на 4 страницах;
   FAQ наконечников и шаровых — по группам со значками + FAQPage)
   04.12 вечер — пересобрано на движке 73a6e6444: заголовки групп FAQ и значок «+» читаемым цветом, вопрос FAQ слева, «+» справа
