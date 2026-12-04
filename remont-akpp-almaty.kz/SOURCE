@@ -1,6 +1,6 @@
 remont-akpp-almaty.kz — ПРЕДПРОСМОТР новой версии по эталону (02.12.2026), new.remont-akpp-almaty.kz, noindex.
 
-Собрано: oleg1211110-ops/avtoelektrik-src, коммит 455953904
+Собрано: oleg1211110-ops/avtoelektrik-src, коммит 731228425 (04.12: дизайн A2 «Чертёж-лаборатория» — выбор Олега (design в project.json), тексты не менялись; до этого — коммит 455953904)
   python tools/site_new.py --project sites/remont-akpp-almaty/project.json --out <sites-www>/remont-akpp-almaty.kz/site
 Шаблон «мастерская» (tools/site_shop.py) — первый сайт на нём; по нему дальше remont-akpp-astana, рулевые рейки, шиномонтаж.
 Контент: снимок Тильды 23.11 (frost18/masterkit-export/tilda/remont-akpp-almaty.kz) через tools/tilda2content.py,

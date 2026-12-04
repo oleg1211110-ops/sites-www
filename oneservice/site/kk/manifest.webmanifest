@@ -4,8 +4,8 @@
  "start_url": "/kk/",
  "scope": "/kk/",
  "display": "standalone",
- "background_color": "#ffffff",
- "theme_color": "#0E1419",
+ "background_color": "#0E0F11",
+ "theme_color": "#0E0F11",
  "lang": "kk",
  "description": "Толық циклді агенттік: өтінім мен сатылымға арналған қосымшалар, сайттар және Google жарнамасы. Уәде емес — Google Play мен App Store-дағы тірі өнімдер.",
  "icons": [

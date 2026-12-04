@@ -4,8 +4,8 @@
  "start_url": "/",
  "scope": "/",
  "display": "standalone",
- "background_color": "#ffffff",
- "theme_color": "#ffffff",
+ "background_color": "#F7F6F2",
+ "theme_color": "#1F2328",
  "lang": "ru",
  "description": "Выездной шиномонтаж в Алматы круглосуточно. Легковой и грузовой шиномонтаж с выездом, сезонная переобувка шин, ремонт проколов, подкачка колес. Быстрый выезд мастера за 15–30 минут по Алматы и области.",
  "icons": [

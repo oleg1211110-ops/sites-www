@@ -4,8 +4,8 @@
  "start_url": "/",
  "scope": "/",
  "display": "standalone",
- "background_color": "#ffffff",
- "theme_color": "#0E1419",
+ "background_color": "#0E0F11",
+ "theme_color": "#0E0F11",
  "lang": "ru",
  "description": "Агентство полного цикла: приложения, сайты и Google-реклама на заявки и продажи. Не обещания — живые продукты в Google Play и App Store.",
  "icons": [

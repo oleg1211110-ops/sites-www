@@ -4,8 +4,8 @@
  "start_url": "/",
  "scope": "/",
  "display": "standalone",
- "background_color": "#ffffff",
- "theme_color": "#ffffff",
+ "background_color": "#F3F0E8",
+ "theme_color": "#F3F0E8",
  "lang": "ru",
  "description": "✔️ Профессиональный ремонт и диагностика АКПП в Алматы. ✔️ Замена масла, восстановление и адаптация коробок-автомат. ✔️ Гарантия на все виды работ.",
  "icons": [

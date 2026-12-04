@@ -4,8 +4,8 @@
  "start_url": "/",
  "scope": "/",
  "display": "standalone",
- "background_color": "#ffffff",
- "theme_color": "#ffffff",
+ "background_color": "#0A0D14",
+ "theme_color": "#0A0D14",
  "lang": "ru",
  "description": "Профессиональный ремонт рулевой рейки Алматы. Диагностика, замена, восстановление – качественно, с гарантией. Запишитесь на обслуживание прямо сейчас!",
  "icons": [

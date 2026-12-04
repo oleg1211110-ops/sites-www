@@ -4,8 +4,8 @@
  "start_url": "/en/",
  "scope": "/en/",
  "display": "standalone",
- "background_color": "#ffffff",
- "theme_color": "#0E1419",
+ "background_color": "#0E0F11",
+ "theme_color": "#0E0F11",
  "lang": "en",
  "description": "Full-cycle agency in Kazakhstan: mobile app development, website development and Google Ads management focused on leads and sales. Not promises — live products in Google Play and the App Store.",
  "icons": [

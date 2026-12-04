@@ -4,8 +4,8 @@
  "start_url": "/",
  "scope": "/",
  "display": "standalone",
- "background_color": "#ffffff",
- "theme_color": "#ffffff",
+ "background_color": "#F6F9FB",
+ "theme_color": "#0E2A3D",
  "lang": "ru",
  "description": "Профессиональная прочистка канализации Астана. ✔️ Устраняем засоры труб, раковин, унитазов и стояков. ✔️ Работаем круглосуточно, выезд мастера за 30 минут. Звоните сейчас!",
  "icons": [
