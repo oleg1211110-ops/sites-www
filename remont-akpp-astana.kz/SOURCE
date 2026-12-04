@@ -1,6 +1,6 @@
 remont-akpp-astana.kz — ПРЕДПРОСМОТР новой версии по эталону (04.12.2026), new.remont-akpp-astana.kz, noindex.
 
-Собрано: oleg1211110-ops/avtoelektrik-src, коммит e1700f7b0 (восстановление текста, срезанного 03.12; ветка tmp/restore-0312)
+Собрано: oleg1211110-ops/avtoelektrik-src, коммит eea3d6088 (восстановление текста, срезанного 03.12; ветка tmp/restore-0312)
   04.12 — помощник на наборе tools/pomoshnik.py: база sites/remont-akpp-astana/pomoshnik.json, блок «Что беспокоит?» на 3 страницах услуг)
   04.12 вечер — пересобрано на движке 73a6e6444: заголовки групп FAQ и значок «+» читаемым цветом, вопрос FAQ слева, «+» справа
   python tools/site_new.py --project sites/remont-akpp-astana/project.json --out <sites-www>/remont-akpp-astana.kz/site
