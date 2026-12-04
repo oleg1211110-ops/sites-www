@@ -1,6 +1,6 @@
 prochistka-kanalizacii.kz — ПРЕДПРОСМОТР по эталону (02.12.2026), new.prochistka-kanalizacii.kz, noindex.
 
-Собрано: oleg1211110-ops/avtoelektrik-src, коммит 731228425 (04.12: дизайн A2 «Чистая вода» — выбор Олега (design в project.json), тексты не менялись; до этого — коммит 455953904, пересборка 03.12: счётчики только владельца + гейт, шрифты своими файлами, интерфейс kk/en)
+Собрано: oleg1211110-ops/avtoelektrik-src, коммит ed29152d3 (восстановление текста, срезанного 03.12; ветка tmp/restore-0312)
   python tools/site_new.py --project sites/prochistka-kanalizacii/project.json --out <sites-www>/prochistka-kanalizacii.kz/site
 Контент: снимок Тильды (frost18/masterkit-export/tilda/prochistka-kanalizacii.kz) через tools/tilda2content.py,
 сверка tools/tilda2content_check.py — 0 потерь (1692 фрагмента текста, 158 картинок, 40 адресов, tilda=0, битых ссылок 0).

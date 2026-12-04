@@ -1,6 +1,6 @@
 taksi-astana.kz — ПРЕДПРОСМОТР по эталону (02.12.2026), new.taksi-astana.kz, noindex.
 
-Собрано: oleg1211110-ops/avtoelektrik-src, коммит 731228425 (04.12: дизайн A2 «Трасса» — выбор Олега (design в project.json), тексты не менялись; до этого — коммит 455953904, пересборка 03.12: счётчики только владельца + гейт, шрифты своими файлами, интерфейс kk/en)
+Собрано: oleg1211110-ops/avtoelektrik-src, коммит ed29152d3 (восстановление текста, срезанного 03.12; ветка tmp/restore-0312)
   python tools/site_new.py --project sites/taksi-astana/project.json --out <sites-www>/taksi-astana.kz/site
 Контент: снимок Тильды (frost18/masterkit-export/tilda/taksi-astana.kz) через tools/tilda2content.py,
 сверка tools/tilda2content_check.py — 0 потерь (1139 фрагментов текста, 64 картинки, 32 адреса, tilda=0, битых ссылок 0).
