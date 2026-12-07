@@ -1,13 +1,15 @@
 {
- "name": "Ремонт фар Алматы — Алматы",
+ "id": "/app/",
+ "name": "Ремонт фар Алматы — приложение",
  "short_name": "Ремонт фар",
- "start_url": "/",
+ "description": "Ремонт фар Алматы — приложение: что с фарой, цены, запись, мои заявки, вопросы. Заявка в WhatsApp в один тап, открывается и без интернета.",
+ "lang": "ru",
+ "start_url": "/app/",
  "scope": "/",
  "display": "standalone",
+ "orientation": "portrait",
  "background_color": "#F4F8FB",
  "theme_color": "#F4F8FB",
- "lang": "ru",
- "description": "Ремонт фар в Алматы ✅ Полировка, замена линз, восстановление прозрачности. Гарантия качества, доступные цены. Звоните прямо сейчас!",
  "icons": [
   {
    "src": "/assets/icon-192.png",
@@ -26,6 +28,24 @@
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Что с фарой",
+   "url": "/app/#sym"
+  },
+  {
+   "name": "Цены",
+   "url": "/app/#ceny"
+  },
+  {
+   "name": "Запись",
+   "url": "/app/#zayavka"
+  },
+  {
+   "name": "Мои заявки",
+   "url": "/app/#zakazy"
   }
  ]
 }

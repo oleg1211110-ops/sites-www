@@ -1,13 +1,15 @@
 {
- "name": "Ремонт АКПП Алматы — Алматы",
- "short_name": "Ремонт АКПП",
- "start_url": "/",
+ "id": "/app/",
+ "name": "Ремонт АКПП Алматы — приложение",
+ "short_name": "АКПП Алматы",
+ "description": "Ремонт АКПП Алматы — приложение: что с акпп, масло, цены, запись, заявки. Заявка в WhatsApp в один тап, открывается и без интернета.",
+ "lang": "ru",
+ "start_url": "/app/",
  "scope": "/",
  "display": "standalone",
+ "orientation": "portrait",
  "background_color": "#F3F0E8",
  "theme_color": "#F3F0E8",
- "lang": "ru",
- "description": "✔️ Профессиональный ремонт и диагностика АКПП в Алматы. ✔️ Замена масла, восстановление и адаптация коробок-автомат. ✔️ Гарантия на все виды работ.",
  "icons": [
   {
    "src": "/assets/icon-192.png",
@@ -26,6 +28,24 @@
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Что с АКПП",
+   "url": "/app/#sym"
+  },
+  {
+   "name": "Масло",
+   "url": "/app/#calc"
+  },
+  {
+   "name": "Цены",
+   "url": "/app/#ceny"
+  },
+  {
+   "name": "Запись",
+   "url": "/app/#zayavka"
   }
  ]
 }
