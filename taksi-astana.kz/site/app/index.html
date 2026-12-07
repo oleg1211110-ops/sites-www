@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#FAF8F3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Такси Астана — приложение</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/assets/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
+<style>:root{--bg:#FAF8F3;--panel:#FFFFFF;--panel2:#F0F2EB;--tx:#14171A;--mut:#6B6C6C;--ln:#DCDBD7;--acc:#14171A;--acc2:#2D7A59;--acct:#14171A;--onacc:#FFC400;--ok:#198644;--link:#2D7A59;--hbg:#15171A;--htx:#F4F5F6;--hmut:#B1B2B4;--hln:#46484A;--hcall:#FAF8F3;--hcallt:#14171A;--topbg:#FFFFFF;--toptx:#14171A;--topmut:#6B6C6C;--topln:#DCDBD7;--r:14px;--r2:18px;color-scheme:light}.card,.row,.ord{box-shadow:0 2px 10px rgba(0,0,0,.07);border-color:transparent}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}body,button,input,textarea,select{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}.scrh,.top .nm,.big,.nav a,.btn{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:var(--tx);background:var(--bg);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+@media(min-width:520px){body{background:color-mix(in srgb,var(--bg) 82%,var(--tx))}}
+.phone{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--bg);position:relative}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:9px 14px;padding-top:calc(9px + env(safe-area-inset-top));background:var(--topbg);color:var(--toptx);border-bottom:1px solid var(--topln)}
+.logo{width:36px;height:36px;border-radius:10px;flex:none}
+.tt{min-width:0}.top .nm{font-weight:800;font-size:15.5px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .sb{font-size:11.5px;color:var(--topmut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .call{margin-left:auto;flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;text-decoration:none;font-size:18px;background:var(--acc);color:var(--onacc)}
+.scroll{padding:14px 14px calc(92px + env(safe-area-inset-bottom))}
+.screen{display:none}.screen.on{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.screen.on{animation:none}}
+.scrh{font-size:23px;font-weight:800;margin:2px 0 4px;letter-spacing:-.01em;line-height:1.2}
+.lead{color:var(--mut);font-size:14px;line-height:1.5;margin:0 0 14px}
+.kick{font-size:11.5px;font-weight:800;letter-spacing:.12em;color:var(--acct);text-transform:uppercase;margin:20px 0 8px}
+.card{background:var(--panel);border:1px solid var(--ln);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.card.soft{background:var(--panel2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--ln);border-radius:999px;padding:9px 13px;font-size:13.5px;font-weight:600;color:var(--tx);cursor:pointer;font-family:inherit;line-height:1.2;text-align:left;text-decoration:none}
+.chip.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);background:var(--panel2);color:var(--tx)}
+.symg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.symg .chip{border-radius:var(--r);padding:12px;min-height:54px;font-size:13.5px}
+.symg .chip .i{font-size:20px;flex:none}
+.lab{font-size:12.5px;font-weight:700;color:var(--mut);margin:14px 0 7px}
+.big{font-size:20px;font-weight:800;margin:4px 0;line-height:1.3}
+.big em{font-style:normal;color:var(--acct)}
+.res{border:2px solid var(--acc);border-radius:var(--r);padding:14px;margin-top:14px;background:var(--panel)}
+.res .pt,.note{font-size:13px;color:var(--mut);line-height:1.5}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:none;border-radius:calc(var(--r) - 2px);padding:14px;font-size:15.5px;font-weight:800;cursor:pointer;text-decoration:none;margin-top:10px;font-family:inherit;line-height:1.2;text-align:center}
+.btn.wa{background:var(--ok);color:#fff}.btn.ac{background:var(--acc);color:var(--onacc)}
+.btn.gh{background:transparent;color:var(--tx);border:1px solid var(--ln)}
+.btn.sm{padding:11px;font-size:14px;margin-top:0;width:auto}
+.lnk{color:var(--link);font-weight:700;text-decoration:none;font-size:14px}
+input[type=range]{width:100%;accent-color:var(--acc);height:30px;margin:2px 0}
+.rv{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.rv b{font-size:28px;font-weight:800}.rv span{color:var(--mut);font-size:13px;text-align:right}
+.sec{margin-top:12px;padding-top:12px;border-top:1px dashed var(--ln)}.sec:first-child{margin-top:0;padding-top:0;border-top:none}
+.sec h3{margin:0 0 5px;font-size:14.5px}.sec p{margin:0;font-size:14px;line-height:1.55}
+.row{display:flex;gap:11px;align-items:flex-start;padding:12px;border:1px solid var(--ln);border-radius:var(--r);background:var(--panel);margin-bottom:8px;color:var(--tx);text-decoration:none;width:100%;font:inherit;text-align:left;cursor:pointer}
+.row .i{font-size:21px;flex:none;width:28px;text-align:center;line-height:1.2}
+.row .m{min-width:0;flex:1}.row b{display:block;font-size:14.5px;line-height:1.3}.row small{display:block;color:var(--mut);font-size:12.5px;line-height:1.4;margin-top:2px}
+.row .p{flex:none;font-weight:800;color:var(--acct);font-size:14px;text-align:right;max-width:42%;line-height:1.3}
+.row .p.q{color:var(--mut);font-weight:600;font-size:12.5px}
+table.pr{width:100%;border-collapse:collapse;font-size:14px}
+table.pr th{text-align:left;font-size:11px;letter-spacing:.08em;color:var(--mut);text-transform:uppercase;padding:0 0 8px;border-bottom:1px solid var(--ln)}
+table.pr td{padding:10px 0;border-bottom:1px solid var(--ln);vertical-align:middle}
+table.pr td.h{font-weight:800;white-space:nowrap}table.pr td.p{text-align:right;font-weight:800;color:var(--acct);white-space:nowrap}table.pr td.r{color:var(--mut);font-size:12.5px;padding:0 8px}
+.cond{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--ln)}.cond:last-child{border-bottom:none}
+.cond .i{font-size:18px;flex:none;width:26px;text-align:center}.cond b{font-size:14px;display:block}.cond span{font-size:13px;color:var(--mut);line-height:1.45}
+label.f{display:block;font-size:12.5px;font-weight:700;color:var(--mut);margin:14px 0 6px}
+.inp{width:100%;border:1px solid var(--ln);border-radius:12px;padding:12px;font-size:16px;font-family:inherit;background:var(--panel);color:var(--tx)}
+textarea.inp{min-height:76px;resize:vertical}
+.ord{background:var(--panel);border:1px solid var(--ln);border-radius:var(--r);padding:13px;margin-bottom:11px}
+.ord .d{font-size:12px;color:var(--mut)}.ord .t{font-size:14.5px;margin:5px 0 3px;font-weight:700}
+.ord .m{font-size:13px;color:var(--mut);white-space:pre-line;line-height:1.45}
+.ord .bt{display:flex;gap:8px;margin-top:10px}.ord .bt .wa{flex:1}
+.ord .del{background:none;border:none;color:var(--mut);font-size:13px;cursor:pointer;padding:8px 4px;font-family:inherit}
+.empty{text-align:center;color:var(--mut);padding:40px 16px;font-size:14px;line-height:1.55}.empty .ic{font-size:40px;display:block;margin-bottom:10px}
+.steps{margin:0;padding-left:20px}.steps li{margin:0 0 8px;font-size:14px;line-height:1.5}
+details.q{border-bottom:1px solid var(--ln)}details.q:last-child{border-bottom:none}
+details.q summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:14.5px;line-height:1.35;list-style:none;display:flex;gap:8px}
+details.q summary::-webkit-details-marker{display:none}details.q summary:after{content:'+';margin-left:auto;color:var(--acct);font-weight:800}
+details.q[open] summary:after{content:'–'}details.q p{margin:0 0 12px;font-size:14px;line-height:1.55;color:var(--tx)}
+.more{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.install{display:flex;gap:10px;align-items:center;background:var(--panel2);border:1px solid var(--acc);border-radius:var(--r);padding:11px 12px;margin-bottom:14px}
+.install[hidden],.howto[hidden]{display:none}
+.install img{width:40px;height:40px;border-radius:10px;flex:none}
+.install .tx{font-size:12.5px;line-height:1.35;min-width:0}.install .tx b{display:block;font-size:13.5px}.install .tx span{color:var(--mut)}
+.install #insBtn{margin-left:auto;flex:none;background:var(--acc);color:var(--onacc);border:none;border-radius:10px;padding:10px 12px;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit}
+.install .x{background:none;border:none;color:var(--mut);font-size:16px;padding:4px;cursor:pointer;flex:none}
+.howto{background:var(--panel);border:2px dashed var(--acc);border-radius:var(--r);padding:12px 14px;margin:-4px 0 14px;font-size:14px;line-height:1.55}
+.howto ol{margin:6px 0 0;padding-left:20px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;max-width:480px;margin:0 auto;display:flex;background:var(--panel);border-top:1px solid var(--ln);padding:6px 4px calc(8px + env(safe-area-inset-bottom))}
+.nav a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:var(--mut);font-size:11px;font-weight:700;padding:4px 0;position:relative;text-align:center;line-height:1.15}
+.nav a .ic{font-size:21px;line-height:1}.nav a.on{color:var(--acct)}
+.nav a .bdg{position:absolute;top:0;right:calc(50% - 22px);background:var(--ok);color:#fff;font-size:10px;min-width:16px;height:16px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.nav a .bdg[hidden]{display:none}
+.nav a .lb{max-width:100%;padding:0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:13.5px;z-index:50;max-width:90%;text-align:center}
+.off{display:none;background:var(--panel2);border:1px solid var(--ln);border-radius:12px;padding:8px 12px;font-size:12.5px;color:var(--mut);margin-bottom:12px}
+body.offline .off{display:block}
+</style>
+</head>
+<body>
+<div class="phone">
+<header class="top">
+  <img class="logo" src="/assets/icon-192.png" alt="" width="36" height="36">
+  <div class="tt"><div class="nm" id="nm"></div><div class="sb" id="sb"></div></div>
+  <a class="call" id="call" href="#" aria-label="Позвонить">📞</a>
+</header>
+<main class="scroll" id="scroll">
+  <div class="install" id="install" hidden>
+    <img src="/assets/icon-192.png" alt="" width="40" height="40">
+    <div class="tx"><b>Поставьте приложение на телефон</b><span id="insTx">Значок на экране — цены, заявка и ваши заявки в один тап, даже без интернета.</span></div>
+    <button type="button" id="insBtn">Установить</button>
+    <button type="button" class="x" id="insX" aria-label="Скрыть">✕</button>
+  </div>
+  <div class="howto" id="howto" hidden></div>
+  <div id="screens"></div>
+</main>
+<nav class="nav" id="nav" aria-label="Разделы приложения"></nav>
+</div>
+<script type="application/json" id="D">{"v": "1", "domain": "taksi-astana.kz", "site": "https://taksi-astana.kz", "brand": "Такси Астана", "city": "Астана", "title": "Такси Астана", "sub": "круглосуточно, 24/7 · Астана", "name": "Такси Астана", "tel": "+77013239999", "phone": "+7 701 323 99 99", "wa": "77013239999", "hello": "Здравствуйте! Пишу из приложения taksi-astana.kz.", "wa_sym": "Здравствуйте! Пишу из приложения taksi-astana.kz. {t}. ", "tabs": [["zayavka", "🚕", "Поездка"], ["ceny", "🗺", "Направления"], ["zakazy", "🧾", "Мои поездки"], ["sovety", "❓", "Вопросы"]], "sym": {"title": "Что случилось?", "lead": ""}, "symptoms": [], "calc": null, "services": [{"ic": "🚗", "n": "Такси Караганда ↔ Астана", "h": "от двери до двери, 215–220 км, 2,5–3 часа", "p": "", "u": "/taksi-karaganda-astana", "t": ""}, {"ic": "✈️", "n": "Трансфер аэропорт Астаны — Караганда", "h": "встречаем после прилёта по номеру рейса, обратно — с запасом на регистрацию", "p": "", "u": "/taksi-aeroport-astana-karaganda", "t": ""}, {"ic": "🚉", "n": "Такси с вокзала Астаны — Караганда", "h": "встречаем поезд, помогаем с багажом, довозим до дома", "p": "", "u": "/taksi-vokzal-astana-karaganda", "t": ""}, {"ic": "🧳", "n": "Поездки с багажом и семьёй", "h": "просторные авто, детское кресло — по запросу", "p": "", "u": "", "t": ""}, {"ic": "🚐", "n": "Минивэн для группы", "h": "поездки компанией и трансфер для группы", "p": "", "u": "", "t": ""}, {"ic": "📍", "n": "Другие города", "h": "Боровое, Алматы, Павлодар, Экибастуз — по запросу", "p": "", "u": "", "t": ""}, {"ic": "🚕", "n": "Такси Астана – Кокшетау", "h": "трасса А1, ~300 км, 3,5–4 часа, по пути Боровое", "p": "", "u": "/taksi-astana-kokshetau", "t": ""}, {"ic": "📦", "n": "Доставка посылок межгород", "h": "документы, передачи, небольшой груз — день в день, Астана–Караганда", "p": "", "u": "/dostavka-posylok-mezhgorod-astana", "t": ""}, {"ic": "🚕", "n": "Такси Астана – Павлодар", "h": "межгород ~400–450 км, от двери до двери, фикс-цена до поездки", "p": "", "u": "/taksi-astana-pavlodar", "t": ""}, {"ic": "🚕", "n": "Такси Астана – Петропавловск", "h": "межгород ~430–450 км, круглосуточно, выезд под своё время", "p": "", "u": "/taksi-astana-petropavlovsk", "t": ""}], "fleet": [], "ceny": {"title": "Направления", "lead": "Фиксированной таблицы цен нет. Стоимость зависит от класса автомобиля, адресов подачи и назначения, числа пассажиров и багажа, времени заказа, ожидания и обратной поездки. Называем и фиксируем стоимость до начала поездки."}, "conds": [["🕗", "Время работы", "круглосуточно, 24/7"]], "order": {"title": "Заказать поездку", "lead": "Укажите, откуда и куда, — соберём готовое сообщение водителю, останется нажать «Отправить». Стоимость согласуем до поездки.", "what_label": "Поездка", "fields": [{"k": "from", "label": "Откуда забрать", "ph": "адрес или город"}, {"k": "to", "label": "Куда", "ph": "адрес или город"}, {"k": "date", "label": "Дата", "type": "date"}, {"k": "time", "label": "Время", "type": "time"}, {"k": "pax", "label": "Пассажиров", "type": "chips", "opts": ["1", "2", "3", "4", "5 и больше"]}], "comment_label": "Багаж, детское кресло, номер рейса или поезда", "comment_ph": "например: 2 чемодана, рейс KC 852", "what": ["Такси Караганда ↔ Астана", "Трансфер аэропорт Астаны — Караганда", "Такси с вокзала Астаны — Караганда", "Поездки с багажом и семьёй", "Минивэн для группы", "Другие города", "Такси Астана – Кокшетау", "Доставка посылок межгород", "Такси Астана – Павлодар", "Такси Астана – Петропавловск"]}, "zakazy": {"title": "Мои поездки", "lead": "Поездки, которые вы заказывали из приложения. Нужно так же снова — повторите в один тап и поправьте дату.", "empty": "Здесь будут ваши поездки. Закажите первую — и потом сможете повторить её в один тап."}, "sovety": {}, "faq": [{"g": "Поездка и время", "ic": "🛣️", "items": [{"q": "Сколько времени в пути Астана — Караганда?", "a": "По трассе между Астаной и Карагандой около 215–220 км — обычно 2,5–3 часа. Точное время зависит от адресов подачи, погоды и состояния дороги."}, {"q": "Встречаете в аэропорту и на вокзале?", "a": "Да. Для аэропорта сообщите номер рейса и время прилёта — встретим после получения багажа. Для вокзала — номер поезда и время прибытия. В обратную сторону рассчитаем выезд с запасом на регистрацию."}, {"q": "Можно заказать такси из Астаны в Караганду?", "a": "Да, возможен индивидуальный междугородний трансфер из Астаны в Караганду."}, {"q": "Заберёте от дома?", "a": "Да, при заказе указывается необходимый адрес подачи."}, {"q": "Можно заказать обратно из Караганды в Астану?", "a": "Да, обратный маршрут также можно согласовать."}, {"q": "Можно забрать из аэропорта Астаны?", "a": "Да, возможен трансфер из аэропорта в Караганду."}, {"q": "Можно заказать машину из Караганды в аэропорт Астаны?", "a": "Да. Для авиарейса желательно предусмотреть достаточный запас времени."}, {"q": "Можно заказать поездку туда и обратно?", "a": "Да, можно заранее обсудить поездку Астана — Караганда — Астана с ожиданием или отдельной обратной подачей."}]}, {"g": "Цена и заказ", "ic": "💰", "items": [{"q": "Сколько стоит поездка?", "a": "Фиксированной таблицы нет: стоимость зависит от класса автомобиля, адресов, числа пассажиров и багажа, времени заказа, ожидания и обратной поездки. Стоимость называем и согласуем до начала поездки."}, {"q": "Как заказать такси?", "a": "Позвоните или напишите в WhatsApp: направление, адрес подачи и адрес назначения, дату и время, число пассажиров и багаж. Согласуем стоимость — и машина приедет к назначенному времени."}, {"q": "Работаете ночью и в выходные?", "a": "Да, работаем круглосуточно, 24/7. Можно заказать поездку заранее на нужное время."}, {"q": "Сколько стоит такси Астана — Караганда?", "a": "Цена зависит от автомобиля, адресов, времени поездки, остановок и дополнительных условий. Стоимость лучше согласовать до выезда."}]}, {"g": "Пассажиры и багаж", "ic": "🧳", "items": [{"q": "Можно поехать с багажом или семьёй?", "a": "Да, возим с багажом, семьёй и компанией. Для группы есть минивэн. О детском кресле и крупном багаже скажите заранее."}, {"q": "Можно ехать с детьми?", "a": "Да. Если требуется детское удерживающее устройство, это нужно согласовать при заказе."}, {"q": "Можно взять большой багаж?", "a": "Да, но количество и размер вещей желательно сообщить заранее для подбора подходящего автомобиля."}, {"q": "Можно сделать остановку по дороге?", "a": "Дополнительные остановки можно заранее согласовать с водителем или при оформлении заказа."}]}, {"g": "Ещё вопросы", "ic": "❓", "items": [{"q": "❓ 1. Сколько стоит такси Астана – Караганда?", "a": "Цена зависит от класса автомобиля (эконом, комфорт, бизнес, минивэн) и количества пассажиров. Стоимость фиксируется заранее, без скрытых доплат. Чтобы узнать точную цену, свяжитесь с Олегом по телефону или WhatsApp."}, {"q": "❓ 2. Сколько времени занимает поездка из Астаны в Караганду?", "a": "В среднем дорога занимает 3–3,5 часа , в зависимости от дорожных условий и времени суток. При необходимости можно сделать остановки по пути."}, {"q": "❓ 3. Как заказать такси ?", "a": "Позвоните по телефону. Напишите в WhatsApp. Оставьте заявку онлайн. После этого Олег согласует время выезда и подготовит автомобиль."}, {"q": "В какое время можно заказать такси?", "a": "Мы работаем круглосуточно, поэтому вы можете заказать такси в любое удобное для вас время."}, {"q": "❓ 4. Работает ли такси Астана – Караганда ночью?", "a": "Да, поездки выполняются круглосуточно 24/7 . Вы можете заказать такси в любое время суток, включая ночные выезды."}, {"q": "❓ 5. Можно ли заказать такси Караганда – Астана?", "a": "Да, Олег выполняет поездки в обоих направлениях : из Астаны в Караганду и обратно. Возможна встреча в аэропорту, на вокзале или возле вашего дома."}, {"q": "❓ 6. Какие автомобили доступны для поездки?", "a": "🚗 Эконом (доступные цены) 🚘 Комфорт (оптимальный вариант) 🚙 Бизнес (повышенный комфорт) 🚐 Минивэн (для семьи или компании)"}, {"q": "❓ 7. Можно ли ехать большой компанией?", "a": "Да, для группы пассажиров предоставляется минивэн , рассчитанный на 5–7 человек с багажом."}, {"q": "❓ 8. Какие способы оплаты принимаются?", "a": "Оплата возможна наличными или переводом на карту . Предоплата не требуется – расчёт производится по факту поездки."}, {"q": "❓ 9. Насколько безопасно ехать на такси из Астаны в Караганду?", "a": "Опытные водители с более чем 10-летним стажем. Все автомобили проходят регулярное ТО, застрахованы и находятся в отличном техническом состоянии."}, {"q": "❓ 10. Можно ли сделать остановки по дороге?", "a": "Да, конечно. Вы можете попросить остановиться по пути – например, чтобы перекусить, заправиться или сделать паузу."}, {"q": "❓ 11. Дороже ли такси, чем автобус или поезд?", "a": "Такси стоит дороже автобуса, но вы получаете комфорт, безопасность, индивидуальное время выезда и доставку от двери до двери , без пересадок и ожидания."}, {"q": "❓ 12. Можно ли заказать детское кресло?", "a": "Да, по предварительной договорённости предоставляется детское автокресло ."}, {"q": "❓ 13. Что выгоднее – заказывать такси одному или делить поездку?", "a": "Если вы едете один, можно скооперироваться с попутчиком и разделить стоимость. Такой вариант часто используют клиенты Олега."}, {"q": "❓ 14. Делаете ли вы междугородние поездки кроме Астана – Караганда?", "a": "Да. Помимо маршрута «Астана – Караганда», возможны поездки в Темиртау, Павлодар, Балхаш, Тараз, Костанай и другие города Казахстана."}, {"q": "❓ 15. За сколько заранее лучше заказывать такси?", "a": "Рекомендуется бронировать поездку минимум за 2–3 часа . Но при срочной необходимости Олег выезжает даже быстрее."}]}], "steps": ["<b>Напишите направление и адреса<\/b> — откуда забрать и куда доставить, дату и время.", "<b>Сообщите детали<\/b> — число пассажиров, багаж, номер рейса или поезда (для трансфера).", "<b>Согласуем время и стоимость<\/b> до выезда.", "<b>Машина у подъезда<\/b> — водитель забирает по адресу и везёт до двери без пересадок."], "blog": "/news", "store": "taksi-astana.kz:app:orders", "ym": []}</script>
+<script>
+(function(){
+var D=JSON.parse(document.getElementById('D').textContent);
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function h(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function bh(s){return h(s).replace(/&lt;(\/?)b&gt;/g,'<$1b>')}
+function money(n){return 'от '+String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₸'}
+function wa(t){return 'https://wa.me/'+D.wa+'?text='+encodeURIComponent(t)}
+var STANDALONE=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+var IOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+/* ---------- счётчики: те же GA4 и Метрика, что у сайта (только в боевой сборке) ---------- */
+window.__ymIds=D.ym||[];
+function ev(n,p){p=p||{};try{if(window.gtag)gtag('event',n,p)}catch(e){}try{if(window.ym)(D.ym||[]).forEach(function(i){ym(i,'reachGoal',n,p)})}catch(e){}}
+/* ---------- хранилище «мои заявки» ---------- */
+var ORD=[];try{ORD=JSON.parse(localStorage.getItem(D.store)||'[]')||[]}catch(e){ORD=[]}
+function persist(){try{localStorage.setItem(D.store,JSON.stringify(ORD.slice(0,40)))}catch(e){}}
+function saveOrder(title,text){ORD.unshift({ts:Date.now(),title:title,text:text});ORD=ORD.slice(0,40);persist();badge()}
+function toast(t){var x=document.createElement('div');x.className='toast';x.textContent=t;document.body.appendChild(x);setTimeout(function(){x.remove()},2600)}
+/* ---------- шапка ---------- */
+$('#nm').textContent=D.title;$('#sb').textContent=D.sub;$('#call').href='tel:'+D.tel;$('#call').setAttribute('aria-label','Позвонить '+D.phone);
+/* ---------- экраны ---------- */
+var TABS=D.tabs, ALL=['sym','calc','ceny','zayavka','zakazy','sovety'], NAMES={};
+TABS.forEach(function(t){NAMES[t[0]]=t});
+var DEF={sym:['sym','🩺',D.sym.title],calc:['calc','🧮',(D.calc||{}).title||'Калькулятор'],ceny:['ceny','💰','Цены'],zayavka:['zayavka','💬','Заявка'],zakazy:['zakazy','🧾','Мои заявки'],sovety:['sovety','❓','Вопросы']};
+var have=ALL.filter(function(id){if(id==='sym')return D.symptoms.length;if(id==='calc')return !!D.calc;if(id==='ceny')return D.services.length||D.fleet.length;return true});
+var order=TABS.map(function(t){return t[0]}).filter(function(id){return have.indexOf(id)>=0});
+have.forEach(function(id){if(order.indexOf(id)<0)order.push(id)});
+var navIds=order.slice(0,5);
+$('#nav').innerHTML=navIds.map(function(id){var t=NAMES[id]||DEF[id];return '<a href="#'+id+'" data-s="'+id+'"><span class="ic" aria-hidden="true">'+t[1]+'</span><span class="lb">'+h(t[2])+'</span>'+(id==='zakazy'?'<span class="bdg" id="bdg" hidden></span>':'')+'</a>'}).join('');
+var box=$('#screens');
+function sec(id,inner){var s=document.createElement('section');s.className='screen';s.id='s-'+id;s.innerHTML='<div class="off">Нет интернета — приложение работает, заявка уйдёт, когда появится сеть.</div>'+inner+moreLinks(id);box.appendChild(s);return s}
+function moreLinks(id){var o=order.filter(function(x){return x!==id&&navIds.indexOf(x)<0});var site='<a class="chip" href="'+D.site+'/">🌐 Сайт '+h(D.domain)+'</a>';
+  return '<div class="more">'+o.map(function(x){var t=NAMES[x]||DEF[x];return '<a class="chip" href="#'+x+'">'+t[1]+' '+h(t[2])+'</a>'}).join('')+(id==='sovety'||id==='ceny'?site:'')+'</div>'}
+function head(title,lead){return '<h1 class="scrh">'+h(title)+'</h1>'+(lead?'<p class="lead">'+h(lead)+'</p>':'')}
+function callBtn(t){return '<a class="btn ac" href="tel:'+D.tel+'">📞 '+h(t||('Позвонить '+D.phone))+'</a>'}
+
+/* ===== «Что случилось?» — от симптома: что проверить самому → что сделает мастер ===== */
+if(have.indexOf('sym')>=0){
+  var S=D.sym;
+  var s=sec('sym',head(S.title,S.lead)+'<div class="symg" id="symg">'+D.symptoms.map(function(x,i){return '<button type="button" class="chip" data-i="'+i+'"><span class="i" aria-hidden="true">'+x.ic+'</span><span>'+h(x.t)+'</span></button>'}).join('')+'</div><div id="symc"></div>');
+  var after=S.ask_after?'<label class="f" for="symAfter">'+h(S.after_label||'После чего началось? Что недавно делали с машиной?')+'</label><input class="inp" id="symAfter" placeholder="'+h(S.after_ph||'например: после мойки, после ремонта, само')+'">':'';
+  function showSym(i){
+    $$('#symg .chip').forEach(function(c){c.classList.toggle('on',+c.dataset.i===i)});
+    var x=D.symptoms[i], o='<div class="card" style="margin-top:14px"><div class="big">'+x.ic+' '+h(x.t)+'</div>';
+    if(x.c)o+='<div class="sec"><h3>🔎 Почему так бывает</h3><p>'+h(x.c)+'</p></div>';
+    if(x.s)o+='<div class="sec"><h3>🙋 Что проверить самому</h3><p>'+h(x.s)+'</p>'+(x.su?'<p style="margin-top:6px"><a class="lnk" href="'+h(x.su)+'">'+h(x.sul||'Как проверить — подробно')+' →</a></p>':'')+'</div>';
+    if(x.a)o+='<div class="sec"><h3>🔧 Что сделает мастер</h3><p>'+h(x.a)+'</p>'+(x.m?'<p class="note" style="margin-top:4px">Мастер: '+h(x.m)+'</p>':'')+(x.u?'<p style="margin-top:6px"><a class="lnk" href="'+h(x.u)+'">'+h(x.ul||'Подробнее на сайте')+' →</a></p>':'')+'</div>';
+    o+=after+'<a class="btn wa" id="symWa" href="#">💬 Написать мастеру в WhatsApp</a>'+callBtn()+'</div>';
+    $('#symc').innerHTML=o;
+    var a=$('#symWa');
+    function upd(){var t=D.wa_sym.replace('{t}',x.t),af=$('#symAfter');if(af&&af.value.trim())t+=(/[:\s]$/.test(t)?'':' ')+af.value.trim();a.href=wa(t);a.dataset.t=t}
+    upd();if($('#symAfter'))$('#symAfter').addEventListener('input',upd);
+    a.addEventListener('click',function(){saveOrder(x.ic+' '+x.t,a.dataset.t)});
+    $('#symc').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  $('#symg').addEventListener('click',function(e){var c=e.target.closest('.chip');if(c)showSym(+c.dataset.i)});
+}
+
+/* ===== калькулятор (те же формулы, что на сайте) ===== */
+if(D.calc){
+  var C=D.calc,cs;
+  if(C.kind==='fleet_height'){
+    var F=C.formula,FL=D.fleet,fd=C.floors;
+    cs=sec('calc',head(C.title,C.intro)+'<div class="card soft"><div class="rv"><b id="fv">'+fd['default']+'</b><span>'+h(fd.label)+'</span></div><input type="range" id="fr" min="'+fd.min+'" max="'+fd.max+'" value="'+fd['default']+'" aria-label="'+h(fd.label)+'">'
+      +'<div class="lab">'+h(C.task_label)+'</div><div class="chips" id="ct">'+C.tasks.map(function(t,i){return '<button type="button" class="chip'+(i?'':' on')+'" data-i="'+i+'">'+h(t.name)+'</button>'}).join('')+'</div>'
+      +'<div class="lab">'+h(C.dist_label)+'</div><div class="chips" id="cd">'+C.dist.map(function(t,i){return '<button type="button" class="chip'+(i?'':' on')+'" data-i="'+i+'">'+h(t.name)+'</button>'}).join('')+'</div>'
+      +'<div class="res" id="cr"></div><a class="btn wa" id="cw" href="#">Заказать в WhatsApp</a>'+callBtn()+'<p class="note" style="margin-top:12px">'+h(C.assumptions)+'</p></div>');
+    var calcF=function(){var f=+$('#fr').value,ti=+$('#ct .on').dataset.i,di=+$('#cd .on').dataset.i,t=C.tasks[ti],d=C.dist[di];
+      $('#fv').textContent=f;var T=f*F.floor_h+F.base+(t.add||0),B=Math.max(0,T-F.reach),need=d.d?Math.sqrt(B*B+d.d*d.d)*F.margin:B;
+      var m=null,alt=null;for(var i=0;i<FL.length;i++){if(FL[i].h>=need-1e-9){m=FL[i];alt=FL[i+1]||null;break}}
+      var o='<div class="pt">Точка работ ≈ '+Math.round(T)+' м · нужна рабочая высота ≈ '+need.toFixed(1).replace('.',',')+' м</div>',txt;
+      if(m){o+='<div class="big">Подойдёт автовышка <em>'+m.h+' м</em>'+(m.p?' — '+money(m.p)+'/час':'')+'</div>'+(m.fl?'<div class="pt">'+h(m.fl)+'</div>':'')
+        +(alt?'<div class="pt" style="margin-top:6px">Запас: '+alt.h+' м'+(alt.p?' — '+money(alt.p)+'/час':'')+(C.alt_note?', '+h(C.alt_note):'')+'</div>':'');
+        txt=C.wa.replace('{floors}',f).replace('{task}',t.name.toLowerCase()).replace('{dist}',d.name.toLowerCase()).replace('{h}',m.h);$('#cw').textContent='Заказать '+m.h+' м в WhatsApp'}
+      else{o+='<div class="big">'+h(C.over)+'</div>';txt=D.hello+' Нужна высота ≈ '+Math.round(need)+' м. Адрес: ';$('#cw').textContent='Спросить в WhatsApp'}
+      $('#cr').innerHTML=o;$('#cw').href=wa(txt);$('#cw').dataset.t=txt;$('#cw').dataset.n=m?('Подбор: автовышка '+m.h+' м'):'Подбор: выше парка'};
+    cs.addEventListener('input',calcF);
+  } else if(C.kind==='oil_interval'){
+    var K=C.km;
+    cs=sec('calc',head(C.title,C.intro)+'<div class="card soft"><div class="rv"><b id="kv">'+K['default']+'</b><span>тыс. км — '+h(K.label.toLowerCase())+'</span></div><input type="range" id="km" min="'+K.min+'" max="'+K.max+'" step="'+K.step+'" value="'+K['default']+'" aria-label="'+h(K.label)+'">'
+      +'<div class="lab">'+h(C.mode_label)+'</div><div class="chips" id="cm">'+C.modes.map(function(t,i){return '<button type="button" class="chip'+(i===(C.mode_default||0)?' on':'')+'" data-i="'+i+'">'+h(t.name)+'</button>'}).join('')+'</div>'
+      +'<div class="lab">'+h(C.sym_label)+'</div><div class="chips" id="cy">'+C.sym.map(function(t,i){return '<button type="button" class="chip'+(i?'':' on')+'" data-i="'+i+'">'+h(t.name)+'</button>'}).join('')+'</div>'
+      +'<div class="res" id="cr"></div><a class="btn wa" id="cw" href="#"></a>'+callBtn()+'<p class="note" style="margin-top:12px">'+h(C.assumptions)+'</p></div>');
+    var calcF=function(){var km=+$('#km').value,m=C.modes[+$('#cm .on').dataset.i],sy=C.sym[+$('#cy .on').dataset.i],left=m.km-km,o,txt,btn;
+      $('#kv').textContent=km;
+      if(sy.diag){o='<div class="big">'+h(C.diag_head)+'</div><div class="pt">'+h(C.diag_text)+'</div>';txt=C.wa_diag.replace('{km}',km).replace('{mode}',m.name.toLowerCase()).replace('{sym}',sy.name.toLowerCase());btn='Записаться на диагностику'}
+      else{o='<div class="big">'+(left<=0?'Пора менять масло: пробег '+km+' тыс. км — больше интервала ≈ '+m.km+' тыс.':left<=10?'Скоро менять: осталось ≈ '+left+' тыс. км (интервал ≈ '+m.km+' тыс.). Можно записаться заранее.':'Масло ещё в норме: до замены ≈ '+left+' тыс. км (интервал ≈ '+m.km+' тыс.). Следите за уровнем и цветом.')+'</div><div class="pt">'+h(C.price_line)+'</div>';
+        txt=C.wa.replace('{km}',km).replace('{mode}',m.name.toLowerCase());btn=C.wa_btn}
+      $('#cr').innerHTML=o;$('#cw').textContent=btn;$('#cw').href=wa(txt);$('#cw').dataset.t=txt;$('#cw').dataset.n=btn};
+    cs.addEventListener('input',calcF);
+  } else if(C.kind==='season_tires'){
+    var TT=C.temp;
+    cs=sec('calc',head(C.title,C.intro)+'<div class="card soft"><div class="rv"><b id="tv">'+TT['default']+'</b><span>°C — '+h(TT.label.toLowerCase())+'</span></div><input type="range" id="tr" min="'+TT.min+'" max="'+TT.max+'" step="1" value="'+TT['default']+'" aria-label="'+h(TT.label)+'">'
+      +'<div class="lab">'+h(C.tires_label)+'</div><div class="chips" id="cz">'+C.tires.map(function(t,i){return '<button type="button" class="chip'+(i===(C.tires_default||0)?' on':'')+'" data-i="'+i+'">'+h(t.name)+'</button>'}).join('')+'</div>'
+      +'<div class="res" id="cr"></div><a class="btn wa" id="cw" href="#"></a>'+callBtn()+'<p class="note" style="margin-top:12px">'+h(C.assumptions)+'</p></div>');
+    var calcF=function(){var t=+$('#tr').value,oi=+$('#cz .on').dataset.i,on=C.tires[oi],cold=t<C.limit,st,tx;
+      $('#tv').textContent=(t>0?'+':'')+t;
+      if(on.k==='summer'){st=cold?'due':'ok';tx=cold?C.t_to_winter:C.t_keep_summer}else{st=cold?'ok':'due';tx=cold?C.t_keep_winter:C.t_to_summer}
+      var to=st==='due'?C.tires[1-oi].to:on.to,txt=C.wa.replace('{to}',to);
+      $('#cr').innerHTML='<div class="big">'+h(tx)+'</div><div class="pt">'+h(C.price_line)+'</div>';
+      $('#cw').textContent=st==='due'?C.wa_btn:'Записаться на переобувку заранее';$('#cw').href=wa(txt);$('#cw').dataset.t=txt;$('#cw').dataset.n='Переобувка на '+to+' резину'};
+    cs.addEventListener('input',calcF);
+  }
+  if(cs){cs.addEventListener('click',function(e){var c=e.target.closest('.chip');if(c&&c.parentNode.classList.contains('chips')&&c.tagName==='BUTTON'){$$('.chip',c.parentNode).forEach(function(x){x.classList.toggle('on',x===c)});calcF()}});
+    $('#cw').addEventListener('click',function(){saveOrder($('#cw').dataset.n,$('#cw').dataset.t)});calcF()}
+}
+
+/* ===== цены (только из конфига сайта) ===== */
+if(have.indexOf('ceny')>=0){
+  var P=D.ceny,o=head(P.title,P.lead);
+  if(D.fleet.length){o+='<div class="card"><table class="pr"><thead><tr><th>Высота</th><th>Достаёт</th><th style="text-align:right">За час</th></tr></thead><tbody>'
+    +D.fleet.map(function(m){return '<tr><td class="h"><a class="lnk" href="'+h(m.u||'#')+'">'+m.h+' м</a></td><td class="r">'+h(m.fl)+'</td><td class="p">'+(m.p?money(m.p):'уточните')+'</td></tr>'}).join('')+'</tbody></table></div>'}
+  if(D.services.length){o+=D.services.map(function(x,i){var q=!/\d/.test(x.p);return '<button type="button" class="row" data-svc="'+i+'"><span class="i" aria-hidden="true">'+x.ic+'</span><span class="m"><b>'+h(x.n)+'</b>'+(x.h?'<small>'+h(x.h)+'</small>':'')+'</span>'+(x.p?'<span class="p'+(q?' q':'')+'">'+h(x.p)+'</span>':'')+'</button>'}).join('')}
+  if(D.conds.length)o+='<div class="kick">Условия</div><div class="card">'+D.conds.map(function(c){return '<div class="cond"><div class="i" aria-hidden="true">'+c[0]+'</div><div><b>'+h(c[1])+'</b><span>'+h(c[2])+'</span></div></div>'}).join('')+'</div>';
+  o+='<a class="btn wa" id="cenyWa" href="'+wa(D.hello+' Подскажите цену: ')+'">💬 Спросить цену в WhatsApp</a>'+callBtn();
+  var cz=sec('ceny',o);
+  cz.addEventListener('click',function(e){var r=e.target.closest('.row');if(!r)return;var x=D.services[+r.dataset.svc];pick(x.n,x.u)});
+}
+/* выбор услуги из цен → заявка с ней (или страница сайта, если в заявке такой нет) */
+function pick(name,url){var w=(D.order.what||[]);if(w.indexOf(name)>=0){go('zayavka');setTimeout(function(){$$('#ow .chip').forEach(function(c){c.classList.toggle('on',c.dataset.v===name)});buildOrder()},30)}else if(url){location.href=url}}
+
+/* ===== заявка в WhatsApp ===== */
+var O=D.order;
+(function(){
+  var o=head(O.title||'Заявка в WhatsApp',O.lead||'Заполните коротко — соберём готовое сообщение, останется нажать «Отправить».')+'<div class="card">';
+  if((O.what||[]).length)o+='<div class="lab" style="margin-top:0">'+h(O.what_label||'Что нужно')+'</div><div class="chips" id="ow">'+O.what.map(function(t,i){return '<button type="button" class="chip'+(i?'':' on')+'" data-v="'+h(t)+'">'+h(t)+'</button>'}).join('')+'<button type="button" class="chip" data-v="">Другое</button></div>';
+  (O.fields||[]).forEach(function(f,i){if(f.type==='chips'){o+='<div class="lab">'+h(f.label)+'</div><div class="chips" id="of'+i+'">'+(f.opts||[]).map(function(t,j){return '<button type="button" class="chip'+(j?'':' on')+'" data-v="'+h(t)+'">'+h(t)+'</button>'}).join('')+'</div>';return}
+    o+='<label class="f" for="of'+i+'">'+h(f.label)+'</label><input class="inp" id="of'+i+'" type="'+(f.type||'text')+'" placeholder="'+h(f.ph||'')+'"'+(f.type==='number'?' inputmode="numeric" min="1"':'')+(f.type==='tel'?' inputmode="tel"':'')+'>'});
+  if((O.when||[]).length)o+='<div class="lab">'+h(O.when_label||'Когда')+'</div><div class="chips" id="owh">'+O.when.map(function(t,i){return '<button type="button" class="chip'+(i?'':' on')+'" data-v="'+h(t)+'">'+h(t)+'</button>'}).join('')+'</div>';
+  o+='<label class="f" for="oc">'+h(O.comment_label||'Комментарий (необязательно)')+'</label><textarea class="inp" id="oc" placeholder="'+h(O.comment_ph||'что ещё важно знать мастеру')+'"></textarea>';
+  o+='<a class="btn wa" id="ob" href="#">💬 '+h(O.btn||'Отправить в WhatsApp')+'</a>'+callBtn('Позвонить вместо сообщения')+'</div>';
+  if(D.steps.length)o+='<div class="kick">Как работаем</div><div class="card"><ol class="steps">'+D.steps.map(function(x){return '<li>'+bh(x)+'</li>'}).join('')+'</ol></div>';
+  var z=sec('zayavka',o);
+  z.addEventListener('click',function(e){var c=e.target.closest('.chip');if(c&&c.tagName==='BUTTON'&&c.parentNode.classList.contains('chips')){$$('.chip',c.parentNode).forEach(function(x){x.classList.toggle('on',x===c)});buildOrder()}});
+  z.addEventListener('input',buildOrder);
+  $('#ob').addEventListener('click',function(e){var r=buildOrder();saveOrder(r.title,r.text)});
+})();
+function buildOrder(){
+  var w=$('#ow .on'),wv=w?w.dataset.v:'',lines=[D.hello];
+  if($('#ow'))lines.push((O.what_label||'Что нужно')+': '+(wv||'другое (напишу ниже)'));
+  (O.fields||[]).forEach(function(f,i){var e=$('#of'+i),v=f.type==='chips'?(($('.on',e)||{}).dataset||{}).v:e.value.trim();if(v)lines.push(f.label+': '+v)});
+  var wh=$('#owh .on');if(wh)lines.push((O.when_label||'Когда')+': '+wh.dataset.v);
+  var c=$('#oc').value.trim();if(c)lines.push(c);
+  var text=lines.join('\n');$('#ob').href=wa(text);
+  return {title:(wv||O.title||'Заявка'),text:text};
+}
+buildOrder();
+
+/* ===== мои заявки + повтор в один тап ===== */
+var Zk=D.zakazy;
+var zs=sec('zakazy',head(Zk.title||'Мои заявки',Zk.lead||'Заявки, которые вы отправили из приложения. Нужно то же самое снова — повторите в один тап.')+'<div id="ol"></div>');
+function fmt(ts){var d=new Date(ts);try{return d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+', '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}catch(e){return d.toISOString().slice(0,16).replace('T',' ')}}
+function renderOrders(){
+  var b=$('#ol');
+  if(!ORD.length){b.innerHTML='<div class="empty"><span class="ic">🧾</span>'+h(Zk.empty||'Здесь будут ваши заявки. Отправьте первую — и потом сможете повторить её в один тап.')+'</div><a class="btn ac" href="#zayavka">💬 Оформить заявку</a>';return}
+  b.innerHTML=ORD.map(function(x,i){return '<div class="ord"><div class="d">'+fmt(x.ts)+'</div><div class="t">'+h(x.title)+'</div><div class="m">'+h(x.text)+'</div><div class="bt"><a class="btn wa sm" href="'+wa(x.text)+'" data-rep="'+i+'">↻ Повторить в WhatsApp</a><a class="btn ac sm" href="tel:'+D.tel+'" aria-label="Позвонить">📞</a><button type="button" class="del" data-del="'+i+'">Удалить</button></div></div>'}).join('');
+}
+zs.addEventListener('click',function(e){var d=e.target.closest('[data-del]');if(d){ORD.splice(+d.dataset.del,1);persist();badge();renderOrders()}});
+function badge(){var b=$('#bdg');if(!b)return;b.hidden=!ORD.length;b.textContent=ORD.length}
+
+/* ===== вопросы и советы — с сайта ===== */
+(function(){
+  var V=D.sovety,o=head(V.title||'Вопросы и ответы',V.lead||'');
+  D.faq.forEach(function(g){o+='<div class="kick">'+g.ic+' '+h(g.g)+'</div><div class="card">'+g.items.map(function(q){return '<details class="q"><summary>'+h(q.q)+'</summary><p>'+h(q.a)+'</p></details>'}).join('')+'</div>'});
+  if(D.blog)o+='<a class="btn gh" href="'+h(D.blog)+'">📚 Статьи и случаи на сайте</a>';
+  o+='<a class="btn wa" href="'+wa(D.hello+' Вопрос: ')+'">💬 Задать свой вопрос в WhatsApp</a>';
+  sec('sovety',o);
+})();
+
+/* ---------- навигация: экран = адрес (#id), «Назад» телефона возвращает на прошлый экран ---------- */
+function go(id){if(location.hash!=='#'+id)location.hash=id;else show(id)}
+function show(id){
+  if(!$('#s-'+id))id=navIds[0];
+  $$('.screen').forEach(function(s){s.classList.toggle('on',s.id==='s-'+id)});
+  $$('.nav a').forEach(function(a){a.classList.toggle('on',a.dataset.s===id)});
+  if(id==='zakazy')renderOrders();
+  window.scrollTo(0,0);
+}
+function route(){var id=(location.hash||'').slice(1);if(id==='install'){showInstall(true);id=navIds[0]}show(id||navIds[0])}
+window.addEventListener('hashchange',route);
+
+/* ---------- заявки и звонки → счётчики («заявка») ---------- */
+document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a)return;var u=a.getAttribute('href');
+  if(u.indexOf('https://wa.me/')===0)ev('app_lead',{method:'whatsapp',screen:(location.hash||'#').slice(1)||navIds[0]});
+  else if(u.indexOf('tel:')===0)ev('app_lead',{method:'call',screen:(location.hash||'#').slice(1)||navIds[0]});},true);
+
+/* ---------- установка на телефон («установил») ---------- */
+var deferred=null,INS=$('#install'),HOW=$('#howto');
+function hid(){try{return +localStorage.getItem(D.store+':ins-x')>Date.now()}catch(e){return false}}
+function showInstall(force){if(STANDALONE)return;if(!force&&hid())return;INS.hidden=false;if(force&&(IOS||!/android/i.test(navigator.userAgent)))instHelp()}
+function instHelp(){
+  if(deferred){deferred.prompt();deferred.userChoice.then(function(r){if(r&&r.outcome==='accepted'){INS.hidden=true;HOW.hidden=true}});deferred=null;return}
+  HOW.innerHTML=IOS?'<b>Как поставить на iPhone:</b><ol><li>Откройте эту страницу в <b>Safari</b>.</li><li>Нажмите «Поделиться» <span aria-hidden="true">⬆️</span> внизу экрана.</li><li>Выберите «На экран „Домой“» → «Добавить».</li></ol>'
+    :'<b>Как поставить на Android:</b><ol><li>Откройте меню браузера <b>⋮</b> (справа вверху).</li><li>Выберите «Установить приложение» или «Добавить на главный экран».</li><li>Подтвердите — значок появится на экране телефона.</li></ol>';
+  HOW.hidden=false;
+}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;showInstall(false)});
+window.addEventListener('appinstalled',function(){INS.hidden=true;HOW.hidden=true;ev('app_install',{via:'app'});toast('Готово! Значок — на экране телефона.')});
+$('#insBtn').addEventListener('click',function(){instHelp()});
+$('#insX').addEventListener('click',function(){INS.hidden=true;HOW.hidden=true;try{localStorage.setItem(D.store+':ins-x',Date.now()+14*864e5)}catch(e){}});
+if(!STANDALONE&&(IOS||/android/i.test(navigator.userAgent)))showInstall(false);
+if(STANDALONE){try{if(!sessionStorage.getItem('al')){sessionStorage.setItem('al','1');ev('app_launch')}}catch(e){}}
+
+/* ---------- офлайн ---------- */
+function net(){document.body.classList.toggle('offline',navigator.onLine===false)}
+window.addEventListener('online',net);window.addEventListener('offline',net);net();
+if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('/app/sw.js',{scope:'/app/'}).catch(function(){})});
+
+/* демо для снимков: /app/?demo — две заявки в «Мои заявки» (в браузер человека не попадает: только с ?demo) */
+if(/[?&]demo\b/.test(location.search)&&!ORD.length){ORD=[{ts:Date.now()-36e5,title:(O.what||['Заявка'])[0],text:D.hello+'\n'+(O.what_label||'Что нужно')+': '+((O.what||['—'])[0])+'\n'+(O.when_label||'Когда')+': '+((O.when||['сегодня'])[0])}]}
+badge();route();
+})();
+</script>
+</body>
+</html>

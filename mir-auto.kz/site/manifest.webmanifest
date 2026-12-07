@@ -1,13 +1,15 @@
 {
- "name": "Мир Авто — Астана",
+ "id": "/app/",
+ "name": "Мир Авто — приложение",
  "short_name": "Мир Авто",
- "start_url": "/",
+ "description": "Мир Авто — приложение: поломка, цены, вызов, мои заявки, вопросы. Заявка в WhatsApp в один тап, открывается и без интернета.",
+ "lang": "ru",
+ "start_url": "/app/",
  "scope": "/",
  "display": "standalone",
+ "orientation": "portrait",
  "background_color": "#0D1014",
  "theme_color": "#0D1014",
- "lang": "ru",
- "description": "⚡ Срочное вскрытие автомобилей в Астане от 7000. ⚡ Круглосуточный выезд мастера за 15–30 минут. Открываем авто без ключей и повреждений. Звоните прямо сейчас!",
  "icons": [
   {
    "src": "/assets/icon-192.png",
@@ -26,6 +28,24 @@
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Поломка",
+   "url": "/app/#sym"
+  },
+  {
+   "name": "Цены",
+   "url": "/app/#ceny"
+  },
+  {
+   "name": "Вызов",
+   "url": "/app/#zayavka"
+  },
+  {
+   "name": "Мои заявки",
+   "url": "/app/#zakazy"
   }
  ]
 }

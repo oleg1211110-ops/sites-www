@@ -44,7 +44,7 @@ nav.menu{display:flex;gap:18px;margin-left:auto;font-size:14.5px;font-weight:600
 nav.menu a{color:var(--mut)}nav.menu a:hover{color:var(--tx)}
 .bar .call{display:inline-flex;align-items:center;gap:7px;background:var(--acc);color:var(--onacc);font-weight:800;padding:9px 15px;border-radius:10px;white-space:nowrap}
 .burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--ln);border-radius:10px;background:var(--panel);cursor:pointer;align-items:center;justify-content:center}
-.burger span,.burger span::before,.burger span::after{content:"";display:block;width:20px;height:2px;background:var(--tx);position:relative;transition:.2s}
+.burger span,.burger span::before,.burger span::after{content:"";display:block;width:20px;height:2px;background:var(--tx);position:relative}
 .burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
 #nav-t{display:none}
 .hero{position:relative;padding:56px 0 48px;overflow:hidden;background:radial-gradient(1200px 400px at 80% -10%,color-mix(in srgb,var(--acc) 18%,transparent),transparent),linear-gradient(180deg,var(--heroA),var(--heroB))}
@@ -66,18 +66,19 @@ nav.menu a{color:var(--mut)}nav.menu a:hover{color:var(--tx)}
 .hero .circuit .trace{stroke:color-mix(in srgb,var(--acc) 13%,transparent);stroke-width:1.5;fill:none}
 .hero .circuit .spark{stroke:var(--acc);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-dasharray:0 9999;opacity:0}
 .hero .circuit .node{fill:color-mix(in srgb,var(--acc) 26%,transparent)}
-.hero .badge .live{width:9px;height:9px;border-radius:50%;background:#28c76f;display:inline-block;box-shadow:0 0 0 0 rgba(40,199,111,.55)}
+.hero .badge .live{width:9px;height:9px;border-radius:50%;background:#28c76f;display:inline-block;position:relative}
+.hero .badge .live::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(40,199,111,.55);opacity:0}
 .svc{position:relative;overflow:hidden}
 .svc::after{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:linear-gradient(90deg,transparent,var(--acc),transparent);transform:translateX(-101%);transition:transform .55s ease}
 .svc:hover::after{transform:translateX(101%)}
 @media (prefers-reduced-motion:no-preference){
   .hero .circuit .spark{stroke-dasharray:40 3000;opacity:1;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--acc) 70%,transparent));animation:flow 4.6s linear infinite}
   .hero .circuit .node{animation:nodepulse 3.2s ease-in-out infinite}
-  .hero .badge .live{animation:livedot 2.4s ease-out infinite}
+  .hero .badge .live::after{animation:livering 2.4s ease-out infinite}
 }
 @keyframes flow{from{stroke-dashoffset:300}to{stroke-dashoffset:-3000}}
 @keyframes nodepulse{0%,100%{opacity:.22}50%{opacity:.85}}
-@keyframes livedot{0%{box-shadow:0 0 0 0 rgba(40,199,111,.55)}70%{box-shadow:0 0 0 7px rgba(40,199,111,0)}100%{box-shadow:0 0 0 0 rgba(40,199,111,0)}}
+@keyframes livering{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(2.55);opacity:0}}
 /* анимированная машина «живой ток» (блок «моя работа») — Олег, 24.11 */
 .workcar{position:relative;background:radial-gradient(130% 100% at 72% 0%,color-mix(in srgb,var(--acc) 12%,transparent),transparent 55%),linear-gradient(165deg,#161b21,#0c0f12);border:1px solid var(--ln);border-radius:16px;padding:16px;overflow:hidden;margin:4px 0 10px}
 .workcar svg{width:100%;height:auto;display:block}
@@ -228,7 +229,7 @@ details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
 .sched-status{font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;border:1px solid var(--ln);color:var(--mut);white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
 .sched-status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.55}
 .sched-status.open{color:#0c1a10;background:#28c76f;border-color:transparent}
-.sched-status.open::before{background:#0c1a10;opacity:.9;animation:livedot 2.4s ease-out infinite}
+.sched-status.open::before{background:#0c1a10;opacity:.9}
 .sched-status.closed{color:var(--mut);background:var(--bg)}
 .sched-rows{list-style:none;margin:0;padding:0}
 .sched-rows li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:10px;font-size:15px}
@@ -248,7 +249,7 @@ details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
 .quiz .opt{text-align:left;background:var(--panel2);border:1px solid var(--ln);border-radius:12px;padding:14px 16px;color:var(--tx);font-weight:600;cursor:pointer;font-size:15.5px}
 .quiz .opt:hover{border-color:var(--acc)}
 .quiz .bar{height:6px;border-radius:4px;background:var(--panel2);overflow:hidden;margin-bottom:16px}
-.quiz .bar>i{display:block;height:100%;background:var(--acc);width:33%;transition:width .3s}
+.quiz .bar>i{display:block;height:100%;background:var(--acc);width:100%;transform-origin:0 50%;transform:scaleX(.33);transition:transform .3s}
 .quiz .back{background:none;border:0;color:var(--mut);cursor:pointer;margin-top:12px;font-size:14px}
 /* формы */
 .form{display:grid;gap:12px;max-width:460px}
@@ -267,6 +268,8 @@ details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
 .prose img,.prose figure img{border-radius:14px;border:1px solid var(--ln);margin:6px 0}
 .prose figure{margin:18px 0}
 .prose a{color:var(--acct);text-decoration:underline;text-underline-offset:2px}
+/* ссылки внутри текста — не только цветом (доступность): подчёркивание у ссылок без своего класса в абзацах, списках, вопросах-ответах */
+main p a:not([class]),main li a:not([class]),main .muted a:not([class]),main details a:not([class]),main td a:not([class]){text-decoration:underline!important;text-underline-offset:2px}
 .prose .wp-block-button__link{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:var(--onacc)!important;font-weight:800;padding:12px 20px;border-radius:12px;text-decoration:none;margin:4px 8px 4px 0}
 .prose .wp-block-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .prose .wp-block-buttons:has(.wp-block-button:nth-child(2)):not(:has(.wp-block-button:nth-child(3))){flex-wrap:nowrap}
@@ -379,7 +382,9 @@ footer .foot-official .fo-txt b{color:var(--tx);font-weight:700}
 /* ── ИИ-помощник Олега на сайте (голос + текст, ответы в стиле «сначала сам», передача в WhatsApp) ── */
 .pbot-fab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:62;display:inline-flex;align-items:center;gap:8px;padding:12px 16px 12px 14px;border:0;border-radius:999px;background:var(--acc);color:var(--onacc);font:800 14px/1 inherit;cursor:pointer;box-shadow:0 10px 30px -8px rgba(0,0,0,.55);transition:transform .15s,filter .15s}
 .pbot-fab:hover{filter:brightness(1.05)}.pbot-fab:active{transform:scale(.97)}
-.pbot-fab .d{width:8px;height:8px;border-radius:50%;background:#1b7a3c;box-shadow:0 0 0 0 rgba(37,211,102,.6);animation:pbot-live 2.4s ease-out infinite}
+.pbot-fab .d{width:8px;height:8px;border-radius:50%;background:#1b7a3c;position:relative}
+.pbot-fab .d::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(37,211,102,.55);opacity:0;animation:pbot-ring 2.4s ease-out infinite}
+@keyframes pbot-ring{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(2.75);opacity:0}}
 @keyframes pbot-live{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 7px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
 .pbot-panel{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));width:380px;max-width:calc(100vw - 32px);height:min(560px,76vh);z-index:85;display:none;flex-direction:column;background:var(--panel);border:1px solid var(--ln);border-radius:18px;overflow:hidden;box-shadow:0 24px 60px -18px rgba(0,0,0,.7)}
 .pbot-panel.open{display:flex;animation:pbot-in .2s ease}
@@ -717,6 +722,22 @@ a{color:var(--link)}a:hover{color:var(--acc2)}
 .sz-merc,.sz-bulb{fill:#e07a1f;transition:y .3s,height .3s,fill .3s}.sz-merc.cold,.sz-bulb.cold{fill:#2f7fd1}
 @media (prefers-reduced-motion: reduce){.gx-spin,.gx-plan,.gx-n.on,.ad .ad-line,.ad-kick{animation:none}}
 
+/* схема «Где засор?» (pipe_widgets.py, niche.scheme = pipe) */
+.pp-svg{max-width:560px}
+.pp-soil{fill:var(--panel2)}.pp-ground{stroke:var(--mut);stroke-width:1.2;stroke-dasharray:6 4}
+.pp-house{fill:var(--panel);stroke:var(--tx);stroke-width:2;stroke-linejoin:round}
+.pp-slab{stroke:var(--ln);stroke-width:5}
+.pp-fx{fill:var(--panel);stroke:var(--mut);stroke-width:1.3}
+.pp-cab{fill:none;stroke:var(--ln);stroke-width:1.4}
+.pp-cap,.pp-lid{fill:var(--mut)}.pp-leg{stroke:var(--tx);stroke-width:2}
+.pp-pipe{fill:none;stroke:var(--mut);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.pp-flow{fill:none;stroke:#3b9be8;stroke-width:2;stroke-linecap:round;stroke-dasharray:3 8;opacity:.85;animation:pp-flow 1.1s linear infinite}
+.pp-water{fill:#3b9be8;opacity:0;transition:opacity .3s}
+.pp-clog{fill:#7a5532;opacity:0;transition:opacity .3s}
+.gx-n.on .pp-pipe{stroke:var(--acc2)}.gx-n.on .pp-water{opacity:.85}.gx-n.on .pp-clog{opacity:1}
+@keyframes pp-flow{to{stroke-dashoffset:-22}}
+@media (prefers-reduced-motion: reduce){.pp-flow{animation:none}}
+
 /* дизайн prochistka-kanalizacii:A2 «Чистая вода» (tools/site_design.py) */
 @font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}body,.form input,.form textarea,button,input,textarea{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2,h3,.logo,.btn,.bar .call,.sec-head .tag,.mbar a,.mbar button,.pbot-fab,.hero .badge{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2{letter-spacing:-.015em}.task b,.task span,.svc-card b{overflow-wrap:anywhere;hyphens:auto}.task>div{min-width:0}.task{flex-direction:column;gap:6px}nav.menu{gap:clamp(10px,1.3vw,18px)}nav.menu a,.logo{white-space:nowrap}@media(max-width:480px){.cta-eq:has(>.btn:nth-child(3)) .btn{font-size:13px;padding:12px 6px;gap:5px}}
 .band-y .muted,.band-y .step>div{color:var(--onacc)}
@@ -797,7 +818,7 @@ header.bar{background:var(--hbg);border-bottom-color:var(--hln);-webkit-backdrop
         <div class="cta" style="margin-top:0;flex-direction:column">
           <a class="btn primary" href="tel:+77775631078">📞 +7 777 563 10 78</a>
           <a class="btn wa" href="https://wa.me/77775631078?text=Здравствуйте!%20Пишу%20с%20сайта%20prochistka-kanalizacii.kz.%20Нужна%20прочистка%20канализации.">WhatsApp</a>
-          <a class="btn ghost" href="/#ceny">Цены</a>
+          <a class="btn ghost" href="/#simptomy">🚿 Где засор?</a>
         </div>
       </div>
     </aside>
@@ -812,7 +833,7 @@ header.bar{background:var(--hbg);border-bottom-color:var(--hln);-webkit-backdrop
 <section class="sec" id="eshche">
   <div class="wrap">
     <div class="sec-head"><span class="tag">Ещё</span><h2>Ещё статьи</h2></div>
-    <div class="hscroll" role="list"><a class="post-card reveal" href="/news/planovaya-prochistka-kanalizatsii-kafe-saporito"><picture><source type="image/webp" srcset="/assets/img/157fccb939be261ca5d9.webp"><img width="1672" height="941" src="/assets/img/157fccb939be261ca5d9.png" alt="Плановая прочистка канализации кафе Saporito в Астане" loading="lazy" decoding="async"></picture><div class="b"><div class="t">Плановая прочистка канализации кафе Saporito</div><div class="d">📅 2026-09-26</div></div></a>
+    <div class="hscroll" role="list"><a class="post-card reveal" href="/news/planovaya-prochistka-kanalizatsii-kafe-saporito"><picture><source type="image/webp" srcset="/assets/img/157fccb939be261ca5d9-800w.webp 800w, /assets/img/157fccb939be261ca5d9.webp 1672w" sizes="100vw"><img width="1672" height="941" src="/assets/img/157fccb939be261ca5d9.png" alt="Плановая прочистка канализации кафе Saporito в Астане" loading="lazy" decoding="async"></picture><div class="b"><div class="t">Плановая прочистка канализации кафе Saporito</div><div class="d">📅 2026-09-26</div></div></a>
 <a class="post-card reveal" href="/news/zapah-kanalizatsii-v-dome"><img width="300" height="168" src="/assets/img/420eb124f67d6b8348e3.jpg" alt="Запах канализации в доме — причины появления и что делать" loading="lazy" decoding="async"><div class="b"><div class="t">Запах канализации в доме</div><div class="d">📅 2026-06-02</div></div></a>
 <a class="post-card reveal" href="/news/pochemu-bulkaet-kanalizatsiya"><img width="278" height="181" src="/assets/img/6728f107e91dc64dd22c.jpg" alt="Почему булькает канализация — основные причины и что делать" loading="lazy" decoding="async"><div class="b"><div class="t">Почему булькает канализация</div><div class="d">📅 2026-05-28</div></div></a>
 <a class="post-card reveal" href="/news/mozhno-li-smyvat-vlazhnye-salfetki-v-unitaz"><img width="300" height="168" src="/assets/img/740f495a512e404d5057.jpg" alt="Можно ли смывать влажные салфетки в унитаз" loading="lazy" decoding="async"><div class="b"><div class="t">Можно ли смывать влажные салфетки в унитаз</div><div class="d">📅 2026-04-26</div></div></a></div>
@@ -842,7 +863,7 @@ header.bar{background:var(--hbg);border-bottom-color:var(--hln);-webkit-backdrop
 </main>
 <footer>
   <div class="wrap">
-    
+    <a class="fapp lapp" id="lapp" href="/app/#install" style="display:flex;align-items:center;gap:12px;max-width:640px;margin:0 0 10px;padding:12px 14px;border:1px solid var(--acc);border-radius:14px;background:var(--panel2,var(--bg));color:var(--tx);text-decoration:none"><img src="/assets/icon-192.png" alt="" width="40" height="40" style="flex:none;width:40px;height:40px;border-radius:10px"><span style="display:flex;flex-direction:column;gap:2px;min-width:0;font-size:13.5px;line-height:1.35"><b style="font-size:14.5px;color:var(--tx)">📲 Установить приложение «Прочистка»</b><span style="color:var(--mut)">Значок на экране телефона: цены, заявка в WhatsApp, ваши заявки — в один тап. Открывается и без интернета.</span></span><span aria-hidden="true" style="margin-left:auto;flex:none;color:var(--acct,var(--acc));font-weight:800;font-size:18px">↓</span></a><script>(function(){var d=null,a=document.getElementById('lapp');if(!a)return;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();d=e;});a.addEventListener('click',function(e){if(!d)return;e.preventDefault();d.prompt();d.userChoice.then(function(r){if(r&&r.outcome==='accepted'){try{gtag('event','app_install',{via:'site'})}catch(x){}try{[].forEach(function(i){ym(i,'reachGoal','app_install')})}catch(x){}}});d=null;});})();</script>
     <div class="sm">© Прочистка канализации Астана · Астана · <a href="tel:+77775631078">+7 777 563 10 78</a>
       <!-- «OneService» позже станет ссылкой на общий сайт по рекламе -->
       <details class="dev"><summary>Разработка — <b>OneService</b></summary>
@@ -858,17 +879,17 @@ header.bar{background:var(--hbg);border-bottom-color:var(--hln);-webkit-backdrop
   <a class="w" href="https://wa.me/77775631078?text=Здравствуйте!%20Пишу%20с%20сайта%20prochistka-kanalizacii.kz.%20Нужна%20прочистка%20канализации.">WhatsApp</a>
 </nav>
 <button type="button" class="to-top" aria-label="Наверх" title="Наверх">↑</button>
-<button class="pbot-fab pbot-open" aria-label="Вызвать мастера"><span class="d"></span>💬 Вызвать мастера</button>
-<div class="pbot-panel" id="pbotPanel" role="dialog" aria-label="Помощник по засорам">
+<button class="pbot-fab pbot-open" aria-label="Что с канализацией?"><span class="d"></span>💬 Что с канализацией?</button>
+<div class="pbot-panel" id="pbotPanel" role="dialog" aria-label="Помощник по прочистке">
   <div class="pbot-head">
     <div class="ava" aria-hidden="true">🚿</div>
-    <div><b>Помощник по засорам</b><div class="sub">Подскажу по проблеме и соберу заявку</div></div>
+    <div><b>Помощник по прочистке</b><div class="sub">Подскажем, что сделать до мастера</div></div>
     <button class="pbot-x" id="pbotClose" aria-label="Закрыть">✕</button>
   </div>
   <div class="pbot-log" id="pbotLog"></div>
   <div class="pbot-foot">
     <button class="pbot-ic mic" id="pbotMic" type="button" aria-label="Сказать голосом" hidden>🎤</button>
-    <input id="pbotInput" type="text" inputmode="text" autocomplete="off" placeholder="Что случилось? Например: не уходит вода в ванной">
+    <input id="pbotInput" type="text" inputmode="text" autocomplete="off" placeholder="Где не уходит вода и после чего…">
     <button class="pbot-ic send" id="pbotSend" type="button" aria-label="Отправить">➤</button>
   </div>
 </div>

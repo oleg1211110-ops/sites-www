@@ -44,7 +44,7 @@ nav.menu{display:flex;gap:18px;margin-left:auto;font-size:14.5px;font-weight:600
 nav.menu a{color:var(--mut)}nav.menu a:hover{color:var(--tx)}
 .bar .call{display:inline-flex;align-items:center;gap:7px;background:var(--acc);color:var(--onacc);font-weight:800;padding:9px 15px;border-radius:10px;white-space:nowrap}
 .burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--ln);border-radius:10px;background:var(--panel);cursor:pointer;align-items:center;justify-content:center}
-.burger span,.burger span::before,.burger span::after{content:"";display:block;width:20px;height:2px;background:var(--tx);position:relative;transition:.2s}
+.burger span,.burger span::before,.burger span::after{content:"";display:block;width:20px;height:2px;background:var(--tx);position:relative}
 .burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
 #nav-t{display:none}
 .hero{position:relative;padding:56px 0 48px;overflow:hidden;background:radial-gradient(1200px 400px at 80% -10%,color-mix(in srgb,var(--acc) 18%,transparent),transparent),linear-gradient(180deg,var(--heroA),var(--heroB))}
@@ -66,18 +66,19 @@ nav.menu a{color:var(--mut)}nav.menu a:hover{color:var(--tx)}
 .hero .circuit .trace{stroke:color-mix(in srgb,var(--acc) 13%,transparent);stroke-width:1.5;fill:none}
 .hero .circuit .spark{stroke:var(--acc);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-dasharray:0 9999;opacity:0}
 .hero .circuit .node{fill:color-mix(in srgb,var(--acc) 26%,transparent)}
-.hero .badge .live{width:9px;height:9px;border-radius:50%;background:#28c76f;display:inline-block;box-shadow:0 0 0 0 rgba(40,199,111,.55)}
+.hero .badge .live{width:9px;height:9px;border-radius:50%;background:#28c76f;display:inline-block;position:relative}
+.hero .badge .live::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(40,199,111,.55);opacity:0}
 .svc{position:relative;overflow:hidden}
 .svc::after{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:linear-gradient(90deg,transparent,var(--acc),transparent);transform:translateX(-101%);transition:transform .55s ease}
 .svc:hover::after{transform:translateX(101%)}
 @media (prefers-reduced-motion:no-preference){
   .hero .circuit .spark{stroke-dasharray:40 3000;opacity:1;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--acc) 70%,transparent));animation:flow 4.6s linear infinite}
   .hero .circuit .node{animation:nodepulse 3.2s ease-in-out infinite}
-  .hero .badge .live{animation:livedot 2.4s ease-out infinite}
+  .hero .badge .live::after{animation:livering 2.4s ease-out infinite}
 }
 @keyframes flow{from{stroke-dashoffset:300}to{stroke-dashoffset:-3000}}
 @keyframes nodepulse{0%,100%{opacity:.22}50%{opacity:.85}}
-@keyframes livedot{0%{box-shadow:0 0 0 0 rgba(40,199,111,.55)}70%{box-shadow:0 0 0 7px rgba(40,199,111,0)}100%{box-shadow:0 0 0 0 rgba(40,199,111,0)}}
+@keyframes livering{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(2.55);opacity:0}}
 /* анимированная машина «живой ток» (блок «моя работа») — Олег, 24.11 */
 .workcar{position:relative;background:radial-gradient(130% 100% at 72% 0%,color-mix(in srgb,var(--acc) 12%,transparent),transparent 55%),linear-gradient(165deg,#161b21,#0c0f12);border:1px solid var(--ln);border-radius:16px;padding:16px;overflow:hidden;margin:4px 0 10px}
 .workcar svg{width:100%;height:auto;display:block}
@@ -228,7 +229,7 @@ details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
 .sched-status{font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;border:1px solid var(--ln);color:var(--mut);white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
 .sched-status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.55}
 .sched-status.open{color:#0c1a10;background:#28c76f;border-color:transparent}
-.sched-status.open::before{background:#0c1a10;opacity:.9;animation:livedot 2.4s ease-out infinite}
+.sched-status.open::before{background:#0c1a10;opacity:.9}
 .sched-status.closed{color:var(--mut);background:var(--bg)}
 .sched-rows{list-style:none;margin:0;padding:0}
 .sched-rows li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:10px;font-size:15px}
@@ -248,7 +249,7 @@ details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
 .quiz .opt{text-align:left;background:var(--panel2);border:1px solid var(--ln);border-radius:12px;padding:14px 16px;color:var(--tx);font-weight:600;cursor:pointer;font-size:15.5px}
 .quiz .opt:hover{border-color:var(--acc)}
 .quiz .bar{height:6px;border-radius:4px;background:var(--panel2);overflow:hidden;margin-bottom:16px}
-.quiz .bar>i{display:block;height:100%;background:var(--acc);width:33%;transition:width .3s}
+.quiz .bar>i{display:block;height:100%;background:var(--acc);width:100%;transform-origin:0 50%;transform:scaleX(.33);transition:transform .3s}
 .quiz .back{background:none;border:0;color:var(--mut);cursor:pointer;margin-top:12px;font-size:14px}
 /* формы */
 .form{display:grid;gap:12px;max-width:460px}
@@ -267,6 +268,8 @@ details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
 .prose img,.prose figure img{border-radius:14px;border:1px solid var(--ln);margin:6px 0}
 .prose figure{margin:18px 0}
 .prose a{color:var(--acct);text-decoration:underline;text-underline-offset:2px}
+/* ссылки внутри текста — не только цветом (доступность): подчёркивание у ссылок без своего класса в абзацах, списках, вопросах-ответах */
+main p a:not([class]),main li a:not([class]),main .muted a:not([class]),main details a:not([class]),main td a:not([class]){text-decoration:underline!important;text-underline-offset:2px}
 .prose .wp-block-button__link{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:var(--onacc)!important;font-weight:800;padding:12px 20px;border-radius:12px;text-decoration:none;margin:4px 8px 4px 0}
 .prose .wp-block-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .prose .wp-block-buttons:has(.wp-block-button:nth-child(2)):not(:has(.wp-block-button:nth-child(3))){flex-wrap:nowrap}
@@ -379,7 +382,9 @@ footer .foot-official .fo-txt b{color:var(--tx);font-weight:700}
 /* ── ИИ-помощник Олега на сайте (голос + текст, ответы в стиле «сначала сам», передача в WhatsApp) ── */
 .pbot-fab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:62;display:inline-flex;align-items:center;gap:8px;padding:12px 16px 12px 14px;border:0;border-radius:999px;background:var(--acc);color:var(--onacc);font:800 14px/1 inherit;cursor:pointer;box-shadow:0 10px 30px -8px rgba(0,0,0,.55);transition:transform .15s,filter .15s}
 .pbot-fab:hover{filter:brightness(1.05)}.pbot-fab:active{transform:scale(.97)}
-.pbot-fab .d{width:8px;height:8px;border-radius:50%;background:#1b7a3c;box-shadow:0 0 0 0 rgba(37,211,102,.6);animation:pbot-live 2.4s ease-out infinite}
+.pbot-fab .d{width:8px;height:8px;border-radius:50%;background:#1b7a3c;position:relative}
+.pbot-fab .d::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(37,211,102,.55);opacity:0;animation:pbot-ring 2.4s ease-out infinite}
+@keyframes pbot-ring{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(2.75);opacity:0}}
 @keyframes pbot-live{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 7px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
 .pbot-panel{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));width:380px;max-width:calc(100vw - 32px);height:min(560px,76vh);z-index:85;display:none;flex-direction:column;background:var(--panel);border:1px solid var(--ln);border-radius:18px;overflow:hidden;box-shadow:0 24px 60px -18px rgba(0,0,0,.7)}
 .pbot-panel.open{display:flex;animation:pbot-in .2s ease}
@@ -759,7 +764,7 @@ header.bar{border-bottom:0}header.bar::after{content:"";position:absolute;left:0
     <article>
       <h1>Что посмотреть в Караганде — достопримечательности и интересные места</h1>
       <div class="meta"><span>📅 2026-01-23</span><span>Такси Астана</span></div>
-      <picture><source type="image/webp" srcset="/assets/img/393c5243755aa9b0ef3c.webp"><img width="1680" height="827" class="cover reveal" src="/assets/img/393c5243755aa9b0ef3c.jpg" alt="достопримечательности Караганды" loading="eager" decoding="async"></picture>
+      <picture><source type="image/webp" srcset="/assets/img/393c5243755aa9b0ef3c-800w.webp 800w, /assets/img/393c5243755aa9b0ef3c.webp 1680w" sizes="100vw"><img width="1680" height="827" class="cover reveal" src="/assets/img/393c5243755aa9b0ef3c.jpg" alt="достопримечательности Караганды" loading="eager" decoding="async"></picture>
       <div class="prose"><h2>Что можно посмотреть в Караганде — интересные места и маршруты для поездки</h2>
 <p>Караганда — один из самых крупных и исторически значимых городов Казахстана. Он привлекает туристов своей архитектурой, музеями, памятниками и атмосферой индустриального центра с богатым прошлым. Город удобно расположен для поездки из Астаны, поэтому многие выбирают такси или трансфер, чтобы провести в Караганде один или несколько дней, изучая её достопримечательности и окрестности.</p>
 <p>Если вы планируете путешествие или экскурсионную поездку, стоит заранее узнать, что можно посмотреть в Караганде и какие места действительно заслуживают внимания.</p><h3>Центр Караганды и его главные улицы</h3>
@@ -803,10 +808,10 @@ header.bar{border-bottom:0}header.bar::after{content:"";position:absolute;left:0
 <section class="sec" id="eshche">
   <div class="wrap">
     <div class="sec-head"><span class="tag">Ещё</span><h2>Ещё статьи</h2></div>
-    <div class="hscroll" role="list"><a class="post-card reveal" href="/news/srochnoe-taksi-karaganda-astana-dostavili-semeynuyu-paru-v-aeroport-na"><picture><source type="image/webp" srcset="/assets/img/4b186f5af68984644aea.webp"><img width="1536" height="1024" src="/assets/img/4b186f5af68984644aea.png" alt="Срочное такси Караганда — Астана" loading="lazy" decoding="async"></picture><div class="b"><div class="t">Срочное такси Караганда — Астана: доставили семейную пару в аэропорт на вылет в Таиланд</div><div class="d">📅 2026-10-03</div></div></a>
-<a class="post-card reveal" href="/news/chto-proverit-v-avtomobile-pered-dalney-poezdkoy-chek-list-voditelya"><picture><source type="image/webp" srcset="/assets/img/dc7ea3c63c40d431a9f6.webp"><img width="1536" height="1024" src="/assets/img/dc7ea3c63c40d431a9f6.png" alt="Что проверить в автомобиле перед дальней поездкой — чек-лист водителя" loading="lazy" decoding="async"></picture><div class="b"><div class="t">Что проверить в автомобиле перед дальней поездкой — чек-лист водителя</div><div class="d">📅 2026-09-11</div></div></a>
+    <div class="hscroll" role="list"><a class="post-card reveal" href="/news/srochnoe-taksi-karaganda-astana-dostavili-semeynuyu-paru-v-aeroport-na"><picture><source type="image/webp" srcset="/assets/img/4b186f5af68984644aea-800w.webp 800w, /assets/img/4b186f5af68984644aea.webp 1536w" sizes="100vw"><img width="1536" height="1024" src="/assets/img/4b186f5af68984644aea.png" alt="Срочное такси Караганда — Астана" loading="lazy" decoding="async"></picture><div class="b"><div class="t">Срочное такси Караганда — Астана: доставили семейную пару в аэропорт на вылет в Таиланд</div><div class="d">📅 2026-10-03</div></div></a>
+<a class="post-card reveal" href="/news/chto-proverit-v-avtomobile-pered-dalney-poezdkoy-chek-list-voditelya"><picture><source type="image/webp" srcset="/assets/img/dc7ea3c63c40d431a9f6-800w.webp 800w, /assets/img/dc7ea3c63c40d431a9f6.webp 1536w" sizes="100vw"><img width="1536" height="1024" src="/assets/img/dc7ea3c63c40d431a9f6.png" alt="Что проверить в автомобиле перед дальней поездкой — чек-лист водителя" loading="lazy" decoding="async"></picture><div class="b"><div class="t">Что проверить в автомобиле перед дальней поездкой — чек-лист водителя</div><div class="d">📅 2026-09-11</div></div></a>
 <a class="post-card reveal" href="/news/transfer-iz-aeroporta-astany-v-karagandu-komfortnaya-poezdka-bez-ozhid"><img width="600" height="407" src="/assets/img/5a9a32f2505a1cca0297.jpg" alt="Трансфер из аэропорта Астаны в Караганду" loading="lazy" decoding="async"><div class="b"><div class="t">Трансфер из аэропорта Астаны в Караганду — комфортная поездка без ожидания</div><div class="d">📅 2026-06-12</div></div></a>
-<a class="post-card reveal" href="/news/bezopasnost-na-trasse-vesnoy"><picture><source type="image/webp" srcset="/assets/img/46d76bda4a13a5f87cd7.webp"><img width="1693" height="929" src="/assets/img/46d76bda4a13a5f87cd7.png" alt="Безопасность на трассе весной" loading="lazy" decoding="async"></picture><div class="b"><div class="t">Безопасность на трассе весной</div><div class="d">📅 2026-05-03</div></div></a></div>
+<a class="post-card reveal" href="/news/bezopasnost-na-trasse-vesnoy"><picture><source type="image/webp" srcset="/assets/img/46d76bda4a13a5f87cd7-800w.webp 800w, /assets/img/46d76bda4a13a5f87cd7.webp 1693w" sizes="100vw"><img width="1693" height="929" src="/assets/img/46d76bda4a13a5f87cd7.png" alt="Безопасность на трассе весной" loading="lazy" decoding="async"></picture><div class="b"><div class="t">Безопасность на трассе весной</div><div class="d">📅 2026-05-03</div></div></a></div>
   </div>
 </section>
 <section class="sec" id="kontakty">
@@ -833,7 +838,7 @@ header.bar{border-bottom:0}header.bar::after{content:"";position:absolute;left:0
 </main>
 <footer>
   <div class="wrap">
-    <a class="fapp" href="https://help.avtoelektrik-pro.kz/" target="_blank" rel="nofollow noopener" style="display:flex;align-items:center;gap:12px;max-width:640px;margin:0 0 4px;padding:12px 14px;border:1px solid var(--ln);border-radius:14px;background:var(--panel2,var(--bg));color:var(--tx);text-decoration:none"><span aria-hidden="true" style="flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:22px;background:var(--acc)">🤖</span><span style="display:flex;flex-direction:column;gap:2px;min-width:0;font-size:13.5px;line-height:1.35"><b style="font-size:14.5px;color:var(--tx)">Помощник автоэлектрика</b><span style="color:var(--mut)">Опишите, что беспокоит машину, — подскажет, что проверить самому. Бесплатно в приложении АвтоЭлектрик PRO.</span></span><span aria-hidden="true" style="margin-left:auto;flex:none;color:var(--acc);font-weight:800;font-size:18px">→</span></a>
+    <a class="fapp lapp" id="lapp" href="/app/#install" style="display:flex;align-items:center;gap:12px;max-width:640px;margin:0 0 10px;padding:12px 14px;border:1px solid var(--acc);border-radius:14px;background:var(--panel2,var(--bg));color:var(--tx);text-decoration:none"><img src="/assets/icon-192.png" alt="" width="40" height="40" style="flex:none;width:40px;height:40px;border-radius:10px"><span style="display:flex;flex-direction:column;gap:2px;min-width:0;font-size:13.5px;line-height:1.35"><b style="font-size:14.5px;color:var(--tx)">📲 Установить приложение «Такси Астана»</b><span style="color:var(--mut)">Значок на экране телефона: цены, заявка в WhatsApp, ваши заявки — в один тап. Открывается и без интернета.</span></span><span aria-hidden="true" style="margin-left:auto;flex:none;color:var(--acct,var(--acc));font-weight:800;font-size:18px">↓</span></a><script>(function(){var d=null,a=document.getElementById('lapp');if(!a)return;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();d=e;});a.addEventListener('click',function(e){if(!d)return;e.preventDefault();d.prompt();d.userChoice.then(function(r){if(r&&r.outcome==='accepted'){try{gtag('event','app_install',{via:'site'})}catch(x){}try{[].forEach(function(i){ym(i,'reachGoal','app_install')})}catch(x){}}});d=null;});})();</script><a class="fapp" href="https://help.avtoelektrik-pro.kz/" target="_blank" rel="nofollow noopener" style="display:flex;align-items:center;gap:12px;max-width:640px;margin:0 0 4px;padding:12px 14px;border:1px solid var(--ln);border-radius:14px;background:var(--panel2,var(--bg));color:var(--tx);text-decoration:none"><span aria-hidden="true" style="flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:22px;background:var(--acc)">🤖</span><span style="display:flex;flex-direction:column;gap:2px;min-width:0;font-size:13.5px;line-height:1.35"><b style="font-size:14.5px;color:var(--tx)">Помощник автоэлектрика</b><span style="color:var(--mut)">Опишите, что беспокоит машину, — подскажет, что проверить самому. Бесплатно в приложении АвтоЭлектрик PRO.</span></span><span aria-hidden="true" style="margin-left:auto;flex:none;color:var(--acc);font-weight:800;font-size:18px">→</span></a>
     <div class="sm">© Такси Астана · Астана · <a href="tel:+77013239999">+7 701 323 99 99</a>
       <!-- «OneService» позже станет ссылкой на общий сайт по рекламе -->
       <details class="dev"><summary>Разработка — <b>OneService</b></summary>

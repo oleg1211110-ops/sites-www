@@ -1,13 +1,15 @@
 {
- "name": "Ремонт рулевых реек Алматы — Алматы",
+ "id": "/app/",
+ "name": "Рулевые рейки Алматы — приложение",
  "short_name": "Рулевые рейки",
- "start_url": "/",
+ "description": "Рулевые рейки Алматы — приложение: что с рулём, цены, запись, мои заявки, вопросы. Заявка в WhatsApp в один тап, открывается и без интернета.",
+ "lang": "ru",
+ "start_url": "/app/",
  "scope": "/",
  "display": "standalone",
+ "orientation": "portrait",
  "background_color": "#0A0D14",
  "theme_color": "#0A0D14",
- "lang": "ru",
- "description": "Профессиональный ремонт рулевой рейки Алматы. Диагностика, замена, восстановление – качественно, с гарантией. Запишитесь на обслуживание прямо сейчас!",
  "icons": [
   {
    "src": "/assets/icon-192.png",
@@ -26,6 +28,24 @@
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Что с рулём",
+   "url": "/app/#sym"
+  },
+  {
+   "name": "Цены",
+   "url": "/app/#ceny"
+  },
+  {
+   "name": "Запись",
+   "url": "/app/#zayavka"
+  },
+  {
+   "name": "Мои заявки",
+   "url": "/app/#zakazy"
   }
  ]
 }

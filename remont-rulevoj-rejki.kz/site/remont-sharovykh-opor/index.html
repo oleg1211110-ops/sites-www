@@ -44,7 +44,7 @@ nav.menu{display:flex;gap:18px;margin-left:auto;font-size:14.5px;font-weight:600
 nav.menu a{color:var(--mut)}nav.menu a:hover{color:var(--tx)}
 .bar .call{display:inline-flex;align-items:center;gap:7px;background:var(--acc);color:var(--onacc);font-weight:800;padding:9px 15px;border-radius:10px;white-space:nowrap}
 .burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--ln);border-radius:10px;background:var(--panel);cursor:pointer;align-items:center;justify-content:center}
-.burger span,.burger span::before,.burger span::after{content:"";display:block;width:20px;height:2px;background:var(--tx);position:relative;transition:.2s}
+.burger span,.burger span::before,.burger span::after{content:"";display:block;width:20px;height:2px;background:var(--tx);position:relative}
 .burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
 #nav-t{display:none}
 .hero{position:relative;padding:56px 0 48px;overflow:hidden;background:radial-gradient(1200px 400px at 80% -10%,color-mix(in srgb,var(--acc) 18%,transparent),transparent),linear-gradient(180deg,var(--heroA),var(--heroB))}
@@ -66,18 +66,19 @@ nav.menu a{color:var(--mut)}nav.menu a:hover{color:var(--tx)}
 .hero .circuit .trace{stroke:color-mix(in srgb,var(--acc) 13%,transparent);stroke-width:1.5;fill:none}
 .hero .circuit .spark{stroke:var(--acc);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-dasharray:0 9999;opacity:0}
 .hero .circuit .node{fill:color-mix(in srgb,var(--acc) 26%,transparent)}
-.hero .badge .live{width:9px;height:9px;border-radius:50%;background:#28c76f;display:inline-block;box-shadow:0 0 0 0 rgba(40,199,111,.55)}
+.hero .badge .live{width:9px;height:9px;border-radius:50%;background:#28c76f;display:inline-block;position:relative}
+.hero .badge .live::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(40,199,111,.55);opacity:0}
 .svc{position:relative;overflow:hidden}
 .svc::after{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:linear-gradient(90deg,transparent,var(--acc),transparent);transform:translateX(-101%);transition:transform .55s ease}
 .svc:hover::after{transform:translateX(101%)}
 @media (prefers-reduced-motion:no-preference){
   .hero .circuit .spark{stroke-dasharray:40 3000;opacity:1;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--acc) 70%,transparent));animation:flow 4.6s linear infinite}
   .hero .circuit .node{animation:nodepulse 3.2s ease-in-out infinite}
-  .hero .badge .live{animation:livedot 2.4s ease-out infinite}
+  .hero .badge .live::after{animation:livering 2.4s ease-out infinite}
 }
 @keyframes flow{from{stroke-dashoffset:300}to{stroke-dashoffset:-3000}}
 @keyframes nodepulse{0%,100%{opacity:.22}50%{opacity:.85}}
-@keyframes livedot{0%{box-shadow:0 0 0 0 rgba(40,199,111,.55)}70%{box-shadow:0 0 0 7px rgba(40,199,111,0)}100%{box-shadow:0 0 0 0 rgba(40,199,111,0)}}
+@keyframes livering{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(2.55);opacity:0}}
 /* анимированная машина «живой ток» (блок «моя работа») — Олег, 24.11 */
 .workcar{position:relative;background:radial-gradient(130% 100% at 72% 0%,color-mix(in srgb,var(--acc) 12%,transparent),transparent 55%),linear-gradient(165deg,#161b21,#0c0f12);border:1px solid var(--ln);border-radius:16px;padding:16px;overflow:hidden;margin:4px 0 10px}
 .workcar svg{width:100%;height:auto;display:block}
@@ -228,7 +229,7 @@ details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
 .sched-status{font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;border:1px solid var(--ln);color:var(--mut);white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
 .sched-status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.55}
 .sched-status.open{color:#0c1a10;background:#28c76f;border-color:transparent}
-.sched-status.open::before{background:#0c1a10;opacity:.9;animation:livedot 2.4s ease-out infinite}
+.sched-status.open::before{background:#0c1a10;opacity:.9}
 .sched-status.closed{color:var(--mut);background:var(--bg)}
 .sched-rows{list-style:none;margin:0;padding:0}
 .sched-rows li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:10px;font-size:15px}
@@ -248,7 +249,7 @@ details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
 .quiz .opt{text-align:left;background:var(--panel2);border:1px solid var(--ln);border-radius:12px;padding:14px 16px;color:var(--tx);font-weight:600;cursor:pointer;font-size:15.5px}
 .quiz .opt:hover{border-color:var(--acc)}
 .quiz .bar{height:6px;border-radius:4px;background:var(--panel2);overflow:hidden;margin-bottom:16px}
-.quiz .bar>i{display:block;height:100%;background:var(--acc);width:33%;transition:width .3s}
+.quiz .bar>i{display:block;height:100%;background:var(--acc);width:100%;transform-origin:0 50%;transform:scaleX(.33);transition:transform .3s}
 .quiz .back{background:none;border:0;color:var(--mut);cursor:pointer;margin-top:12px;font-size:14px}
 /* формы */
 .form{display:grid;gap:12px;max-width:460px}
@@ -267,6 +268,8 @@ details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
 .prose img,.prose figure img{border-radius:14px;border:1px solid var(--ln);margin:6px 0}
 .prose figure{margin:18px 0}
 .prose a{color:var(--acct);text-decoration:underline;text-underline-offset:2px}
+/* ссылки внутри текста — не только цветом (доступность): подчёркивание у ссылок без своего класса в абзацах, списках, вопросах-ответах */
+main p a:not([class]),main li a:not([class]),main .muted a:not([class]),main details a:not([class]),main td a:not([class]){text-decoration:underline!important;text-underline-offset:2px}
 .prose .wp-block-button__link{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:var(--onacc)!important;font-weight:800;padding:12px 20px;border-radius:12px;text-decoration:none;margin:4px 8px 4px 0}
 .prose .wp-block-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .prose .wp-block-buttons:has(.wp-block-button:nth-child(2)):not(:has(.wp-block-button:nth-child(3))){flex-wrap:nowrap}
@@ -379,7 +382,9 @@ footer .foot-official .fo-txt b{color:var(--tx);font-weight:700}
 /* ── ИИ-помощник Олега на сайте (голос + текст, ответы в стиле «сначала сам», передача в WhatsApp) ── */
 .pbot-fab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:62;display:inline-flex;align-items:center;gap:8px;padding:12px 16px 12px 14px;border:0;border-radius:999px;background:var(--acc);color:var(--onacc);font:800 14px/1 inherit;cursor:pointer;box-shadow:0 10px 30px -8px rgba(0,0,0,.55);transition:transform .15s,filter .15s}
 .pbot-fab:hover{filter:brightness(1.05)}.pbot-fab:active{transform:scale(.97)}
-.pbot-fab .d{width:8px;height:8px;border-radius:50%;background:#1b7a3c;box-shadow:0 0 0 0 rgba(37,211,102,.6);animation:pbot-live 2.4s ease-out infinite}
+.pbot-fab .d{width:8px;height:8px;border-radius:50%;background:#1b7a3c;position:relative}
+.pbot-fab .d::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(37,211,102,.55);opacity:0;animation:pbot-ring 2.4s ease-out infinite}
+@keyframes pbot-ring{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(2.75);opacity:0}}
 @keyframes pbot-live{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 7px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
 .pbot-panel{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));width:380px;max-width:calc(100vw - 32px);height:min(560px,76vh);z-index:85;display:none;flex-direction:column;background:var(--panel);border:1px solid var(--ln);border-radius:18px;overflow:hidden;box-shadow:0 24px 60px -18px rgba(0,0,0,.7)}
 .pbot-panel.open{display:flex;animation:pbot-in .2s ease}
@@ -733,6 +738,7 @@ header.bar{background:var(--panel);-webkit-backdrop-filter:none;backdrop-filter:
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Ремонт шаровых опор Алматы Евгений +7(747)838-6247", "description": "Профессиональный ремонт и замена шаровых опор Алматы. Точная диагностика, восстановление посадочных мест, замена рычагов, устранение люфтов и стуков. Опыт более 20 лет.", "provider": {"@type": "AutoRepair", "name": "Ремонт рулевых реек Алматы", "telephone": "+77478386247"}, "areaServed": {"@type": "City", "name": "Алматы"}, "url": "https://remont-rulevoj-rejki.kz/remont-sharovykh-opor"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Можно ли восстановить шаровую опору, если появился люфт?", "acceptedAnswer": {"@type": "Answer", "text": "Возможность восстановления зависит от характера износа, конструкции и состояния детали. Наличие люфта — повод для проверки, но не гарантия того, что опора подлежит ремонту."}}, {"@type": "Question", "name": "Можно ли отремонтировать шаровую, которая идёт вместе с рычагом?", "acceptedAnswer": {"@type": "Answer", "text": "Возможность рассматривается индивидуально. Необходимо уточнить конструкцию узла и оценить состояние опоры и самого рычага."}}, {"@type": "Question", "name": "Какой ресурс будет у восстановленной шаровой опоры?", "acceptedAnswer": {"@type": "Answer", "text": "Ресурс зависит от исходного состояния детали, выполненных работ и условий эксплуатации. Обещать одинаковый пробег для всех восстановленных опор некорректно."}}, {"@type": "Question", "name": "Достаточно ли заменить пыльник, чтобы убрать стук?", "acceptedAnswer": {"@type": "Answer", "text": "Замена пыльника не устраняет износ шарнира. Сначала нужно определить источник стука и проверить состояние соединения."}}, {"@type": "Question", "name": "Можно ли узнать стоимость по телефону?", "acceptedAnswer": {"@type": "Answer", "text": "Предварительно обсудить стоимость можно по данным автомобиля и описанию неисправности. Окончательный объём работ определяется после оценки детали."}}, {"@type": "Question", "name": "Что нужно сообщить при обращении?", "acceptedAnswer": {"@type": "Answer", "text": "Укажите марку, модель и год выпуска автомобиля, сторону установки и симптомы неисправности. Сообщите также, находится ли деталь на автомобиле или уже снята."}}]}</script>
 <link rel="preload" href="/assets/fonts/unbounded-600-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/golos-text-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
 <a class="skip" href="#content">К содержимому</a>
@@ -766,7 +772,7 @@ header.bar{background:var(--panel);-webkit-backdrop-filter:none;backdrop-filter:
       <a class="btn primary" href="tel:+77478386247">📞 Записаться</a>
       <a class="btn wa" href="https://wa.me/77478386247?text=Здравствуйте!%20Пишу%20с%20сайта%20remont-rulevoj-rejki.kz.%20Нужен%20ремонт%20шаровых%20опор.">WhatsApp</a>
     </div>
-    <picture><source type="image/webp" srcset="/assets/img/5c7a90dcc266a943f91a.webp"><img width="1536" height="1024" class="hero-ph" src="/assets/img/5c7a90dcc266a943f91a.png" alt="Ремонт шаровых опор Алматы Евгений +7(747)838-6247" loading="eager" decoding="async"></picture>
+    <picture><source type="image/webp" srcset="/assets/img/5c7a90dcc266a943f91a-800w.webp 800w, /assets/img/5c7a90dcc266a943f91a.webp 1536w" sizes="100vw"><img width="1536" height="1024" class="hero-ph" src="/assets/img/5c7a90dcc266a943f91a.png" alt="Ремонт шаровых опор Алматы Евгений +7(747)838-6247" loading="eager" decoding="async"></picture>
   </div>
 </section>
 <section class="sec ask-sec" style="padding:18px 0 0"><div class="wrap"><div class="askblock"><div class="askblock-txt"><b><span aria-hidden="true">🧭</span> Стучит подвеска на неровностях?</b><span>Расскажите, где и когда стучит, — подскажу, что осмотреть самому и как понять, шаровая ли это.</span></div><button type="button" class="pbot-open askblock-btn" data-page="/remont-sharovykh-opor">💬 Разобрать с помощником</button></div></div></section>
@@ -895,7 +901,7 @@ header.bar{background:var(--panel);-webkit-backdrop-filter:none;backdrop-filter:
 </main>
 <footer>
   <div class="wrap">
-    <a class="fapp" href="https://help.avtoelektrik-pro.kz/" target="_blank" rel="nofollow noopener" style="display:flex;align-items:center;gap:12px;max-width:640px;margin:0 0 4px;padding:12px 14px;border:1px solid var(--ln);border-radius:14px;background:var(--panel2,var(--bg));color:var(--tx);text-decoration:none"><span aria-hidden="true" style="flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:22px;background:var(--acc)">🤖</span><span style="display:flex;flex-direction:column;gap:2px;min-width:0;font-size:13.5px;line-height:1.35"><b style="font-size:14.5px;color:var(--tx)">Помощник автоэлектрика</b><span style="color:var(--mut)">Опишите, что беспокоит машину, — подскажет, что проверить самому. Бесплатно в приложении АвтоЭлектрик PRO.</span></span><span aria-hidden="true" style="margin-left:auto;flex:none;color:var(--acc);font-weight:800;font-size:18px">→</span></a>
+    <a class="fapp lapp" id="lapp" href="/app/#install" style="display:flex;align-items:center;gap:12px;max-width:640px;margin:0 0 10px;padding:12px 14px;border:1px solid var(--acc);border-radius:14px;background:var(--panel2,var(--bg));color:var(--tx);text-decoration:none"><img src="/assets/icon-192.png" alt="" width="40" height="40" style="flex:none;width:40px;height:40px;border-radius:10px"><span style="display:flex;flex-direction:column;gap:2px;min-width:0;font-size:13.5px;line-height:1.35"><b style="font-size:14.5px;color:var(--tx)">📲 Установить приложение «Рулевые рейки»</b><span style="color:var(--mut)">Значок на экране телефона: цены, заявка в WhatsApp, ваши заявки — в один тап. Открывается и без интернета.</span></span><span aria-hidden="true" style="margin-left:auto;flex:none;color:var(--acct,var(--acc));font-weight:800;font-size:18px">↓</span></a><script>(function(){var d=null,a=document.getElementById('lapp');if(!a)return;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();d=e;});a.addEventListener('click',function(e){if(!d)return;e.preventDefault();d.prompt();d.userChoice.then(function(r){if(r&&r.outcome==='accepted'){try{gtag('event','app_install',{via:'site'})}catch(x){}try{[].forEach(function(i){ym(i,'reachGoal','app_install')})}catch(x){}}});d=null;});})();</script><a class="fapp" href="https://help.avtoelektrik-pro.kz/" target="_blank" rel="nofollow noopener" style="display:flex;align-items:center;gap:12px;max-width:640px;margin:0 0 4px;padding:12px 14px;border:1px solid var(--ln);border-radius:14px;background:var(--panel2,var(--bg));color:var(--tx);text-decoration:none"><span aria-hidden="true" style="flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:22px;background:var(--acc)">🤖</span><span style="display:flex;flex-direction:column;gap:2px;min-width:0;font-size:13.5px;line-height:1.35"><b style="font-size:14.5px;color:var(--tx)">Помощник автоэлектрика</b><span style="color:var(--mut)">Опишите, что беспокоит машину, — подскажет, что проверить самому. Бесплатно в приложении АвтоЭлектрик PRO.</span></span><span aria-hidden="true" style="margin-left:auto;flex:none;color:var(--acc);font-weight:800;font-size:18px">→</span></a>
     <div class="sm">© Ремонт рулевых реек Алматы · Алматы · <a href="tel:+77478386247">+7 747 838 62 47</a>
       <!-- «OneService» позже станет ссылкой на общий сайт по рекламе -->
       <details class="dev"><summary>Разработка — <b>OneService</b></summary>
