@@ -722,6 +722,34 @@ a{color:var(--link)}a:hover{color:var(--acc2)}
 .sz-merc,.sz-bulb{fill:#e07a1f;transition:y .3s,height .3s,fill .3s}.sz-merc.cold,.sz-bulb.cold{fill:#2f7fd1}
 @media (prefers-reduced-motion: reduce){.gx-spin,.gx-plan,.gx-n.on,.ad .ad-line,.ad-kick{animation:none}}
 
+/* «Куда едем?» (route_widgets.py, niche.scheme = route): радиокнопки + CSS, без JS */
+.scn-wrap.rt{margin:0 0 22px}.rt .btn{text-decoration:none}
+.rt-t{font-weight:800;font-size:17px;margin:0 0 10px}
+.rt-r{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.rt-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.rt-svg{display:block;width:100%;max-width:560px;height:auto;margin:0 0 12px}
+.rt-bg{fill:var(--panel2)}.rt-grid{stroke:var(--ln);stroke-width:1;fill:none}
+.rt-n{fill:var(--mut);font-size:11px;font-weight:700}
+.rt-road{fill:none;stroke:var(--ln);stroke-width:5;stroke-linecap:round}
+.rt-mark{fill:none;stroke:none;stroke-width:1.6;stroke-dasharray:6 6}
+.rt-dot{fill:var(--panel);stroke:var(--mut);stroke-width:2}.rt-dot2{fill:var(--mut)}.rt-arr{fill:var(--mut)}
+.rt-p text{fill:var(--mut);font-size:12.5px;font-weight:600}
+.rt-o circle{fill:var(--acc)}.rt-o .rt-oi{fill:var(--onacc)}.rt-o text{fill:var(--tx);font-size:13.5px;font-weight:800}
+.rt-a{display:none;background:var(--panel);border:1px solid var(--ln);border-radius:14px;padding:14px 16px}
+.rt-h{font-weight:800;font-size:16.5px;margin:0 0 4px}.rt-f{margin:0 0 6px;font-size:15.5px}
+.rt-a p{margin:0 0 8px}.rt-pn{font-size:14px}.rt-cta{margin-top:10px}
+@keyframes rt-go{to{stroke-dashoffset:-24}}
+.rt-r.rt-i0:checked~.rt-chips .rt-c.rt-i0,.rt-r.rt-i1:checked~.rt-chips .rt-c.rt-i1,.rt-r.rt-i2:checked~.rt-chips .rt-c.rt-i2,.rt-r.rt-i3:checked~.rt-chips .rt-c.rt-i3,.rt-r.rt-i4:checked~.rt-chips .rt-c.rt-i4,.rt-r.rt-i5:checked~.rt-chips .rt-c.rt-i5,.rt-r.rt-i6:checked~.rt-chips .rt-c.rt-i6,.rt-r.rt-i7:checked~.rt-chips .rt-c.rt-i7,.rt-r.rt-i8:checked~.rt-chips .rt-c.rt-i8,.rt-r.rt-i9:checked~.rt-chips .rt-c.rt-i9,.rt-r.rt-i10:checked~.rt-chips .rt-c.rt-i10,.rt-r.rt-i11:checked~.rt-chips .rt-c.rt-i11{border-color:var(--acc);background:var(--acc);color:var(--onacc)}
+.rt-r.rt-i0:focus-visible~.rt-chips .rt-c.rt-i0,.rt-r.rt-i1:focus-visible~.rt-chips .rt-c.rt-i1,.rt-r.rt-i2:focus-visible~.rt-chips .rt-c.rt-i2,.rt-r.rt-i3:focus-visible~.rt-chips .rt-c.rt-i3,.rt-r.rt-i4:focus-visible~.rt-chips .rt-c.rt-i4,.rt-r.rt-i5:focus-visible~.rt-chips .rt-c.rt-i5,.rt-r.rt-i6:focus-visible~.rt-chips .rt-c.rt-i6,.rt-r.rt-i7:focus-visible~.rt-chips .rt-c.rt-i7,.rt-r.rt-i8:focus-visible~.rt-chips .rt-c.rt-i8,.rt-r.rt-i9:focus-visible~.rt-chips .rt-c.rt-i9,.rt-r.rt-i10:focus-visible~.rt-chips .rt-c.rt-i10,.rt-r.rt-i11:focus-visible~.rt-chips .rt-c.rt-i11{outline:3px solid var(--acc2);outline-offset:2px}
+.rt-r.rt-i0:checked~svg .rt-l.rt-i0 .rt-road,.rt-r.rt-i1:checked~svg .rt-l.rt-i1 .rt-road,.rt-r.rt-i2:checked~svg .rt-l.rt-i2 .rt-road,.rt-r.rt-i3:checked~svg .rt-l.rt-i3 .rt-road,.rt-r.rt-i4:checked~svg .rt-l.rt-i4 .rt-road,.rt-r.rt-i5:checked~svg .rt-l.rt-i5 .rt-road,.rt-r.rt-i6:checked~svg .rt-l.rt-i6 .rt-road,.rt-r.rt-i7:checked~svg .rt-l.rt-i7 .rt-road,.rt-r.rt-i8:checked~svg .rt-l.rt-i8 .rt-road,.rt-r.rt-i9:checked~svg .rt-l.rt-i9 .rt-road,.rt-r.rt-i10:checked~svg .rt-l.rt-i10 .rt-road,.rt-r.rt-i11:checked~svg .rt-l.rt-i11 .rt-road{stroke:var(--acc);stroke-width:7}
+.rt-r.rt-i0:checked~svg .rt-l.rt-i0 .rt-mark,.rt-r.rt-i1:checked~svg .rt-l.rt-i1 .rt-mark,.rt-r.rt-i2:checked~svg .rt-l.rt-i2 .rt-mark,.rt-r.rt-i3:checked~svg .rt-l.rt-i3 .rt-mark,.rt-r.rt-i4:checked~svg .rt-l.rt-i4 .rt-mark,.rt-r.rt-i5:checked~svg .rt-l.rt-i5 .rt-mark,.rt-r.rt-i6:checked~svg .rt-l.rt-i6 .rt-mark,.rt-r.rt-i7:checked~svg .rt-l.rt-i7 .rt-mark,.rt-r.rt-i8:checked~svg .rt-l.rt-i8 .rt-mark,.rt-r.rt-i9:checked~svg .rt-l.rt-i9 .rt-mark,.rt-r.rt-i10:checked~svg .rt-l.rt-i10 .rt-mark,.rt-r.rt-i11:checked~svg .rt-l.rt-i11 .rt-mark{stroke:var(--onacc);animation:rt-go 1.4s linear infinite}
+.rt-r.rt-i0:checked~svg .rt-p.rt-i0 .rt-dot,.rt-r.rt-i1:checked~svg .rt-p.rt-i1 .rt-dot,.rt-r.rt-i2:checked~svg .rt-p.rt-i2 .rt-dot,.rt-r.rt-i3:checked~svg .rt-p.rt-i3 .rt-dot,.rt-r.rt-i4:checked~svg .rt-p.rt-i4 .rt-dot,.rt-r.rt-i5:checked~svg .rt-p.rt-i5 .rt-dot,.rt-r.rt-i6:checked~svg .rt-p.rt-i6 .rt-dot,.rt-r.rt-i7:checked~svg .rt-p.rt-i7 .rt-dot,.rt-r.rt-i8:checked~svg .rt-p.rt-i8 .rt-dot,.rt-r.rt-i9:checked~svg .rt-p.rt-i9 .rt-dot,.rt-r.rt-i10:checked~svg .rt-p.rt-i10 .rt-dot,.rt-r.rt-i11:checked~svg .rt-p.rt-i11 .rt-dot{stroke:var(--acc);fill:var(--onacc)}
+.rt-r.rt-i0:checked~svg .rt-p.rt-i0 .rt-dot2,.rt-r.rt-i1:checked~svg .rt-p.rt-i1 .rt-dot2,.rt-r.rt-i2:checked~svg .rt-p.rt-i2 .rt-dot2,.rt-r.rt-i3:checked~svg .rt-p.rt-i3 .rt-dot2,.rt-r.rt-i4:checked~svg .rt-p.rt-i4 .rt-dot2,.rt-r.rt-i5:checked~svg .rt-p.rt-i5 .rt-dot2,.rt-r.rt-i6:checked~svg .rt-p.rt-i6 .rt-dot2,.rt-r.rt-i7:checked~svg .rt-p.rt-i7 .rt-dot2,.rt-r.rt-i8:checked~svg .rt-p.rt-i8 .rt-dot2,.rt-r.rt-i9:checked~svg .rt-p.rt-i9 .rt-dot2,.rt-r.rt-i10:checked~svg .rt-p.rt-i10 .rt-dot2,.rt-r.rt-i11:checked~svg .rt-p.rt-i11 .rt-dot2{fill:var(--acc)}
+.rt-r.rt-i0:checked~svg .rt-p.rt-i0 .rt-arr,.rt-r.rt-i1:checked~svg .rt-p.rt-i1 .rt-arr,.rt-r.rt-i2:checked~svg .rt-p.rt-i2 .rt-arr,.rt-r.rt-i3:checked~svg .rt-p.rt-i3 .rt-arr,.rt-r.rt-i4:checked~svg .rt-p.rt-i4 .rt-arr,.rt-r.rt-i5:checked~svg .rt-p.rt-i5 .rt-arr,.rt-r.rt-i6:checked~svg .rt-p.rt-i6 .rt-arr,.rt-r.rt-i7:checked~svg .rt-p.rt-i7 .rt-arr,.rt-r.rt-i8:checked~svg .rt-p.rt-i8 .rt-arr,.rt-r.rt-i9:checked~svg .rt-p.rt-i9 .rt-arr,.rt-r.rt-i10:checked~svg .rt-p.rt-i10 .rt-arr,.rt-r.rt-i11:checked~svg .rt-p.rt-i11 .rt-arr{fill:var(--acc)}
+.rt-r.rt-i0:checked~svg .rt-p.rt-i0 text,.rt-r.rt-i1:checked~svg .rt-p.rt-i1 text,.rt-r.rt-i2:checked~svg .rt-p.rt-i2 text,.rt-r.rt-i3:checked~svg .rt-p.rt-i3 text,.rt-r.rt-i4:checked~svg .rt-p.rt-i4 text,.rt-r.rt-i5:checked~svg .rt-p.rt-i5 text,.rt-r.rt-i6:checked~svg .rt-p.rt-i6 text,.rt-r.rt-i7:checked~svg .rt-p.rt-i7 text,.rt-r.rt-i8:checked~svg .rt-p.rt-i8 text,.rt-r.rt-i9:checked~svg .rt-p.rt-i9 text,.rt-r.rt-i10:checked~svg .rt-p.rt-i10 text,.rt-r.rt-i11:checked~svg .rt-p.rt-i11 text{fill:var(--tx);font-weight:800}
+.rt-r.rt-i0:checked~.rt-ans .rt-a.rt-i0,.rt-r.rt-i1:checked~.rt-ans .rt-a.rt-i1,.rt-r.rt-i2:checked~.rt-ans .rt-a.rt-i2,.rt-r.rt-i3:checked~.rt-ans .rt-a.rt-i3,.rt-r.rt-i4:checked~.rt-ans .rt-a.rt-i4,.rt-r.rt-i5:checked~.rt-ans .rt-a.rt-i5,.rt-r.rt-i6:checked~.rt-ans .rt-a.rt-i6,.rt-r.rt-i7:checked~.rt-ans .rt-a.rt-i7,.rt-r.rt-i8:checked~.rt-ans .rt-a.rt-i8,.rt-r.rt-i9:checked~.rt-ans .rt-a.rt-i9,.rt-r.rt-i10:checked~.rt-ans .rt-a.rt-i10,.rt-r.rt-i11:checked~.rt-ans .rt-a.rt-i11{display:block}
+@media (prefers-reduced-motion: reduce){.rt-mark{animation:none!important}}
+
 /* дизайн taksi-astana:A2 «Трасса» (tools/site_design.py) */
 @font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}body,.form input,.form textarea,button,input,textarea{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2,h3,.logo,.btn,.bar .call,.sec-head .tag,.mbar a,.mbar button,.pbot-fab,.hero .badge{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2{letter-spacing:-.015em}.task b,.task span,.svc-card b{overflow-wrap:anywhere;hyphens:auto}.task>div{min-width:0}.task{flex-direction:column;gap:6px}nav.menu{gap:clamp(10px,1.3vw,18px)}nav.menu a,.logo{white-space:nowrap}@media(max-width:480px){.cta-eq:has(>.btn:nth-child(3)) .btn{font-size:13px;padding:12px 6px;gap:5px}}
 .band-y .muted,.band-y .step>div{color:var(--onacc)}
@@ -839,17 +867,17 @@ header.bar{border-bottom:0}header.bar::after{content:"";position:absolute;left:0
   <a class="w" href="https://wa.me/77013239999?text=Здравствуйте!%20Пишу%20с%20сайта%20taksi-astana.kz.%20Нужно%20междугороднее%20такси.">WhatsApp</a>
 </nav>
 <button type="button" class="to-top" aria-label="Наверх" title="Наверх">↑</button>
-<button class="pbot-fab pbot-open" aria-label="Заказать такси"><span class="d"></span>💬 Заказать такси</button>
-<div class="pbot-panel" id="pbotPanel" role="dialog" aria-label="Помощник по заказу">
+<button class="pbot-fab pbot-open" aria-label="Куда едем?"><span class="d"></span>💬 Куда едем?</button>
+<div class="pbot-panel" id="pbotPanel" role="dialog" aria-label="Помощник по поездкам">
   <div class="pbot-head">
     <div class="ava" aria-hidden="true">🚕</div>
-    <div><b>Помощник по заказу</b><div class="sub">Подскажу по направлению и соберу заявку</div></div>
+    <div><b>Помощник по поездкам</b><div class="sub">Подберём направление и машину</div></div>
     <button class="pbot-x" id="pbotClose" aria-label="Закрыть">✕</button>
   </div>
   <div class="pbot-log" id="pbotLog"></div>
   <div class="pbot-foot">
     <button class="pbot-ic mic" id="pbotMic" type="button" aria-label="Сказать голосом" hidden>🎤</button>
-    <input id="pbotInput" type="text" inputmode="text" autocomplete="off" placeholder="Куда едем? Например: Караганда, из аэропорта">
+    <input id="pbotInput" type="text" inputmode="text" autocomplete="off" placeholder="Откуда, куда и когда…">
     <button class="pbot-ic send" id="pbotSend" type="button" aria-label="Отправить">➤</button>
   </div>
 </div>
