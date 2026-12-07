@@ -168,47 +168,114 @@ function col(fr){var S=[[0,[200,40,40]],[.6,[150,60,25]],[1,[95,45,20]],[1.3,[40
 });
 })();
 
-/* ── помощник (база — project.json → niche.assistant, симптомы — niche.symptoms) ── */
+/* ── набор помощника: база /assets/pomoshnik.json (tools/pomoshnik.py), разговор от симптома ── */
 (function(){
-var C={"kb": [{"k": ["цен", "стоим", "сколько стоит", "почем", "прайс"], "t": "цена", "a": "Вскрытие авто — от 7 000 ₸, замена замков — от 5 000 ₸. Точная цена зависит от марки и года авто, типа замка, что открываем, сложности и времени вызова. Сообщите марку — назовём стоимость до начала работы.", "l": null}, {"k": ["замерз замок", "замок замерз", "примерз", "не открывается на мороз", "замерзла двер", "дверь замерз", "личинка замерз"], "t": "замёрз замок", "a": "Зимой часто замерзают личинка замка, механизм двери и уплотнители. Не лейте горячую воду и не дёргайте дверь с силой. Приедем и откроем аккуратно. Если дело в севшем аккумуляторе — откроем и поможем завести.\n\n📞 Мастер — Альмахан: +7 701 911 69 11", "l": ["/vskrytie-avto-zimoj-astana", "Вскрытие зимой"], "w": "77019116911"}, {"k": ["check", "чек", "ошибк", "сканер", "диагност", "значок двигат", "горит двигат", "энджин"], "t": "Горит Check", "l": ["/kompyuternaya-diagnostika-astana", "Компьютерная диагностика"], "a": "Блок управления записал ошибку: датчик, подсос воздуха, зажигание или проводка.\n\n🔍 Что проверить самому: Горит ровно, а машина едет как обычно, — не откладывайте надолго. Мигает или пропала тяга — далеко не уезжайте.\n\n🛠 Прочитаем ошибки всех блоков, посмотрим живые параметры и найдём причину, а не просто сотрём код.\n\n📞 Мастер — Макс: +7 701 131 11 63", "w": "77011311163"}, {"k": ["эбу", "блок управлен", "мозги", "нет связи", "компьютер машин", "прошив", "заглох", "блок двигат"], "t": "Заглох, нет связи с ЭБУ", "l": ["/remont-ebu-astana", "Ремонт ЭБУ"], "a": "Двигатель заглох и не заводится, сканер не видит блок, или ошибки посыпались разом — после прикуривания, сварки, мойки мотора.\n\n🔍 Что проверить самому: Проверьте предохранители питания ЭБУ и «массу» двигателя. Блок не вскрывайте и не сушите феном.\n\n🛠 Проверим питание и проводку блока, затем отремонтируем плату или заменим блок с адаптацией.\n\n📞 Мастер — Макс: +7 701 131 11 63", "w": "77011311163"}, {"k": ["иммобил", "иммо", "не видит ключ", "ключ не видит", "чип ключ", "чипа", "метк", "сразу глохн", "глохнет сразу", "стартер крутит", "значок ключ", "мигает ключ"], "t": "Не видит ключ", "l": ["/remont-immobilaizera", "Ремонт иммобилайзера"], "a": "Стартер крутит, а мотор не схватывает, или заводится и сразу глохнет; мигает значок ключа — машина не узнала чип.\n\n🔍 Что проверить самому: Попробуйте запасной ключ, замените батарейку брелока, приложите ключ вплотную к кнопке Start.\n\n🛠 Проверим ключ, антенну и блок, восстановим запуск. Отключаем, только если восстановить нельзя.\n\n📞 Мастер — Макс: +7 701 131 11 63", "w": "77011311163"}, {"k": ["электрик", "проводк", "утечк", "садится", "предохранит", "не горит", "не горят", "стеклоподъем", "поворотник", "фары не", "печка не", "замыкан", "обрыв", "магнитол"], "t": "Не работает электрика", "l": ["/avtoelektrik-astana", "Автоэлектрик"], "a": "Не горят фары или поворотники, молчит печка или стеклоподъёмник, аккумулятор садится на стоянке.\n\n🔍 Что проверить самому: Проверьте предохранитель этой цепи по схеме на крышке блока и не осталось ли что-то включённым.\n\n🛠 Найдём обрыв, замыкание или утечку тока замерами и починим проводку.\n\n📞 Мастер — Макс: +7 701 131 11 63", "w": "77011311163"}, {"k": ["генератор", "не заряжа", "значок аккум", "лампа аккум", "значок батар", "лампа батар", "горит аккум", "горит батар", "стартер", "бендикс", "ремень генер"], "t": "Горит значок батареи", "l": ["/remont-startera-i-generatora-astana", "Стартер и генератор"], "a": "Генератор не заряжает (ремень, щётки, регулятор напряжения) или стартер щёлкает при заряженной батарее.\n\n🔍 Что проверить самому: На работающем моторе на клеммах должно быть 13,8–14,5 В. Меньше — зарядки нет, машина едет на запасе батареи.\n\n🛠 Проверим стартер и генератор под нагрузкой и отремонтируем.\n\n📞 Мастер — Макс: +7 701 131 11 63", "w": "77011311163"}, {"k": ["сел акк", "сел батар", "акб сел", "сел акб", "аккумулятор сел", "разрядил", "разряжен", "прикур", "не крутит", "щелкает", "щелчк", "дохлый акк", "слабый акк"], "t": "Сел аккумулятор", "l": ["/prikurit-i-zavesti-avto-astana", "Прикурить авто"], "a": "Ночь на морозе, забытые фары или регистратор — и стартер молчит или только щёлкает, панель тускнеет.\n\n🔍 Что проверить самому: Выключите всё лишнее и проверьте, держатся ли клеммы. Если есть мультиметр: меньше 12 В — батарее не хватит на пуск.\n\n🛠 Прикурим от пускового устройства, 12 и 24 В, — от 5 000 ₸. Если батарея садится снова, найдём, куда уходит заряд.\n\n📞 Мастер — Альмахан: +7 701 911 69 11", "w": "77019116911"}, {"k": ["мороз", "холод", "загуст", "солярк", "отогр", "замерз дизел", "парафин", "застыл"], "t": "Не заводится в мороз", "l": ["/otogrev-gruzovyh-avto-astana", "Отогрев авто"], "a": "При −25…−35 °C густеет масло, у дизеля — топливо, а аккумулятор отдаёт меньше тока.\n\n🔍 Что проверить самому: Не крутите стартер дольше 10 секунд, делайте паузы. Если у дизеля в баке летнее топливо, поможет только отогрев.\n\n🛠 Отогреем двигатель, топливную систему и аккумулятор с выездом, затем запустим.\n\n📞 Мастер — Альмахан: +7 701 911 69 11", "w": "77019116911"}, {"k": ["автономк", "автономн", "webasto", "вебаст", "eberspacher", "эберш", "планар", "отопител", "гидроник", "hydronic", "airtronic"], "t": "Не греет автономка", "l": ["/autonomyrepair-astana", "Ремонт автономки"], "a": "Автономный отопитель не запускается, дымит или выключается с ошибкой.\n\n🔍 Что проверить самому: Проверьте заряд аккумулятора и топливо в баке: при низком напряжении отопитель не стартует.\n\n🛠 Найдём причину, почистим и отремонтируем Webasto, Eberspächer, Планар — от 50 000 ₸.\n\n📞 Мастер — Макс: +7 701 131 11 63", "w": "77011311163"}, {"k": ["ключи в", "ключ в салон", "ключ в машин", "оставил ключ", "забыл ключ", "ключи остал", "захлопн", "закрыл", "не могу попасть", "открыть машин", "открыть авто", "вскры", "медвежат", "багажник", "не открывается двер", "дверь не открыва"], "t": "Ключи в машине", "l": ["/vskrytie-avto-astana", "Вскрытие авто"], "a": "Дверь захлопнулась, а ключ остался в салоне или багажнике. Бывает, машина закрывается сама — от центрального замка или севшего аккумулятора.\n\n🔍 Что проверить самому: Проверьте все двери и багажник, вспомните про запасной ключ. Если в машине ребёнок или животное и им плохо — сразу звоните 112.\n\n🛠 Откроем замок инструментом, без повреждений, после того как вы подтвердите право на машину. Вскрытие — от 7 000 ₸.\n\n📞 Мастер — Альмахан: +7 701 911 69 11", "w": "77019116911"}, {"k": ["замена замк", "заменить замок", "поменять замок", "личинк", "сломал замок", "сломался замок", "замок сломал", "заклин", "ключ не поворач", "ключ сломал", "замок двер", "дверной замок", "потерял ключ", "потеря ключ", "ручка двер", "ручку двер"], "t": "замена замка", "a": "Заменим или отремонтируем замок и личинку: ключ не поворачивается, заедает, сломался в замке, потеряны ключи или нужно повысить безопасность. Замена замков — от 5 000 ₸, срочный выезд.\n\n📞 Мастер — Альмахан: +7 701 911 69 11", "l": ["/zamena-zamka", "Замена замков"], "w": "77019116911"}, {"k": ["не завод", "не запуска", "не схватыва"], "t": "не заводится", "a": "Сначала поймите, что происходит, когда поворачиваете ключ. Стартер не крутит или щёлкает — чаще всего сел аккумулятор, его можно прикурить. Стартер крутит, а мотор не схватывает — иммобилайзер, топливо или мороз. В сильный мороз густеют масло и солярка — тогда нужен отогрев. По шагам — на странице «Машина не заводится».", "l": ["/ne-zavoditsya-mashina-astana", "Машина не заводится"]}, {"k": ["грузов", "тягач", "спецтехник", "камаз", "фура", "фуры", "автобус"], "t": "грузовой автоэлектрик", "a": "Грузовой автоэлектрик с выездом: диагностика, проводка, ЭБУ, стартер и генератор, системы зажигания и подогрева, автономки. Работаем с грузовиками, автобусами, тягачами и спецтехникой. Опишите технику и неисправность.\n\n📞 Мастер — Макс: +7 701 131 11 63", "l": ["/avtoelektrik-po-gruzovym", "Грузовой автоэлектрик"], "w": "77011311163"}, {"k": ["круглосут", "ночью", "срочно", "сегодня", "как быстро", "успеете", "сколько ехать", "24/7", "быстро приед"], "t": "срочность", "a": "Работаем круглосуточно, 24/7, выезжаем по всей Астане и пригородам, обычно приезжаем за 15–30 минут. Напишите адрес и что случилось — выедем.", "l": null}, {"k": ["район", "пригород", "левый берег", "правый берег", "куда выезж", "выезжаете"], "t": "районы", "a": "Выезжаем во все районы Астаны и пригороды: Есильский, Алматинский, Байконурский, Сарыаркинский и другие. Напишите адрес — приедем.", "l": null}], "greet": "Здравствуйте! Подскажу по вашей ситуации с авто. Напишите, что случилось — например, «ключи в машине», «не заводится в мороз» или «горит Check». Или выберите:", "chips": ["Ключи в машине", "Не заводится", "Горит Check", "Иммобилайзер", "Ремонт ЭБУ", "Сколько стоит?"], "fallback": "Понял. Напишите, что случилось, марку авто и адрес — приедем за 15–30 минут. Или отправьте заявку сразу в WhatsApp.", "wa_btn": "📲 Отправить в WhatsApp", "wa_hello": "Здравствуйте! Пишу с сайта mir-auto.kz.", "codes": "", "code_txt": ""};
-
   var openers=document.querySelectorAll('.pbot-open'), panel=document.getElementById('pbotPanel'),
       log=document.getElementById('pbotLog'), inp=document.getElementById('pbotInput'),
       sendBtn=document.getElementById('pbotSend'), mic=document.getElementById('pbotMic'),
       closeBtn=document.getElementById('pbotClose');
   if(!openers.length||!panel) return;
-  var WA=(window.__SITE_WA||"77011311163"), started=false;
+  var WA=(window.__SITE_WA||"77011311163"), D=null, wait=null, started=false, shown={}, X={what:'',after:'',it:null,ask:false};
   function norm(s){return (s||'').toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim();}
-  function match(t){var n=norm(t),best=null,bs=0;for(var i=0;i<C.kb.length;i++){var sc=0,ks=C.kb[i].k;for(var j=0;j<ks.length;j++){if(n.indexOf(ks[j])>=0)sc++;}if(sc>bs){bs=sc;best=C.kb[i];}}return bs>0?best:null;}
+  function match(t){var n=norm(t),b=n.replace(/(?:^|\s)после\s.+$/,'').trim();return (b&&b!==n?match0(b):null)||match0(n);}
+  function match0(n){var best=null,bs=0,bl=0;for(var i=0;i<D.items.length;i++){var it=D.items[i],sc=0,ln=0;for(var j=0;j<it.keys.length;j++){if(n.indexOf(it.keys[j])>=0){sc++;ln+=it.keys[j].length;}}if(sc>bs||(sc===bs&&sc>0&&ln>bl)){best=it;bs=sc;bl=ln;}}return best;}
+  function byId(id){for(var i=0;i<D.items.length;i++)if(D.items[i].id===id)return D.items[i];return null;}
   function el(cls,txt){var d=document.createElement('div');d.className=cls;if(txt!=null)d.textContent=txt;return d;}
   function toBottom(){log.scrollTop=log.scrollHeight;}
   function addUser(t){log.appendChild(el('pbot-msg pbot-u',t));toBottom();}
-  function addBot(t){log.appendChild(el('pbot-msg pbot-b',t));toBottom();}
-  function waBtn(userText,title){
-    var msg=C.wa_hello+'\n'+userText+(title?'\n('+title+')':'');
-    var a=document.createElement('a');a.className='pbot-wa';a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
-    a.target='_blank';a.rel='noopener';a.textContent=C.wa_btn;log.appendChild(a);toBottom();
+  function addBot(t){if(t){var d=el('pbot-msg pbot-b',t);d.style.whiteSpace='pre-line';log.appendChild(d);toBottom();}}
+  function waText(){var L=[D.wa.hello+(location.pathname!=='/'?' (стр. '+location.pathname+')':'')],R=X.r;
+    if(R){var P=D.plugins.route,f=P.f,b=P.blank,nt=[X.typed?X.what:'',R.extra||''].filter(Boolean).join('; ');
+      L.push(f.from+': '+(R.from||b));L.push(f.to+': '+(R.to||b));L.push(f.when+': '+(R.when||b));L.push(f.people+': '+(R.people||b));
+      if(nt)L.push(f.note+': '+nt);return L.join('\n');}
+    if(X.what)L.push(D.ui.wa_what+': '+X.what);if(X.after&&X.after!==X.what)L.push(D.ui.wa_after+': '+X.after);if(X.it&&X.it.type!=='faq')L.push(D.ui.wa_like+': '+X.it.title);return L.join('\n');}
+  function mLine(it){return it.m?'📞 Мастер — '+it.m.n+': '+it.m.p:'';}
+  function waBtn(){var w=(X.it&&X.it.m&&X.it.m.w)||WA,a=document.createElement('a');a.className='pbot-wa';a.href='https://wa.me/'+w+'?text='+encodeURIComponent(waText());
+    a.target='_blank';a.rel='noopener';a.textContent=D.wa.btn;log.appendChild(a);toBottom();}
+  function linkBtn(txt,href){var a=document.createElement('a');a.className='pbot-lnk';a.href=href;a.textContent=txt;
+    if(/^https?:/.test(href)){a.target='_blank';a.rel='noopener';}log.appendChild(a);toBottom();}
+  function chips(list){var wrap=el('pbot-chips');list.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='pbot-chip';
+    b.textContent=c[0];b.addEventListener('click',function(){pick(c[0],c[1]);});wrap.appendChild(b);});log.appendChild(wrap);toBottom();}
+  function afterIn(t){var n=norm(t),d=D.after.detect||[],pl=D.after.mode==='place';for(var i=0;i<d.length;i++)if(n.indexOf(d[i])>=0)return pl?t.trim():d[i];
+    if(pl)return '';var m=n.match(/(?:^|\s)(после\s.+)$/);return m?m[1]:'';}
+  function askAfter(){X.ask=true;addBot(D.after.ask);chips(D.after.chips.map(function(c){return [c,'@after'];}));}
+  function answer(it){var R=X.r,P=D.plugins.route,hd='';
+    if(R){if(X.after&&!R.af){R.af=1;var w=routeWhen(P,norm(X.after)),pp=routePeople(P,norm(X.after));if(w&&!R.when)R.when=w;if(pp&&!R.people)R.people=pp;if(!w&&!pp)R.extra=X.after;}
+      if(R.from||R.to)hd=P.title+': '+(R.from||P.blank)+' → '+(R.to||P.blank)+'.';}
+    if(it.type==='faq'){addBot((hd?hd+'\n\n':'')+it.a+(it.m?'\n\n'+mLine(it):''));if(it.l)linkBtn(it.l[1]+' →',it.l[0]);waBtn();return;}
+    var t=[];if(hd)t.push(hd);if(!hd||P.ids.indexOf(it.id)<0)t.push(D.ui.like+': '+it.title+'.');if(it.why)t.push(it.why);
+    var ex=X.after&&it.after?(it.after[norm(X.after)]||''):'';if(ex)t.push(ex);
+    t.push(D.ui.self+':\n'+it.self.map(function(s){return '• '+s;}).join('\n'));
+    if(it.do)t.push('🛠 '+it.do);if(it.stop)t.push('🛑 '+it.stop);if(it.m)t.push(mLine(it));if(R&&P.note)t.push(P.note);
+    addBot(t.join('\n\n'));if(it.svc)linkBtn('→ '+it.svc[1],it.svc[0]);waBtn();
   }
-  function linkBtn(txt,href){var a=document.createElement('a');a.className='pbot-lnk';a.href=href;a.textContent=txt;log.appendChild(a);toBottom();}
-
-  /* код ошибки в тексте («P0730», «р0741», «U0101») → расшифровка в бесплатном помощнике водителя + заявка мастеру */
-  function codeReply(t){
-    var m=(t||'').toUpperCase().replace(/Р/g,'P').replace(/У/g,'U').match(/(?:^|[^A-Z0-9])([PUBC])\s?-?([0-9][0-9A-F]{3})(?![0-9A-Z])/);
-    if(!m||!C.codes) return false; var code=m[1]+m[2];
-    addBot('Код '+code+(/^P0[7-9]|^P1[7-9]|^P27/.test(code)?' — это по коробке передач.':' — код ошибки.')+' '+C.code_txt);
-    linkBtn('🔎 '+code+' — расшифровка и что проверить самому',C.codes.replace('{code}',code.toLowerCase()));
-    waBtn(t,'код '+code); return true;
-  }
-  function chips(items){var wrap=el('pbot-chips');items.forEach(function(it){var b=document.createElement('button');b.type='button';b.className='pbot-chip';b.textContent=it;b.addEventListener('click',function(){userSay(it);});wrap.appendChild(b);});log.appendChild(wrap);toBottom();}
+  function start(text,it,typed,R){var P=D.plugins.route;if(!R&&P&&it.type==='sym')R=routeParse(text)||{from:'',to:'',when:'',people:''};
+    X={what:text,after:R?'':afterIn(text),it:it,ask:false,r:R||null,typed:!!typed};if(it.type==='sym'&&!(R?R.when:X.after))askAfter();else answer(it);}
+  function setAfter(t){X.after=t;X.ask=false;if(X.it)answer(X.it);else{addBot(D.after.next);chips(D.chips);waBtn();}}
+  /* плагины ниши: код ошибки (только по индексу help), этаж/метры → вышка */
+  function codeReply(t){var P=D.plugins.codes;if(!P)return false;
+    var m=(t||'').toUpperCase().replace(/Р/g,'P').replace(/У/g,'U').match(/(?:^|[^A-Z0-9])([PUBC])\s?-?([0-9][0-9A-F]{3})(?![0-9A-Z])/);if(!m)return false;
+    var code=m[1]+m[2],lc=code.toLowerCase();X={what:t,after:'',it:{title:'код '+code},ask:false};
+    if(P.index.indexOf(lc)>=0){addBot('Код '+code+'. '+P.txt);linkBtn('🔎 '+code+' — разбор',P.url.replace('{code}',lc));}else addBot('Код '+code+'. '+P.no);
+    waBtn();return true;}
+  function heightReply(t){var P=D.plugins.height;if(!P)return false;
+    var n=norm(t),m=n.match(/(\d{1,2})\s*(?:-?й|-?ой|-?ий)?\s*эт/),need=null,what='';
+    if(m){var f=+m[1],roof=P.roof&&/крыш|кровл|снег|сосул|водосток|парапет/.test(n);need=P.f?Math.max(0,f*P.f.floor_h+P.f.base+(roof?P.roof:0)-P.f.reach):f*3-P.margin;what=f+' этаж'+(roof?', кровля':'');}
+    else{m=n.match(/(\d{1,2})\s*(?:м(?![а-яa-z0-9])|метр)/);if(m){need=+m[1];what=m[1]+' м';}}
+    if(need===null)return false;var pk=null;for(var i=0;i<P.fleet.length;i++){if(P.fleet[i].h>=need){pk=P.fleet[i];break;}}
+    X={what:t,after:'',it:pk?{title:'автовышка '+pk.h+' м'}:null,ask:false};
+    if(pk){addBot('Для «'+what+'» подойдёт автовышка '+pk.h+' м — '+pk.floors+'.'+(pk.price?(' Цена — '+pk.price+'/час.'):'')+(P.note?'\n'+P.note:'')+(P.price?'\n\n'+P.price:''));linkBtn('🏗 Автовышка '+pk.h+' м — подробнее',pk.url);}
+    else addBot(P.over);waBtn();return true;}
+  /* плагин route (поездки): места → откуда/куда, когда, сколько человек — ровно как route_parse в tools/pomoshnik.py */
+  function routeWhen(P,n){var m=n.match(new RegExp(P.wre,'g'))||[],o=[];m.forEach(function(x){if(o.indexOf(x)<0)o.push(x);});return o.join(', ');}
+  function routePeople(P,n){var m=n.match(new RegExp(P.pre));if(!m)return '';return m[1]||m[2]||String(P.pw[m[3]]||'');}
+  function routeParse(t){var P=D.plugins.route;if(!P)return null;var n=norm(t),L=[P.home].concat(P.places),hs=[],i,j;
+    for(i=0;i<L.length;i++){var b=-1;for(j=0;j<L[i].keys.length;j++){var x=n.indexOf(L[i].keys[j]);if(x>=0&&(b<0||x<b))b=x;}if(b>=0)hs.push({k:i,i:b});}
+    hs.sort(function(a,c){return (a.i-c.i)||(a.k-c.k);});
+    hs.forEach(function(h){h.s=n.lastIndexOf(' ',h.i-1)+1;var w=n.slice(0,h.s).replace(/\s+$/,'').split(' ').pop();h.d=P.pf.indexOf(w)>=0?'f':(P.pt.indexOf(w)>=0?'t':'');});
+    hs=hs.filter(function(h){if(h.k!==0)return true;for(var q=0;q<hs.length;q++){var l=hs[q];if(L[l.k].local&&l.i<h.i&&n.indexOf(' ',l.i)===h.s-1)return false;}return true;});
+    if(!hs.some(function(h){return h.k!==0;}))return null;
+    var fr=null,to=null,un=[];hs.forEach(function(h){if(h.d==='f'&&fr===null)fr=h.k;});hs.forEach(function(h){if(h.d==='t'&&to===null&&h.k!==fr)to=h.k;});
+    hs.forEach(function(h){if(h.k!==fr&&h.k!==to)un.push(h.k);});
+    if(fr===null&&to===null){if(un.length>=2){fr=un[0];to=un[1];}else to=un[0];}
+    else if(fr===null)fr=un.length?un[0]:null;else if(to===null)to=un.length?un[0]:null;
+    if(fr===null&&to!==null&&to!==0&&!L[to].local)fr=0;
+    if(to===null&&fr!==null&&fr!==0&&!L[fr].local)to=0;
+    var cand=[fr,to].filter(function(x){return x!==null&&x!==0;}),loc=null,pick;cand.forEach(function(x){if(loc===null&&L[x].local)loc=x;});
+    var city=cand.filter(function(x){return !L[x].local;});
+    if(!cand.length)pick=hs.filter(function(h){return h.k!==0;})[0].k;
+    else if(loc!==null&&city.every(function(c){return (L[loc].with||[]).indexOf(L[c].id)>=0;}))pick=loc;
+    else pick=city.indexOf(to)>=0?to:(city.indexOf(fr)>=0?fr:cand[0]);
+    var rest=n;L.forEach(function(p){p.keys.forEach(function(k){rest=rest.split(k).join(' ');});});
+    var it0=match(rest),it=(it0&&P.ids.indexOf(it0.id)<0&&P.weak.indexOf(it0.id)<0)?it0:byId(L[pick].id);
+    return {from:fr!==null?L[fr].name:'',to:to!==null?L[to].name:'',when:routeWhen(P,n),people:routePeople(P,n),it:it};}
+  function routeReply(t){var R=routeParse(t);if(!R)return false;start(t,R.it,1,R);return true;}
+  function brand(t){var w=norm(t).match(/[a-zа-я0-9]+/g)||[];for(var i=0;i<w.length;i++)if(D.brands.indexOf(w[i])>=0)return true;return false;}
   function respond(t){
-    if(codeReply(t)) return;
-    var m=match(t);
-    if(m){addBot(m.a);if(m.l)linkBtn(m.l[1]+' →',m.l[0]);var _w=WA;if(m.w)WA=m.w;waBtn(t,m.t);WA=_w;}
-    else{addBot(C.fallback);waBtn(t,null);}
+    if(X.ask){var m2=match(t);if(!m2||m2===X.it||/^после\s/.test(norm(t))){setAfter(t);return;}}
+    if(codeReply(t)||heightReply(t)||routeReply(t))return;
+    var it=match(t);if(it){start(t,it,1);return;}
+    X={what:t,after:afterIn(t),it:null,ask:false};
+    if(brand(t)){addBot(D.brand_ask);chips(D.chips);return;}
+    addBot(D.fallback);waBtn();
   }
-  function userSay(t){t=(t||'').trim();if(!t)return;addUser(t);inp.value='';setTimeout(function(){respond(t);},260);}
-  function greet(){addBot(C.greet);chips(C.chips);}
-  function openP(opener){panel.classList.add('open');if(!started){started=true;greet();}setTimeout(function(){try{inp.focus();}catch(e){}},80);}
+  function act(label,ref){
+    if(ref==='@after'){setAfter(label);return;}
+    if(ref==='after'){X={what:'',after:'',it:null,ask:false};askAfter();return;}
+    var m=/^(sym|faq):(.+)$/.exec(ref||'');var it=m&&byId(m[2]);
+    if(it){start(label,it);return;}respond(label);
+  }
+  function pick(label,ref){addUser(label);setTimeout(function(){act(label,ref);},260);}
+  function userSay(t){t=(t||'').trim();if(!t||!D)return;addUser(t);inp.value='';setTimeout(function(){respond(t);},260);}
+  function load(cb){if(D)return cb();if(wait){wait.push(cb);return;}wait=[cb];
+    fetch('/assets/pomoshnik.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){D=j;var w=wait;wait=null;w.forEach(function(f){f();});})
+    .catch(function(){wait=null;log.appendChild(el('pbot-msg pbot-b','Не загрузилось — напишите мастеру напрямую.'));var a=document.createElement('a');a.className='pbot-wa';
+      a.href='https://wa.me/'+WA;a.target='_blank';a.rel='noopener';a.textContent='WhatsApp';log.appendChild(a);});}
+  function openP(opener){panel.classList.add('open');
+    load(function(){var k=(opener&&opener.dataset&&opener.dataset.page)||'',pg=k&&D.pages[k];
+      if(pg&&!shown[k]){shown[k]=1;started=true;addBot(pg.intro);chips(pg.chips.length?pg.chips:D.chips);}
+      else if(!started){started=true;addBot(D.greet);chips(D.chips);}});
+    setTimeout(function(){try{inp.focus();}catch(e){}},80);}
   function closeP(){panel.classList.remove('open');}
   for(var oi=0;oi<openers.length;oi++)openers[oi].addEventListener('click',function(ev){openP(ev.currentTarget);});
   closeBtn.addEventListener('click',closeP);
@@ -219,5 +286,4 @@ var C={"kb": [{"k": ["цен", "стоим", "сколько стоит", "по�
     mic.addEventListener('click',function(){if(on){rec.stop();return;}try{rec.start();}catch(e){}});
     rec.onstart=function(){on=true;mic.classList.add('rec');};rec.onend=function(){on=false;mic.classList.remove('rec');};
     rec.onerror=function(){on=false;mic.classList.remove('rec');};rec.onresult=function(e){userSay(e.results[0][0].transcript);};}
-
 })();

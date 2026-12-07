@@ -1,5 +1,5 @@
 /* mir-auto.kz — лёгкое приложение: офлайн-кэш (область /app/). Версия меняется сама при каждой новой сборке приложения. */
-var V='mir-auto.kz-app-38a9c966b3', SHELL=["/app/", "/manifest.webmanifest", "/assets/icon-192.png", "/assets/icon-512.png", "/assets/icon-maskable.png", "/assets/fonts/manrope-cyrillic-wght-normal.woff2", "/assets/fonts/manrope-latin-wght-normal.woff2"];
+var V='mir-auto.kz-app-216497aef5', SHELL=["/app/", "/manifest.webmanifest", "/assets/icon-192.png", "/assets/icon-512.png", "/assets/icon-maskable.png", "/assets/fonts/manrope-cyrillic-wght-normal.woff2", "/assets/fonts/manrope-latin-wght-normal.woff2"];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(function(c){return c.addAll(SHELL.map(function(u){return new Request(u,{cache:'reload'});}));}).then(function(){return self.skipWaiting();}));});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==V&&k.indexOf('-app-')>0;}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));});
 self.addEventListener('fetch',function(e){
