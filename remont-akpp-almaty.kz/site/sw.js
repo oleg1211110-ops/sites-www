@@ -1,5 +1,5 @@
 /* remont-akpp-almaty.kz — простой офлайн-кэш оболочки */
-var V='akpp-alm-v1';
+var V='akpp-alm-v2';
 self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(V).then(function(c){return c.addAll(['/','/assets/app.js','/manifest.webmanifest']);}));});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==V;}).map(function(k){return caches.delete(k);}));}));self.clients.claim();});
 self.addEventListener('fetch',function(e){

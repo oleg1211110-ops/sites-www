@@ -44,7 +44,7 @@ nav.menu{display:flex;gap:18px;margin-left:auto;font-size:14.5px;font-weight:600
 nav.menu a{color:var(--mut)}nav.menu a:hover{color:var(--tx)}
 .bar .call{display:inline-flex;align-items:center;gap:7px;background:var(--acc);color:var(--onacc);font-weight:800;padding:9px 15px;border-radius:10px;white-space:nowrap}
 .burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--ln);border-radius:10px;background:var(--panel);cursor:pointer;align-items:center;justify-content:center}
-.burger span,.burger span::before,.burger span::after{content:"";display:block;width:20px;height:2px;background:var(--tx);position:relative;transition:.2s}
+.burger span,.burger span::before,.burger span::after{content:"";display:block;width:20px;height:2px;background:var(--tx);position:relative}
 .burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
 #nav-t{display:none}
 .hero{position:relative;padding:56px 0 48px;overflow:hidden;background:radial-gradient(1200px 400px at 80% -10%,color-mix(in srgb,var(--acc) 18%,transparent),transparent),linear-gradient(180deg,var(--heroA),var(--heroB))}
@@ -66,18 +66,19 @@ nav.menu a{color:var(--mut)}nav.menu a:hover{color:var(--tx)}
 .hero .circuit .trace{stroke:color-mix(in srgb,var(--acc) 13%,transparent);stroke-width:1.5;fill:none}
 .hero .circuit .spark{stroke:var(--acc);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-dasharray:0 9999;opacity:0}
 .hero .circuit .node{fill:color-mix(in srgb,var(--acc) 26%,transparent)}
-.hero .badge .live{width:9px;height:9px;border-radius:50%;background:#28c76f;display:inline-block;box-shadow:0 0 0 0 rgba(40,199,111,.55)}
+.hero .badge .live{width:9px;height:9px;border-radius:50%;background:#28c76f;display:inline-block;position:relative}
+.hero .badge .live::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(40,199,111,.55);opacity:0}
 .svc{position:relative;overflow:hidden}
 .svc::after{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:linear-gradient(90deg,transparent,var(--acc),transparent);transform:translateX(-101%);transition:transform .55s ease}
 .svc:hover::after{transform:translateX(101%)}
 @media (prefers-reduced-motion:no-preference){
   .hero .circuit .spark{stroke-dasharray:40 3000;opacity:1;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--acc) 70%,transparent));animation:flow 4.6s linear infinite}
   .hero .circuit .node{animation:nodepulse 3.2s ease-in-out infinite}
-  .hero .badge .live{animation:livedot 2.4s ease-out infinite}
+  .hero .badge .live::after{animation:livering 2.4s ease-out infinite}
 }
 @keyframes flow{from{stroke-dashoffset:300}to{stroke-dashoffset:-3000}}
 @keyframes nodepulse{0%,100%{opacity:.22}50%{opacity:.85}}
-@keyframes livedot{0%{box-shadow:0 0 0 0 rgba(40,199,111,.55)}70%{box-shadow:0 0 0 7px rgba(40,199,111,0)}100%{box-shadow:0 0 0 0 rgba(40,199,111,0)}}
+@keyframes livering{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(2.55);opacity:0}}
 /* анимированная машина «живой ток» (блок «моя работа») — Олег, 24.11 */
 .workcar{position:relative;background:radial-gradient(130% 100% at 72% 0%,color-mix(in srgb,var(--acc) 12%,transparent),transparent 55%),linear-gradient(165deg,#161b21,#0c0f12);border:1px solid var(--ln);border-radius:16px;padding:16px;overflow:hidden;margin:4px 0 10px}
 .workcar svg{width:100%;height:auto;display:block}
@@ -228,7 +229,7 @@ details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
 .sched-status{font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;border:1px solid var(--ln);color:var(--mut);white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
 .sched-status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.55}
 .sched-status.open{color:#0c1a10;background:#28c76f;border-color:transparent}
-.sched-status.open::before{background:#0c1a10;opacity:.9;animation:livedot 2.4s ease-out infinite}
+.sched-status.open::before{background:#0c1a10;opacity:.9}
 .sched-status.closed{color:var(--mut);background:var(--bg)}
 .sched-rows{list-style:none;margin:0;padding:0}
 .sched-rows li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:10px;font-size:15px}
@@ -248,7 +249,7 @@ details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
 .quiz .opt{text-align:left;background:var(--panel2);border:1px solid var(--ln);border-radius:12px;padding:14px 16px;color:var(--tx);font-weight:600;cursor:pointer;font-size:15.5px}
 .quiz .opt:hover{border-color:var(--acc)}
 .quiz .bar{height:6px;border-radius:4px;background:var(--panel2);overflow:hidden;margin-bottom:16px}
-.quiz .bar>i{display:block;height:100%;background:var(--acc);width:33%;transition:width .3s}
+.quiz .bar>i{display:block;height:100%;background:var(--acc);width:100%;transform-origin:0 50%;transform:scaleX(.33);transition:transform .3s}
 .quiz .back{background:none;border:0;color:var(--mut);cursor:pointer;margin-top:12px;font-size:14px}
 /* формы */
 .form{display:grid;gap:12px;max-width:460px}
@@ -267,6 +268,8 @@ details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
 .prose img,.prose figure img{border-radius:14px;border:1px solid var(--ln);margin:6px 0}
 .prose figure{margin:18px 0}
 .prose a{color:var(--acct);text-decoration:underline;text-underline-offset:2px}
+/* ссылки внутри текста — не только цветом (доступность): подчёркивание у ссылок без своего класса в абзацах, списках, вопросах-ответах */
+main p a:not([class]),main li a:not([class]),main .muted a:not([class]),main details a:not([class]),main td a:not([class]){text-decoration:underline!important;text-underline-offset:2px}
 .prose .wp-block-button__link{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:var(--onacc)!important;font-weight:800;padding:12px 20px;border-radius:12px;text-decoration:none;margin:4px 8px 4px 0}
 .prose .wp-block-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .prose .wp-block-buttons:has(.wp-block-button:nth-child(2)):not(:has(.wp-block-button:nth-child(3))){flex-wrap:nowrap}
@@ -379,7 +382,9 @@ footer .foot-official .fo-txt b{color:var(--tx);font-weight:700}
 /* ── ИИ-помощник Олега на сайте (голос + текст, ответы в стиле «сначала сам», передача в WhatsApp) ── */
 .pbot-fab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:62;display:inline-flex;align-items:center;gap:8px;padding:12px 16px 12px 14px;border:0;border-radius:999px;background:var(--acc);color:var(--onacc);font:800 14px/1 inherit;cursor:pointer;box-shadow:0 10px 30px -8px rgba(0,0,0,.55);transition:transform .15s,filter .15s}
 .pbot-fab:hover{filter:brightness(1.05)}.pbot-fab:active{transform:scale(.97)}
-.pbot-fab .d{width:8px;height:8px;border-radius:50%;background:#1b7a3c;box-shadow:0 0 0 0 rgba(37,211,102,.6);animation:pbot-live 2.4s ease-out infinite}
+.pbot-fab .d{width:8px;height:8px;border-radius:50%;background:#1b7a3c;position:relative}
+.pbot-fab .d::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(37,211,102,.55);opacity:0;animation:pbot-ring 2.4s ease-out infinite}
+@keyframes pbot-ring{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(2.75);opacity:0}}
 @keyframes pbot-live{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 7px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
 .pbot-panel{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));width:380px;max-width:calc(100vw - 32px);height:min(560px,76vh);z-index:85;display:none;flex-direction:column;background:var(--panel);border:1px solid var(--ln);border-radius:18px;overflow:hidden;box-shadow:0 24px 60px -18px rgba(0,0,0,.7)}
 .pbot-panel.open{display:flex;animation:pbot-in .2s ease}
@@ -728,7 +733,7 @@ header.bar{border-bottom:0}header.bar::after{content:"";position:absolute;left:0
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(color-mix(in srgb,var(--acc2) 13%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--acc2) 13%,transparent) 1px,transparent 1px);background-size:22px 22px;-webkit-mask:linear-gradient(160deg,#000 10%,transparent 75%);mask:linear-gradient(160deg,#000 10%,transparent 75%)}
 .tstrip{position:relative;z-index:1;padding:16px 0 4px}.ts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ts li{display:flex;gap:8px;align-items:center;min-width:0;background:var(--panel);border:1px solid var(--ln);border-radius:14px;padding:10px 9px}.ts li:last-child:nth-child(odd){grid-column:1/-1}.ts .ti{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:15px;background:color-mix(in srgb,var(--acc) 16%,var(--panel))}.ts .tt{min-width:0;font-size:13.5px;line-height:1.3;color:var(--tx2);overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:10 4 4}.ts .tt b{display:block;font-size:19px;line-height:1.15;font-weight:800;color:var(--tx);margin:1px 0}.ts .tt.nb{font-weight:700;color:var(--tx)}@media(min-width:760px){.ts{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.ts li:last-child:nth-child(odd){grid-column:auto}.ts li{padding:14px 16px;gap:10px}.ts .ti{width:38px;height:38px;font-size:18px}.ts .tt b{font-size:22px}}
 .hero.x2 .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}.hero-tx,.hero-side{min-width:0;position:relative;z-index:1}@media(min-width:960px){.hero.x2 .wrap{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:44px;align-items:center}}.hero.x2-mtop .hero-side{order:-1}@media(min-width:960px){.hero.x2-mtop .hero-side{order:0}}.x2-card{margin-top:20px;background:var(--panel);color:var(--tx);border:1px solid var(--ln);border-radius:18px;padding:16px 16px 14px;box-shadow:0 18px 40px -22px rgba(0,0,0,.5)}.x2-t{margin:0 0 10px;font-weight:800;font-size:18px;line-height:1.2;color:var(--tx)}.x2-chips{display:flex;flex-wrap:wrap;gap:8px}.x2-chip{font:inherit;font-weight:700;font-size:14px;line-height:1.2;cursor:pointer;padding:10px 14px;border-radius:999px;border:1.5px solid var(--ln);background:var(--bg);color:var(--tx);text-align:left}.x2-chip:hover{border-color:var(--acc)}.x2-chip[aria-pressed=true]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}.x2-out{margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.x2-out[hidden]{display:none}.x2-out p{flex:1 1 100%;margin:0;color:var(--tx2);font-size:14.5px;line-height:1.45}.x2-out .btn{padding:10px 16px}.x2-ph{display:block;width:100%;height:auto;aspect-ratio:16/11;object-fit:cover;border-radius:20px;border:1px solid var(--ln)}@media(max-width:959px){.x2-ph{aspect-ratio:16/10;max-height:260px}}.x2-col{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;aspect-ratio:16/11}.x2-col>*{min-width:0;min-height:0;display:block}.x2-col picture{height:100%}.x2-col img{display:block;width:100%;height:100%;object-fit:cover;border-radius:16px;border:1px solid var(--ln)}.x2-col>:nth-child(1){grid-area:1/1/3/2}.x2-col>:nth-child(2){grid-area:1/2/2/3}.x2-col>:nth-child(3){grid-area:2/2/3/3}@media(max-width:959px){.x2-col{aspect-ratio:16/10;max-height:260px}}.x2-ba{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/11;border:1px solid var(--ln)}.x2-ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.x2-ba .ba-top{position:absolute;inset:0;clip-path:inset(0 0 0 var(--p))}.x2-ba .ba-h{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}.x2-ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}.x2-route{background:var(--panel);border:1px solid var(--ln);border-radius:20px;padding:20px 22px}.x2-route .rt-o{margin:0;font-weight:800;font-size:20px;color:var(--tx);display:flex;align-items:center;gap:12px}.x2-route .rt-o::before{content:'';width:16px;height:16px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 25%,transparent)}.x2-route ol{list-style:none;margin:6px 0 0 7px;padding:0 0 0 24px;border-left:3px dashed color-mix(in srgb,var(--acc) 70%,transparent)}.x2-route li{position:relative;padding:12px 0 0;font-weight:700;font-size:16px;color:var(--tx)}.x2-route li::before{content:'';position:absolute;left:-32px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}.x2-big{position:relative;text-align:center;padding:8px 0}.x2-big .hero-art{margin:0 auto;max-width:420px;opacity:.95}.x2-big .tt{display:block;color:var(--tx2);font-size:15px}.x2-big .tt b{display:block;font-size:clamp(44px,9vw,76px);line-height:1;color:var(--acc);margin:4px 0 6px}.x2-pull{background:var(--panel);border:1px solid var(--ln);border-radius:20px;padding:16px}.x2-pull .sec-head{margin-bottom:6px}.x2-pull .sec-head h2{font-size:clamp(18px,2.4vw,22px)}@media(min-width:960px){.hero.x2s-pull .wrap{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start}.hero.x2s-pull .hero-tx{padding-top:28px}}.x2-bigs{padding:0 0 12px}.hero-tx .x2-card+.cta,.hero-tx .x2-card~.cta{margin-top:16px}.hero-tx .x2-card{margin-bottom:4px}.x2-callw{display:flex;flex-direction:column;gap:10px}.x2-call{display:flex;align-items:center;justify-content:center;gap:14px;min-height:76px;padding:18px 22px;border-radius:20px;background:var(--acc);color:var(--onacc);text-decoration:none;font-weight:800;font-size:clamp(22px,3vw,30px);line-height:1.1;box-shadow:0 18px 44px -18px color-mix(in srgb,var(--acc) 70%,transparent)}.x2-call:hover{filter:brightness(1.06)}.x2-call b{font-weight:800}.x2-call .ci{font-size:.9em}.x2-cs{margin:0;text-align:center;color:var(--tx2);font-size:15px}.x2-cs .tt b{color:var(--tx)}.x2-cs .ti{display:none}@media(max-width:959px){.x2-callw .hero-art{display:none}}.x2-phw{padding-top:16px}.x2-phw .hero-ph{margin-top:0}@media(min-width:760px){.x2-phw picture,.x2-phw>.hero-ph{display:block;max-width:760px;margin:0 auto}.x2-phw .hero-ph{max-height:none;height:auto;object-fit:contain}}section+.x2-phw,.x2-phw:not(:first-child){padding-bottom:16px}</style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://remont-akpp-almaty.kz/"}, {"@type": "ListItem", "position": 2, "name": "Статьи", "item": "https://remont-akpp-almaty.kz/news"}, {"@type": "ListItem", "position": 3, "name": "Ремонт АКПП Hyundai Tucson 2014 — удары со 2-й на 3-ю передачу", "item": "https://remont-akpp-almaty.kz/news/remont-akpp-hyundai-tucson-2014"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://remont-akpp-almaty.kz/"}, {"@type": "ListItem", "position": 2, "name": "Новости", "item": "https://remont-akpp-almaty.kz/news"}, {"@type": "ListItem", "position": 3, "name": "Ремонт АКПП Hyundai Tucson 2014 — удары со 2-й на 3-ю передачу", "item": "https://remont-akpp-almaty.kz/news/remont-akpp-hyundai-tucson-2014"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Ремонт АКПП Hyundai Tucson 2014 — удары со 2-й на 3-ю передачу", "datePublished": "2026-09-26", "dateModified": "2026-09-26", "author": {"@type": "Organization", "name": "Ремонт АКПП Алматы", "url": "https://remont-akpp-almaty.kz"}, "publisher": {"@type": "Organization", "name": "Ремонт АКПП Алматы", "logo": {"@type": "ImageObject", "url": "https://remont-akpp-almaty.kz/assets/icon-512.png"}}, "image": ["https://remont-akpp-almaty.kz/assets/img/324b5a3eb41927372d07.png"], "mainEntityOfPage": "https://remont-akpp-almaty.kz/news/remont-akpp-hyundai-tucson-2014"}</script>
 <link rel="preload" href="/assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 </head>
@@ -746,7 +751,7 @@ header.bar{border-bottom:0}header.bar::after{content:"";position:absolute;left:0
       <a href="/adaptaciya-akpp-almaty">Адаптация</a>
       <a href="/#simptomy">Что с коробкой?</a>
       <a href="/#otzyvy">Отзывы</a>
-      <a href="/news">Статьи</a>
+      <a href="/news">Новости</a>
       <a href="/kontakty">Контакты</a>
     </nav>
     <a class="call" href="tel:+77072635520">📞 +7 707 263 55 20</a>
@@ -754,12 +759,12 @@ header.bar{border-bottom:0}header.bar::after{content:"";position:absolute;left:0
 </header>
 <main id="content">
 
-<div class="wrap crumbs"><a href="/">Главная</a> › <a href="/news">Статьи</a> › Ремонт АКПП Hyundai Tucson 2014 — удары со 2-й на 3-ю передачу</div>
+<div class="wrap crumbs"><a href="/">Главная</a> › <a href="/news">Новости</a> › Ремонт АКПП Hyundai Tucson 2014 — удары со 2-й на 3-ю передачу</div>
 <section class="sec" style="border-top:0;padding-top:22px">
   <div class="wrap two-col">
     <article>
       <h1>Ремонт АКПП Hyundai Tucson 2014 — удары со 2-й на 3-ю передачу</h1>
-      <div class="meta"><span>📅 2026-09-26</span><span>Ремонт АКПП Алматы</span></div>
+      <div class="meta"><span>📅 26.09.2026</span><span>Ремонт АКПП Алматы</span></div>
       <picture><source type="image/webp" srcset="/assets/img/324b5a3eb41927372d07.webp"><img width="1672" height="941" class="cover reveal" src="/assets/img/324b5a3eb41927372d07.png" alt="Ремонт АКПП Hyundai Tucson 2014 — удары со 2-й на 3-ю передачу" loading="eager" decoding="async"></picture>
       <div class="prose"><h2>🔧 <strong>Ремонт АКПП Hyundai Tucson 2014 — устранение ударов при переключении</strong></h2>
 <p>Владелец <strong>Hyundai Tucson 2014 года</strong> обратился с жалобой на удары автоматической коробки передач при переключении <strong>со второй на третью передачу</strong>. Вместо плавной смены скорости ощущался заметный толчок.<br><br>🛠️ <strong>Какие работы выполнили</strong><br><br>В ходе ремонта АКПП были выполнены:<br><br>✅ <strong>Замена пакетов фрикционов.</strong><br><br>✅ <strong>Обслуживание гидроблока.</strong><br><br>Пакеты фрикционов участвуют в передаче крутящего момента и включении передач, а гидроблок управляет распределением рабочей жидкости в коробке. От исправности этих узлов зависит корректность переключений.<br><br>🚗 <strong>Результат ремонта</strong><br><br>После выполненных работ <strong>автомобиль поехал в штатном режиме</strong>. Удары при переходе со второй на третью передачу исчезли, переключения стали плавными и корректными.<br><br>💡 <strong>Почему не стоит откладывать обращение при ударах АКПП</strong><br><br>Толчки при переключении — повод проверить коробку передач. При этом похожие симптомы могут иметь разные причины, поэтому объём ремонта определяется по результатам диагностики и проверки состояния узлов.<br><br>В данном случае для восстановления нормальной работы АКПП потребовались замена пакетов фрикционов и обслуживание гидроблока.<br><br>📞 <strong>Ремонт автоматических коробок передач</strong><br><br>Если коробка переключается с ударами, задержками или рывками, обращайтесь для проверки. Найдём причину неисправности и определим необходимые работы.</p>
@@ -768,13 +773,21 @@ header.bar{border-bottom:0}header.bar::after{content:"";position:absolute;left:0
     </article>
     <aside>
       <div class="aside reveal">
-        <b>Коробка ведёт себя странно?</b>
-        <p class="muted" style="margin:8px 0 12px">Расскажите, что происходит и после чего началось — подскажем, с чего начать, и назовём цену.</p>
+        <b>Нужна помощь мастера?</b>
+        <p class="muted" style="margin:8px 0 12px">Позвоните или напишите — подскажу по телефону и приеду, если нужно.</p>
         <div class="cta" style="margin-top:0;flex-direction:column">
-          <a class="btn primary" href="tel:+77072635520">📞 +7 707 263 55 20</a>
-          <a class="btn wa" href="https://wa.me/77072635520?text=Здравствуйте!%20Пишу%20с%20сайта%20remont-akpp-almaty.kz.%20Нужен%20ремонт%20АКПП.">WhatsApp</a>
+          <a class="btn primary" href="tel:+77072635520">📞 Позвонить</a>
+          <a class="btn wa" href="https://wa.me/77072635520?text=Здравствуйте!%20Пишу%20с%20сайта%20remont-akpp-almaty.kz.%20Нужен%20ремонт%20АКПП.">Написать в WhatsApp</a>
           <a class="btn ghost" href="/#simptomy">⚙️ Что с коробкой?</a>
         </div>
+        <p style="margin:18px 0 0"><b>Или оставьте номер — перезвоню</b></p>
+<form class="form" style="margin-top:10px" novalidate>
+  <div><input name="name" autocomplete="name" aria-label="Ваше имя" placeholder="Ваше имя"></div>
+  <div><input name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-label="Телефон" required placeholder="Телефон"><div class="err">Введите номер</div></div>
+  <div><input name="msg" aria-label="Комментарий" placeholder="Комментарий"></div>
+  <button class="btn primary" type="submit" style="width:100%">Отправить</button>
+  <p class="muted" style="margin:0;font-size:13px">Нажимая на кнопку, вы соглашаетесь на обработку персональных данных</p>
+</form>
       </div>
     </aside>
   </div>
@@ -787,22 +800,22 @@ header.bar{border-bottom:0}header.bar::after{content:"";position:absolute;left:0
 </section>
 <section class="sec" id="eshche">
   <div class="wrap">
-    <div class="sec-head"><span class="tag">Ещё</span><h2>Ещё статьи</h2></div>
-    <div class="hscroll" role="list"><a class="post-card reveal" href="/news/remont-akpp-kia-cerato-pinki"><picture><source type="image/webp" srcset="/assets/img/a2b4954cdc3021083bd8.webp"><img width="1672" height="941" src="/assets/img/a2b4954cdc3021083bd8.png" alt="Ремонт АКПП Kia Cerato — устранение пинков при переключении передач" loading="lazy" decoding="async"></picture><div class="b"><div class="t">Ремонт АКПП Kia Cerato — устранение пинков при переключении передач</div><div class="d">📅 2026-10-23</div></div></a>
-<a class="post-card reveal" href="/news/akpp-pinaetsya-posle-progreva"><picture><source type="image/webp" srcset="/assets/img/9138f75ebf8d1018e2f7.webp"><img width="1536" height="1024" src="/assets/img/9138f75ebf8d1018e2f7.png" alt="Почему АКПП начинает пинаться после прогрева" loading="lazy" decoding="async"></picture><div class="b"><div class="t">Почему АКПП начинает пинаться после прогрева: основные причины</div><div class="d">📅 2026-09-07</div></div></a>
-<a class="post-card reveal" href="/news/elektronika-akpp"><picture><source type="image/webp" srcset="/assets/img/d67193ff16e9d2c3ab50.webp"><img width="1536" height="1024" src="/assets/img/d67193ff16e9d2c3ab50.png" alt="Неисправности электроники автоматической коробки передач" loading="lazy" decoding="async"></picture><div class="b"><div class="t">Электроника АКПП: датчики, проводка и блок управления</div><div class="d">📅 2026-09-07</div></div></a>
-<a class="post-card reveal" href="/news/oshibki-akpp-elektronika"><picture><source type="image/webp" srcset="/assets/img/3fef473c5fe340806b10.webp"><img width="1536" height="1024" src="/assets/img/3fef473c5fe340806b10.png" alt="ошибка АКПП когда проблема может быть в электронике" loading="lazy" decoding="async"></picture><div class="b"><div class="t">Ошибки АКПП: как понять, что проблема связана с электроникой</div><div class="d">📅 2026-09-07</div></div></a></div>
+    <div class="sec-head"><span class="tag">Новости</span><h2>Читайте также</h2></div>
+    <div class="hscroll" role="list"><a class="post-card reveal" href="/news/remont-akpp-kia-cerato-pinki"><picture><source type="image/webp" srcset="/assets/img/a2b4954cdc3021083bd8.webp"><img width="1672" height="941" src="/assets/img/a2b4954cdc3021083bd8.png" alt="Ремонт АКПП Kia Cerato — устранение пинков при переключении передач" loading="lazy" decoding="async"></picture><div class="b"><div class="t">Ремонт АКПП Kia Cerato — устранение пинков при переключении передач</div><div class="d">📅 23.10.2026</div></div></a>
+<a class="post-card reveal" href="/news/akpp-pinaetsya-posle-progreva"><picture><source type="image/webp" srcset="/assets/img/9138f75ebf8d1018e2f7.webp"><img width="1536" height="1024" src="/assets/img/9138f75ebf8d1018e2f7.png" alt="Почему АКПП начинает пинаться после прогрева" loading="lazy" decoding="async"></picture><div class="b"><div class="t">Почему АКПП начинает пинаться после прогрева: основные причины</div><div class="d">📅 07.09.2026</div></div></a>
+<a class="post-card reveal" href="/news/elektronika-akpp"><picture><source type="image/webp" srcset="/assets/img/d67193ff16e9d2c3ab50.webp"><img width="1536" height="1024" src="/assets/img/d67193ff16e9d2c3ab50.png" alt="Неисправности электроники автоматической коробки передач" loading="lazy" decoding="async"></picture><div class="b"><div class="t">Электроника АКПП: датчики, проводка и блок управления</div><div class="d">📅 07.09.2026</div></div></a>
+<a class="post-card reveal" href="/news/oshibki-akpp-elektronika"><picture><source type="image/webp" srcset="/assets/img/3fef473c5fe340806b10.webp"><img width="1536" height="1024" src="/assets/img/3fef473c5fe340806b10.png" alt="ошибка АКПП когда проблема может быть в электронике" loading="lazy" decoding="async"></picture><div class="b"><div class="t">Ошибки АКПП: как понять, что проблема связана с электроникой</div><div class="d">📅 07.09.2026</div></div></a></div>
   </div>
 </section>
 <section class="sec" id="kontakty">
   <div class="wrap">
-    <div class="sec-head"><span class="tag">Контакты</span><h2>Как нас найти</h2></div>
+    <div class="sec-head"><span class="tag">Контакты</span><h2>Свяжитесь с нами</h2></div>
     <div class="grid g2" style="align-items:start">
       <div>
         <p style="font-size:19px;margin:0 0 6px"><b>📞 <a href="tel:+77072635520">+7 707 263 55 20</a></b></p>
         <p style="margin:0 0 6px"><b>📞 <a href="tel:+77477008250">+7 747 700 82 50</a></b></p>
         <p class="muted" style="margin:0 0 6px">Звонок и WhatsApp</p>
-        <p style="margin:0 0 12px">Алматы, Садовый бульвар 1ж. Мастер — Михаил. Перед приездом позвоните или напишите в WhatsApp. 🔧 АКПП — это наше направление.</p>
+        <p style="margin:0 0 12px">Мастер — Михаил, г. Алматы, Садовый бульвар 1ж. Перед приездом позвоните или напишите в WhatsApp.</p>
         <div class="cta cta-eq" style="margin-top:6px">
           <a class="btn primary" href="tel:+77072635520">Позвонить</a>
           <a class="btn wa" href="https://wa.me/77072635520?text=Здравствуйте!%20Пишу%20с%20сайта%20remont-akpp-almaty.kz.%20Нужен%20ремонт%20АКПП.">WhatsApp</a>
@@ -814,7 +827,7 @@ header.bar{border-bottom:0}header.bar::after{content:"";position:absolute;left:0
       </a>
     </div>
     <nav class="quick-nav" aria-label="Разделы сайта">
-      <a href="/uslugi-remont-akpp">Услуги и цены</a><a href="/remont-variatora-almaty">Вариатор</a><a href="/adaptaciya-akpp-almaty">Адаптация</a><a href="/#simptomy">Что с коробкой?</a><a href="/#otzyvy">Отзывы</a><a href="/news">Статьи</a><a href="/kontakty">Контакты</a>
+      <a href="/uslugi-remont-akpp">Услуги и цены</a><a href="/remont-variatora-almaty">Вариатор</a><a href="/adaptaciya-akpp-almaty">Адаптация</a><a href="/#simptomy">Что с коробкой?</a><a href="/#otzyvy">Отзывы</a><a href="/news">Новости</a><a href="/kontakty">Контакты</a>
     </nav>
   </div>
 </section>
@@ -837,17 +850,17 @@ header.bar{border-bottom:0}header.bar::after{content:"";position:absolute;left:0
   <a class="w" href="https://wa.me/77072635520?text=Здравствуйте!%20Пишу%20с%20сайта%20remont-akpp-almaty.kz.%20Нужен%20ремонт%20АКПП.">WhatsApp</a>
 </nav>
 <button type="button" class="to-top" aria-label="Наверх" title="Наверх">↑</button>
-<button class="pbot-fab pbot-open" aria-label="Спросить мастера"><span class="d"></span>💬 Спросить мастера</button>
+<button class="pbot-fab pbot-open" aria-label="Что с коробкой?"><span class="d"></span>💬 Что с коробкой?</button>
 <div class="pbot-panel" id="pbotPanel" role="dialog" aria-label="Помощник по АКПП">
   <div class="pbot-head">
     <div class="ava" aria-hidden="true">⚙️</div>
-    <div><b>Помощник по АКПП</b><div class="sub">Подскажу по симптому и соберу заявку</div></div>
+    <div><b>Помощник по АКПП</b><div class="sub">Подскажу, что проверить самому</div></div>
     <button class="pbot-x" id="pbotClose" aria-label="Закрыть">✕</button>
   </div>
   <div class="pbot-log" id="pbotLog"></div>
   <div class="pbot-foot">
     <button class="pbot-ic mic" id="pbotMic" type="button" aria-label="Сказать голосом" hidden>🎤</button>
-    <input id="pbotInput" type="text" inputmode="text" autocomplete="off" placeholder="Что с коробкой? Например: пинки после прогрева">
+    <input id="pbotInput" type="text" inputmode="text" autocomplete="off" placeholder="Что с коробкой и после чего началось…">
     <button class="pbot-ic send" id="pbotSend" type="button" aria-label="Отправить">➤</button>
   </div>
 </div>

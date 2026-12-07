@@ -1,12 +1,12 @@
-remont-akpp-almaty.kz — ПРЕДПРОСМОТР новой версии по эталону (02.12.2026), new.remont-akpp-almaty.kz, noindex.
+remont-akpp-almaty.kz — ПРЕДПРОСМОТР под эталон (07.12.2026), noindex. Ветка akpp-almaty-0712: на new.remont-akpp-almaty.kz её НЕ видно (сервер берёт main).
 
-Собрано: oleg1211110-ops/avtoelektrik-src, коммит eea3d6088 (восстановление FAQ адаптации и вариатора, ветка tmp/restore-0312; до этого 731228425: дизайн A2 «Чертёж-лаборатория» — выбор Олега (design в project.json), тексты не менялись; до этого — коммит 455953904)
+Собрано: oleg1211110-ops/avtoelektrik-src, ветка akpp-almaty-0712, коммит d0d81ef48
   python tools/site_new.py --project sites/remont-akpp-almaty/project.json --out <sites-www>/remont-akpp-almaty.kz/site
-Шаблон «мастерская» (tools/site_shop.py) — первый сайт на нём; по нему дальше remont-akpp-astana, рулевые рейки, шиномонтаж.
-Контент: снимок Тильды 23.11 (frost18/masterkit-export/tilda/remont-akpp-almaty.kz) через tools/tilda2content.py,
-сверка tools/tilda2content_check.py — 0 потерь (1 намеренная замена: цены в ответе FAQ приведены к прайсу сайта — вопрос владельцу).
-Интерактив: «Что с коробкой?» (симптом → узлы АКПП, что проверить самому), карта коробки на «Услугах», вариатор, адаптация «до/после»,
-калькулятор «когда менять масло»; помощник с кодами ошибок; места под фото «Из практики» (пока пустые); подвал «Разработка — OneService».
+Боевая сборка — то же самое с AEP_PROD=1 (robots Allow + Sitemap, GA4, Метрика, ключ IndexNow). На Windows после сборки перевести файлы в LF.
+Контент: снимок Тильды 23.11 + сверка 07.12 с живым сайтом (28 страниц): гейт потерь — потерь нет.
+Дизайн: A2 «Чертёж-лаборатория» — выбор Олега 04.12 (design в project.json).
+Интерактив: «Что с коробкой?», карта коробки, вариатор, адаптация, калькулятор масла, свой помощник (sites/remont-akpp-almaty/pomoshnik.json),
+формы заявки → WhatsApp.
 
 ВНИМАНИЕ (Сергею): это НЕ боевая сборка — robots.txt «Disallow: /» и meta noindex. Домен remont-akpp-almaty.kz
 сюда НЕ переключать, пока Олег не скажет «да» и не будет собрана боевая версия (AEP_PROD=1).
