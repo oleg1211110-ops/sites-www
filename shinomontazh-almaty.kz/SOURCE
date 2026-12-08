@@ -1,4 +1,6 @@
-shinomontazh-almaty.kz — ПРЕДПРОСМОТР новой версии по эталону (04.12.2026), new.shinomontazh-almaty.kz, noindex.
+shinomontazh-almaty.kz — БОЕВАЯ версия (08.12.2026): https://shinomontazh-almaty.kz/ — открыта для поиска (robots «Allow: /» + Sitemap, без noindex; noindex только 404 и /app/).
+08.12 БОЕВАЯ: AEP_PROD=1 python tools/site_new.py --project sites/shinomontazh-almaty/project.json --out <sites-www>/shinomontazh-almaty.kz/site — avtoelektrik-src c103e3787 (ветка boevaya-9-0812 = main 212d00ede + ключ IndexNow). Свои счётчики: GA4 G-5892LV8F9S + Метрика 114851790 (+ Google Ads AW-18046680559); Search Console — файл google923c9a6b105e8c06.html + meta; IndexNow — 699499db13b15b4c2d5d76fefe345ea8.txt. Гейт v1.6 против предпросмотра db7ef69 ✓ (текст +0, индексация лучше), поплывший текст 0, check390 0. Откат: git revert этого коммита (вернётся предпросмотр db7ef69).
+Было до 08.12: shinomontazh-almaty.kz — ПРЕДПРОСМОТР новой версии по эталону (04.12.2026), new.shinomontazh-almaty.kz, noindex.
 08.12: пересборка из avtoelektrik-src 092f5de41 (main) — гейт «поплывший текст» (check390 --text, 360/375/390 px, стоп перед публикацией): колонка цен «от» больше не вылезает за карточку («после осмотра», «уточняйте»), строки цен и две колонки не распирают страницу, ползунок калькулятора без лишних 4 px. Текст страниц не менялся (гейт v1.6 ✓), поплывшего текста 0.
 07.12: пересборка из avtoelektrik-src cda3224a3 (main) — + лёгкое приложение /app/ (tools/site_lite_app.py, sites/<сайт>/app.json: ставится с сайта, офлайн, заявка в WhatsApp), значок по нише.
 07.12 (sites3-0712): пересборка из avtoelektrik-src ветки sites3-0712 (main ba88b973a + форма «Отправить сообщение» и контакт-хвосты живого сайта на 5 страницах, адрес Микрорайон 10а, 11в/1 текстом, прайс в разметке; меню, которое не влезает в шапку, — в бургер). Сверка с Тильдой — потерь нет, гейт v1.5 зелёный (+123 слова), 390 px — 34 стр. без проблем.
@@ -18,6 +20,6 @@ shinomontazh-almaty.kz — ПРЕДПРОСМОТР новой версии по
 «Пора переобуваться?» (правило сайта: ниже +7 °C), районы Алматы → статьи; помощник от симптома (что с колесом → где вы →
 что проверить самому → WhatsApp мастеру); места под фото; подвал OneService.
 
-ВНИМАНИЕ (Сергею): это НЕ боевая сборка — robots.txt «Disallow: /» и meta noindex. Домен shinomontazh-almaty.kz
+(до 08.12) ВНИМАНИЕ (Сергею): это была НЕ боевая сборка — robots.txt «Disallow: /» и meta noindex. Домен shinomontazh-almaty.kz
 сюда НЕ переключать, пока Олег не скажет «да» и не будет собрана боевая версия (AEP_PROD=1).
 redirects-nginx.conf — 26 штук 301 со старых /tpost/… на /news/… (нужны при переключении домена).
