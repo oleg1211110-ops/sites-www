@@ -571,6 +571,26 @@ a{color:var(--link)}a:hover{color:var(--acc2)}
 .fold-t:checked~.fold-b .more,.fold-t:not(:checked)~.fold-b .less{display:none}
 .rayony{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 @media (max-width:760px){.vpick .floors{grid-template-columns:repeat(6,1fr)}.shots img{width:72vw}}
+/* Настоящая карта в «Контактах» (Сергей 09.12, «да» Олега): снимок OpenStreetMap sites/<сайт>/map.webp (tools/osm_map.py),
+   адрес — в центре кадра, кадр не масштабируется (подписи улиц читаются и на телефоне); по нажатию — 2GIS / Google / Яндекс */
+.mapw{position:relative}
+details.mapx>summary{list-style:none}
+details.mapx>summary::-webkit-details-marker{display:none}
+.map.mapr{cursor:pointer;background:var(--panel2)}
+.map.mapr::before,.map.mapr::after{content:none}
+.map.mapr img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:none;object-position:50% 50%;margin:0;border:0;border-radius:0}
+.map.mapr .pulse{top:50%}
+details.mapx[open] .mcard{border-color:var(--acc)}
+.map-go{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px}
+.map-go .btn{flex:1 1 140px;justify-content:center}
+.map-cr{position:absolute;top:8px;right:8px;z-index:3;font-size:11px;line-height:1.35;padding:2px 7px;border-radius:6px;background:var(--barbg);color:var(--tx2);text-decoration:none}
+/* Плавное открытие вопросов и раскрывашек (Сергей 09.12, «да» Олега): здесь — где браузер умеет сам (interpolate-size +
+   ::details-content), иначе высоту ведёт DETAILS_JS; prefers-reduced-motion — без анимации */
+@media (prefers-reduced-motion:no-preference){@supports (interpolate-size:allow-keywords) and selector(::details-content){
+:root{interpolate-size:allow-keywords}
+details::details-content{block-size:0;overflow-y:clip;transition:block-size .28s cubic-bezier(.2,.6,.3,1),content-visibility .28s allow-discrete}
+details[open]::details-content{block-size:auto}
+}}
 
 .calc{background:var(--panel);border:1px solid var(--ln);border-radius:18px;padding:16px;box-shadow:0 6px 24px rgba(30,20,0,.06)}
 .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
@@ -841,10 +861,17 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
           <a class="btn wa" href="https://wa.me/77760070407?text=Здравствуйте!%20Пишу%20с%20сайта%20shinomontazh-almaty.kz.%20Нужен%20шиномонтаж%20на%20выезд.%20Адрес:%20">WhatsApp</a>
         </div>
       </div>
-      <a class="map" href="https://www.google.com/maps/search/?api=1&query=Алматы" aria-label="Открыть карту: Алматы">
-        <span class="pulse" aria-hidden="true"></span>
-        <span class="mcard"><span class="e">📍</span><b>Алматы</b><span class="go">Открыть на карте →</span></span>
-      </a>
+      <div class="mapw">
+        <details class="mapx">
+          <summary class="map mapr" aria-label="Открыть карту: Алматы">
+            <img src="/assets/img/map-4cedc7c4d758.webp" width="800" height="420" alt="Карта города: Алматы" loading="lazy" decoding="async">
+            
+            <span class="mcard"><span class="e">📍</span><b>Алматы</b><span class="go">Открыть на карте ▾</span></span>
+          </summary>
+          <div class="map-go"><a class="btn ghost" href="https://2gis.kz/almaty?m=76.945728%2C43.236392%2F12" target="_blank" rel="noopener">2GIS</a><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Алматы" target="_blank" rel="noopener">Google Карты</a><a class="btn ghost" href="https://yandex.kz/maps/?ll=76.945728%2C43.236392&amp;z=12" target="_blank" rel="noopener">Яндекс Карты</a></div>
+        </details>
+        <a class="map-cr" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener nofollow">© участники OpenStreetMap</a>
+      </div>
     </div>
     <nav class="quick-nav" aria-label="Разделы сайта">
       <a href="/#ceny">Цены</a><a href="/remont-prokola-almaty">Прокол</a><a href="/zamena-kolesa-s-vyyezdom">Замена колеса</a><a href="/sezonnaya-pereobuvka-almaty">Переобувка</a><a href="/gruzovoj-shinomontazh-almaty">Грузовой</a><a href="/podkachka">Подкачка</a><a href="/#simptomy">Что с колесом?</a><a href="/news">Статьи</a><a href="/kontakty">Контакты</a>
