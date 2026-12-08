@@ -1,4 +1,6 @@
-remont-akpp-almaty.kz — ПРЕДПРОСМОТР новой версии по эталону (02.12.2026), new.remont-akpp-almaty.kz, noindex.
+remont-akpp-almaty.kz — БОЕВАЯ версия (08.12.2026): https://remont-akpp-almaty.kz/ — открыта для поиска (robots «Allow: /» + Sitemap, без noindex; noindex только 404 и /app/).
+08.12 БОЕВАЯ: AEP_PROD=1 python tools/site_new.py --project sites/remont-akpp-almaty/project.json --out <sites-www>/remont-akpp-almaty.kz/site — avtoelektrik-src c103e3787 (ветка boevaya-9-0812 = main 212d00ede + ключ IndexNow). Свои счётчики: GA4 G-6PQV647W1N + Метрика 114851725; Search Console — файл google923c9a6b105e8c06.html + meta; IndexNow — bec602c99e3ea7a6f47b1497c28efb5e.txt. Гейт v1.6 против предпросмотра db7ef69 ✓ (текст +0, индексация лучше), поплывший текст 0, check390 0. Откат: git revert этого коммита (вернётся предпросмотр db7ef69).
+Было до 08.12: remont-akpp-almaty.kz — ПРЕДПРОСМОТР новой версии по эталону (02.12.2026), new.remont-akpp-almaty.kz, noindex.
 08.12: пересборка из avtoelektrik-src 092f5de41 (main) — гейт «поплывший текст» (check390 --text, 360/375/390 px, стоп перед публикацией): колонка цен «от» больше не вылезает за карточку («после осмотра», «уточняйте»), строки цен и две колонки не распирают страницу, ползунок калькулятора без лишних 4 px. Текст страниц не менялся (гейт v1.6 ✓), поплывшего текста 0.
 07.12: пересборка из avtoelektrik-src cda3224a3 (main) — + лёгкое приложение /app/ (tools/site_lite_app.py, sites/<сайт>/app.json: ставится с сайта, офлайн, заявка в WhatsApp), значок по нише.
 
@@ -10,7 +12,7 @@ remont-akpp-almaty.kz — ПРЕДПРОСМОТР новой версии по 
 Интерактив: «Что с коробкой?» (симптом → узлы АКПП, что проверить самому), карта коробки на «Услугах», вариатор, адаптация «до/после»,
 калькулятор «когда менять масло»; помощник с кодами ошибок; места под фото «Из практики» (пока пустые); подвал «Разработка — OneService».
 
-ВНИМАНИЕ (Сергею): это НЕ боевая сборка — robots.txt «Disallow: /» и meta noindex. Домен remont-akpp-almaty.kz
+(до 08.12) ВНИМАНИЕ (Сергею): это была НЕ боевая сборка — robots.txt «Disallow: /» и meta noindex. Домен remont-akpp-almaty.kz
 сюда НЕ переключать, пока Олег не скажет «да» и не будет собрана боевая версия (AEP_PROD=1).
 Прежняя 1:1-копия Тильды (tilda_freeze) — в истории этого репозитория, коммит 8bd3bcc (откат: git revert).
 redirects-nginx.conf — 23 штуки 301 со старых /tpost/… на /news/… (нужны при переключении домена).
