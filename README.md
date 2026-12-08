@@ -31,12 +31,12 @@ python tools/sites_publish.py <выгрузка>/<домен> --built build/<д�
 
 | Домен | Сайт | Предпросмотр | Статус |
 |---|---|---|---|
-| remont-far.kz | Ремонт фар Алматы | предпросмотр: new.remont-far.kz | предпросмотр (noindex) |
-| taksi-astana.kz | Такси Астана — Караганда | предпросмотр: new.taksi-astana.kz | предпросмотр (noindex), по эталону |
-| prochistka-kanalizacii.kz | Прочистка канализации Астана | предпросмотр: new.prochistka-kanalizacii.kz | предпросмотр (noindex), по эталону |
-| avtovyshki-astana.kz | Автовышка Астана | предпросмотр: new.avtovyshki-astana.kz | предпросмотр (noindex), по эталону |
-| remont-akpp-almaty.kz | Ремонт АКПП Алматы | предпросмотр: new.remont-akpp-almaty.kz | предпросмотр (noindex), по эталону |
-| remont-akpp-astana.kz | Ремонт АКПП Астана | предпросмотр: new.remont-akpp-astana.kz | предпросмотр (noindex), по эталону |
-| remont-rulevoj-rejki.kz | Ремонт рулевых реек Алматы | предпросмотр: new.remont-rulevoj-rejki.kz | предпросмотр (noindex), по эталону |
-| shinomontazh-almaty.kz | Шиномонтаж на выезд Алматы | предпросмотр: new.shinomontazh-almaty.kz | предпросмотр (noindex), по эталону |
-| mir-auto.kz | Вскрытие авто и помощь на дороге Астана | предпросмотр: new.mir-auto.kz | предпросмотр (noindex), по эталону |
+| remont-far.kz | Ремонт фар Алматы | боевой: https://remont-far.kz/ (предпросмотр new.remont-far.kz) | боевая с 08.12 (AEP_PROD=1: свои GA4 + Метрика, robots Allow, IndexNow) |
+| taksi-astana.kz | Такси Астана — Караганда | боевой: https://taksi-astana.kz/ (предпросмотр new.taksi-astana.kz) | боевая с 08.12 (AEP_PROD=1: свои GA4 + Метрика, robots Allow, IndexNow) |
+| prochistka-kanalizacii.kz | Прочистка канализации Астана | боевой: https://prochistka-kanalizacii.kz/ (предпросмотр new.prochistka-kanalizacii.kz) | боевая с 08.12 (AEP_PROD=1: свои GA4 + Метрика, robots Allow, IndexNow) |
+| avtovyshki-astana.kz | Автовышка Астана | боевой: https://avtovyshki-astana.kz/ (предпросмотр new.avtovyshki-astana.kz) | боевая с 08.12 (AEP_PROD=1: свои GA4 + Метрика, robots Allow, IndexNow) |
+| remont-akpp-almaty.kz | Ремонт АКПП Алматы | боевой: https://remont-akpp-almaty.kz/ (предпросмотр new.remont-akpp-almaty.kz) | боевая с 08.12 (AEP_PROD=1: свои GA4 + Метрика, robots Allow, IndexNow) |
+| remont-akpp-astana.kz | Ремонт АКПП Астана | боевой: https://remont-akpp-astana.kz/ (предпросмотр new.remont-akpp-astana.kz) | боевая с 08.12 (AEP_PROD=1: свои GA4 + Метрика, robots Allow, IndexNow) |
+| remont-rulevoj-rejki.kz | Ремонт рулевых реек Алматы | боевой: https://remont-rulevoj-rejki.kz/ (предпросмотр new.remont-rulevoj-rejki.kz) | боевая с 08.12 (AEP_PROD=1: свои GA4 + Метрика, robots Allow, IndexNow) |
+| shinomontazh-almaty.kz | Шиномонтаж на выезд Алматы | боевой: https://shinomontazh-almaty.kz/ (предпросмотр new.shinomontazh-almaty.kz) | боевая с 08.12 (AEP_PROD=1: свои GA4 + Метрика, robots Allow, IndexNow) |
+| mir-auto.kz | Вскрытие авто и помощь на дороге Астана | боевой: https://mir-auto.kz/ (предпросмотр new.mir-auto.kz) | боевая с 08.12 (AEP_PROD=1: свои GA4 + Метрика, robots Allow, IndexNow) |
