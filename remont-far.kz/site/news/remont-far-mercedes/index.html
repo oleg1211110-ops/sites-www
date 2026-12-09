@@ -184,6 +184,10 @@ details.q summary::-webkit-details-marker{display:none}
 details.q summary::after{content:"+";color:var(--acct);font-weight:800;font-size:20px}
 details.q[open] summary::after{content:"–"}
 details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
+/* Пара «Позвонить мастеру + Написать в WhatsApp» внутри виджетов help (ao-site.js: ctas(); w-car, w-engine — своя) не
+   показываем (Олег 09.12.2026: «Да убирай» — как на главной в «Подробно»). Звонок и WhatsApp остаются на первом экране,
+   в «Контактах», в подвале и в плавающей панели. Разметку виджета не трогаем: его скрипт сам ставит ссылку в .wa. */
+.ao-w .card .btns,.ao-w .aoe .btns,.ao-w .btns:has(a[href^="tel:"]){display:none!important}
 .faqx .fg{font-size:17px;font-weight:700;color:var(--acct);margin:24px 0 10px;padding-top:12px;border-top:1px solid var(--ln);display:flex;align-items:center;gap:8px;letter-spacing:.2px}
 .faqx .fg:first-of-type{border-top:0;padding-top:0;margin-top:4px}
 .faqx details.q summary{font-weight:600}
@@ -223,6 +227,19 @@ details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
 .map:hover .mcard{border-color:var(--acc)}
 @media (prefers-reduced-motion:reduce){.map .pulse::before,.map .pulse::after{animation:none;opacity:0}}
 @media (max-width:560px){.map{height:240px}.map .mcard .go{display:none}}
+/* Настоящая карта в «Контактах» (Олег 09.12 «Да давай делай»): снимок OpenStreetMap site-extra/map/map.webp (tools/osm_map.py,
+   тот же, что у 9 сайтов), метка — ул. Мартынова, 39; по нажатию выбор 2GIS / Google / Яндекс. Без iframe и чужих скриптов. */
+.mapw{position:relative}
+details.mapx>summary{list-style:none}
+details.mapx>summary::-webkit-details-marker{display:none}
+.map.mapr{cursor:pointer;background:var(--panel2)}
+.map.mapr::before,.map.mapr::after{content:none}
+.map.mapr img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:none;object-position:50% 50%;margin:0;border:0;border-radius:0}
+.map.mapr .pulse{top:50%}
+details.mapx[open] .mcard{border-color:var(--acc)}
+.map-go{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px}
+.map-go .btn{flex:1 1 140px;justify-content:center}
+.map-cr{position:absolute;top:8px;right:8px;z-index:3;font-size:11px;line-height:1.35;padding:2px 7px;border-radius:6px;background:var(--barbg);color:var(--tx2);text-decoration:none}
 /* график работы рядом с картой */
 .sched{background:var(--panel);border:1px solid var(--ln);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column}
 .sched-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
@@ -841,7 +858,7 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-48BPJ3RNG9"></script>
 <script>gtag('js',new Date());gtag('config','G-48BPJ3RNG9');</script>
 <script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');ym(114851812,'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://remont-far.kz/"}, {"@type": "ListItem", "position": 2, "name": "Статьи", "item": "https://remont-far.kz/news"}, {"@type": "ListItem", "position": 3, "name": "Ремонт фар Mercedes — восстановление света и прозрачности без замены", "item": "https://remont-far.kz/news/remont-far-mercedes"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://remont-far.kz/"}, {"@type": "ListItem", "position": 2, "name": "Услуги", "item": "https://remont-far.kz/uslugi"}, {"@type": "ListItem", "position": 3, "name": "Ремонт фар Mercedes — восстановление света и прозрачности без замены", "item": "https://remont-far.kz/news/remont-far-mercedes"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Ремонт фар Mercedes — восстановление света и прозрачности без замены", "datePublished": "2026-06-12", "dateModified": "2026-06-12", "author": {"@type": "Organization", "name": "Ремонт фар Алматы", "url": "https://remont-far.kz"}, "publisher": {"@type": "Organization", "name": "Ремонт фар Алматы", "logo": {"@type": "ImageObject", "url": "https://remont-far.kz/assets/icon-512.png"}}, "image": ["https://remont-far.kz/assets/img/325e997b206a531cff29.jpg"], "mainEntityOfPage": "https://remont-far.kz/news/remont-far-mercedes"}</script>
 <link rel="preload" href="/assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var d=document.documentElement;function f(){var r=document.querySelector('header.bar .row');if(!r)return;d.classList.remove('nav-fold');if(innerWidth<=820)return;var R=r.getBoundingClientRect().right,m=0,k=r.children;for(var i=0;i<k.length;i++){var b=k[i].getBoundingClientRect();if(b.width&&b.right>m)m=b.right}if(m>R+1)d.classList.add('nav-fold')}document.addEventListener('DOMContentLoaded',f);addEventListener('resize',f);addEventListener('load',f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f)})();</script>
@@ -869,7 +886,7 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
 </header>
 <main id="content">
 
-<div class="wrap crumbs"><a href="/">Главная</a> › <a href="/news">Статьи</a> › Ремонт фар Mercedes — восстановление света и прозрачности без замены</div>
+<div class="wrap crumbs"><a href="/">Главная</a> › <a href="/uslugi">Услуги</a> › Ремонт фар Mercedes — восстановление света и прозрачности без замены</div>
 <section class="sec" style="border-top:0;padding-top:22px">
   <div class="wrap two-col">
     <article>

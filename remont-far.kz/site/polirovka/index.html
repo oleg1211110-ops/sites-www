@@ -184,6 +184,10 @@ details.q summary::-webkit-details-marker{display:none}
 details.q summary::after{content:"+";color:var(--acct);font-weight:800;font-size:20px}
 details.q[open] summary::after{content:"–"}
 details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
+/* Пара «Позвонить мастеру + Написать в WhatsApp» внутри виджетов help (ao-site.js: ctas(); w-car, w-engine — своя) не
+   показываем (Олег 09.12.2026: «Да убирай» — как на главной в «Подробно»). Звонок и WhatsApp остаются на первом экране,
+   в «Контактах», в подвале и в плавающей панели. Разметку виджета не трогаем: его скрипт сам ставит ссылку в .wa. */
+.ao-w .card .btns,.ao-w .aoe .btns,.ao-w .btns:has(a[href^="tel:"]){display:none!important}
 .faqx .fg{font-size:17px;font-weight:700;color:var(--acct);margin:24px 0 10px;padding-top:12px;border-top:1px solid var(--ln);display:flex;align-items:center;gap:8px;letter-spacing:.2px}
 .faqx .fg:first-of-type{border-top:0;padding-top:0;margin-top:4px}
 .faqx details.q summary{font-weight:600}
@@ -223,6 +227,19 @@ details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
 .map:hover .mcard{border-color:var(--acc)}
 @media (prefers-reduced-motion:reduce){.map .pulse::before,.map .pulse::after{animation:none;opacity:0}}
 @media (max-width:560px){.map{height:240px}.map .mcard .go{display:none}}
+/* Настоящая карта в «Контактах» (Олег 09.12 «Да давай делай»): снимок OpenStreetMap site-extra/map/map.webp (tools/osm_map.py,
+   тот же, что у 9 сайтов), метка — ул. Мартынова, 39; по нажатию выбор 2GIS / Google / Яндекс. Без iframe и чужих скриптов. */
+.mapw{position:relative}
+details.mapx>summary{list-style:none}
+details.mapx>summary::-webkit-details-marker{display:none}
+.map.mapr{cursor:pointer;background:var(--panel2)}
+.map.mapr::before,.map.mapr::after{content:none}
+.map.mapr img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:none;object-position:50% 50%;margin:0;border:0;border-radius:0}
+.map.mapr .pulse{top:50%}
+details.mapx[open] .mcard{border-color:var(--acc)}
+.map-go{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px}
+.map-go .btn{flex:1 1 140px;justify-content:center}
+.map-cr{position:absolute;top:8px;right:8px;z-index:3;font-size:11px;line-height:1.35;padding:2px 7px;border-radius:6px;background:var(--barbg);color:var(--tx2);text-decoration:none}
 /* график работы рядом с картой */
 .sched{background:var(--panel);border:1px solid var(--ln);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column}
 .sched-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
@@ -967,6 +984,10 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
 <p>Она не устранит:</p>
 <ul><li>💥 глубокую трещину;</li><li>🕳️ отверстие в стекле;</li><li>💦 воду внутри фары;</li><li>🌫️ внутреннее запотевание;</li><li>🔥 выгоревший отражатель;</li><li>🔵 повреждённую линзу;</li><li>⚡ неисправный LED-модуль;</li><li>🔧 сломанное крепление;</li><li>🪟 серьёзно разрушенное стекло.</li></ul>
 <p>В таких случаях потребуется <strong>ремонт фары или замена повреждённого элемента</strong>.</p>
+<h2>🔥 Выгорел отражатель — поможет ли полировка?</h2>
+<p>Отражатель — зеркальная «чаша» вокруг лампы. От перегрева, слишком мощных ламп или влаги внутри фары его покрытие темнеет, желтеет или облезает пятнами, и свет становится тусклым даже при прозрачном стекле.</p>
+<p>Проверить самому просто: посветите фонариком сквозь стекло — над лампой не должно быть тёмных или матовых пятен. Ставить лампы мощнее штатных, чтобы «добавить света», не стоит: отражатель от этого выгорает быстрее.</p>
+<p>Полировка стекла отражатель не восстановит. Где-то можно восстановить покрытие отражателя, где-то разумнее поставить <a href="/ustanovka-bi-led-linz-almaty">Bi-LED линзу</a> или новую фару — что подойдёт, решаем после вскрытия и осмотра.</p>
 <h2>🪟 Полировка или замена стекла?</h2>
 <p>Выбор зависит от состояния.</p>
 <ul><li>✨ Полировка подходит, если:</li><li>✔️ поверхность мутная;</li><li>✔️ появилась желтизна;</li><li>✔️ имеются мелкие царапины;</li><li>✔️ повреждён внешний слой;</li><li>✔️ само стекло целое.</li><li>🪟 Замена стекла рассматривается, если:</li><li>❌ есть серьёзная трещина;</li><li>❌ повреждение слишком глубокое;</li><li>❌ поверхность сильно разрушена;</li><li>❌ стекло деформировано;</li><li>❌ восстановление уже не даст нормального результата.</li></ul>
@@ -978,6 +999,11 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
 <ul><li>🔹 абразив;</li><li>🔹 последовательность обработки;</li><li>🔹 давление;</li><li>🔹 скорость работы;</li><li>🔹 финишную полировку;</li><li>🔹 последующую защиту.</li></ul>
 <p>Слишком агрессивная обработка способна оставить глубокие риски или неравномерную поверхность.</p>
 <p>Поэтому сильно повреждённые фары лучше восстанавливать профессионально.</p>
+<h2>🧪 Химическая полировка фар — что это и кому подходит</h2>
+<p>Химической полировкой, или химическим восстановлением фар, обычно называют обработку стекла паром растворителя: верхний слой пластика слегка подплавляется, и мутная поверхность становится гладкой и блестящей. Выглядит эффектно и делается быстро.</p>
+<p>Важный момент: защиты от солнца после такой обработки у пластика нет. Если перед ней не снять испорченный заводской слой и потом не нанести защиту, фара может снова пожелтеть уже через сезон, а на стекле остаются подтёки.</p>
+<p>Наборы для химической полировки продаются, сделать её можно и самому. Работайте на улице, в перчатках и респираторе — пары растворителя вредны, и не держите пар долго на одном месте: пластик «поплывёт».</p>
+<p>Мы сначала смотрим состояние стекла: где-то хватает полировки с защитным покрытием, где-то нужно полностью снять старый слой. Какой способ подойдёт вашей фаре — скажем после осмотра.</p>
 <h2>🚘 Полировка перед продажей автомобиля</h2>
 <p>Фары сильно влияют на визуальное восприятие передней части автомобиля.</p>
 <p>Мутная и жёлтая оптика может визуально сделать даже ухоженную машину значительно старше.</p>
@@ -1039,7 +1065,12 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
     </aside>
   </div>
 </section>
-
+<section class="sec band-s" id="pohozhie">
+  <div class="wrap">
+    <div class="sec-head"><span class="tag">Ещё</span><h2>Похожие услуги</h2></div>
+    <div class="tasks"><a class="task reveal" href="/ustranenie-zapotevaniya-far-almaty"><span class="i">💦</span><span><b>Устранение запотевания</b><span>от 8 000 ₸ · от 1 часа</span></span></a><a class="task reveal" href="/ustanovka-bi-led-linz-almaty"><span class="i">🔵</span><span><b>Установка Bi-LED линз</b><span>от 35 000 ₸ · до одного дня</span></span></a><a class="task reveal" href="/regulirovka-far-almaty"><span class="i">🎯</span><span><b>Регулировка фар</b><span>от 5 000 ₸ · 15–30 минут</span></span></a><a class="task reveal" href="/zamena-stekla-fary-almaty"><span class="i">🪟</span><span><b>Замена стекла фары</b><span>трещина, скол, выгорание</span></span></a><a class="task reveal" href="/remont-korpusa-i-krepleniy-far-almaty"><span class="i">🧩</span><span><b>Корпус и крепления</b><span>ушки, трещины · 3–5 часов</span></span></a><a class="task reveal" href="/bronirovanie-far-plenkoy-almaty"><span class="i">🛡</span><span><b>Бронирование плёнкой</b><span>защита от камней и песка</span></span></a><a class="task reveal" href="/uslugi"><span class="i">🛠</span><span><b>Все услуги и схема фары</b><span>что ремонтируем и сколько стоит</span></span></a></div>
+  </div>
+</section>
 
 
 
