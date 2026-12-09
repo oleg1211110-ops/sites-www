@@ -168,6 +168,20 @@ function col(fr){var S=[[0,[200,40,40]],[.6,[150,60,25]],[1,[95,45,20]],[1.3,[40
 });
 })();
 
+/* живые картинки страниц (.pic): кнопки «было / стало» — стоп на выбранном состоянии, повторное нажатие — снова само */
+(function(){
+  [].forEach.call(document.querySelectorAll('.pic[data-ab]'),function(f){
+    var g=f.querySelector('.pic-ab'); if(!g) return; g.hidden=false;
+    var bs=g.querySelectorAll('button');
+    [].forEach.call(bs,function(b){b.addEventListener('click',function(){
+      var s=b.getAttribute('data-s'), on=!f.classList.contains('ab-'+s);
+      f.classList.remove('ab-a','ab-b');
+      [].forEach.call(bs,function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false');});
+      if(on){f.classList.add('ab-'+s);b.classList.add('on');b.setAttribute('aria-pressed','true');}
+    });});
+  });
+})();
+
 /* ── набор помощника: база /assets/pomoshnik.json (tools/pomoshnik.py), разговор от симптома ── */
 (function(){
   var openers=document.querySelectorAll('.pbot-open'), panel=document.getElementById('pbotPanel'),
