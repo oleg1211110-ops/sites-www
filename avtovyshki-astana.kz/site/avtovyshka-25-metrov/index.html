@@ -184,6 +184,10 @@ details.q summary::-webkit-details-marker{display:none}
 details.q summary::after{content:"+";color:var(--acct);font-weight:800;font-size:20px}
 details.q[open] summary::after{content:"–"}
 details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
+/* Пара «Позвонить мастеру + Написать в WhatsApp» внутри виджетов help (ao-site.js: ctas(); w-car, w-engine — своя) не
+   показываем (Олег 09.12.2026: «Да убирай» — как на главной в «Подробно»). Звонок и WhatsApp остаются на первом экране,
+   в «Контактах», в подвале и в плавающей панели. Разметку виджета не трогаем: его скрипт сам ставит ссылку в .wa. */
+.ao-w .card .btns,.ao-w .aoe .btns,.ao-w .btns:has(a[href^="tel:"]){display:none!important}
 .faqx .fg{font-size:17px;font-weight:700;color:var(--acct);margin:24px 0 10px;padding-top:12px;border-top:1px solid var(--ln);display:flex;align-items:center;gap:8px;letter-spacing:.2px}
 .faqx .fg:first-of-type{border-top:0;padding-top:0;margin-top:4px}
 .faqx details.q summary{font-weight:600}
@@ -223,6 +227,19 @@ details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
 .map:hover .mcard{border-color:var(--acc)}
 @media (prefers-reduced-motion:reduce){.map .pulse::before,.map .pulse::after{animation:none;opacity:0}}
 @media (max-width:560px){.map{height:240px}.map .mcard .go{display:none}}
+/* Настоящая карта в «Контактах» (Олег 09.12 «Да давай делай»): снимок OpenStreetMap site-extra/map/map.webp (tools/osm_map.py,
+   тот же, что у 9 сайтов), метка — ул. Мартынова, 39; по нажатию выбор 2GIS / Google / Яндекс. Без iframe и чужих скриптов. */
+.mapw{position:relative}
+details.mapx>summary{list-style:none}
+details.mapx>summary::-webkit-details-marker{display:none}
+.map.mapr{cursor:pointer;background:var(--panel2)}
+.map.mapr::before,.map.mapr::after{content:none}
+.map.mapr img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:none;object-position:50% 50%;margin:0;border:0;border-radius:0}
+.map.mapr .pulse{top:50%}
+details.mapx[open] .mcard{border-color:var(--acc)}
+.map-go{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px}
+.map-go .btn{flex:1 1 140px;justify-content:center}
+.map-cr{position:absolute;top:8px;right:8px;z-index:3;font-size:11px;line-height:1.35;padding:2px 7px;border-radius:6px;background:var(--barbg);color:var(--tx2);text-decoration:none}
 /* график работы рядом с картой */
 .sched{background:var(--panel);border:1px solid var(--ln);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column}
 .sched-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
@@ -755,7 +772,7 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
   <details class="calc-tab"><summary>Таблица: этажей в доме → какая автовышка (фасад; кровля — на ступень выше)</summary><div class="ptab-w"><table class="ptab"><thead><tr><th>Этажей</th><th>Вплотную</th><th>3–5 м (газон, парковка)</th><th>6–10 м</th></tr></thead><tbody><tr><th>1</th><td>16 м</td><td>16 м</td><td>16 м</td></tr><tr><th>2</th><td>16 м</td><td>16 м</td><td>16 м</td></tr><tr><th>3</th><td>16 м</td><td>16 м</td><td>16 м</td></tr><tr><th>4</th><td>16 м</td><td>16 м</td><td>16 м</td></tr><tr><th>5</th><td>16 м</td><td>25 м</td><td>25 м</td></tr><tr><th>6</th><td>25 м</td><td>25 м</td><td>25 м</td></tr><tr><th>7</th><td>25 м</td><td>25 м</td><td>25 м</td></tr><tr><th>8</th><td>25 м</td><td>28 м</td><td>28 м</td></tr><tr><th>9</th><td>28 м</td><td>35 м</td><td>35 м</td></tr><tr><th>10</th><td>35 м</td><td>35 м</td><td>35 м</td></tr><tr><th>11</th><td>35 м</td><td>40 м</td><td>40 м</td></tr><tr><th>12</th><td>40 м</td><td>40 м</td><td>40 м</td></tr><tr><th>13</th><td>40 м</td><td>45 м</td><td>45 м</td></tr><tr><th>14</th><td>45 м</td><td>52 м</td><td>52 м</td></tr><tr><th>15</th><td>45 м</td><td>52 м</td><td>52 м</td></tr><tr><th>16</th><td>52 м</td><td>55 м</td><td>55 м</td></tr><tr><th>17</th><td>52 м</td><td>—</td><td>—</td></tr><tr><th>18</th><td>55 м</td><td>—</td><td>—</td></tr><tr><th>19</th><td>—</td><td>—</td><td>—</td></tr><tr><th>20</th><td>—</td><td>—</td><td>—</td></tr></tbody></table></div></details>
 </div>
 <h2>Для каких работ берут 25 метров</h2>
-<p>Достаёт до 8–9-го этажа — это уровень типовой многоэтажки. Поэтому автовышку 25 м в Астане чаще всего заказывают для:</p><ul><li>фасадных работ в многоквартирном доме: герметизация швов, ремонт балконов, покраска;</li><li>очистки кровли от снега и наледи, ремонта кровельных свесов;</li><li>установки и обслуживания крупных вывесок и баннеров;</li><li>спила высоких деревьев, которые тянутся выше двора;</li><li>монтажа освещения и гирлянд на высоких фасадах.</li></ul><p>Заказывают ОСИ и управляющие компании, магазины и рекламные агентства, а также владельцы больших частных домов.</p>
+<p>Достаёт до 8–9-го этажа — это уровень типовой многоэтажки. Поэтому автовышку 25 м в Астане чаще всего заказывают для:</p><ul><li>фасадных работ в многоквартирном доме: герметизация швов, ремонт балконов, покраска;</li><li>очистки кровли от снега и наледи, ремонта кровельных свесов;</li><li>установки и обслуживания крупных вывесок и баннеров;</li><li>спила высоких деревьев, которые тянутся выше двора;</li><li>работ на окнах и фасадах офисных зданий;</li><li>обрезки веток над крышами и проводами;</li><li>монтажа камер на зданиях;</li><li>монтажа освещения и гирлянд на высоких фасадах.</li></ul><p>Для пятиэтажки 25 метров берут с запасом, когда перед домом газон, парковка или деревья и машину нельзя поставить вплотную: часть высоты уходит на вылет стрелы.</p><p>Заказывают ОСИ и управляющие компании, магазины и рекламные агентства, а также владельцы больших частных домов.</p>
 <h2>Какую высоту выбрать: 25 метров или соседи</h2>
 <ul><li><a href="/avtovyshka-16-metrov">16 м</a> — от 10 000 ₸ в час, примерно до 5–6-го этажа.</li><li><strong>25 м</strong> — от 12 000 ₸ в час, до 8–9-го этажа.</li><li><a href="/avtovyshka-28-metrov">28 м</a> — от 12 000 ₸ в час, до 9–10-го этажа.</li></ul><p>Обратите внимание: 28 метров стоят «от» ту же сумму, что и 25. Поэтому, если работа на 9-м этаже или рядом препятствия, смотрите сразу на 28 м — запас больше. Для невысоких домов хватит 16.</p><p>Этаж — примерно 3 м. Если вышка не встанет вплотную к стене, часть высоты уйдёт на вылет стрелы — берите на ступень выше. Быстрый расчёт — в <a href="/#podbor">подборе вышки</a>.</p>
 <h2>Примеры: где 25 метров работают лучше всего</h2>
