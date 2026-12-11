@@ -221,3 +221,28 @@ var C={"kb": [{"k": ["жарнама", "реклам", "google ads", "дирек
     rec.onerror=function(){on=false;mic.classList.remove('rec');};rec.onresult=function(e){userSay(e.results[0][0].transcript);};}
 
 })();
+
+/* Плавное открытие вопросов (Сергей 09.12): без поддержки CSS-пути — анимация высоты здесь; prefers-reduced-motion — без анимации */
+(function(){
+var C=window.CSS;
+if(C&&C.supports&&C.supports('interpolate-size','allow-keywords')&&C.supports('selector(::details-content)'))return;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+if(!document.documentElement.animate)return;
+document.addEventListener('click',function(e){
+  var s=e.target&&e.target.closest?e.target.closest('summary'):null;
+  if(!s||e.defaultPrevented)return;
+  var d=s.parentNode;
+  if(!d||d.tagName!=='DETAILS'||d.querySelector('summary')!==s)return;
+  e.preventDefault();
+  var opening=d._an?d._closing:!d.open, from=d.getBoundingClientRect().height;
+  if(d._an)d._an.cancel();
+  d.open=true;var full=d.getBoundingClientRect().height;
+  d.open=false;var shut=d.getBoundingClientRect().height;
+  d.open=true;
+  d.style.overflow='hidden';d._closing=!opening;
+  var a=d.animate({height:[from+'px',(opening?full:shut)+'px']},{duration:280,easing:'cubic-bezier(.2,.6,.3,1)'});
+  d._an=a;
+  a.onfinish=function(){d._an=null;d._closing=false;d.style.overflow='';if(!opening)d.open=false;};
+  a.oncancel=function(){d._an=null;d.style.overflow='';};
+});
+})();
