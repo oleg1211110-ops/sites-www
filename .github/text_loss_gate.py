@@ -113,6 +113,11 @@ Title услуги по формуле (1.8, 09.12.2026, Олег: «title со�
 Старые страницы, у которых title не менялся, не проверяются (их title приведены 09.12 по таблице). Исключения — тот же файл.
 Марки и ЭБУ по производителям (title вида « — модели») — ещё и без города (Алматы/Астана) в title, H1 и description, если
 страница новая или они поменялись (Олег 09.12: «Услуги основные оставляем Алматы А когда идут бренды там Алматы убираем»).
+Формула студии (1.17, 12.12.2026, Олег: «для OneService формула студии хорошо»; «Ставим так: формула студии, главная без города… ставь»):
+у сайта студии (STUDIO_SITES: OneService — папка sites-www «oneservice» или canonical на oneservice.kz) title страницы услуги
+(то же условие, что в 1.8: "@type":"Service", не статья, не главная; новая или с изменённым <title>) — «что ищут + город — OneService»:
+заканчивается на « — OneService», без разделителей | ¦, не длиннее 60 знаков, без цен «от … тг» и ₸, значков, «24/7», «с оператором».
+Телефон и имя НЕ требуются (у студии телефон — в description). Остальные сайты — формула 1.8 без изменений. Исключения — тот же файл.
 Дубли title и description (1.16, 12.12.2026, Олег, регламент SEO; Яндекс.Вебмастер показал дубли): среди страниц, открытых для поиска
 (нет noindex, не заглушка-редирект, не canonical на другую страницу), группы с одинаковым <title> и одинаковым <meta description> (после
 нормализации пробелов; пустые не считаются). Красный — НОВЫЙ дубль: новая группа или страница, добавленная в группу в этой выкладке (в т. ч.
@@ -148,7 +153,7 @@ import sys
 import time
 from html.parser import HTMLParser
 
-VERSION = "1.16"
+VERSION = "1.17"
 DEFAULT_MIN_WORDS = 25
 DEFAULT_MIN_PCT = 3.0
 OK_FILE_REL = "docs/text-loss-ok.txt"
@@ -1126,6 +1131,39 @@ def title_problem(title):
     return "нет телефона и имени мастера (формула: направление + город + телефон + имя; у марок — « — модели через запятую»)"
 
 
+# формула студии (1.17, Олег 12.12.2026: «для OneService формула студии хорошо»; «Ставим так: формула студии, главная без города… ставь»)
+STUDIO_SITES = {"oneservice": "OneService"}      # сайт (папка sites-www / первая часть домена) → бренд в конце title
+STUDIO_TITLE_MAX = 60
+_STUDIO_CANON = re.compile(rb'<link\s+rel\s*=\s*["\']canonical["\']\s+href\s*=\s*["\']https?://(?:www\.)?([^/"\']+)', re.I)
+
+
+def _studio_brand(hst, raw):
+    """Бренд студии, если страница с сайта студии (по метке сайта или по canonical), иначе None."""
+    k = (hst or "").strip("/").split("/")[0].split(".")[0].lower()
+    if k in STUDIO_SITES:
+        return STUDIO_SITES[k]
+    m = _STUDIO_CANON.search(raw or b"")
+    return STUDIO_SITES.get(m.group(1).decode("ascii", "replace").split(".")[0].lower()) if m else None
+
+
+def studio_title_problem(title, brand):
+    """Что не так с title услуги сайта студии (None — по формуле студии): «что ищут + город — <бренд>», ≤ 60 знаков."""
+    if not title:
+        return "нет <title>"
+    if re.search(r"[|¦]", title):
+        return f"в title разделитель | или ¦ — бренд ставят в конце через « — » («Создание сайтов в Алматы под ключ — {brand}»)"
+    for rx, what in _TITLE_BAD:
+        if rx.search(title):
+            return f"в title {what} — по формуле студии только то, что ищут, город и бренд"
+    if re.search(r"\d[\d\s\u00a0]*(?:₸|тг\b|тенге)", title):
+        return "в title цена — цены в title не ставим"
+    if not re.search(r"\s[—]\s" + re.escape(brand) + r"$", title):
+        return f"title должен заканчиваться на « — {brand}» (формула студии: что ищут + город — {brand})"
+    if len(title) > STUDIO_TITLE_MAX:
+        return f"title длиннее {STUDIO_TITLE_MAX} знаков ({len(title)}) — на телефоне обрежется, Google перепишет"
+    return None
+
+
 def title_check(old, new, subdirs, host=""):
     """-> [(путь, сайт, адрес, что не так)]. Только страницы услуг: новые и те, где поменялся <title>."""
     ofiles, nfiles = old.files(), new.files()
@@ -1150,7 +1188,8 @@ def title_check(old, new, subdirs, host=""):
         t = _title_of(raw)
         oraw = old.read(p) if p in ofiles else None
         if oraw is None or _title_of(oraw) != t:
-            why = title_problem(t)
+            sb = _studio_brand(hst, raw)                  # 1.17: сайт студии — своя формула, телефон и имя не нужны
+            why = studio_title_problem(t, sb) if sb else title_problem(t)
             if why:
                 probs.append((p, hst, url, f"{why}: «{t}»"))
         # марки и ЭБУ по производителям — без города в title, H1 и description (Олег 09.12: «когда идут бренды там Алматы
@@ -1173,7 +1212,8 @@ def render_titles(probs, allowed, md=False):
         L.append("TITLE УСЛУГ ПО ФОРМУЛЕ ✅" if not md else "Title услуг по формуле.")
         return "\n".join(L)
     L.append(f"TITLE УСЛУГИ НЕ ПО ФОРМУЛЕ ❌ — {len(probs)}. Не публиковать (эталон Олега 09.12): направление + город + "
-             "телефон мастера страницы + имя; марки и ЭБУ — « — модели/маркировки из текста страницы», без телефона и города.")
+             "телефон мастера страницы + имя; марки и ЭБУ — « — модели/маркировки из текста страницы», без телефона и города; "
+             "сайт студии (OneService, 1.17) — «что ищут + город — OneService», ≤ 60 знаков, без | и цен.")
     for p, hst, url, why in probs[:200]:
         L.append(("- " if md else "  ") + f"{(hst + url) if hst else url} — {why}  [{p}]")
     if len(probs) > 200:
