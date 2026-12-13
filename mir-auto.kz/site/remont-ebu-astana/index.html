@@ -612,31 +612,6 @@ details::details-content{block-size:0;overflow-y:clip;transition:block-size .28s
 details[open]::details-content{block-size:auto}
 }}
 
-nav.menu .mg>summary{list-style:none;cursor:pointer;color:var(--mut);display:flex;align-items:center;gap:4px;user-select:none;white-space:nowrap}
-nav.menu .mg>summary::-webkit-details-marker{display:none}
-nav.menu .mg>summary::after{content:"▾";font-size:.8em}
-nav.menu .mg[open]>summary,nav.menu .mg>summary:hover{color:var(--tx)}
-nav.menu .mg:not([open])>.mg-l{display:none}
-@media(min-width:821px){
-html:not(.nav-fold) nav.menu{align-items:center}
-html:not(.nav-fold) nav.menu .mg{position:relative}
-html:not(.nav-fold) nav.menu .mg[open]>.mg-l{position:absolute;top:calc(100% + 14px);left:-14px;min-width:230px;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:6px 0;box-shadow:0 18px 40px -12px rgba(0,0,0,.45);z-index:60}
-html:not(.nav-fold) nav.menu .mg-l a{padding:10px 16px;white-space:nowrap}
-html.nav-fold header.bar #nav-t:checked ~ nav.menu{max-height:calc(100dvh - 160px)}
-html.nav-fold #nav-t:checked ~ nav.menu .mg{flex:none}
-html.nav-fold #nav-t:checked ~ nav.menu .mg>summary{justify-content:space-between;padding:13px 18px;border-bottom:1px solid var(--ln);font-size:16px;color:var(--tx)}
-html.nav-fold #nav-t:checked ~ nav.menu .mg[open]>.mg-l{display:flex;flex-direction:column;background:var(--panel)}
-html.nav-fold #nav-t:checked ~ nav.menu .mg-l a,html.nav-fold #nav-t:checked ~ nav.menu .mg-l a:last-child{padding:11px 18px 11px 34px;font-size:15px;border-bottom:1px solid var(--ln)}
-}
-@media(max-width:820px){
-#nav-t:checked ~ nav.menu .mg{flex:none}
-#nav-t:checked ~ nav.menu .mg>summary{justify-content:space-between;padding:16px max(16px,env(safe-area-inset-left));border-bottom:1px solid var(--ln);font-size:17px}
-#nav-t:checked ~ nav.menu .mg>summary::after{font-size:18px}
-#nav-t:checked ~ nav.menu .mg[open]>summary::after{content:"▴"}
-#nav-t:checked ~ nav.menu .mg[open]>.mg-l{display:flex;flex-direction:column;background:var(--panel)}
-#nav-t:checked ~ nav.menu .mg-l a,#nav-t:checked ~ nav.menu .mg-l a:last-child{padding:14px 16px 14px 34px;font-size:16px;border-bottom:1px solid var(--ln)}
-}
-
 .calc{background:var(--panel);border:1px solid var(--ln);border-radius:18px;padding:16px;box-shadow:0 6px 24px rgba(30,20,0,.06)}
 .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
 @media (max-width:760px){.calc-grid{grid-template-columns:1fr}}
@@ -887,9 +862,10 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
 <script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');ym(35382075,'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://mir-auto.kz/"}, {"@type": "ListItem", "position": 2, "name": "Автоэлектрик в Астане", "item": "https://mir-auto.kz/avtoelektrik-astana"}, {"@type": "ListItem", "position": 3, "name": "Ремонт ЭБУ", "item": "https://mir-auto.kz/remont-ebu-astana"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Ремонт ЭБУ Астана Макс +7 701 131 11 63", "description": "Ремонт ЭБУ в Астане от 40 000 ₸: проверка питания и проводки блока, ремонт платы, замена блока с адаптацией, прошивка. Легковые и грузовые, гарантия на работы.", "provider": {"@type": "AutoRepair", "name": "Мир Авто", "telephone": "+77011311163"}, "areaServed": {"@type": "City", "name": "Астана"}, "url": "https://mir-auto.kz/remont-ebu-astana", "offers": {"@type": "Offer", "priceCurrency": "KZT", "price": "40000", "priceSpecification": {"@type": "PriceSpecification", "minPrice": "40000", "priceCurrency": "KZT"}}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ЭБУ можно отремонтировать или только менять?", "acceptedAnswer": {"@type": "Answer", "text": "Чаще ремонтируют: сгоревший выходной элемент или цепь питания восстанавливаются на плате. Замена нужна, если плата сильно повреждена — например, после воды или короткого замыкания."}}, {"@type": "Question", "name": "Сколько времени занимает ремонт?", "acceptedAnswer": {"@type": "Answer", "text": "Зависит от неисправности и от того, нужны ли детали. Срок называем после проверки блока."}}, {"@type": "Question", "name": "Сколько стоит ремонт ЭБУ?", "acceptedAnswer": {"@type": "Answer", "text": "Ремонт ЭБУ — от 40 000 ₸. Точную цену называем после диагностики: она зависит от блока и от того, что в нём вышло из строя."}}, {"@type": "Question", "name": "Придётся заново привязывать ключи?", "acceptedAnswer": {"@type": "Answer", "text": "Если ремонтируем родной блок — обычно нет, данные сохраняются. Если ставим другой блок, делаем адаптацию к иммобилайзеру и машине."}}, {"@type": "Question", "name": "Есть гарантия на ремонт ЭБУ?", "acceptedAnswer": {"@type": "Answer", "text": "Да, гарантия на выполненную работу есть. Срок мастер называет до начала ремонта."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ЭБУ можно отремонтировать или только менять?", "acceptedAnswer": {"@type": "Answer", "text": "Чаще ремонтируют: сгоревший выходной элемент или цепь питания восстанавливаются на плате. Замена нужна, если плата сильно повреждена — например, после воды или короткого замыкания."}}, {"@type": "Question", "name": "Сколько времени занимает ремонт?", "acceptedAnswer": {"@type": "Answer", "text": "Зависит от неисправности и от того, нужны ли детали. Срок называем после проверки блока."}}, {"@type": "Question", "name": "Сколько стоит ремонт ЭБУ?", "acceptedAnswer": {"@type": "Answer", "text": "Ремонт ЭБУ — от 40 000 ₸. Точную цену называем после диагностики: она зависит от блока и от того, что в нём вышло из строя."}}, {"@type": "Question", "name": "Придётся заново привязывать ключи?", "acceptedAnswer": {"@type": "Answer", "text": "Если ремонтируем родной блок — обычно нет, данные сохраняются. Если ставим другой блок, делаем адаптацию к иммобилайзеру и машине."}}, {"@type": "Question", "name": "Есть гарантия на ремонт ЭБУ?", "acceptedAnswer": {"@type": "Answer", "text": "Да, гарантия на выполненную работу есть. Срок мастер называет до начала ремонта."}}, {"@type": "Question", "name": "Можно вернуть старую прошивку?", "acceptedAnswer": {"@type": "Answer", "text": "Да: перед записью сохраняем родную программу блока, к ней можно вернуться."}}, {"@type": "Question", "name": "Сколько длится прошивка?", "acceptedAnswer": {"@type": "Answer", "text": "Зависит от блока и от того, какая адаптация нужна после записи. Время называем заранее, когда знаем номер блока."}}, {"@type": "Question", "name": "Сколько стоит прошивка ЭБУ?", "acceptedAnswer": {"@type": "Answer", "text": "Стоимость зависит от блока и объёма адаптации — назовём до начала работ."}}, {"@type": "Question", "name": "Прошиваете блоки грузовиков?", "acceptedAnswer": {"@type": "Answer", "text": "Да, работаем и с блоками грузовой техники 24 В — при звонке уточните марку и модель двигателя."}}]}</script>
 <link rel="preload" href="/assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var d=document.documentElement;function f(){var r=document.querySelector('header.bar .row');if(!r)return;d.classList.remove('nav-fold');if(innerWidth<=820)return;var R=r.getBoundingClientRect().right,m=0,k=r.children;for(var i=0;i<k.length;i++){var b=k[i].getBoundingClientRect();if(b.width&&b.right>m)m=b.right}if(m>R+1)d.classList.add('nav-fold')}document.addEventListener('DOMContentLoaded',f);addEventListener('resize',f);addEventListener('load',f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f)})();</script>
+<style>@media(min-width:821px){html:not(.nav-fold) header.bar nav.menu{gap:12px}}</style>
 </head>
 <body>
 <a class="skip" href="#content">К содержимому</a>
@@ -900,19 +876,20 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
     <input type="checkbox" id="nav-t">
     <label class="burger" for="nav-t" aria-label="Меню"><span></span></label>
     <nav class="menu" aria-label="Меню">
-      <details class="mg" name="menu-g"><summary>Вскрытие</summary><div class="mg-l"><a href="/vskrytie-avto-astana">Легковые авто</a><a href="/vskrytie-gruzovyh-avto-astana">Грузовые авто</a><a href="/klyuchi-ostalis-v-mashine-astana">Ключи остались в машине</a><a href="/zamena-zamka">Замена замка</a></div></details>
-      <details class="mg" name="menu-g"><summary>Автоэлектрик</summary><div class="mg-l"><a href="/avtoelektrik-astana">Автоэлектрик в Астане</a><a href="/avtoelektrik-po-gruzovym">Грузовой автоэлектрик</a><a href="/remont-startera-i-generatora-astana">Стартер и генератор</a><a href="/ne-zavoditsya-mashina-astana">Не заводится</a><a href="/prikurit-i-zavesti-avto-astana">Прикурить авто</a><a href="/otogrev-gruzovyh-avto-astana">Отогрев грузовых</a></div></details>
-      <details class="mg" name="menu-g"><summary>ЭБУ</summary><div class="mg-l"><a href="/remont-ebu-astana">Ремонт ЭБУ</a><a href="/proshivka-ebu-astana">Прошивка ЭБУ</a><a href="/remont-immobilaizera">Иммобилайзер</a></div></details>
-      <details class="mg" name="menu-g"><summary>Диагностика</summary><div class="mg-l"><a href="/kompyuternaya-diagnostika-astana">Компьютерная диагностика</a><a href="/diagnostika-kitajskih-avto-astana">Китайские авто</a></div></details>
-      <a href="/autonomyrepair-astana">Автономки</a>
-      <details class="mg" name="menu-g"><summary>Марки</summary><div class="mg-l"><a href="/avtoelektrik-bmw-astana">BMW</a><a href="/avtoelektrik-mercedes-astana">Mercedes</a><a href="/avtoelektrik-toyota-astana">Toyota</a><a href="/avtoelektrik-vaz-astana">ВАЗ</a><a href="/avtoelektrik-gazel-astana">Газель</a><a href="/avtoelektrik-kamaz-astana">КамАЗ</a></div></details>
+      <a href="/uslugi">Услуги</a>
+      <a href="/vskrytie-avto-astana">Вскрытие</a>
+      <a href="/avtoelektrik-astana">Автоэлектрик</a>
+      <a href="/remont-ebu-astana">ЭБУ</a>
+      <a href="/remont-immobilaizera">Иммобилайзер</a>
+      <a href="/kompyuternaya-diagnostika-astana">Диагностика</a>
+      <a href="/prikurit-i-zavesti-avto-astana">Прикурить</a>
       <a href="/news">Новости</a>
       <a href="/kontakty">Контакты</a>
     </nav>
     <label class="nav-shade" for="nav-t" aria-hidden="true"></label>
     <a class="call" href="tel:+77011311163">📞 +7 701 131 11 63</a>
   </div>
-</header><script>(function(){function c(t){if(window.innerWidth<821)return;var o=document.querySelectorAll('nav.menu details[open]');for(var i=0;i<o.length;i++)if(!o[i].contains(t))o[i].open=false}document.addEventListener('click',function(e){c(e.target)});document.addEventListener('keydown',function(e){if(e.key==='Escape')c(null)})})();</script>
+</header>
 <main id="content">
 
 <div class="wrap crumbs"><a href="/">Главная</a> › <a href="/avtoelektrik-astana">Автоэлектрик в Астане</a> › Ремонт ЭБУ</div>
@@ -936,17 +913,27 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
 <h2>Что проверить самому</h2>
 <ul><li>предохранители и реле питания ЭБУ — их номера есть в схеме на крышке блока предохранителей;</li><li>«массу» двигателя и кузова: не отгнил ли провод, затянут ли болт;</li><li>разъём блока: нет ли воды, зелёного налёта, выпавших контактов;</li><li>не было ли недавно «прикуривания» с перепутанной полярностью или сварки без отключённого аккумулятора.</li></ul><p>Сами блок не вскрывайте и не сушите феном: можно повредить плату и потерять данные блока.</p>
 <h2>Ремонт, замена или прошивка</h2>
-<p><b>Ремонт платы</b> — когда сгорел выходной транзистор (форсунки, катушки, реле), пострадало питание или окислились дорожки. Блок остаётся родным, привязка к ключам и машине сохраняется.</p><p><b>Замена блока</b> — когда плату не восстановить. Ставим исправный блок и делаем адаптацию: привязку к иммобилайзеру, обучение дроссельной заслонки и другие процедуры, которые требует конкретная машина.</p><p><b>Прошивка</b> — когда сбилась программа, а «железо» исправно. Подробно — на странице <a href="/proshivka-ebu-astana">прошивки ЭБУ</a>.</p>
+<p><b>Ремонт платы</b> — когда сгорел выходной транзистор (форсунки, катушки, реле), пострадало питание или окислились дорожки. Блок остаётся родным, привязка к ключам и машине сохраняется.</p><p><b>Замена блока</b> — когда плату не восстановить. Ставим исправный блок и делаем адаптацию: привязку к иммобилайзеру, обучение дроссельной заслонки и другие процедуры, которые требует конкретная машина.</p><p><b>Прошивка</b> — когда сбилась программа, а «железо» исправно. Подробно — ниже, в разделе <a href="#proshivka">«Прошивка ЭБУ»</a>.</p>
+<h2 id="proshivka">Прошивка ЭБУ</h2>
+<p>Блок исправен, но программа сбилась, или после замены блока машина не заводится и пишет ошибки? Восстановим заводскую прошивку и сделаем адаптацию.</p>
+<h3>Когда нужна прошивка</h3>
+<ul><li>после замены блока управления — программа и данные должны подходить именно этой машине;</li><li>программа повреждена: блок «завис» или не выходит на связь после сбоя питания или неудачного обновления;</li><li>в заводской версии ПО была ошибка, которую производитель исправил обновлением;</li><li>после ремонта платы, если пострадала память блока.</li></ul>
+<h3>Прошивка в ремонте и чип-тюнинг — разные вещи</h3>
+<p>Здесь речь о заводском программном обеспечении — том, с которым машина вышла с конвейера, или его официальном обновлении. Чип-тюнинг меняет настройки двигателя, а прошивка при ремонте возвращает блоку правильную заводскую программу.</p>
+<h3>Как проходит прошивка</h3>
+<ol><li>Считываем и сохраняем родную программу и данные блока — копия остаётся на случай возврата.</li><li>Подбираем программу строго под номер блока и его аппаратную версию: прошивка от «похожего» блока может не запуститься.</li><li>Записываем, сверяем, проверяем связь со всеми блоками машины.</li><li>Делаем адаптацию: ключи и иммобилайзер, дроссельная заслонка, обучение коробки — что требует конкретная машина.</li><li>Проверяем пуск, работу двигателя и отсутствие ошибок.</li></ol>
+<h3>Что важно знать заранее</h3>
+<ul><li>Во время записи нельзя допустить провала напряжения — подключаем стабильное питание; слабый аккумулятор лучше заранее зарядить.</li><li>Если блок брали с другой машины, нужен его номер и, по возможности, данные исходной машины.</li><li>После прошивки иногда нужны одна-две поездки, чтобы блок заново подстроил адаптивные параметры.</li></ul>
 <h2>Какие блоки и машины</h2>
 <p>ЭБУ двигателя легковых, внедорожников и грузовой техники 12/24 В. По тем же признакам проверяем и соседние блоки — коробки, кузовной электроники: ошибка «нет связи» с одним блоком часто появляется из-за проблемы в общей шине или в питании.</p><p>В Астане чаще всего ищут ремонт ЭБУ Toyota и Lexus (Camry, RAV4) и КамАЗ — у этих машин свои слабые места: <a href="/avtoelektrik-toyota-astana">Toyota</a>, <a href="/avtoelektrik-kamaz-astana">КамАЗ</a>.</p></div>
-      <div class="prose kody-b"><h2>Коды ошибок по теме — разбор</h2><p>Что значит код, что проверить самому и когда ехать к мастеру — разборы в «Помощнике автоэлектрика».</p><ul class="kody-l"><li><a href="https://help.avtoelektrik-pro.kz/kody/p0601/"><b>P0601</b></a> — ошибка памяти блока управления</li><li><a href="https://help.avtoelektrik-pro.kz/kody/p0606/"><b>P0606</b></a> — неисправность процессора блока управления</li><li><a href="https://help.avtoelektrik-pro.kz/kody/u0100/"><b>U0100</b></a> — нет связи с блоком управления двигателем</li></ul></div>
+      <div class="prose kody-b"><h2>Коды ошибок по теме — разбор</h2><p>Что значит код, что проверить самому и когда ехать к мастеру — разборы в «Помощнике автоэлектрика».</p><ul class="kody-l"><li><a href="https://help.avtoelektrik-pro.kz/kody/p0601/"><b>P0601</b></a> — ошибка памяти блока управления</li><li><a href="https://help.avtoelektrik-pro.kz/kody/p0606/"><b>P0606</b></a> — неисправность процессора блока управления</li><li><a href="https://help.avtoelektrik-pro.kz/kody/u0100/"><b>U0100</b></a> — нет связи с блоком управления двигателем</li><li><a href="https://help.avtoelektrik-pro.kz/kody/p0603/"><b>P0603</b></a> — ошибка памяти KAM блока управления</li><li><a href="https://help.avtoelektrik-pro.kz/kody/p0633/"><b>P0633</b></a> — ключ иммобилайзера не прописан в блоке двигателя</li></ul></div>
       
       <div class="cta" style="margin-top:18px"><button type="button" class="btn primary ao-share" data-sh-t="Ремонт ЭБУ Астана Макс +7 701 131 11 63" data-sh-u="https://mir-auto.kz/remont-ebu-astana">Поделиться</button></div>
     </div>
     <aside>
       <div class="price-box plist reveal">
       <div class="sec-head" style="margin-bottom:8px"><span class="tag">Цены «от»</span></div>
-      <div class="price-row"><span>🔓 <a href="/vskrytie-avto-astana">Срочное вскрытие авто</a></span><span class="p">от 7 000 ₸</span></div><div class="price-row"><span>⚡ <a href="/avtoelektrik-astana">Автоэлектрик</a></span><span class="p pt"></span></div><div class="price-row"><span>🖥 Ремонт ЭБУ</span><span class="p">от 40 000 ₸</span></div><div class="price-row"><span>⚙️ <a href="/remont-immobilaizera">Ремонт иммобилайзера</a></span><span class="p pt"></span></div><div class="price-row"><span>🔍 <a href="/kompyuternaya-diagnostika-astana">Компьютерная диагностика</a></span><span class="p pt">10 000 ₸</span></div><div class="price-row"><span>🔋 <a href="/prikurit-i-zavesti-avto-astana">Прикурить и завести авто</a></span><span class="p">от 5 000 ₸</span></div><div class="price-row"><span>🔥 <a href="/otogrev-gruzovyh-avto-astana">Отогрев авто в мороз</a></span><span class="p pt"></span></div><div class="price-row"><span>🔧 <a href="/remont-startera-i-generatora-astana">Стартер и генератор</a></span><span class="p pt"></span></div><div class="price-row"><span>🚛 <a href="/avtoelektrik-po-gruzovym">Грузовой автоэлектрик</a></span><span class="p pt"></span></div><div class="price-row"><span>🔧 <a href="/autonomyrepair-astana">Ремонт автономки</a></span><span class="p">от 50 000 ₸</span></div><div class="price-row"><span>🔒 <a href="/zamena-zamka">Замена и ремонт замков</a></span><span class="p">от 5 000 ₸</span></div>
+      <div class="price-row"><span>🔓 <a href="/vskrytie-avto-astana">Срочное вскрытие авто</a></span><span class="p">от 7 000 ₸</span></div><div class="price-row"><span>⚡ <a href="/avtoelektrik-astana">Автоэлектрик</a></span><span class="p pt"></span></div><div class="price-row"><span>🖥 Ремонт ЭБУ</span><span class="p">от 40 000 ₸</span></div><div class="price-row"><span>⚙️ <a href="/remont-immobilaizera">Ремонт иммобилайзера</a></span><span class="p pt"></span></div><div class="price-row"><span>🔍 <a href="/kompyuternaya-diagnostika-astana">Компьютерная диагностика</a></span><span class="p pt">10 000 ₸</span></div><div class="price-row"><span>🔋 <a href="/prikurit-i-zavesti-avto-astana">Прикурить и завести авто</a></span><span class="p">от 5 000 ₸</span></div><div class="price-row"><span>🔥 <a href="/otogrev-gruzovyh-avto-astana">Отогрев авто в мороз</a></span><span class="p pt"></span></div><div class="price-row"><span>⚙️ <a href="/remont-startera-astana">Ремонт стартера</a></span><span class="p pt"></span></div><div class="price-row"><span>🔋 <a href="/remont-generatora-astana">Ремонт генератора</a></span><span class="p pt"></span></div><div class="price-row"><span>🚛 <a href="/avtoelektrik-po-gruzovym">Грузовой автоэлектрик</a></span><span class="p pt"></span></div><div class="price-row"><span>🔧 <a href="/autonomyrepair-astana">Ремонт автономки</a></span><span class="p">от 50 000 ₸</span></div><div class="price-row"><span>🔒 <a href="/zamena-zamka">Замена и ремонт замков</a></span><span class="p">от 5 000 ₸</span></div>
       <p class="muted" style="margin:10px 0 0;font-size:13.5px">Точная цена зависит от машины и неисправности. Работу автоэлектрика и выезд оцениваем, когда понятно, что случилось, — стоимость называем до начала работы.</p>
     </div>
       <div class="aside reveal" style="margin-top:14px">
@@ -969,19 +956,14 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
 <section class="sec band-s" id="pohozhie">
   <div class="wrap">
     <div class="sec-head"><span class="tag">Ещё</span><h2>Другие услуги автоэлектрика</h2></div>
-    <div class="tasks"><a class="task reveal" href="/proshivka-ebu-astana"><span class="i">💾</span><span><b>Прошивка ЭБУ</b><span>заводская программа и адаптация</span></span></a><a class="task reveal" href="/remont-immobilaizera"><span class="i">⚙️</span><span><b>Ремонт иммобилайзера</b><span>машина не заводится из-за защиты</span></span></a><a class="task reveal" href="/kompyuternaya-diagnostika-astana"><span class="i">🔍</span><span><b>Компьютерная диагностика</b><span>ошибки всех блоков, с выездом</span></span></a><a class="task reveal" href="/avtoelektrik-po-gruzovym"><span class="i">🚛</span><span><b>Грузовой автоэлектрик</b><span>проводка, ЭБУ, стартер, генератор</span></span></a><a class="task reveal" href="/diagnostika-kitajskih-avto-astana"><span class="i">🚘</span><span><b>Диагностика китайских авто</b><span>Haval, Chery, Geely, Jetour</span></span></a><a class="task reveal" href="/avtoelektrik-astana"><span class="i">⚡</span><span><b>Автоэлектрик</b><span>проводка, утечка тока, свет</span></span></a></div>
+    <div class="tasks"><a class="task reveal" href="/remont-immobilaizera"><span class="i">⚙️</span><span><b>Ремонт иммобилайзера</b><span>машина не заводится из-за защиты</span></span></a><a class="task reveal" href="/kompyuternaya-diagnostika-astana"><span class="i">🔍</span><span><b>Компьютерная диагностика</b><span>ошибки всех блоков, с выездом</span></span></a><a class="task reveal" href="/avtoelektrik-po-gruzovym"><span class="i">🚛</span><span><b>Грузовой автоэлектрик</b><span>проводка, ЭБУ, стартер, генератор</span></span></a><a class="task reveal" href="/remont-startera-astana"><span class="i">⚙️</span><span><b>Ремонт стартера</b><span>щёлкает, крутит вяло</span></span></a><a class="task reveal" href="/avtoelektrik-astana"><span class="i">⚡</span><span><b>Автоэлектрик</b><span>проводка, утечка тока, свет</span></span></a></div>
   </div>
 </section>
 
 
 
 
-<section class="sec band-y" id="kak">
-  <div class="wrap">
-    <div class="sec-head"><span class="tag">Как работаем</span><h2>Как проходит вызов</h2></div>
-    <div class="steps"><div class="step reveal"><span class="num"></span><div><b>Опишите ситуацию</b> — адрес, марку и год авто, что случилось.</div></div><div class="step reveal"><span class="num"></span><div><b>Мастер приезжает</b> за 15–30 минут и оценивает тип замка или причину.</div></div><div class="step reveal"><span class="num"></span><div><b>Подтверждаете право на авто</b> — документы на машину (обязательно для вскрытия).</div></div><div class="step reveal"><span class="num"></span><div><b>Выполняем работу</b> и называем стоимость до её начала.</div></div></div>
-  </div>
-</section>
+
 <section class="sec" id="faq">
   <div class="wrap">
     <div class="sec-head"><span class="tag">Вопросы</span><h2>Частые вопросы</h2></div>
@@ -993,6 +975,11 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
 <div class="fg"><span aria-hidden="true">✅</span> После ремонта</div>
 <details class="q"><summary><span aria-hidden="true">🔑</span> Придётся заново привязывать ключи?</summary><div class="a">Если ремонтируем родной блок — обычно нет, данные сохраняются. Если ставим другой блок, делаем адаптацию к иммобилайзеру и машине.</div></details>
 <details class="q"><summary><span aria-hidden="true">🛡</span> Есть гарантия на ремонт ЭБУ?</summary><div class="a">Да, гарантия на выполненную работу есть. Срок мастер называет до начала ремонта.</div></details>
+<div class="fg"><span aria-hidden="true">💾</span> Прошивка</div>
+<details class="q"><summary><span aria-hidden="true">↩️</span> Можно вернуть старую прошивку?</summary><div class="a">Да: перед записью сохраняем родную программу блока, к ней можно вернуться.</div></details>
+<details class="q"><summary><span aria-hidden="true">⏱</span> Сколько длится прошивка?</summary><div class="a">Зависит от блока и от того, какая адаптация нужна после записи. Время называем заранее, когда знаем номер блока.<!--ЖДЁМ:flash_time--></div></details>
+<details class="q"><summary><span aria-hidden="true">💰</span> Сколько стоит прошивка ЭБУ?</summary><div class="a">Стоимость зависит от блока и объёма адаптации — назовём до начала работ.<!--ЖДЁМ:flash_price--></div></details>
+<details class="q"><summary><span aria-hidden="true">🚛</span> Прошиваете блоки грузовиков?</summary><div class="a">Да, работаем и с блоками грузовой техники 24 В — при звонке уточните марку и модель двигателя.</div></details>
 </div>
   </div>
 </section>
@@ -1024,7 +1011,7 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
       
     </div>
     <nav class="quick-nav" aria-label="Разделы сайта">
-      <a href="/vskrytie-avto-astana">Вскрытие</a><a href="/avtoelektrik-astana">Автоэлектрик</a><a href="/remont-ebu-astana">ЭБУ</a><a href="/remont-immobilaizera">Иммобилайзер</a><a href="/kompyuternaya-diagnostika-astana">Диагностика</a><a href="/prikurit-i-zavesti-avto-astana">Прикурить</a><a href="/news">Новости</a><a href="/kontakty">Контакты</a>
+      <a href="/uslugi">Услуги</a><a href="/vskrytie-avto-astana">Вскрытие</a><a href="/avtoelektrik-astana">Автоэлектрик</a><a href="/remont-ebu-astana">ЭБУ</a><a href="/remont-immobilaizera">Иммобилайзер</a><a href="/kompyuternaya-diagnostika-astana">Диагностика</a><a href="/prikurit-i-zavesti-avto-astana">Прикурить</a><a href="/news">Новости</a><a href="/kontakty">Контакты</a>
     </nav>
   </div>
 </section>

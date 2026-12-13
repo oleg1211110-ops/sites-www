@@ -612,31 +612,6 @@ details::details-content{block-size:0;overflow-y:clip;transition:block-size .28s
 details[open]::details-content{block-size:auto}
 }}
 
-nav.menu .mg>summary{list-style:none;cursor:pointer;color:var(--mut);display:flex;align-items:center;gap:4px;user-select:none;white-space:nowrap}
-nav.menu .mg>summary::-webkit-details-marker{display:none}
-nav.menu .mg>summary::after{content:"▾";font-size:.8em}
-nav.menu .mg[open]>summary,nav.menu .mg>summary:hover{color:var(--tx)}
-nav.menu .mg:not([open])>.mg-l{display:none}
-@media(min-width:821px){
-html:not(.nav-fold) nav.menu{align-items:center}
-html:not(.nav-fold) nav.menu .mg{position:relative}
-html:not(.nav-fold) nav.menu .mg[open]>.mg-l{position:absolute;top:calc(100% + 14px);left:-14px;min-width:230px;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:6px 0;box-shadow:0 18px 40px -12px rgba(0,0,0,.45);z-index:60}
-html:not(.nav-fold) nav.menu .mg-l a{padding:10px 16px;white-space:nowrap}
-html.nav-fold header.bar #nav-t:checked ~ nav.menu{max-height:calc(100dvh - 160px)}
-html.nav-fold #nav-t:checked ~ nav.menu .mg{flex:none}
-html.nav-fold #nav-t:checked ~ nav.menu .mg>summary{justify-content:space-between;padding:13px 18px;border-bottom:1px solid var(--ln);font-size:16px;color:var(--tx)}
-html.nav-fold #nav-t:checked ~ nav.menu .mg[open]>.mg-l{display:flex;flex-direction:column;background:var(--panel)}
-html.nav-fold #nav-t:checked ~ nav.menu .mg-l a,html.nav-fold #nav-t:checked ~ nav.menu .mg-l a:last-child{padding:11px 18px 11px 34px;font-size:15px;border-bottom:1px solid var(--ln)}
-}
-@media(max-width:820px){
-#nav-t:checked ~ nav.menu .mg{flex:none}
-#nav-t:checked ~ nav.menu .mg>summary{justify-content:space-between;padding:16px max(16px,env(safe-area-inset-left));border-bottom:1px solid var(--ln);font-size:17px}
-#nav-t:checked ~ nav.menu .mg>summary::after{font-size:18px}
-#nav-t:checked ~ nav.menu .mg[open]>summary::after{content:"▴"}
-#nav-t:checked ~ nav.menu .mg[open]>.mg-l{display:flex;flex-direction:column;background:var(--panel)}
-#nav-t:checked ~ nav.menu .mg-l a,#nav-t:checked ~ nav.menu .mg-l a:last-child{padding:14px 16px 14px 34px;font-size:16px;border-bottom:1px solid var(--ln)}
-}
-
 .calc{background:var(--panel);border:1px solid var(--ln);border-radius:18px;padding:16px;box-shadow:0 6px 24px rgba(30,20,0,.06)}
 .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
 @media (max-width:760px){.calc-grid{grid-template-columns:1fr}}
@@ -889,6 +864,7 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "🔐 Kia Sportage — вскрытие автомобиля после сбоя электронного блока", "datePublished": "2026-09-28", "dateModified": "2026-09-28", "author": {"@type": "Organization", "name": "Мир Авто", "url": "https://mir-auto.kz"}, "publisher": {"@type": "Organization", "name": "Мир Авто", "logo": {"@type": "ImageObject", "url": "https://mir-auto.kz/assets/icon-512.png"}}, "image": ["https://mir-auto.kz/assets/img/25f9ffe6ad3cd9888996.png"], "mainEntityOfPage": "https://mir-auto.kz/news/kia-sportage-vskrytie-avtomobilya-posle-sboya-elektronnogo-bloka"}</script>
 <link rel="preload" href="/assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var d=document.documentElement;function f(){var r=document.querySelector('header.bar .row');if(!r)return;d.classList.remove('nav-fold');if(innerWidth<=820)return;var R=r.getBoundingClientRect().right,m=0,k=r.children;for(var i=0;i<k.length;i++){var b=k[i].getBoundingClientRect();if(b.width&&b.right>m)m=b.right}if(m>R+1)d.classList.add('nav-fold')}document.addEventListener('DOMContentLoaded',f);addEventListener('resize',f);addEventListener('load',f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f)})();</script>
+<style>@media(min-width:821px){html:not(.nav-fold) header.bar nav.menu{gap:12px}}</style>
 </head>
 <body>
 <a class="skip" href="#content">К содержимому</a>
@@ -900,19 +876,20 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
     <input type="checkbox" id="nav-t">
     <label class="burger" for="nav-t" aria-label="Меню"><span></span></label>
     <nav class="menu" aria-label="Меню">
-      <details class="mg" name="menu-g"><summary>Вскрытие</summary><div class="mg-l"><a href="/vskrytie-avto-astana">Легковые авто</a><a href="/vskrytie-gruzovyh-avto-astana">Грузовые авто</a><a href="/klyuchi-ostalis-v-mashine-astana">Ключи остались в машине</a><a href="/zamena-zamka">Замена замка</a></div></details>
-      <details class="mg" name="menu-g"><summary>Автоэлектрик</summary><div class="mg-l"><a href="/avtoelektrik-astana">Автоэлектрик в Астане</a><a href="/avtoelektrik-po-gruzovym">Грузовой автоэлектрик</a><a href="/remont-startera-i-generatora-astana">Стартер и генератор</a><a href="/ne-zavoditsya-mashina-astana">Не заводится</a><a href="/prikurit-i-zavesti-avto-astana">Прикурить авто</a><a href="/otogrev-gruzovyh-avto-astana">Отогрев грузовых</a></div></details>
-      <details class="mg" name="menu-g"><summary>ЭБУ</summary><div class="mg-l"><a href="/remont-ebu-astana">Ремонт ЭБУ</a><a href="/proshivka-ebu-astana">Прошивка ЭБУ</a><a href="/remont-immobilaizera">Иммобилайзер</a></div></details>
-      <details class="mg" name="menu-g"><summary>Диагностика</summary><div class="mg-l"><a href="/kompyuternaya-diagnostika-astana">Компьютерная диагностика</a><a href="/diagnostika-kitajskih-avto-astana">Китайские авто</a></div></details>
-      <a href="/autonomyrepair-astana">Автономки</a>
-      <details class="mg" name="menu-g"><summary>Марки</summary><div class="mg-l"><a href="/avtoelektrik-bmw-astana">BMW</a><a href="/avtoelektrik-mercedes-astana">Mercedes</a><a href="/avtoelektrik-toyota-astana">Toyota</a><a href="/avtoelektrik-vaz-astana">ВАЗ</a><a href="/avtoelektrik-gazel-astana">Газель</a><a href="/avtoelektrik-kamaz-astana">КамАЗ</a></div></details>
+      <a href="/uslugi">Услуги</a>
+      <a href="/vskrytie-avto-astana">Вскрытие</a>
+      <a href="/avtoelektrik-astana">Автоэлектрик</a>
+      <a href="/remont-ebu-astana">ЭБУ</a>
+      <a href="/remont-immobilaizera">Иммобилайзер</a>
+      <a href="/kompyuternaya-diagnostika-astana">Диагностика</a>
+      <a href="/prikurit-i-zavesti-avto-astana">Прикурить</a>
       <a href="/news">Новости</a>
       <a href="/kontakty">Контакты</a>
     </nav>
     <label class="nav-shade" for="nav-t" aria-hidden="true"></label>
     <a class="call" href="tel:+77011311163">📞 +7 701 131 11 63</a>
   </div>
-</header><script>(function(){function c(t){if(window.innerWidth<821)return;var o=document.querySelectorAll('nav.menu details[open]');for(var i=0;i<o.length;i++)if(!o[i].contains(t))o[i].open=false}document.addEventListener('click',function(e){c(e.target)});document.addEventListener('keydown',function(e){if(e.key==='Escape')c(null)})})();</script>
+</header>
 <main id="content">
 <script>window.__SITE_WA="77011311163";window.__SITE_TEL="+77011311163";</script>
 
@@ -996,7 +973,7 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
       
     </div>
     <nav class="quick-nav" aria-label="Разделы сайта">
-      <a href="/vskrytie-avto-astana">Вскрытие</a><a href="/avtoelektrik-astana">Автоэлектрик</a><a href="/remont-ebu-astana">ЭБУ</a><a href="/remont-immobilaizera">Иммобилайзер</a><a href="/kompyuternaya-diagnostika-astana">Диагностика</a><a href="/prikurit-i-zavesti-avto-astana">Прикурить</a><a href="/news">Новости</a><a href="/kontakty">Контакты</a>
+      <a href="/uslugi">Услуги</a><a href="/vskrytie-avto-astana">Вскрытие</a><a href="/avtoelektrik-astana">Автоэлектрик</a><a href="/remont-ebu-astana">ЭБУ</a><a href="/remont-immobilaizera">Иммобилайзер</a><a href="/kompyuternaya-diagnostika-astana">Диагностика</a><a href="/prikurit-i-zavesti-avto-astana">Прикурить</a><a href="/news">Новости</a><a href="/kontakty">Контакты</a>
     </nav>
   </div>
 </section>
