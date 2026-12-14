@@ -688,6 +688,78 @@ details[open]::details-content{block-size:auto}
 .phrow{display:grid;grid-template-columns:1fr;gap:12px;margin:10px 0 20px}.phrow figure{margin:0;border:1px solid var(--ln);border-radius:12px;overflow:hidden;background:var(--panel)}.phrow img{display:block;width:100%;height:auto}.phrow figcaption{padding:8px 12px;font-size:14px;color:var(--mut);line-height:1.45}@media(min-width:760px){.phrow{grid-template-columns:repeat(3,1fr)}.phrow img{aspect-ratio:4/3;object-fit:cover}}
 @media (prefers-reduced-motion: reduce){.scn-bn .scn-lt,.scn-bn .scn-spark,.scn-tr .scn-cut,.scn-tr .scn-saw,.scn-gl .scn-bulb,.scn-gl .cz-boom,.scn-gl .cz-bk,.scn-hub .scn-mk{animation:none;transition:none}.scn-bn .scn-lt,.scn-gl .scn-bulb{fill:var(--acc)}}
 
+.vs{--v-dirt:color-mix(in srgb,color-mix(in srgb,var(--acc2) 67%,var(--acc)) 45%,var(--bg));--v-dirt2:color-mix(in srgb,color-mix(in srgb,var(--acc2) 67%,var(--acc)) 62%,var(--bg))}
+.vs .scn{max-width:560px;margin:0 auto}
+.vs-ab{margin:6px 0 0}.vs .vs-ab[hidden]{display:none}.vs-ab .chip{cursor:pointer;font-family:inherit}
+.vs .v-st{fill:var(--tx);font:700 12px Arial,Helvetica,sans-serif}
+.vs .v-t{fill:var(--tx);font:700 11px Arial,Helvetica,sans-serif}
+.vs .v-ts{fill:var(--mut);font:600 10px Arial,Helvetica,sans-serif}
+.vs .v-dot-bad{fill:var(--acc2)}.vs .v-dot-ok{fill:var(--ok)}.vs tspan.v-dot-bad,.vs tspan.v-dot-ok{font-size:15px}
+.vs .v-body{fill:var(--panel2);stroke:var(--tx);stroke-width:2.2}
+.vs .v-win{fill:var(--mut);opacity:.35}.vs .v-wh{fill:var(--tx)}.vs .v-hub{fill:var(--panel2)}
+.vs .v-ln{fill:none;stroke:var(--mut);stroke-width:1.4}
+.vs .v-link{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:5 5}
+.vs .v-acc{fill:var(--acc)}.vs .v-bad{fill:var(--acc2)}.vs .v-ok{fill:var(--ok)}
+@keyframes vs-a{0%,40%{opacity:1}55%,100%{opacity:0}}
+@keyframes vs-b{0%,45%{opacity:0}60%,100%{opacity:1}}
+@keyframes vs-dash{to{stroke-dashoffset:-40}}
+.vs .va{animation:vs-a 7s ease-in-out infinite alternate}
+.vs .vb{opacity:0;animation:vs-b 7s ease-in-out infinite alternate}
+.vs.st-a .va,.vs.st-b .vb{animation:none;opacity:1}
+.vs.st-a .vb,.vs.st-b .va{animation:none;opacity:0}
+@media (prefers-reduced-motion:no-preference){.vs .v-link{animation:vs-dash 2s linear infinite}}
+@media (prefers-reduced-motion:reduce){.vs *{animation:none!important}.vs .va{opacity:0}.vs .vb{opacity:1}.vs.st-a .va{opacity:1}.vs.st-a .vb{opacity:0}}
+.vs-av_vetki .gr{stroke:var(--mut);stroke-width:2}
+.vs-av_vetki .tk-fr{fill:var(--mut)}
+.vs-av_vetki .tk-cab{fill:var(--acc);stroke:var(--tx);stroke-width:1.6}
+.vs-av_vetki .tk-tur{fill:var(--acc);stroke:var(--tx);stroke-width:1.6}
+.vs-av_vetki .v-wh{fill:var(--panel2);stroke:var(--tx);stroke-width:2}
+.vs-av_vetki .v-hub{fill:var(--tx)}
+.vs-av_vetki .bm{fill:none;stroke:var(--acc);stroke-width:7;stroke-linecap:round}
+.vs-av_vetki .bsk{fill:var(--panel2);stroke:var(--tx);stroke-width:2}
+.vs-av_vetki .man circle,.vs-av_vetki .man path{fill:var(--tx);stroke:var(--tx);stroke-width:3;stroke-linecap:round}
+.vs-av_vetki .leg{fill:none;stroke:var(--tx);stroke-width:3}
+.vs-av_vetki .ft{fill:none;stroke:var(--tx);stroke-width:5;stroke-linecap:round}
+.vs-av_vetki .bld{fill:var(--panel2);stroke:var(--mut);stroke-width:2}
+.vs-av_vetki .wd{fill:var(--mut);opacity:.45}
+.vs-av_vetki .x{fill:var(--acc2)}
+.vs-av_vetki .ok{fill:var(--ok)}
+
+.vs-av_vetki .trunk{fill:none;stroke:var(--v-dirt2);stroke-width:14;stroke-linecap:round}
+.vs-av_vetki .br{fill:none;stroke:var(--v-dirt2);stroke-width:8;stroke-linecap:round}
+.vs-av_vetki .leaf{fill:var(--ok);opacity:.8}
+.vs-av_vetki .crack{fill:none;stroke:var(--acc2);stroke-width:3}
+.vs-av_vetki .fall{transform-origin:322px 76px;transform:rotate(-9deg)}
+@keyframes vs-av_vetki-fall{0%,25%{transform:rotate(0deg)}65%,100%{transform:rotate(-12deg)}}
+@keyframes vs-av_vetki-low{0%,20%{transform:translate(0,0);opacity:1}80%{transform:translate(0,66px);opacity:1}100%{transform:translate(0,80px);opacity:0}}
+@media (prefers-reduced-motion:no-preference){
+.vs-av_vetki .fall{animation:vs-av_vetki-fall 2.6s ease-in infinite}
+.vs-av_vetki .p1{animation:vs-av_vetki-low 3s ease-in-out infinite}
+.vs-av_vetki .p2{animation:vs-av_vetki-low 3s ease-in-out 1.2s infinite}
+}
+.vs-av_provoda .gr{stroke:var(--mut);stroke-width:2}
+.vs-av_provoda .tk-fr{fill:var(--mut)}
+.vs-av_provoda .tk-cab{fill:var(--acc);stroke:var(--tx);stroke-width:1.6}
+.vs-av_provoda .tk-tur{fill:var(--acc);stroke:var(--tx);stroke-width:1.6}
+.vs-av_provoda .v-wh{fill:var(--panel2);stroke:var(--tx);stroke-width:2}
+.vs-av_provoda .v-hub{fill:var(--tx)}
+.vs-av_provoda .bm{fill:none;stroke:var(--acc);stroke-width:7;stroke-linecap:round}
+.vs-av_provoda .bsk{fill:var(--panel2);stroke:var(--tx);stroke-width:2}
+.vs-av_provoda .man circle,.vs-av_provoda .man path{fill:var(--tx);stroke:var(--tx);stroke-width:3;stroke-linecap:round}
+.vs-av_provoda .leg{fill:none;stroke:var(--tx);stroke-width:3}
+.vs-av_provoda .ft{fill:none;stroke:var(--tx);stroke-width:5;stroke-linecap:round}
+.vs-av_provoda .bld{fill:var(--panel2);stroke:var(--mut);stroke-width:2}
+.vs-av_provoda .wd{fill:var(--mut);opacity:.45}
+.vs-av_provoda .x{fill:var(--acc2)}
+.vs-av_provoda .ok{fill:var(--ok)}
+
+.vs-av_provoda .pole{fill:none;stroke:var(--tx);stroke-width:4}
+.vs-av_provoda .wire{fill:none;stroke:var(--tx);stroke-width:1.8}
+.vs-av_provoda .spark path{fill:none;stroke:var(--acc2);stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round}
+.vs-av_provoda .gap{fill:none;stroke:var(--ok);stroke-width:2.4}
+@keyframes vs-av_provoda-sp{0%,100%{opacity:1}50%{opacity:.15}}
+@media (prefers-reduced-motion:no-preference){.vs-av_provoda .spark{animation:vs-av_provoda-sp .5s steps(2) infinite}}
+
 /* дизайн avtovyshki-astana:B2 «Ночная смена» (tools/site_design.py) */
 @font-face{font-family:'Unbounded';font-style:normal;font-weight:600 900;font-display:swap;src:url(/assets/fonts/unbounded-600-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F}@font-face{font-family:'Unbounded';font-style:normal;font-weight:600 900;font-display:swap;src:url(/assets/fonts/unbounded-600-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:'Unbounded';font-style:normal;font-weight:600 900;font-display:swap;src:url(/assets/fonts/unbounded-600-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'Unbounded';font-style:normal;font-weight:600 900;font-display:swap;src:url(/assets/fonts/unbounded-600-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/golos-text-400-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F}@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/golos-text-400-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/golos-text-400-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/golos-text-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}body,.form input,.form textarea,button,input,textarea{font-family:'Golos Text',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2,h3,.logo,.sec-head .tag{font-family:'Unbounded',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1{font-size:clamp(20px,4.2vw,34px);letter-spacing:-.01em;line-height:1.25}h2{font-size:clamp(18px,3vw,25px);letter-spacing:-.005em}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 700;font-display:swap;src:url(/assets/fonts/jetbrains-mono-500-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 700;font-display:swap;src:url(/assets/fonts/jetbrains-mono-500-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 700;font-display:swap;src:url(/assets/fonts/jetbrains-mono-500-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 700;font-display:swap;src:url(/assets/fonts/jetbrains-mono-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}.price-row .p,.fl-p,.ts .tt b,.x2-big b,.x2-route .rt-n{font-family:'JetBrains Mono',ui-monospace,monospace;letter-spacing:-.02em}@media(max-width:759px){.ts .tt b{font-size:17px}}.task b,.task span,.svc-card b{overflow-wrap:anywhere;hyphens:auto}.task>div{min-width:0}.task{flex-direction:column;gap:6px}nav.menu{gap:clamp(10px,1.3vw,18px)}nav.menu a,.logo{white-space:nowrap}@media(max-width:480px){.cta-eq:has(>.btn:nth-child(3)) .btn{font-size:13px;padding:12px 6px;gap:5px}}
 .band-y .muted,.band-y .step>div{color:var(--onacc)}
@@ -744,7 +816,7 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
 <section class="hero" style="padding:30px 0 24px">
   <div class="wrap">
     <h1>Обрезка деревьев автовышкой Астана Олег +7(702)85-80-636</h1>
-    <p class="lead">Поднимем вас или вашу бригаду к кроне: сухие и опасные ветки, высокие тополя, ветки над крышей и дорогой. Стрелой управляет оператор, вы работаете в люльке.</p>
+    <p class="lead">Обрезка и спил деревьев автовышкой в Астане: поднимем вас или вашу бригаду к кроне — сухие и опасные ветки, высокие тополя, ветки над крышей и дорогой. Стрелой управляет оператор, вы работаете в люльке.</p>
     <div class="cta cta-eq">
       <a class="btn primary" href="tel:+77028580636">📞 Позвонить</a>
       <a class="btn wa" href="https://wa.me/77028580636?text=Здравствуйте!%20Нужна%20автовышка%20для%20обрезки%20деревьев%20в%20Астане.">WhatsApp</a>
@@ -757,7 +829,7 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
     <div>
       
       <div class="prose reveal"><figure class="scn-wrap scn-tr"><svg class="scn" viewBox="0 0 360 214" role="img" aria-label="Ветка на высоте ≈ 14 м, машина в 4 м от ствола → автовышка 16 м · от 10 000 ₸/час"><rect class="cz-g" x="0" y="196" width="360" height="18"/><path class="scn-trunk" d="M226 196 L236 196 L234 112 L228 112 Z"/><path class="scn-trunk" d="M231 140 L212 112 L215 110 L233 134 Z"/><path class="scn-trunk" d="M232 128 L252 104 L255 106 L234 132 Z"/><circle class="scn-leaf2" cx="232" cy="92" r="40"/><circle class="scn-leaf" cx="204" cy="106" r="26"/><circle class="scn-leaf2" cx="262" cy="108" r="28"/><circle class="scn-leaf" cx="232" cy="60" r="30"/><circle class="scn-leaf2" cx="212" cy="74" r="24"/><circle class="scn-leaf" cx="254" cy="72" r="24"/><g class="scn-cut"><path class="scn-dry" d="M198 78 L176 70 M186 74 L180 64 M190 75 L184 84"/></g><path class="scn-dry scn-stub" d="M206 80 L198 78"/><g transform="translate(0,-62)"><g class="cz-truck"><rect class="cz-t" x="14" y="258" width="112" height="12" rx="2"/><path class="cz-cab" d="M124 270 V242 Q124 232 134 232 H146 Q154 232 156 242 L158 270 Z"/><rect class="cz-leg" x="26" y="270" width="4" height="12"/><rect class="cz-leg" x="118" y="270" width="4" height="12"/><circle class="cz-wh" cx="38" cy="274" r="8"/><circle class="cz-wh" cx="64" cy="274" r="8"/><circle class="cz-wh" cx="142" cy="274" r="8"/><rect class="cz-tur" x="44" y="240" width="26" height="18" rx="3"/></g></g><g class="cz-boom" style="transform-origin:56px 186px;transform:rotate(-38.78deg) scaleX(1.4368)"><line class="cz-b1" x1="56" y1="186" x2="156" y2="186"/></g><circle class="cz-pv" cx="56" cy="186" r="4"/><g class="cz-bk" style="transform:translate(172.0px,96.0px)"><rect x="-11" y="-12" width="22" height="12" rx="2"/><circle class="cz-man" cx="0" cy="-17" r="3.5"/><rect class="cz-vest" x="-3" y="-14" width="6" height="4"/></g><line class="scn-saw" x1="178" y1="80" x2="194" y2="76"/></svg><figcaption><b>Ветка на высоте ≈ 14 м, машина в 4 м от ствола → автовышка 16 м · от 10 000 ₸/час</b><br>Пилит ваша бригада, оператор подводит люльку к ветке сбоку. Под деревом освобождают место — ветки падают вниз.</figcaption></figure>
-<h2>Когда нужна автовышка для деревьев</h2>
+<h2>Когда нужны обрезка и спил деревьев автовышкой в Астане</h2>
 <p>Лестница и лазание по стволу ненадёжны, когда дерево высокое или ветка тяжёлая. С люльки удобно подойти к нужной ветке сбоку и работать на ровной опоре.</p><ul><li>сухие и сломанные ветки в кроне;</li><li>ветки над крышей, забором и дорогой;</li><li>высокие тополя и другие старые деревья;</li><li>формирование и омоложение кроны.</li></ul>
 <h2>Какая высота нужна</h2>
 <p>Прикиньте высоту до той части кроны, с которой работаете, а не до макушки. Один этаж — около 3 метров.</p><ul><li>Невысокие деревья и ветки на уровне нескольких этажей — <a href="/avtovyshka-16-metrov">16 м</a> — от 10 000 ₸/час (достаёт до 5–6-го этажа).</li><li>Крупные деревья вровень с пятью–девятью этажами — <a href="/avtovyshka-25-metrov">25 м</a> — от 12 000 ₸/час или <a href="/avtovyshka-28-metrov">28 м</a> — от 12 000 ₸/час.</li><li>Высокие тополя и старые деревья — <a href="/avtovyshka-35-metrov">35 м</a> — от 13 000 ₸/час, <a href="/avtovyshka-40-metrov">40 м</a> — от 15 000 ₸/час или <a href="/avtovyshka-45-metrov">45 м</a> — от 15 000 ₸/час.</li><li>Самые высокие — <a href="/avtovyshka-52-metra">52 м</a> — от 16 000 ₸/час и <a href="/avtovyshka-55-metrov">55 м</a> — от 17 000 ₸/час.</li></ul><p>У деревьев машину часто не подвести вплотную: мешают газон, кусты, ограда. Тогда часть высоты уходит на вылет стрелы, и берут на ступень выше. Поможет <a href="/#podbor">подбор вышки</a>.</p>
@@ -767,12 +839,45 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
 <p>Ветки у проводов — отдельный случай. Заранее скажите, есть ли рядом провода: от этого зависит, где встанет машина и как идти по дереву. Решаем по факту, на месте.</p><p>Про разрешения на спил мы ничего за вас не утверждаем. Уточните у ОСИ или в акимате, нужно ли согласование на ваше дерево. Мы даём технику с оператором и выезжаем, когда вопрос по месту решён.</p>
 <h2>Что можно сделать самому до звонка</h2>
 <ul><li>Оцените высоту: сколько этажей соседнего дома до нужной ветки.</li><li>Посмотрите, куда встанет вышка: нужно ровное место для опор, без припаркованных машин.</li><li>Проверьте провода рядом с кроной и скажите нам заранее.</li><li>Если дерево во дворе дома или у дороги — узнайте у ОСИ, нужно ли согласование.</li><li>Договоритесь, кто будет работать в люльке и чем, и куда вывозить ветки.</li></ul>
+<h2>Обрезать или спилить дерево</h2>
+<p>Сухую, треснувшую или наклонившуюся к дому ветку чаще срезают, оставляя дерево. Если ствол гнилой, дерево сильно наклонено или корни подняли асфальт и фундамент, решают об удалении. Покажите дерево специалисту по озеленению или в акимате, особенно во дворе многоквартирного дома: самовольный спил может обойтись дороже самой работы.</p>
+<figure class="scn-wrap vs vs-av_vetki" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Дерево с веткой над крышей: если спилить целиком, ветка падает на крышу; пилят из люльки по частям — крыша цела"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> ветка целиком — удар по крыше</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> кусками вниз — крыша цела</text></g><line class="gr" x1="0" y1="170" x2="360" y2="170"/><path class="trunk" d="M326 170 V46"/><circle class="leaf" cx="326" cy="42" r="26"/><path class="bld" d="M174 170 V124 L216 98 L258 124 V170 Z"/><rect class="wd" x="204" y="134" width="24" height="18"/><g class="va"><g class="fall"><path class="br" d="M322 76 Q274 70 212 84"/><circle class="leaf" cx="216" cy="84" r="16"/></g><path class="crack" d="M216 100 l-8 8 l12 2 l-6 10"/></g><g class="vb"><path class="br" d="M322 76 L292 74"/><path class="br p1" d="M280 74 L254 76"/><path class="br p2" d="M240 78 L218 80"/><g transform="translate(20,170)"><rect class="tk-fr" x="0" y="-30" width="132" height="12" rx="3"/><rect class="tk-cab" x="96" y="-64" width="36" height="36" rx="5"/><rect class="v-win" x="112" y="-58" width="17" height="14"/><rect class="tk-tur" x="34" y="-46" width="24" height="17" rx="3"/><circle class="v-wh" cx="22" cy="-10" r="11"/><circle class="v-wh" cx="108" cy="-10" r="11"/><circle class="v-hub" cx="22" cy="-10" r="4"/><circle class="v-hub" cx="108" cy="-10" r="4"/></g><path class="leg" d="M24 146 h-14 v24 M148 146 h14 v24"/><path class="ft" d="M3 170 h14 M155 170 h14"/><path class="bm" d="M65 124 L194 66"/><g class="man"><circle cx="200" cy="50" r="4"/><path d="M200 54 v10"/></g><rect class="bsk" x="188" y="62" width="24" height="12" rx="2"/></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Целиком</button><button type="button" class="chip" data-s="b" aria-pressed="false">По частям</button></div><figcaption><b>Большую ветку пилят по частям, начиная с конца</b><br>Так она не проламывает крышу и забор, а куски опускают вниз без удара.</figcaption></figure>
+<h2>Как идёт безопасная обрезка</h2>
+<p>Сначала убирают то, что мешает подойти к главной ветке, потом пилят крупную часть кусками от конца к стволу. Каждый кусок опускают или бросают в заранее освобождённое место. Под деревом никого не должно быть, а рядом — машин, скамеек и мангалов. Бензопила в люльке требует опыта: если такого человека нет, лучше пригласить обрезчика.</p>
+<h2>Когда лучше пилить</h2>
+<p>Плановую обрезку обычно делают, пока дерево без листьев: видно крону и проще выбрать, что убрать. Аварийные ветки после сильного ветра или снегопада убирают сразу, не дожидаясь сезона. Весной, после таяния, осмотрите деревья у дома: по влажной коре и трещинам видно, что пострадало за зиму.</p>
+<h2>Что с ветками после</h2>
+<p>Договоритесь заранее, кто уберёт и вывезет срезанное: ваша бригада, дворник или отдельная машина. Пока ветки лежат во дворе, они мешают проезду и могут задеть соседские автомобили.</p>
+<figure class="scn-wrap vs vs-av_provoda" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Автовышка у линии электропередачи: люлька рядом с проводами — опасно; машина встала так, что между люлькой и проводами есть запас"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> люлька у проводов — нельзя</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> между люлькой и линией запас</text></g><line class="gr" x1="0" y1="170" x2="360" y2="170"/><path class="pole" d="M336 170 V36 M318 44 H352"/><path class="wire" d="M150 48 Q250 62 336 46 M156 62 Q250 76 336 60"/><g class="va"><g transform="translate(72,170)"><rect class="tk-fr" x="0" y="-30" width="132" height="12" rx="3"/><rect class="tk-cab" x="96" y="-64" width="36" height="36" rx="5"/><rect class="v-win" x="112" y="-58" width="17" height="14"/><rect class="tk-tur" x="34" y="-46" width="24" height="17" rx="3"/><circle class="v-wh" cx="22" cy="-10" r="11"/><circle class="v-wh" cx="108" cy="-10" r="11"/><circle class="v-hub" cx="22" cy="-10" r="4"/><circle class="v-hub" cx="108" cy="-10" r="4"/></g><path class="leg" d="M76 146 h-14 v24 M200 146 h14 v24"/><path class="ft" d="M55 170 h14 M207 170 h14"/><path class="bm" d="M117 124 L196 76"/><g class="man"><circle cx="202" cy="60" r="4"/><path d="M202 64 v10"/></g><rect class="bsk" x="190" y="72" width="24" height="12" rx="2"/><g class="spark"><path d="M206 52 l-7 10 h8 l-6 12"/></g></g><g class="vb"><g transform="translate(22,170)"><rect class="tk-fr" x="0" y="-30" width="132" height="12" rx="3"/><rect class="tk-cab" x="96" y="-64" width="36" height="36" rx="5"/><rect class="v-win" x="112" y="-58" width="17" height="14"/><rect class="tk-tur" x="34" y="-46" width="24" height="17" rx="3"/><circle class="v-wh" cx="22" cy="-10" r="11"/><circle class="v-wh" cx="108" cy="-10" r="11"/><circle class="v-hub" cx="22" cy="-10" r="4"/><circle class="v-hub" cx="108" cy="-10" r="4"/></g><path class="leg" d="M26 146 h-14 v24 M150 146 h14 v24"/><path class="ft" d="M5 170 h14 M157 170 h14"/><path class="bm" d="M67 124 L108 74"/><g class="man"><circle cx="112" cy="56" r="4"/><path d="M112 60 v10"/></g><rect class="bsk" x="100" y="68" width="24" height="12" rx="2"/><path class="gap" d="M128 70 H190"/><path class="gap" d="M128 62 v16 M190 62 v16"/><text class="v-t ok" x="158" y="96" text-anchor="middle">запас</text></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Близко к линии</button><button type="button" class="chip" data-s="b" aria-pressed="false">С запасом</button></div><figcaption><b>Ветки у проводов — отдельный случай</b><br>Скажите о линии заранее: от этого зависит, где встанет машина.</figcaption></figure>
+<h2>Высокие тополя: что учесть</h2>
+<p>Тополя растут быстро, и старые ветки у них ломкие: под снегом и в сильный ветер они отламываются над крышами и машинами. Их обычно укорачивают по очереди, начиная с самых опасных. Для высоких деревьев берут большую вышку, а площадку под кроной освобождают шире: крупный кусок отскакивает при падении.</p>
+<h2>Как понять, что дерево опасно</h2>
+<ul><li>сухие крупные ветки без коры;</li>
+<li>трещины на стволе или в развилке;</li>
+<li>грибы у основания и дупло;</li>
+<li>сильный наклон к дому или дороге, особенно после ветра;</li>
+<li>ветки лежат на крыше или проводах.</li></ul>
+<p>Если что-то из этого видно, не тяните до следующего сезона и покажите дерево специалисту.</p>
+<h2>Уборка после грозы или сильного ветра</h2>
+<p>Если ветка сломалась и повисла, не стойте под ней и не тяните её с земли: она может упасть неожиданно. Огородите место и позвоните. Если ветка легла на провода, не трогайте ни её, ни дерево и сообщите в электросети: под напряжением работать нельзя.</p>
 <h2>Сколько стоит и для кого</h2>
 <p>Цена автовышки — от 10 000 ₸ в час за <a href="/avtovyshka-16-metrov">16 м</a> до 17 000 ₸ в час за <a href="/avtovyshka-55-metrov">55 м</a>. Это цена «от»: итог зависит от высоты и вылета стрелы, адреса, времени и сложности, назовём до выезда.</p><p>Минимальный заказ — от 1 часа плюс подача.<!--ЖДЁМ:min_order--></p><p>Стоимость подачи по вашему адресу назовём сразу — по телефону или в WhatsApp.<!--ЖДЁМ:delivery--></p><p>Если работы на целый день — спросите цену смены, подскажем, как выгоднее.<!--ЖДЁМ:shift--></p><p>Заказывают владельцы частных домов и дач, ОСИ и управляющие компании, предприятия, склады и стройки.</p>
 <h2>Где работаем</h2>
 <p>Работаем каждый день с 8:00 до 20:00 в районах Астаны: Алматинский, Байконур, Есиль, Нура, Сарайшык, Сарыарка. Выезжаем в Коктал, Ильинку, Железнодорожный и Промышленный; пригород — по согласованию. Контакты — на странице <a href="/kontakty">«Контакты»</a>.</p><p>Позвоните по +7 702 858 06 36 или напишите в WhatsApp: что нужно сделать, адрес, этаж или высота. Подберём машину, согласуем время и стоимость до выезда.</p>
 <div class="rev-links" style="flex-wrap:wrap;margin-top:12px"><a class="pill" href="/news/arenda-avtovyshki-esil">Есиль</a><a class="pill" href="/news/avtovyshka-levyy-bereg">Левый берег</a><a class="pill" href="/news/arenda-avtovyshki-saryarka">Сарыарка</a><a class="pill" href="/news/avtovyshka-almatinskiy-rayon">Алматинский</a><a class="pill" href="/news/arenda-avtovyshki-nurinskiy-rayon">Нура</a><a class="pill" href="/news/avtovyshka-koktal-ilinka">Коктал, Ильинка</a></div>
-</div>
+
+<script>(function(){if(window.__vs)return;window.__vs=1;[].forEach.call(document.querySelectorAll('.vs[data-ab]'),function(f){var g=f.querySelector('.vs-ab');if(!g)return;g.hidden=false;
+var bs=g.querySelectorAll('button');[].forEach.call(bs,function(b){b.addEventListener('click',function(){var s=b.getAttribute('data-s'),on=!f.classList.contains('st-'+s);
+f.classList.remove('st-a','st-b');[].forEach.call(bs,function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false');});
+if(on){f.classList.add('st-'+s);b.classList.add('on');b.setAttribute('aria-pressed','true');}});});});var lb,im,cp,last;function close(){if(!lb||lb.hidden)return;lb.hidden=true;document.documentElement.style.overflow='';if(last)last.focus();}
+function open(a){if(!lb){lb=document.createElement('div');lb.className='vs-lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Фото');
+lb.innerHTML='<button type="button" class="vs-lb-x" aria-label="Закрыть">×</button><img alt=""><p></p>';document.body.appendChild(lb);
+im=lb.querySelector('img');cp=lb.querySelector('p');lb.addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});}
+var i=a.querySelector('img'),w=a.querySelector('source[type="image/webp"]'),ss=w&&(w.getAttribute('srcset')||'').split(',').pop().trim().split(' ')[0];
+last=a;im.src=ss||(i&&i.currentSrc)||a.getAttribute('href');im.alt=i?i.alt:'';cp.textContent=a.getAttribute('data-cap')||'';
+lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelector('.vs-lb-x').focus();}
+[].forEach.call(document.querySelectorAll('.vs-ph-a'),function(a){a.addEventListener('click',function(e){e.preventDefault();open(a);});});})();</script></div>
       
       <p class="muted" style="margin-top:18px">Автовышки по высоте: <a href="/avtovyshka-16-metrov">16 м</a> · <a href="/avtovyshka-25-metrov">25 м</a> · <a href="/avtovyshka-28-metrov">28 м</a> · <a href="/avtovyshka-35-metrov">35 м</a> · <a href="/avtovyshka-40-metrov">40 м</a> · <a href="/avtovyshka-45-metrov">45 м</a> · <a href="/avtovyshka-52-metra">52 м</a> · <a href="/avtovyshka-55-metrov">55 м</a></p>
       <div class="cta" style="margin-top:18px"><button type="button" class="btn primary ao-share" data-sh-t="Обрезка деревьев автовышкой Астана Олег +7(702)85-80-636" data-sh-u="https://avtovyshki-astana.kz/spil-derevev-avtovyshka">Поделиться</button></div>
@@ -890,6 +995,6 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
   </div>
 </div>
 
-<script src="/assets/app.js" defer></script>
+<script src="/assets/app.js?v=5b7a4f3a" defer></script>
 </body>
 </html>
