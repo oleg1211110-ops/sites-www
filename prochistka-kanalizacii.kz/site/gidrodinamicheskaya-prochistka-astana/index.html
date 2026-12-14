@@ -985,6 +985,42 @@ details[open]::details-content{block-size:auto}
 }
 @media (prefers-reduced-motion:reduce){.pic *{animation:none!important}.pic .pa{opacity:0}.pic .pb{opacity:1}.pic.ab-a .pa{opacity:1}.pic.ab-a .pb{opacity:0}}
 
+.vs{--v-dirt:color-mix(in srgb,color-mix(in srgb,var(--acc2) 67%,var(--acc)) 45%,var(--bg));--v-dirt2:color-mix(in srgb,color-mix(in srgb,var(--acc2) 67%,var(--acc)) 62%,var(--bg))}
+.vs .scn{max-width:560px;margin:0 auto}
+.vs-ab{margin:6px 0 0}.vs .vs-ab[hidden]{display:none}.vs-ab .chip{cursor:pointer;font-family:inherit}
+.vs .v-st{fill:var(--tx);font:700 12px Arial,Helvetica,sans-serif}
+.vs .v-t{fill:var(--tx);font:700 11px Arial,Helvetica,sans-serif}
+.vs .v-ts{fill:var(--mut);font:600 10px Arial,Helvetica,sans-serif}
+.vs .v-dot-bad{fill:var(--acc2)}.vs .v-dot-ok{fill:var(--ok)}.vs tspan.v-dot-bad,.vs tspan.v-dot-ok{font-size:15px}
+.vs .v-body{fill:var(--panel2);stroke:var(--tx);stroke-width:2.2}
+.vs .v-win{fill:var(--mut);opacity:.35}.vs .v-wh{fill:var(--tx)}.vs .v-hub{fill:var(--panel2)}
+.vs .v-ln{fill:none;stroke:var(--mut);stroke-width:1.4}
+.vs .v-link{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:5 5}
+.vs .v-acc{fill:var(--acc)}.vs .v-bad{fill:var(--acc2)}.vs .v-ok{fill:var(--ok)}
+@keyframes vs-a{0%,40%{opacity:1}55%,100%{opacity:0}}
+@keyframes vs-b{0%,45%{opacity:0}60%,100%{opacity:1}}
+@keyframes vs-dash{to{stroke-dashoffset:-40}}
+.vs .va{animation:vs-a 7s ease-in-out infinite alternate}
+.vs .vb{opacity:0;animation:vs-b 7s ease-in-out infinite alternate}
+.vs.st-a .va,.vs.st-b .vb{animation:none;opacity:1}
+.vs.st-a .vb,.vs.st-b .va{animation:none;opacity:0}
+@media (prefers-reduced-motion:no-preference){.vs .v-link{animation:vs-dash 2s linear infinite}}
+@media (prefers-reduced-motion:reduce){.vs *{animation:none!important}.vs .va{opacity:0}.vs .vb{opacity:1}.vs.st-a .va{opacity:1}.vs.st-a .vb{opacity:0}}
+
+.vs-pk_tros_voda .pp{fill:var(--panel2);stroke:var(--tx);stroke-width:2.4}
+.vs-pk_tros_voda .ax{stroke:var(--ln);stroke-dasharray:4 6}
+.vs-pk_tros_voda .fat{fill:var(--v-dirt)}
+.vs-pk_tros_voda .cable{fill:none;stroke:var(--tx);stroke-width:2.6}
+.vs-pk_tros_voda .hose{fill:var(--tx)}.vs-pk_tros_voda .nz{fill:var(--acc);stroke:var(--tx);stroke-width:1.6}
+.vs-pk_tros_voda .jet{stroke:var(--acc2);stroke-width:3;stroke-linecap:round;stroke-dasharray:5 4}
+.vs-pk_tros_voda .bits circle{fill:var(--v-dirt2)}
+@keyframes vs-pk_tros_voda-run{0%{transform:translate(-190px,0)}100%{transform:translate(70px,0)}}
+@keyframes vs-pk_tros_voda-bits{0%{transform:translate(20px,0);opacity:1}100%{transform:translate(-60px,0);opacity:0}}
+@media (prefers-reduced-motion:no-preference){
+.vs-pk_tros_voda .run{animation:vs-pk_tros_voda-run 4s ease-in-out infinite alternate}
+.vs-pk_tros_voda .bits{animation:vs-pk_tros_voda-bits 1.2s linear infinite}
+}
+
 /* дизайн prochistka-kanalizacii:A2 «Чистая вода» (tools/site_design.py) */
 @font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}body,.form input,.form textarea,button,input,textarea{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2,h3,.logo,.btn,.bar .call,.sec-head .tag,.mbar a,.mbar button,.pbot-fab,.hero .badge{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2{letter-spacing:-.015em}.task b,.task span,.svc-card b{overflow-wrap:anywhere;hyphens:auto}.task>div{min-width:0}.task{flex-direction:column;gap:6px}nav.menu{gap:clamp(10px,1.3vw,18px)}nav.menu a,.logo{white-space:nowrap}@media(max-width:480px){.cta-eq:has(>.btn:nth-child(3)) .btn{font-size:13px;padding:12px 6px;gap:5px}}
 .band-y .muted,.band-y .step>div{color:var(--onacc)}
@@ -1010,7 +1046,7 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
 <script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');ym(114851716,'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://prochistka-kanalizacii.kz/"}, {"@type": "ListItem", "position": 2, "name": "Гидродинамическая прочистка", "item": "https://prochistka-kanalizacii.kz/gidrodinamicheskaya-prochistka-astana"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Гидродинамическая прочистка канализации Астана +7(777)56-31-078 Мейрамбек", "description": "Гидродинамическая прочистка канализации в Астане: смываем жир и отложения со стенок труб водой под высоким давлением. Против повторных засоров. +7 777 563 10 78", "provider": {"@type": "Plumber", "name": "Прочистка канализации Астана", "telephone": "+77775631078"}, "areaServed": {"@type": "City", "name": "Астана"}, "url": "https://prochistka-kanalizacii.kz/gidrodinamicheskaya-prochistka-astana"}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Когда нужна гидродинамическая прочистка?", "acceptedAnswer": {"@type": "Answer", "text": "Когда засоры повторяются, хотя трубу уже прочищали тросом; когда на кухонной линии накопился жир; когда на стенках труб толстый слой отложений. Вода под давлением смывает налёт по всей окружности трубы."}}, {"@type": "Question", "name": "Чем она отличается от троса?", "acceptedAnswer": {"@type": "Answer", "text": "Трос пробивает и вытаскивает засор, электромеханика берёт плотные засоры и длинные участки, а гидродинамика смывает налёт водой под давлением. Там, где засор убирается тросом, платить за сложное оборудование не нужно — способ выбираем по ситуации."}}, {"@type": "Question", "name": "Сколько стоит?", "acceptedAnswer": {"@type": "Answer", "text": "Цена зависит от сложности засора, места, длины участка и способа очистки. Назовём стоимость до начала работ. Выезд по всей Астане, круглосуточно."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Когда нужна гидродинамическая прочистка?", "acceptedAnswer": {"@type": "Answer", "text": "Когда засоры повторяются, хотя трубу уже прочищали тросом; когда на кухонной линии накопился жир; когда на стенках труб толстый слой отложений. Вода под давлением смывает налёт по всей окружности трубы."}}, {"@type": "Question", "name": "Чем она отличается от троса?", "acceptedAnswer": {"@type": "Answer", "text": "Трос пробивает и вытаскивает засор, электромеханика берёт плотные засоры и длинные участки, а гидродинамика смывает налёт водой под давлением. Там, где засор убирается тросом, платить за сложное оборудование не нужно — способ выбираем по ситуации."}}, {"@type": "Question", "name": "Поможет ли промывка, если засоряется только кухня?", "acceptedAnswer": {"@type": "Answer", "text": "Чаще всего да: на кухонной линии копится жир, и именно его вода под давлением смывает со стенок."}}, {"@type": "Question", "name": "Всегда ли смотрят трубу камерой?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, когда причина понятна и вода уходит. Камеру берут, если засор повторяется или есть подозрение на провал трубы."}}, {"@type": "Question", "name": "Как надолго хватает эффекта?", "acceptedAnswer": {"@type": "Answer", "text": "Зависит от того, что льют в канализацию. На чистых стенках новый налёт нарастает гораздо медленнее, чем после одной дырки тросом."}}, {"@type": "Question", "name": "Сколько стоит?", "acceptedAnswer": {"@type": "Answer", "text": "Цена зависит от сложности засора, места, длины участка и способа очистки. Назовём стоимость до начала работ. Выезд по всей Астане, круглосуточно."}}, {"@type": "Question", "name": "От чего зависит стоимость промывки?", "acceptedAnswer": {"@type": "Answer", "text": "От длины участка, места и толщины отложений. Называем до начала работ."}}, {"@type": "Question", "name": "Можно заказать плановую промывку для кафе?", "acceptedAnswer": {"@type": "Answer", "text": "Да, договоримся об удобных днях, чтобы не мешать работе кухни."}}, {"@type": "Question", "name": "Можно ли промывать старый чугунный стояк?", "acceptedAnswer": {"@type": "Answer", "text": "Можно, если стенки не разрушены. Напор и насадку подбирает мастер по состоянию трубы."}}, {"@type": "Question", "name": "Я уже залил средство от засора. Это важно?", "acceptedAnswer": {"@type": "Answer", "text": "Да, скажите об этом мастеру: щёлочь и кислота могут брызнуть при работе."}}, {"@type": "Question", "name": "Будет ли грязь в квартире?", "acceptedAnswer": {"@type": "Answer", "text": "Немного воды может выйти у ревизии. Уберите вещи из-под мойки и приготовьте тряпки."}}, {"@type": "Question", "name": "Засор в общем стояке — к кому?", "acceptedAnswer": {"@type": "Answer", "text": "Напишите нам: промоем участок, а соседям лучше временно не сливать воду."}}]}</script>
 <link rel="preload" href="/assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var d=document.documentElement;function f(){var r=document.querySelector('header.bar .row');if(!r)return;d.classList.remove('nav-fold');if(innerWidth<=820)return;var R=r.getBoundingClientRect().right,m=0,k=r.children;for(var i=0;i<k.length;i++){var b=k[i].getBoundingClientRect();if(b.width&&b.right>m)m=b.right}if(m>R+1)d.classList.add('nav-fold')}document.addEventListener('DOMContentLoaded',f);addEventListener('resize',f);addEventListener('load',f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f)})();</script>
 </head>
@@ -1062,11 +1098,58 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
 <h2>Стоимость</h2>
 <p>Цена зависит от сложности засора, места, длины прочищаемого участка и способа очистки. Опишите ситуацию по телефону или в WhatsApp — назовём стоимость до начала работ.</p>
 <h2>Выезд по Астане</h2>
-<p>Приезжаем по всей Астане. Мастер — Мейрамбек. Если канализация забилась полностью и вода не уходит — звоните сразу, не ждите.</p><div class="avx-links"><b>Смотрите также:</b> <a href="/">Прочистка канализации</a> · <a href="/prochistka-unitaza-astana">Прочистка унитаза</a> · <a href="/prochistka-kanalizacii-v-chastnom-dome-astana">Частный дом</a> · <a href="/gidrodinamicheskaya-prochistka-astana">Гидродинамическая прочистка</a> · <a href="/santekhnik">Сантехник</a> · <a href="/montazh-stroitelstvo-ustanovka-septika">Септик</a></div>
+<p>Приезжаем по всей Астане. Мастер — Мейрамбек. Если канализация забилась полностью и вода не уходит — звоните сразу, не ждите.</p><h2>Откуда на кухонной линии берётся жир</h2>
+<p>Горячая вода с посуды уносит жир, но в холодной трубе под полом он остывает и оседает на стенках. На мягкий слой налипают крошки, кофейная гуща, волокна — просвет сужается, и однажды вода встаёт. Трос пробивает в этой массе дырку, вода снова идёт, но стенки остаются грязными, и через месяц-два всё повторяется. Промывка под давлением убирает именно слой на стенках, а не только пробку.</p>
+<figure class="scn-wrap vs vs-pk_tros_voda" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Разрез трубы с жиром на стенках: после троса остаётся узкий проход; после промывки под давлением стенки чистые"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> узкий проход — скоро встанет</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> стенки чистые</text></g><rect class="pp" x="14" y="62" width="332" height="84" rx="8"/><line class="ax" x1="14" y1="104" x2="346" y2="104"/><g class="va"><path class="fat" d="M16 64 H344 V86 Q300 100 250 90 Q200 80 150 94 Q96 104 16 86 Z"/><path class="fat" d="M16 144 H344 V124 Q296 108 246 118 Q196 128 146 114 Q92 104 16 122 Z"/><path class="cable" d="M14 104 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/><text class="v-ts" x="14" y="168">дырка есть, жир остался</text></g><g class="vb"><g class="run"><rect class="hose" x="-240" y="101" width="480" height="6" rx="3"/><rect class="nz" x="240" y="96" width="22" height="16" rx="6"/><path class="jet" d="M258 104 l-18 -30 M258 104 l-18 30"/></g><g class="bits"><circle cx="90" cy="120" r="4"/><circle cx="130" cy="90" r="3"/><circle cx="60" cy="108" r="3.5"/></g><text class="v-ts" x="14" y="168">налёт уходит по трубе к выходу</text></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">После троса</button><button type="button" class="chip" data-s="b" aria-pressed="false">После промывки</button></div><figcaption><b>Трос прокалывает пробку, а вода под давлением смывает налёт по кругу</b><br>Поэтому после одной дырки тросом жирная линия быстро встаёт снова.</figcaption></figure>
+<h2>Как идёт промывка</h2>
+<p>Шланг с насадкой заводят в трубу через ревизию, сифон или колодец. Струи, направленные назад, тянут насадку вперёд и одновременно смывают отложения по кругу, унося их к выходу. Участок проходят не один раз: сначала пробивают путь, потом выравнивают стенки. Если мастеру нужно увидеть, что внутри, трубу смотрят камерой.</p>
+<p>После промывки пропускают много горячей воды и проверяют, что она уходит свободно, без бульканья и подпора в соседних приборах.</p>
+
+<h2>Какие трубы можно промывать под давлением</h2>
+<p>Пластиковые ПВХ и полипропиленовые трубы переносят промывку хорошо. Со старым чугуном сложнее: внутри бывают ржавые наросты и тонкие стенки, поэтому мастер подбирает напор и насадку по месту, а при трещинах предлагает другой способ. Напишите, какой у вас дом и трубы, если знаете, — это поможет выбрать оборудование.</p>
+
+<h2>Что подготовить до приезда мастера</h2>
+<ul>
+<li>освободите место под мойкой и у ревизии, уберите ведро и бытовую химию;</li>
+<li>приготовьте тряпки и тазик — без капель не обходится;</li>
+<li>вспомните, когда и чем чистили раньше и как часто засор возвращается;</li>
+<li>если в доме есть колодец на выпуске, покажите, где он.</li>
+</ul>
+
+<h2>Кухни кафе, столовых и общежитий</h2>
+<p>Там, где готовят много, жир накапливается за считаные недели, а засор означает остановленную кухню и мокрый пол в разгар смены. Выгоднее промывать линию по расписанию, не дожидаясь, пока она встанет. Напишите, сколько моек и где проходит труба, — прикинем, как часто это нужно именно вам.</p>
+
+<h2>Чего не делать до приезда</h2>
+<p>Не заливайте в стоящую воду несколько разных средств от засора подряд: они могут вступить в реакцию и брызнуть, а крутой кипяток деформирует пластиковые соединения. Если химию уже насыпали, обязательно предупредите мастера — он будет работать осторожнее.</p>
+
+<h2>Когда промывка не поможет</h2>
+<p>Вода под давлением убирает налёт и мусор, но не выправляет трубу. Если участок провис, уклон идёт в обратную сторону, труба треснула или раздавлена, засор вернётся. Это видно по тому, что вода встаёт снова через несколько дней, а на выходе появляется грунт или песок. Тогда нужен осмотр и ремонт участка: его делает <a href="/santekhnik">сантехник</a>, а мы подскажем, где искать дефект.</p>
+
+<h2>Перед ремонтом кухни и новым полом</h2>
+<p>Если вы меняете кухонную мебель, кладёте плитку или заливаете пол, проверьте и промойте линию заранее: потом добраться до трубы под стяжкой и за гарнитуром будет куда сложнее и дороже. Заодно мастер подскажет, где оставить доступ для ревизии, чтобы следующую прочистку не пришлось делать, разбирая половину кухни.</p>
+
+<h2>Запах остался после промывки</h2>
+<p>Причина часто не в трубе: высох гидрозатвор у редко используемого трапа, не до конца собран сифон, отошла гофра у унитаза или плохо работает вентиляция стояка. Налейте воду в трап и ванну и проверьте соединения под мойкой. Если запах не уходит, напишите, откуда он идёт и когда появляется.</p>
+
+<h2>Как дольше держать трубу чистой</h2>
+<p>Сетка в сливе мойки, жир — в мусорное ведро, а не в раковину, после жирной посуды — минута горячей воды. Влажные салфетки и наполнитель для кошачьего туалета в унитаз не бросайте: они не растворяются и становятся основой следующей пробки.</p>
+<div class="avx-links"><b>Смотрите также:</b> <a href="/">Прочистка канализации</a> · <a href="/prochistka-unitaza-astana">Прочистка унитаза</a> · <a href="/prochistka-kanalizacii-v-chastnom-dome-astana">Частный дом</a> · <a href="/gidrodinamicheskaya-prochistka-astana">Гидродинамическая прочистка</a> · <a href="/santekhnik">Сантехник</a> · <a href="/montazh-stroitelstvo-ustanovka-septika">Септик</a></div>
 <p>Наши мастера готовы выехать в любой район города и устранить засор <strong>в течение 1 часа</strong>. Работаем круглосуточно!</p>
 <ul><li>📞 Телефон: <strong><u><a href="tel:+7(777)56-31-078">+7(777)56-31-078</a></u></strong></li><li>📲 WhatsApp: <strong><u><a href="https://wa.me/77775631078">+7(777)56-31-078</a></u></strong></li></ul>
 <p>Работаем 24/7 без выходных</p>
-<p>Выезд в любой район Астаны</p></div>
+<p>Выезд в любой район Астаны</p>
+<script>(function(){if(window.__vs)return;window.__vs=1;[].forEach.call(document.querySelectorAll('.vs[data-ab]'),function(f){var g=f.querySelector('.vs-ab');if(!g)return;g.hidden=false;
+var bs=g.querySelectorAll('button');[].forEach.call(bs,function(b){b.addEventListener('click',function(){var s=b.getAttribute('data-s'),on=!f.classList.contains('st-'+s);
+f.classList.remove('st-a','st-b');[].forEach.call(bs,function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false');});
+if(on){f.classList.add('st-'+s);b.classList.add('on');b.setAttribute('aria-pressed','true');}});});});var lb,im,cp,last;function close(){if(!lb||lb.hidden)return;lb.hidden=true;document.documentElement.style.overflow='';if(last)last.focus();}
+function open(a){if(!lb){lb=document.createElement('div');lb.className='vs-lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Фото');
+lb.innerHTML='<button type="button" class="vs-lb-x" aria-label="Закрыть">×</button><img alt=""><p></p>';document.body.appendChild(lb);
+im=lb.querySelector('img');cp=lb.querySelector('p');lb.addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});}
+var i=a.querySelector('img'),w=a.querySelector('source[type="image/webp"]'),ss=w&&(w.getAttribute('srcset')||'').split(',').pop().trim().split(' ')[0];
+last=a;im.src=ss||(i&&i.currentSrc)||a.getAttribute('href');im.alt=i?i.alt:'';cp.textContent=a.getAttribute('data-cap')||'';
+lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelector('.vs-lb-x').focus();}
+[].forEach.call(document.querySelectorAll('.vs-ph-a'),function(a){a.addEventListener('click',function(e){e.preventDefault();open(a);});});})();</script></div>
       
       <div class="cta" style="margin-top:18px"><button type="button" class="btn primary ao-share" data-sh-t="Гидродинамическая прочистка канализации Астана +7(777)56-31-078 Мейрамбек" data-sh-u="https://prochistka-kanalizacii.kz/gidrodinamicheskaya-prochistka-astana">Поделиться</button></div>
     </div>
@@ -1093,7 +1176,12 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
     </aside>
   </div>
 </section>
-
+<section class="sec band-s" id="pohozhie">
+  <div class="wrap">
+    <div class="sec-head"><span class="tag">Ещё</span><h2>Похожие услуги</h2></div>
+    <div class="tasks"><a class="task reveal" href="/prochistka-trub-krot-mashinoy-astana"><span class="i">🔧</span><span><b>Прочистка труб Крот-машиной в Астане</b><span></span></span></a><a class="task reveal" href="/prochistka-kanalizacii-v-chastnom-dome-astana"><span class="i">🏠</span><span><b>Канализация в частном доме</b><span>внутренняя разводка и линия до септика</span></span></a><a class="task reveal" href="/santekhnik"><span class="i">🔧</span><span><b>Сантехник</b><span>протечки, смесители, трубы</span></span></a></div>
+  </div>
+</section>
 
 
 
@@ -1111,8 +1199,18 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
 <div class="fg"><span aria-hidden="true">💧</span> Когда нужна</div>
 <details class="q" open><summary><span aria-hidden="true">🔁</span> Когда нужна гидродинамическая прочистка?</summary><div class="a">Когда засоры повторяются, хотя трубу уже прочищали тросом; когда на кухонной линии накопился жир; когда на стенках труб толстый слой отложений. Вода под давлением смывает налёт по всей окружности трубы.</div></details>
 <details class="q"><summary><span aria-hidden="true">⚖️</span> Чем она отличается от троса?</summary><div class="a">Трос пробивает и вытаскивает засор, электромеханика берёт плотные засоры и длинные участки, а гидродинамика смывает налёт водой под давлением. Там, где засор убирается тросом, платить за сложное оборудование не нужно — способ выбираем по ситуации.</div></details>
+<details class="q"><summary><span aria-hidden="true">🍳</span> Поможет ли промывка, если засоряется только кухня?</summary><div class="a">Чаще всего да: на кухонной линии копится жир, и именно его вода под давлением смывает со стенок.</div></details>
+<details class="q"><summary><span aria-hidden="true">📷</span> Всегда ли смотрят трубу камерой?</summary><div class="a">Нет, когда причина понятна и вода уходит. Камеру берут, если засор повторяется или есть подозрение на провал трубы.</div></details>
+<details class="q"><summary><span aria-hidden="true">⏳</span> Как надолго хватает эффекта?</summary><div class="a">Зависит от того, что льют в канализацию. На чистых стенках новый налёт нарастает гораздо медленнее, чем после одной дырки тросом.</div></details>
 <div class="fg"><span aria-hidden="true">💰</span> Цена и выезд</div>
 <details class="q"><summary><span aria-hidden="true">💰</span> Сколько стоит?</summary><div class="a">Цена зависит от сложности засора, места, длины участка и способа очистки. Назовём стоимость до начала работ. Выезд по всей Астане, круглосуточно.</div></details>
+<details class="q"><summary><span aria-hidden="true">📐</span> От чего зависит стоимость промывки?</summary><div class="a">От длины участка, места и толщины отложений. Называем до начала работ.</div></details>
+<details class="q"><summary><span aria-hidden="true">🗓</span> Можно заказать плановую промывку для кафе?</summary><div class="a">Да, договоримся об удобных днях, чтобы не мешать работе кухни.</div></details>
+<div class="fg"><span aria-hidden="true">🔧</span> Трубы и подготовка</div>
+<details class="q"><summary><span aria-hidden="true">🧱</span> Можно ли промывать старый чугунный стояк?</summary><div class="a">Можно, если стенки не разрушены. Напор и насадку подбирает мастер по состоянию трубы.</div></details>
+<details class="q"><summary><span aria-hidden="true">🧴</span> Я уже залил средство от засора. Это важно?</summary><div class="a">Да, скажите об этом мастеру: щёлочь и кислота могут брызнуть при работе.</div></details>
+<details class="q"><summary><span aria-hidden="true">💦</span> Будет ли грязь в квартире?</summary><div class="a">Немного воды может выйти у ревизии. Уберите вещи из-под мойки и приготовьте тряпки.</div></details>
+<details class="q"><summary><span aria-hidden="true">🏢</span> Засор в общем стояке — к кому?</summary><div class="a">Напишите нам: промоем участок, а соседям лучше временно не сливать воду.</div></details>
 </div>
   </div>
 </section>
@@ -1179,6 +1277,6 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
   </div>
 </div>
 
-<script src="/assets/app.js" defer></script>
+<script src="/assets/app.js?v=5b7a4f3a" defer></script>
 </body>
 </html>
