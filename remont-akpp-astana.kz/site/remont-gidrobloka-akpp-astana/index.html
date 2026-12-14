@@ -969,6 +969,44 @@ details[open]::details-content{block-size:auto}
 }
 @media (prefers-reduced-motion:reduce){.pic *{animation:none!important}.pic .pa{opacity:0}.pic .pb{opacity:1}.pic.ab-a .pa{opacity:1}.pic.ab-a .pb{opacity:0}}
 
+.vs{--v-dirt:color-mix(in srgb,color-mix(in srgb,var(--acc2) 67%,var(--acc)) 45%,var(--bg));--v-dirt2:color-mix(in srgb,color-mix(in srgb,var(--acc2) 67%,var(--acc)) 62%,var(--bg))}
+.vs .scn{max-width:560px;margin:0 auto}
+.vs-ab{margin:6px 0 0}.vs .vs-ab[hidden]{display:none}.vs-ab .chip{cursor:pointer;font-family:inherit}
+.vs .v-st{fill:var(--tx);font:700 12px Arial,Helvetica,sans-serif}
+.vs .v-t{fill:var(--tx);font:700 11px Arial,Helvetica,sans-serif}
+.vs .v-ts{fill:var(--mut);font:600 10px Arial,Helvetica,sans-serif}
+.vs .v-dot-bad{fill:var(--acc2)}.vs .v-dot-ok{fill:var(--ok)}.vs tspan.v-dot-bad,.vs tspan.v-dot-ok{font-size:15px}
+.vs .v-body{fill:var(--panel2);stroke:var(--tx);stroke-width:2.2}
+.vs .v-win{fill:var(--mut);opacity:.35}.vs .v-wh{fill:var(--tx)}.vs .v-hub{fill:var(--panel2)}
+.vs .v-ln{fill:none;stroke:var(--mut);stroke-width:1.4}
+.vs .v-link{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:5 5}
+.vs .v-acc{fill:var(--acc)}.vs .v-bad{fill:var(--acc2)}.vs .v-ok{fill:var(--ok)}
+@keyframes vs-a{0%,40%{opacity:1}55%,100%{opacity:0}}
+@keyframes vs-b{0%,45%{opacity:0}60%,100%{opacity:1}}
+@keyframes vs-dash{to{stroke-dashoffset:-40}}
+.vs .va{animation:vs-a 7s ease-in-out infinite alternate}
+.vs .vb{opacity:0;animation:vs-b 7s ease-in-out infinite alternate}
+.vs.st-a .va,.vs.st-b .vb{animation:none;opacity:1}
+.vs.st-a .vb,.vs.st-b .va{animation:none;opacity:0}
+@media (prefers-reduced-motion:no-preference){.vs .v-link{animation:vs-dash 2s linear infinite}}
+@media (prefers-reduced-motion:reduce){.vs *{animation:none!important}.vs .va{opacity:0}.vs .vb{opacity:1}.vs.st-a .va{opacity:1}.vs.st-a .vb{opacity:0}}
+
+.vs-kp_gidroblok .plate{fill:var(--panel2);stroke:var(--tx);stroke-width:2.4}
+.vs-kp_gidroblok .ch{fill:var(--panel);stroke:var(--ln);stroke-width:1.2}
+.vs-kp_gidroblok .valve{fill:var(--acc);stroke:var(--tx);stroke-width:2}
+.vs-kp_gidroblok .spring{fill:none;stroke:var(--tx);stroke-width:2}
+.vs-kp_gidroblok .grit circle{fill:var(--v-dirt2)}
+.vs-kp_gidroblok .oil{stroke:var(--v-dirt);stroke-width:12;stroke-linecap:round;fill:none}
+.vs-kp_gidroblok .flow{stroke:var(--acc);stroke-width:9;stroke-dasharray:14 10;fill:none}
+@keyframes vs-kp_gidroblok-flow{to{stroke-dashoffset:-48}}
+@keyframes vs-kp_gidroblok-slide{0%,100%{transform:translate(0,0)}50%{transform:translate(0,4px)}}
+@keyframes vs-kp_gidroblok-knock{0%,80%,100%{transform:translate(0,0)}85%{transform:translate(3px,0)}90%{transform:translate(-3px,0)}}
+@media (prefers-reduced-motion:no-preference){
+.vs-kp_gidroblok .flow{animation:vs-kp_gidroblok-flow .9s linear infinite}
+.vs-kp_gidroblok .slide{animation:vs-kp_gidroblok-slide 2s ease-in-out infinite}
+.vs-kp_gidroblok .va .valve{animation:vs-kp_gidroblok-knock 1.6s linear infinite}
+}
+
 /* дизайн remont-akpp-astana:A2 «Свежий сервис» (tools/site_design.py) */
 @font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/golos-text-400-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F}@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/golos-text-400-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/golos-text-400-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/golos-text-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}body,.form input,.form textarea,button,input,textarea{font-family:'Golos Text',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2,h3,.logo,.btn,.bar .call,.sec-head .tag,.mbar a,.mbar button,.pbot-fab,.hero .badge{font-family:'Golos Text',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2{letter-spacing:-.015em}.task b,.task span,.svc-card b{overflow-wrap:anywhere;hyphens:auto}.task>div{min-width:0}.task{flex-direction:column;gap:6px}nav.menu{gap:clamp(10px,1.3vw,18px)}nav.menu a,.logo{white-space:nowrap}@media(max-width:480px){.cta-eq:has(>.btn:nth-child(3)) .btn{font-size:13px;padding:12px 6px;gap:5px}}
 .band-y .muted,.band-y .step>div{color:var(--onacc)}
@@ -991,7 +1029,7 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
 <script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');ym(114851737,'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://remont-akpp-astana.kz/"}, {"@type": "ListItem", "position": 2, "name": "Гидроблок и соленоиды", "item": "https://remont-akpp-astana.kz/remont-gidrobloka-akpp-astana"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Ремонт гидроблока АКПП Астана +7(701)2996-599 Дмитрий", "description": "Ремонт гидроблока АКПП в Астане: диагностика, очистка, проверка и замена соленоидов. Устраняем удары, задержки переключений и аварийный режим. Звоните.", "provider": {"@type": "AutoRepair", "name": "Ремонт АКПП Астана", "telephone": "+77012996599"}, "areaServed": {"@type": "City", "name": "Астана"}, "url": "https://remont-akpp-astana.kz/remont-gidrobloka-akpp-astana", "offers": {"@type": "Offer", "priceCurrency": "KZT", "price": "25000", "priceSpecification": {"@type": "PriceSpecification", "minPrice": "25000", "priceCurrency": "KZT"}}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Что делаете с гидроблоком?", "acceptedAnswer": {"@type": "Answer", "text": "Диагностика гидроблока, очистка, проверка соленоидов, замена неисправных элементов, восстановление рабочих характеристик. Набор работ зависит от конструкции конкретной коробки."}}, {"@type": "Question", "name": "Сколько стоит замена соленоидов?", "acceptedAnswer": {"@type": "Answer", "text": "Замена соленоидов — от 25 000 ₸ (ориентировочно). Точную стоимость называем после диагностики."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Пинки только на холодную — это гидроблок?", "acceptedAnswer": {"@type": "Answer", "text": "Возможно, но не всегда: холодное масло гуще. Начинаем с уровня и состояния масла, затем смотрим блок."}}, {"@type": "Question", "name": "Почему коробка бьёт только на горячую?", "acceptedAnswer": {"@type": "Answer", "text": "Горячее масло жиже, и изношенные каналы хуже держат давление. Это повод проверить гидроблок и фрикционы."}}, {"@type": "Question", "name": "Поможет ли замена масла вместо ремонта?", "acceptedAnswer": {"@type": "Answer", "text": "Если износ уже большой, нет. Но при ранних симптомах и старом масле замена с фильтром иногда убирает толчки."}}, {"@type": "Question", "name": "Что делаете с гидроблоком?", "acceptedAnswer": {"@type": "Answer", "text": "Диагностика гидроблока, очистка, проверка соленоидов, замена неисправных элементов, восстановление рабочих характеристик. Набор работ зависит от конструкции конкретной коробки."}}, {"@type": "Question", "name": "Сколько стоит замена соленоидов?", "acceptedAnswer": {"@type": "Answer", "text": "Замена соленоидов — от 25 000 ₸ (ориентировочно). Точную стоимость называем после диагностики."}}, {"@type": "Question", "name": "Чем промывка гидроблока отличается от промывки коробки?", "acceptedAnswer": {"@type": "Answer", "text": "Гидроблок снимают и чистят каналы и клапаны вручную. Заливные «промывки» коробки — другое, их наугад не советуем."}}, {"@type": "Question", "name": "Сколько времени занимает ремонт гидроблока?", "acceptedAnswer": {"@type": "Answer", "text": "Зависит от модели коробки и наличия деталей. Ориентир называем после диагностики."}}, {"@type": "Question", "name": "Нужно ли менять все соленоиды сразу?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, меняют неисправные. Остальные проверяют на сопротивление и срабатывание."}}, {"@type": "Question", "name": "Что будет, если ездить с залипшим клапаном?", "acceptedAnswer": {"@type": "Answer", "text": "Пробуксовка греет масло и изнашивает фрикционы — ремонт становится дороже."}}, {"@type": "Question", "name": "Можно промыть гидроблок без снятия?", "acceptedAnswer": {"@type": "Answer", "text": "Каналы и клапаны чистят на снятом узле: без разборки не проверить, свободно ли ходят клапаны."}}]}</script>
 <link rel="preload" href="/assets/fonts/golos-text-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var d=document.documentElement;function f(){var r=document.querySelector('header.bar .row');if(!r)return;d.classList.remove('nav-fold');if(innerWidth<=820)return;var R=r.getBoundingClientRect().right,m=0,k=r.children;for(var i=0;i<k.length;i++){var b=k[i].getBoundingClientRect();if(b.width&&b.right>m)m=b.right}if(m>R+1)d.classList.add('nav-fold')}document.addEventListener('DOMContentLoaded',f);addEventListener('resize',f);addEventListener('load',f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f)})();</script>
 </head>
@@ -1044,13 +1082,63 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
 <figure class="scn-wrap pic pic-akpp-valve" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Гидроблок и соленоиды: очистка, проверка, замена · замена соленоидов от 25 000 ₸"><rect class="pc-vb" x="30" y="78" width="300" height="88" rx="8"/><path class="pc-chan" d="M40 150 H110 V110 H170 V150 H230 V100 H300 V140 H322"/><g class="pb"><path class="pc-oil" d="M40 150 H110 V110 H170 V150 H230 V100 H300 V140 H322"/></g><g class="pa"><path class="pc-oil" d="M40 150 H110 V110 H150"/></g><rect class="pc-sol" x="66" y="40" width="28" height="26" rx="4"/><path class="pc-coil" d="M71 46 H89 M71 53 H89 M71 60 H89"/><rect class="pc-plg" x="76" y="66" width="8" height="12" rx="2" style="animation-delay:0.00s"/><rect class="pc-sol" x="136" y="40" width="28" height="26" rx="4"/><path class="pc-coil" d="M141 46 H159 M141 53 H159 M141 60 H159"/><g class="pb"><rect class="pc-plg" x="146" y="66" width="8" height="12" rx="2" style="animation-delay:0.30s"/></g><g class="pa"><rect class="pc-plgx" x="146" y="66" width="8" height="12" rx="2"/><rect class="pc-solbad" x="134" y="38" width="32" height="30" rx="5"/></g><rect class="pc-sol" x="206" y="40" width="28" height="26" rx="4"/><path class="pc-coil" d="M211 46 H229 M211 53 H229 M211 60 H229"/><rect class="pc-plg" x="216" y="66" width="8" height="12" rx="2" style="animation-delay:0.60s"/><rect class="pc-sol" x="276" y="40" width="28" height="26" rx="4"/><path class="pc-coil" d="M281 46 H299 M281 53 H299 M281 60 H299"/><rect class="pc-plg" x="286" y="66" width="8" height="12" rx="2" style="animation-delay:0.90s"/><text class="pc-t3" x="180" y="186" text-anchor="middle">гидроблок: каналы и соленоиды</text><text class="pc-st pa" x="180" y="20" text-anchor="middle">соленоид залип — удар при переключении</text><text class="pc-st pb" x="180" y="20" text-anchor="middle">каналы чистые, соленоиды работают — мягко</text></svg><div class="chips scn-chips pic-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Бьёт</button><button type="button" class="chip" data-s="b" aria-pressed="false">После ремонта</button></div><figcaption><b>Гидроблок и соленоиды: очистка, проверка, замена · замена соленоидов от 25 000 ₸</b><br>Гидроблок распределяет давление, соленоиды управляют потоками жидкости. Удары, задержки, аварийный режим — сначала проверяем, действительно ли виноват соленоид, потом меняем.</figcaption></figure>
 <h2>Почему коробка пинается</h2>
 <p>Толчки бывают при переключении 1–2 и 2–3, при снижении передачи, при переходе D–R, после прогрева или на холодную. Причины разные: гидроблок, соленоиды, жидкость, датчики, ошибки управления, электрика или износ фрикционов. Поэтому сначала — <a href="/diagnostika-akpp-astana">диагностика</a>.</p>
+<h2>Что такое гидроблок простыми словами</h2>
+<p>Это плита с множеством каналов и клапанов внутри коробки. Насос гонит по ним масло, а соленоиды по команде блока управления открывают нужные пути — так включаются фрикционы и меняются передачи. Зазоры в клапанах очень маленькие, поэтому грязь, металлическая пыль и изношенные отверстия быстро дают о себе знать: давление приходит с опозданием или рывком, и коробка бьёт.</p>
+
+<h2>Соленоид виноват или гидравлика</h2>
+<p>Поломки бывают двух видов, и чинятся по-разному.</p>
+<ul>
+<li><strong>Электрические.</strong> Обрыв или замыкание обмотки, плохой контакт в разъёме, повреждённый жгут. Обычно сопровождаются кодом по цепи.</li>
+<li><strong>Гидравлические.</strong> Клапан залип, канал забит, износ плиты, потеря давления. Код может говорить о неверном передаточном числе или пробуксовке, а электрика при этом исправна.</li>
+</ul>
+<p>Поэтому перед заменой соленоида проверяют его сопротивление и срабатывание, а перед разборкой коробки — проводку и разъём.</p>
+
+<h2>Почему гидроблок засоряется</h2>
+<p>Продукты износа фрикционов, старое масло, перегрев и долгие пробуксовки дают мелкую взвесь, которая оседает в каналах. Фильтр задерживает не всё. Замена масла по регламенту и исправный радиатор коробки — самый дешёвый способ продлить жизнь гидроблоку. Если горела лампа перегрева или машина буксовала на снегу, масло стоит проверить раньше срока.</p>
+<figure class="scn-wrap vs vs-kp_gidroblok" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Канал гидроблока с клапаном: металлическая пыль заклинила клапан, давление не проходит; после чистки клапан двигается и масло идёт"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> клапан залип — давление опоздало</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> клапан ходит — переключение мягкое</text></g><rect class="plate" x="20" y="44" width="320" height="120" rx="12"/><rect class="ch" x="20" y="88" width="320" height="30"/><rect class="ch" x="166" y="44" width="28" height="74"/><text class="v-ts" x="28" y="80">масло от насоса</text><text class="v-ts" x="332" y="140" text-anchor="end">к фрикциону</text><g class="va"><path class="oil" d="M24 103 H146"/><rect class="valve" x="150" y="90" width="52" height="26" rx="5"/><g class="grit"><circle cx="150" cy="92" r="4"/><circle cx="160" cy="112" r="3"/><circle cx="198" cy="96" r="5"/><circle cx="206" cy="112" r="3"/><circle cx="172" cy="82" r="3"/><circle cx="214" cy="90" r="2"/></g></g><g class="vb"><path class="flow" d="M24 103 H336"/><g class="slide"><rect class="valve" x="150" y="62" width="52" height="18" rx="5"/><path class="spring" d="M162 62 l6 -5 l8 5 l8 -5 l6 5"/></g></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">С грязью</button><button type="button" class="chip" data-s="b" aria-pressed="false">После чистки</button></div><figcaption><b>Грязь клинит клапан — передача включается с опозданием и ударом</b><br>Зазоры в гидроблоке очень малы, поэтому чистота масла здесь решает.</figcaption></figure>
+<h2>Что делаем после разборки</h2>
+<p>Снятый гидроблок разбирают аккуратно и по порядку, чтобы клапаны и пружины встали на место, промывают каналы и оценивают износ. Если плита изношена так, что клапаны гуляют в отверстиях, одной промывки не хватит: об этом говорим до начала сборки и вместе решаем, ремонтировать или менять узел. После установки проверяют уровень масла и переключения на ходу.</p>
+
+<h2>После ремонта — адаптация</h2>
+<p>Блок управления «помнит», с каким давлением включать передачи до ремонта. Когда гидроблок или соленоиды заменили, старые поправки мешают, поэтому часто нужна <a href="/adaptatsiya-akpp-astana">адаптация АКПП</a>. Заранее договоритесь, входит ли она в ваш ремонт.</p>
+
+<h2>Как продлить жизнь гидроблоку</h2>
+<ul>
+<li>меняйте масло и фильтр по регламенту, не дожидаясь почернения;</li>
+<li>заливайте только тот тип жидкости, что указан для вашей коробки;</li>
+<li>следите за радиатором и температурой: перегрев быстро портит масло;</li>
+<li>не буксуйте долго и не тяните тяжёлый прицеп на непрогретой машине;</li>
+<li>переключайте селектор только на остановке, особенно из D в R.</li>
+</ul>
+<p>Зимой дайте двигателю поработать пару минут и трогайтесь мягко: пока масло густое, давление устанавливается медленнее, и резкий старт нагружает фрикционы.</p>
+
+<h2>Что сказать мастеру по телефону</h2>
+<p>Марку, год и пробег; на каких передачах толкает; на холодную или на горячую; когда меняли масло; что ремонтировали раньше и есть ли коды на приборах. Если было видео с рывком или фото ошибки — пришлите. Так проще понять, начинать с масла, соленоидов или самого гидроблока.</p>
+
+<h2>Как понять, что ремонт помог</h2>
+<p>После сборки мастер проверяет уровень масла на прогретой коробке, включение D и R и переключения на разгоне и при торможении. Вам тоже стоит проехать несколько раз разные режимы: спокойный разгон, обгон, пробку. Если пинки вернулись, появилась течь или аварийный режим — возвращайтесь сразу, не дожидаясь, пока проблема вырастет.</p>
+
+<h2>Когда гидроблок ни при чём</h2>
+<p>Удары и задержки дают и низкий уровень масла, изношенные фрикционы, неисправный датчик скорости или температуры, плохая «масса». Всё это видно на <a href="/diagnostika-akpp-astana">диагностике</a>, поэтому мы не снимаем гидроблок по одной жалобе.</p>
 <h2>💰 Промывка гидроблока и замена соленоидов: цена</h2>
 <p>Замена соленоидов — от 25 000 ₸. Ремонт и промывка гидроблока — цена после диагностики: она зависит от коробки и от того, что найдём при разборке.</p>
 <p>Промывку делаем на снятом гидроблоке: разбираем, чистим каналы и клапаны от продуктов износа, проверяем соленоиды, меняем изношенное и собираем. Заливать в коробку «промывки» и присадки наугад не советуем: грязь может сдвинуться и забить клапаны.</p>
 <p>Что можно сделать самому: проверить уровень масла, если на коробке есть щуп, и вспомнить, когда его меняли. Если пинки появились сразу после замены масла, скажите об этом мастеру — иногда коробке нужна <a href="/adaptatsiya-akpp-astana">адаптация</a>, а не ремонт гидроблока.</p>
 <h2>Где работаем</h2>
-<p>Астана. Мастер — Дмитрий. Позвоните или напишите в WhatsApp — договоримся о времени диагностики.</p><div class="avx-links"><b>Смотрите также:</b> <a href="/">Ремонт АКПП Астана</a> · <a href="/diagnostika-akpp-astana">Диагностика АКПП</a> · <a href="/remont-gidrobloka-akpp-astana">Гидроблок и соленоиды</a> · <a href="/adaptatsiya-akpp-astana">Адаптация АКПП</a> · <a href="/news">Новости</a></div></div>
-      <div class="prose kody-b"><h2>Коды ошибок по теме — разбор</h2><p>Что значит код, что проверить самому и когда ехать к мастеру — разборы в «Помощнике автоэлектрика».</p><ul class="kody-l"><li><a href="https://help.avtoelektrik-pro.kz/kody/p0750/"><b>P0750</b></a> — соленоид переключения передач A</li><li><a href="https://help.avtoelektrik-pro.kz/kody/p0755/"><b>P0755</b></a> — соленоид переключения передач B</li><li><a href="https://help.avtoelektrik-pro.kz/kody/p0760/"><b>P0760</b></a> — соленоид переключения C</li><li><a href="https://help.avtoelektrik-pro.kz/kody/p0765/"><b>P0765</b></a> — соленоид переключения D</li><li><a href="https://help.avtoelektrik-pro.kz/kody/p0960/"><b>P0960</b></a> — соленоид давления A: обрыв цепи</li><li><a href="https://help.avtoelektrik-pro.kz/kody/p0973/"><b>P0973</b></a> — соленоид переключения A: низкий сигнал</li></ul></div>
+<p>Астана. Мастер — Дмитрий. Позвоните или напишите в WhatsApp — договоримся о времени диагностики.</p><div class="avx-links"><b>Смотрите также:</b> <a href="/">Ремонт АКПП Астана</a> · <a href="/diagnostika-akpp-astana">Диагностика АКПП</a> · <a href="/remont-gidrobloka-akpp-astana">Гидроблок и соленоиды</a> · <a href="/adaptatsiya-akpp-astana">Адаптация АКПП</a> · <a href="/news">Новости</a></div>
+<script>(function(){if(window.__vs)return;window.__vs=1;[].forEach.call(document.querySelectorAll('.vs[data-ab]'),function(f){var g=f.querySelector('.vs-ab');if(!g)return;g.hidden=false;
+var bs=g.querySelectorAll('button');[].forEach.call(bs,function(b){b.addEventListener('click',function(){var s=b.getAttribute('data-s'),on=!f.classList.contains('st-'+s);
+f.classList.remove('st-a','st-b');[].forEach.call(bs,function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false');});
+if(on){f.classList.add('st-'+s);b.classList.add('on');b.setAttribute('aria-pressed','true');}});});});var lb,im,cp,last;function close(){if(!lb||lb.hidden)return;lb.hidden=true;document.documentElement.style.overflow='';if(last)last.focus();}
+function open(a){if(!lb){lb=document.createElement('div');lb.className='vs-lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Фото');
+lb.innerHTML='<button type="button" class="vs-lb-x" aria-label="Закрыть">×</button><img alt=""><p></p>';document.body.appendChild(lb);
+im=lb.querySelector('img');cp=lb.querySelector('p');lb.addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});}
+var i=a.querySelector('img'),w=a.querySelector('source[type="image/webp"]'),ss=w&&(w.getAttribute('srcset')||'').split(',').pop().trim().split(' ')[0];
+last=a;im.src=ss||(i&&i.currentSrc)||a.getAttribute('href');im.alt=i?i.alt:'';cp.textContent=a.getAttribute('data-cap')||'';
+lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelector('.vs-lb-x').focus();}
+[].forEach.call(document.querySelectorAll('.vs-ph-a'),function(a){a.addEventListener('click',function(e){e.preventDefault();open(a);});});})();</script></div>
+      <div class="prose kody-b"><h2>Коды ошибок по теме — разбор</h2><p>Что значит код, что проверить самому и когда ехать к мастеру — разборы в «Помощнике автоэлектрика».</p><ul class="kody-l"><li><a href="https://help.avtoelektrik-pro.kz/kody/p0750/"><b>P0750</b></a> — соленоид переключения передач A</li><li><a href="https://help.avtoelektrik-pro.kz/kody/p0755/"><b>P0755</b></a> — соленоид переключения передач B</li><li><a href="https://help.avtoelektrik-pro.kz/kody/p0760/"><b>P0760</b></a> — соленоид переключения C</li><li><a href="https://help.avtoelektrik-pro.kz/kody/p0765/"><b>P0765</b></a> — соленоид переключения D</li><li><a href="https://help.avtoelektrik-pro.kz/kody/p0960/"><b>P0960</b></a> — соленоид давления A: обрыв цепи</li><li><a href="https://help.avtoelektrik-pro.kz/kody/p0973/"><b>P0973</b></a> — соленоид переключения A: низкий сигнал</li><li><a href="https://help.avtoelektrik-pro.kz/kody/p0747/"><b>P0747</b></a> — соленоид давления A: залип включённым</li><li><a href="https://help.avtoelektrik-pro.kz/kody/p0751/"><b>P0751</b></a> — соленоид переключения A: не работает или залип выключенным</li></ul></div>
       
       <div class="cta" style="margin-top:18px"><button type="button" class="btn primary ao-share" data-sh-t="Ремонт гидроблока АКПП Астана +7(701)2996-599 Дмитрий" data-sh-u="https://remont-akpp-astana.kz/remont-gidrobloka-akpp-astana">Поделиться</button></div>
     </div>
@@ -1097,9 +1185,18 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
   <div class="wrap">
     <div class="sec-head"><span class="tag">Вопросы</span><h2>Частые вопросы</h2></div>
     <div class="faqx">
+<div class="fg"><span aria-hidden="true">⚠️</span> Признаки</div>
+<details class="q" open><summary><span aria-hidden="true">❄️</span> Пинки только на холодную — это гидроблок?</summary><div class="a">Возможно, но не всегда: холодное масло гуще. Начинаем с уровня и состояния масла, затем смотрим блок.</div></details>
+<details class="q"><summary><span aria-hidden="true">🌡</span> Почему коробка бьёт только на горячую?</summary><div class="a">Горячее масло жиже, и изношенные каналы хуже держат давление. Это повод проверить гидроблок и фрикционы.</div></details>
+<details class="q"><summary><span aria-hidden="true">🛢</span> Поможет ли замена масла вместо ремонта?</summary><div class="a">Если износ уже большой, нет. Но при ранних симптомах и старом масле замена с фильтром иногда убирает толчки.</div></details>
 <div class="fg"><span aria-hidden="true">🔩</span> Работы и цена</div>
-<details class="q" open><summary><span aria-hidden="true">🔩</span> Что делаете с гидроблоком?</summary><div class="a">Диагностика гидроблока, очистка, проверка соленоидов, замена неисправных элементов, восстановление рабочих характеристик. Набор работ зависит от конструкции конкретной коробки.</div></details>
+<details class="q"><summary><span aria-hidden="true">🔩</span> Что делаете с гидроблоком?</summary><div class="a">Диагностика гидроблока, очистка, проверка соленоидов, замена неисправных элементов, восстановление рабочих характеристик. Набор работ зависит от конструкции конкретной коробки.</div></details>
 <details class="q"><summary><span aria-hidden="true">🔩</span> Сколько стоит замена соленоидов?</summary><div class="a">Замена соленоидов — от 25 000 ₸ (ориентировочно). Точную стоимость называем после диагностики.</div></details>
+<details class="q"><summary><span aria-hidden="true">🧼</span> Чем промывка гидроблока отличается от промывки коробки?</summary><div class="a">Гидроблок снимают и чистят каналы и клапаны вручную. Заливные «промывки» коробки — другое, их наугад не советуем.</div></details>
+<details class="q"><summary><span aria-hidden="true">⏳</span> Сколько времени занимает ремонт гидроблока?</summary><div class="a">Зависит от модели коробки и наличия деталей. Ориентир называем после диагностики.</div></details>
+<details class="q"><summary><span aria-hidden="true">🔁</span> Нужно ли менять все соленоиды сразу?</summary><div class="a">Нет, меняют неисправные. Остальные проверяют на сопротивление и срабатывание.</div></details>
+<details class="q"><summary><span aria-hidden="true">🧩</span> Что будет, если ездить с залипшим клапаном?</summary><div class="a">Пробуксовка греет масло и изнашивает фрикционы — ремонт становится дороже.</div></details>
+<details class="q"><summary><span aria-hidden="true">🔧</span> Можно промыть гидроблок без снятия?</summary><div class="a">Каналы и клапаны чистят на снятом узле: без разборки не проверить, свободно ли ходят клапаны.</div></details>
 </div>
   </div>
 </section>
@@ -1191,6 +1288,6 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
   </div>
 </div>
 
-<script src="/assets/app.js" defer></script>
+<script src="/assets/app.js?v=5b7a4f3a" defer></script>
 </body>
 </html>
