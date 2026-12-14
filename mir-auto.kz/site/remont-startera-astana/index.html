@@ -895,6 +895,80 @@ details[open]::details-content{block-size:auto}
 /* карточки услуг «.task» на телефоне: значок над названием — длинное слово (иммобилайзера, Компьютерная) целиком влезает в карточку */
 @media (max-width:440px){.task{flex-direction:column;gap:6px}.task>span:last-child{min-width:0}}
 
+.vs{--v-dirt:color-mix(in srgb,color-mix(in srgb,var(--acc2) 67%,var(--acc)) 45%,var(--bg));--v-dirt2:color-mix(in srgb,color-mix(in srgb,var(--acc2) 67%,var(--acc)) 62%,var(--bg))}
+.vs .scn{max-width:560px;margin:0 auto}
+.vs-ab{margin:6px 0 0}.vs .vs-ab[hidden]{display:none}.vs-ab .chip{cursor:pointer;font-family:inherit}
+.vs .v-st{fill:var(--tx);font:700 12px Arial,Helvetica,sans-serif}
+.vs .v-t{fill:var(--tx);font:700 11px Arial,Helvetica,sans-serif}
+.vs .v-ts{fill:var(--mut);font:600 10px Arial,Helvetica,sans-serif}
+.vs .v-dot-bad{fill:var(--acc2)}.vs .v-dot-ok{fill:var(--ok)}.vs tspan.v-dot-bad,.vs tspan.v-dot-ok{font-size:15px}
+.vs .v-body{fill:var(--panel2);stroke:var(--tx);stroke-width:2.2}
+.vs .v-win{fill:var(--mut);opacity:.35}.vs .v-wh{fill:var(--tx)}.vs .v-hub{fill:var(--panel2)}
+.vs .v-ln{fill:none;stroke:var(--mut);stroke-width:1.4}
+.vs .v-link{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:5 5}
+.vs .v-acc{fill:var(--acc)}.vs .v-bad{fill:var(--acc2)}.vs .v-ok{fill:var(--ok)}
+@keyframes vs-a{0%,40%{opacity:1}55%,100%{opacity:0}}
+@keyframes vs-b{0%,45%{opacity:0}60%,100%{opacity:1}}
+@keyframes vs-dash{to{stroke-dashoffset:-40}}
+.vs .va{animation:vs-a 7s ease-in-out infinite alternate}
+.vs .vb{opacity:0;animation:vs-b 7s ease-in-out infinite alternate}
+.vs.st-a .va,.vs.st-b .vb{animation:none;opacity:1}
+.vs.st-a .vb,.vs.st-b .va{animation:none;opacity:0}
+@media (prefers-reduced-motion:no-preference){.vs .v-link{animation:vs-dash 2s linear infinite}}
+@media (prefers-reduced-motion:reduce){.vs *{animation:none!important}.vs .va{opacity:0}.vs .vb{opacity:1}.vs.st-a .va{opacity:1}.vs.st-a .vb{opacity:0}}
+
+.vs-ma_start_zacep .st_zc-ring{fill:none;stroke:var(--mut);stroke-width:9;stroke-dasharray:6 4}
+.vs-ma_start_zacep .st_zc-hub{fill:var(--panel);stroke:var(--ln);stroke-width:2}
+.vs-ma_start_zacep .st_zc-shaft{fill:var(--panel2);stroke:var(--mut);stroke-width:2}
+.vs-ma_start_zacep .st_zc-gear{fill:var(--panel2);stroke:var(--acc);stroke-width:7;stroke-dasharray:5 4}
+.vs-ma_start_zacep .st_zc-worn{stroke:var(--acc2);stroke-dasharray:2 9 4 5 1 11 3 6}
+.vs-ma_start_zacep .st_zc-gh{fill:var(--bg);stroke:var(--tx);stroke-width:1.6}
+.vs-ma_start_zacep .st_zc-cut{stroke:var(--acc2);stroke-width:2;stroke-dasharray:3 5}
+.vs-ma_start_zacep .st_zc-arc{fill:none;stroke:var(--ok);stroke-width:3;stroke-linecap:round}
+@keyframes vs-ma_start_zacep-spin{to{transform:rotate(360deg)}}
+@keyframes vs-ma_start_zacep-turn{0%,100%{opacity:.3}50%{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+.vs-ma_start_zacep .st_zc-spin{animation:vs-ma_start_zacep-spin 1.2s linear infinite}
+.vs-ma_start_zacep .st_zc-turn{animation:vs-ma_start_zacep-turn 1.4s ease-in-out infinite}
+}
+
+.vs-ma_start_rele .st_rl-body{fill:var(--panel);stroke:var(--mut);stroke-width:2}
+.vs-ma_start_rele .st_rl-coil path{stroke:var(--v-dirt);stroke-width:4}
+.vs-ma_start_rele .st_rl-stud{fill:var(--mut);stroke:var(--tx);stroke-width:1.4}
+.vs-ma_start_rele .st_rl-w{fill:none;stroke:var(--ln);stroke-width:4;stroke-linejoin:round}
+.vs-ma_start_rele .st_rl-plate{fill:var(--tx);opacity:.85}
+.vs-ma_start_rele .st_rl-burn{fill:var(--v-dirt2)}
+.vs-ma_start_rele .st_rl-sk{fill:none;stroke:var(--acc2);stroke-width:2;stroke-linecap:round}
+.vs-ma_start_rele .st_rl-flow{fill:none;stroke:var(--acc);stroke-width:3;stroke-dasharray:5 8}
+.vs-ma_start_rele .st_rl-mot{fill:var(--panel2);stroke:var(--tx);stroke-width:2}
+.vs-ma_start_rele .st_rl-sp{stroke:var(--mut);stroke-width:4;stroke-linecap:round}
+@keyframes vs-ma_start_rele-flow{to{stroke-dashoffset:-26}}
+@keyframes vs-ma_start_rele-rot{to{transform:rotate(360deg)}}
+@keyframes vs-ma_start_rele-sk{0%,100%{opacity:0}50%{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+.vs-ma_start_rele .st_rl-flow{animation:vs-ma_start_rele-flow 1s linear infinite}
+.vs-ma_start_rele .st_rl-rot{animation:vs-ma_start_rele-rot .8s linear infinite}
+.vs-ma_start_rele .st_rl-spark{animation:vs-ma_start_rele-sk .7s steps(2) infinite}
+}
+
+.vs-ma_start_peregrev .st_pg-b{fill:var(--panel2);stroke:var(--tx);stroke-width:2}
+.vs-ma_start_peregrev .st_pg-r{fill:var(--mut);stroke:var(--tx);stroke-width:1.6}
+.vs-ma_start_peregrev .st_pg-hot{fill:color-mix(in srgb,var(--acc2) 70%,var(--panel2));stroke:var(--acc2);stroke-width:3}
+.vs-ma_start_peregrev .st_pg-cool{fill:color-mix(in srgb,var(--ok) 25%,var(--panel2));stroke:var(--ok);stroke-width:3}
+.vs-ma_start_peregrev .st_pg-sm{fill:none;stroke:var(--mut);stroke-width:3;stroke-linecap:round}
+.vs-ma_start_peregrev .st_pg-long{fill:var(--acc2)}
+.vs-ma_start_peregrev .st_pg-p{fill:var(--acc)}
+.vs-ma_start_peregrev .st_pg-pause{stroke:var(--ok);stroke-width:2;stroke-dasharray:3 4}
+.vs-ma_start_peregrev .st_pg-ax{stroke:var(--ln);stroke-width:1.5}
+@keyframes vs-ma_start_peregrev-hot{0%,100%{opacity:.7}50%{opacity:1}}
+@keyframes vs-ma_start_peregrev-smoke{0%{transform:translateY(8px);opacity:0}40%{opacity:1}100%{transform:translateY(-8px);opacity:0}}
+@keyframes vs-ma_start_peregrev-p{0%,100%{opacity:1}50%{opacity:.45}}
+@media (prefers-reduced-motion:no-preference){
+.vs-ma_start_peregrev .st_pg-hot{animation:vs-ma_start_peregrev-hot 1.2s ease-in-out infinite}
+.vs-ma_start_peregrev .st_pg-smoke{animation:vs-ma_start_peregrev-smoke 2s ease-out infinite}
+.vs-ma_start_peregrev .st_pg-p{animation:vs-ma_start_peregrev-p 1.6s ease-in-out infinite}
+}
+
 /* дизайн mir-auto:B2 «Ночной выезд» (tools/site_design.py) */
 @font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}body,.form input,.form textarea,button,input,textarea{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2,h3,.logo,.btn,.bar .call,.sec-head .tag,.mbar a,.mbar button,.pbot-fab,.hero .badge{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2{letter-spacing:-.015em}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 700;font-display:swap;src:url(/assets/fonts/jetbrains-mono-500-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 700;font-display:swap;src:url(/assets/fonts/jetbrains-mono-500-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 700;font-display:swap;src:url(/assets/fonts/jetbrains-mono-500-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 700;font-display:swap;src:url(/assets/fonts/jetbrains-mono-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}.price-row .p,.fl-p,.ts .tt b,.x2-big b,.x2-route .rt-n{font-family:'JetBrains Mono',ui-monospace,monospace;letter-spacing:-.02em}@media(max-width:759px){.ts .tt b{font-size:17px}}.task b,.task span,.svc-card b{overflow-wrap:anywhere;hyphens:auto}.task>div{min-width:0}.task{flex-direction:column;gap:6px}nav.menu{gap:clamp(10px,1.3vw,18px)}nav.menu a,.logo{white-space:nowrap}@media(max-width:480px){.cta-eq:has(>.btn:nth-child(3)) .btn{font-size:13px;padding:12px 6px;gap:5px}}
 .band-y .muted,.band-y .step>div{color:var(--onacc)}
@@ -974,16 +1048,31 @@ footer .share{margin-top:14px}</style>
     <div>
       <div class="prose reveal"><figure class="scn-wrap rw cw cw-start"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Стартер и генератор: проверяем под нагрузкой, а не на холостом"><rect class="cw-batt" x="22" y="66" width="70" height="46" rx="6"/><text class="cw-lb3" x="57" y="94" text-anchor="middle">АКБ</text><path class="cw-wire2" d="M92 88 H130"/><rect class="cw-st" x="130" y="72" width="70" height="32" rx="10"/><g class="cw-gear" transform="translate(236,88)"><circle r="24"/><rect x="-3" y="-30" width="6" height="9" rx="1" transform="rotate(0)"/><rect x="-3" y="-30" width="6" height="9" rx="1" transform="rotate(30)"/><rect x="-3" y="-30" width="6" height="9" rx="1" transform="rotate(60)"/><rect x="-3" y="-30" width="6" height="9" rx="1" transform="rotate(90)"/><rect x="-3" y="-30" width="6" height="9" rx="1" transform="rotate(120)"/><rect x="-3" y="-30" width="6" height="9" rx="1" transform="rotate(150)"/><rect x="-3" y="-30" width="6" height="9" rx="1" transform="rotate(180)"/><rect x="-3" y="-30" width="6" height="9" rx="1" transform="rotate(210)"/><rect x="-3" y="-30" width="6" height="9" rx="1" transform="rotate(240)"/><rect x="-3" y="-30" width="6" height="9" rx="1" transform="rotate(270)"/><rect x="-3" y="-30" width="6" height="9" rx="1" transform="rotate(300)"/><rect x="-3" y="-30" width="6" height="9" rx="1" transform="rotate(330)"/><circle class="cw-hub2" r="7"/></g><circle class="cw-gen" cx="300" cy="150" r="26"/><circle class="cw-hub2" cx="300" cy="150" r="8"/><path class="cw-belt" d="M236 112 Q262 168 284 172 M260 88 Q306 96 318 128"/><g class="cw-meter"><rect x="22" y="128" width="120" height="50" rx="10"/><rect class="cw-scr" x="32" y="136" width="100" height="24" rx="4"/><text class="cw-v cw-va" x="82" y="153" text-anchor="middle">пуск 10,2 В</text><text class="cw-v cw-vb" x="82" y="153" text-anchor="middle">заряд 14,2 В</text></g><text class="cw-lb cw-lb-a" x="340" y="34" text-anchor="end">пуск: напряжение под нагрузкой</text><text class="cw-lb cw-lb-b" x="340" y="34" text-anchor="end">двигатель работает: идёт зарядка</text></svg><figcaption><b>Стартер и генератор: проверяем под нагрузкой, а не на холостом</b><br>При пуске напряжение не должно проваливаться ниже 9,5–10 В; на работающем моторе зарядка обычно 13,8–14,5 В.</figcaption></figure><h2>Стартер: признаки неисправности</h2>
 <ul><li>при повороте ключа одиночный щелчок — и тишина;</li><li>стартер крутит медленно, хотя аккумулятор заряжен;</li><li>слышен вой или скрежет — шестерня не входит в зацепление или не выходит из него;</li><li>стартер иногда «не слышит» ключ, а после пары попыток срабатывает.</li></ul>
+<figure class="scn-wrap vs vs-ma_start_zacep" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Шестерня стартера и зубчатый венец маховика: со стёртыми зубьями шестерня отходит и крутится вхолостую; после ремонта шестерня входит в зацепление и проворачивает мотор"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> шестерня вхолостую — мотор стоит</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> вошла в зацепление — мотор проворачивается</text></g><circle class="st_zc-ring" cx="262" cy="118" r="76"/><circle class="st_zc-hub" cx="262" cy="118" r="56"/><text class="v-ts" x="262" y="122" text-anchor="middle">маховик</text><rect class="st_zc-shaft" x="20" y="112" width="100" height="12" rx="3"/><text class="v-ts" x="40" y="150">стартер</text><g class="va"><g transform="translate(124,118)"><g class="st_zc-spin"><circle class="st_zc-gear st_zc-worn" r="22"/><circle class="st_zc-gh" r="8"/></g></g><path class="st_zc-cut" d="M152 80 L152 156"/><text class="v-ts" x="126" y="178" text-anchor="middle">зазор, зубья стёрты</text></g><g class="vb"><g transform="translate(164,118)"><g class="st_zc-spin"><circle class="st_zc-gear" r="22"/><circle class="st_zc-gh" r="8"/></g></g><g class="st_zc-turn"><path class="st_zc-arc" d="M262 30 A88 88 0 0 1 340 62"/></g><text class="v-ts" x="164" y="178" text-anchor="middle">зубья цепляются</text></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Не цепляет</button><button type="button" class="chip" data-s="b" aria-pressed="false">В зацеплении</button></div><figcaption><b>Стартер крутится, а мотор нет: шестерня не цепляет венец маховика</b><br>Стёртые зубья шестерни или венца, заедающий бендикс — слышно гул или щелчки без прокрутки. Разбираем стартер и меняем изношенное.</figcaption></figure>
 <h2>Что проверить самому</h2>
 <ul><li>Клеммы аккумулятора и толстый провод «массы» на двигатель: окислы и слабый контакт дают те же симптомы, что неисправный стартер.</li><li>Если стартер молчит, а лампы на панели гаснут при повороте ключа, скорее всего, разряжен аккумулятор — попробуйте <a href="/prikurit-i-zavesti-avto-astana">прикурить</a>.</li><li>Напряжение на аккумуляторе перед пуском — около 12,4–12,6 В.</li></ul>
 <h2>Как проверяем запуск</h2>
 <p>Замеряем напряжение на аккумуляторе во время пуска и падение напряжения на «массе» и плюсовом проводе, проверяем реле и управляющий сигнал на стартер. Так видно, виноват сам стартер, аккумулятор или проводка, — и не приходится менять лишнее.</p>
 <h2>Что ремонтируем в стартере</h2>
 <p>Щётки и щёткодержатель, втулки, тяговое реле, бендикс, якорь. Если ремонт выходит дороже разумного или повреждён корпус, предложим замену узла — скажем об этом до начала работ.</p>
+<figure class="scn-wrap vs vs-ma_start_rele" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Втягивающее реле стартера в разрезе: с обгоревшими контактами пластина не замыкает цепь и стартер стоит; после ремонта пластина замыкает контакты, ток идёт и стартер вращается"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> контакты горелые — цепь не замкнута</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> контакты чистые — ток идёт к стартеру</text></g><g transform="translate(0,14)"><rect class="st_rl-body" x="60" y="86" width="150" height="70" rx="8"/><g class="st_rl-coil"><path d="M76 96 L76 146"/><path d="M86 96 L86 146"/><path d="M96 96 L96 146"/><path d="M106 96 L106 146"/><path d="M116 96 L116 146"/><path d="M126 96 L126 146"/><path d="M136 96 L136 146"/><path d="M146 96 L146 146"/><path d="M156 96 L156 146"/><path d="M166 96 L166 146"/><path d="M176 96 L176 146"/><path d="M186 96 L186 146"/></g><text class="v-ts" x="135" y="172" text-anchor="middle">реле стартера</text><rect class="st_rl-stud" x="82" y="58" width="16" height="30" rx="2"/><rect class="st_rl-stud" x="172" y="58" width="16" height="30" rx="2"/><path class="st_rl-w" d="M90 58 L90 40 L22 40"/><text class="v-ts" x="22" y="32">от батареи</text><path class="st_rl-w" d="M180 58 L180 40 L266 40 L266 88"/><g class="va"><rect class="st_rl-plate" x="86" y="48" width="98" height="8" rx="2"/><ellipse class="st_rl-burn" cx="90" cy="60" rx="8" ry="4"/><ellipse class="st_rl-burn" cx="180" cy="60" rx="8" ry="4"/><g class="st_rl-spark"><path class="st_rl-sk" d="M92 52 l-6 -6 M96 50 l0 -8 M178 52 l6 -6"/></g><text class="v-ts" x="160" y="30" text-anchor="middle">щёлк, но не замыкает</text></g><g class="vb"><rect class="st_rl-plate" x="86" y="62" width="98" height="8" rx="2"/><path class="st_rl-flow" d="M22 40 L90 40 L90 58 M90 66 L180 66 M180 58 L180 40 L266 40 L266 88"/><text class="v-ts" x="160" y="30" text-anchor="middle">замкнули — ток пошёл</text></g><g transform="translate(266,120)"><circle class="st_rl-mot" r="30"/><g class="va"><line x1="0" y1="-12" x2="0" y2="12" class="st_rl-sp" transform="rotate(0)"/><line x1="0" y1="-12" x2="0" y2="12" class="st_rl-sp" transform="rotate(60)"/><line x1="0" y1="-12" x2="0" y2="12" class="st_rl-sp" transform="rotate(120)"/></g><g class="vb"><g class="st_rl-rot"><line x1="0" y1="-12" x2="0" y2="12" class="st_rl-sp" transform="rotate(0)"/><line x1="0" y1="-12" x2="0" y2="12" class="st_rl-sp" transform="rotate(60)"/><line x1="0" y1="-12" x2="0" y2="12" class="st_rl-sp" transform="rotate(120)"/></g></g></g><text class="v-ts" x="266" y="170" text-anchor="middle">мотор стартера</text></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Контакты горелые</button><button type="button" class="chip" data-s="b" aria-pressed="false">Контакты чистые</button></div><figcaption><b>Реле стартера щёлкает, а стартер молчит: смотрим контакты внутри</b><br>Подгоревшие контактные болты и пластина не пропускают ток к мотору стартера. Зачищаем или меняем контакты, проверяем ход.</figcaption></figure>
 <h2>Когда больше не крутить</h2>
 <p>Не держите стартер дольше 10 секунд подряд, между попытками — пауза около минуты. Если при пуске вой или скрежет, не повторяйте попытки: так можно повредить зубья венца маховика.</p>
+<figure class="scn-wrap vs vs-ma_start_peregrev" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Стартер и шкала времени: при долгой прокрутке подряд стартер краснеет от перегрева и дымит; при коротких попытках с паузами стартер остаётся холодным"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> крутят подряд — стартер перегревается</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> короткие попытки с паузами — остывает</text></g><g transform="translate(70,100)"><rect class="st_pg-b" x="-46" y="-30" width="92" height="60" rx="14"/><rect class="st_pg-r" x="46" y="-12" width="22" height="24" rx="4"/><g class="va"><rect class="st_pg-hot" x="-46" y="-30" width="92" height="60" rx="14"/><g class="st_pg-smoke"><path class="st_pg-sm" d="M-20 -34 q-6 -10 0 -18 q6 -8 0 -16 M6 -34 q-6 -10 0 -18 q6 -8 0 -16 M28 -34 q-6 -10 0 -18 q6 -8 0 -16"/></g></g><g class="vb"><rect class="st_pg-cool" x="-46" y="-30" width="92" height="60" rx="14"/></g><text class="v-ts" y="52" text-anchor="middle">стартер</text></g><g class="va"><rect class="st_pg-long" x="150" y="96" width="190" height="16" rx="3"/><text class="v-ts" x="245" y="132" text-anchor="middle">долгая прокрутка без пауз</text></g><g class="vb"><rect class="st_pg-p" x="150" y="96" width="34" height="16" rx="3"/><rect class="st_pg-p" x="208" y="96" width="34" height="16" rx="3"/><rect class="st_pg-p" x="266" y="96" width="34" height="16" rx="3"/><path class="st_pg-pause" d="M186 104 L206 104 M244 104 L264 104"/><text class="v-ts" x="245" y="132" text-anchor="middle">попытка — пауза — попытка</text></g><line class="st_pg-ax" x1="150" y1="116" x2="340" y2="116"/><text class="v-ts" x="340" y="146" text-anchor="end">время →</text></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Крутят подряд</button><button type="button" class="chip" data-s="b" aria-pressed="false">Попытка — пауза</button></div><figcaption><b>Не заводится — не крутим стартер подряд: он греется быстрее, чем кажется</b><br>Долгая прокрутка садит батарею и перегревает обмотки. Лучше короткая попытка, пауза и звонок мастеру — так стартер остаётся целым.</figcaption></figure>
 <h2>12 и 24 В</h2>
-<p>Чиним стартеры легковых, внедорожников, микроавтобусов, грузовиков и спецтехники. На грузовиках 24 В частая причина «не крутит» — не стартер, а выключатель массы или одна из двух батарей, поэтому проверяем всю цепь пуска.</p></div>
+<p>Чиним стартеры легковых, внедорожников, микроавтобусов, грузовиков и спецтехники. На грузовиках 24 В частая причина «не крутит» — не стартер, а выключатель массы или одна из двух батарей, поэтому проверяем всю цепь пуска.</p>
+<script>(function(){if(window.__vs)return;window.__vs=1;[].forEach.call(document.querySelectorAll('.vs[data-ab]'),function(f){var g=f.querySelector('.vs-ab');if(!g)return;g.hidden=false;
+var bs=g.querySelectorAll('button');[].forEach.call(bs,function(b){b.addEventListener('click',function(){var s=b.getAttribute('data-s'),on=!f.classList.contains('st-'+s);
+f.classList.remove('st-a','st-b');[].forEach.call(bs,function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false');});
+if(on){f.classList.add('st-'+s);b.classList.add('on');b.setAttribute('aria-pressed','true');}});});});var lb,im,cp,last;function close(){if(!lb||lb.hidden)return;lb.hidden=true;document.documentElement.style.overflow='';if(last)last.focus();}
+function open(a){if(!lb){lb=document.createElement('div');lb.className='vs-lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Фото');
+lb.innerHTML='<button type="button" class="vs-lb-x" aria-label="Закрыть">×</button><img alt=""><p></p>';document.body.appendChild(lb);
+im=lb.querySelector('img');cp=lb.querySelector('p');lb.addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});}
+var i=a.querySelector('img'),w=a.querySelector('source[type="image/webp"]'),ss=w&&(w.getAttribute('srcset')||'').split(',').pop().trim().split(' ')[0];
+last=a;im.src=ss||(i&&i.currentSrc)||a.getAttribute('href');im.alt=i?i.alt:'';cp.textContent=a.getAttribute('data-cap')||'';
+lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelector('.vs-lb-x').focus();}
+[].forEach.call(document.querySelectorAll('.vs-ph-a'),function(a){a.addEventListener('click',function(e){e.preventDefault();open(a);});});})();</script></div>
       <div class="prose kody-b"><h2>Коды ошибок по теме — разбор</h2><p>Что значит код, что проверить самому и когда ехать к мастеру — разборы в «Помощнике автоэлектрика».</p><ul class="kody-l"><li><a href="https://help.avtoelektrik-pro.kz/kody/p0615/"><b>P0615</b></a> — цепь реле стартера</li><li><a href="https://help.avtoelektrik-pro.kz/kody/p0616/"><b>P0616</b></a> — цепь реле стартера: низкий сигнал</li><li><a href="https://help.avtoelektrik-pro.kz/kody/p0617/"><b>P0617</b></a> — цепь реле стартера: высокий сигнал</li></ul></div>
       <div class="kursy-b"><div class="prose"><h2>Разобраться самому — курс по теме</h2><p>Онлайн-уроки АвтоЭлектрик PRO: как это устроено и что проверить самому — на сайте и в приложении.</p></div><div class="sh-mini"><a class="mini" href="https://help.avtoelektrik-pro.kz/kursy/avtoelektrik/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🎓</span><b>Курс автоэлектрика</b><span class="muted">56 уроков · схемы, мультиметр, датчики, поиск неисправностей</span></a><a class="mini" href="https://help.avtoelektrik-pro.kz/kursy/dlya-voditeley/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🎓</span><b>Для водителей</b><span class="muted">47 уроков · электрика машины простыми словами</span></a></div></div>
       
@@ -1113,7 +1202,7 @@ footer .share{margin-top:14px}</style>
   </div>
 </div>
 
-<script src="/assets/app.js?v=553bca13" defer></script>
+<script src="/assets/app.js?v=5b7a4f3a" defer></script>
 <script src="/assets/share.js?v=e0bc5830" defer></script>
 <script src="/assets/music.js" defer></script>
 </body>
