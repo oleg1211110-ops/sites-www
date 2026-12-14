@@ -1,5 +1,7 @@
 oneservice — боевой сайт агентства OneService / Ван Сервис, oneservice.kz (только ru; kk и en убраны 12.12). Открыт для поиска с 14.12.
 
+14.12 (вторая порция): доведены и открыты ещё 5 страниц — /o-nas, /kak-rabotaem, /uslugi, /portfolio, /kontakty (свой текст и ссылки, ничего не убрано); всего открыто 10; src de691b5.
+
 14.12: ОТКРЫТ для поиска (Олег: «Проверь тексты и публикуй пусть выходит сайт») — боевая сборка AEP_PROD=1, src a4fb8cb; открыты 5 страниц: /, /sayty, /prilozheniya, /google-reklama, /tseny (project.json → niche.open_pages), остальные noindex,follow и вне sitemap; GA4 + Метрика, файлы подтверждения Google и Яндекса, IndexNow-ключ.
 
 14.12: доведены /sayty, /prilozheniya, /google-reklama (основной текст 1 800+ слов, FAQ 13–15; title, H1, цены и список услуг как были), выложены только эти 3 страницы и их даты в sitemap; src 9e5b1c3. Сайт по-прежнему закрыт (noindex, Disallow: /).
