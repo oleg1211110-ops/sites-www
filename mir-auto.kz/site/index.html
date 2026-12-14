@@ -915,7 +915,39 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
 .sh-mini .mini .muted{font-size:13px;line-height:1.35;min-width:0}
 .kursy-b{margin-top:26px}.kursy-b h2{margin-bottom:6px}.kursy-b .sh-mini{margin-top:4px}
 .kursy-b .kc-pr{margin:12px 0 0;font-size:15px}
-footer .share{margin-top:14px}</style>
+footer .share{margin-top:14px}
+.hf-sec{padding:22px 0 4px}
+.hf{background:var(--panel);border:1px solid var(--ln);border-radius:16px;padding:16px}
+.hf-l{display:block;margin:0 0 10px;font-weight:800;font-size:17px;line-height:1.3;color:var(--tx)}
+.hf-row{display:flex;gap:10px;align-items:stretch}
+.hf-q{flex:1 1 auto;min-width:0;width:100%;font:inherit;font-size:16px;line-height:1.3;padding:12px 14px;border-radius:12px;border:1px solid var(--ln);background:var(--panel2);color:var(--tx);-webkit-appearance:none;appearance:none}
+.hf-q::placeholder{color:var(--mut);opacity:1}
+.hf-q:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
+.hf-q::-webkit-search-cancel-button{cursor:pointer}
+.hf-all{flex:0 0 auto;white-space:nowrap}
+.hf-st{margin:10px 0 0;font-size:14px;line-height:1.4;color:var(--mut)}
+.hf-st:empty{display:none}
+.hf-res{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:10px}
+.hf-res[hidden]{display:none}
+.hf-it{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--ln);border-radius:12px;background:var(--panel2);color:var(--tx);text-decoration:none;animation:hf-in .18s ease both}
+.hf-it:hover,.hf-it:focus{border-color:var(--acc);color:var(--tx)}
+.hf-it:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.hf-it .e{grid-row:1/3;font-size:22px;line-height:1;text-align:center}
+.hf-it b{font-size:15px;line-height:1.25;min-width:0;overflow-wrap:anywhere}
+.hf-it .m{font-size:13px;line-height:1.35;color:var(--mut);min-width:0;overflow-wrap:anywhere}
+.hf-it.app{border-style:dashed}
+.hf-more{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:2px}
+.hf-more .muted{font-size:14px}
+@keyframes hf-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.hf-promo-sec{padding:12px 0 4px}
+.hf-promo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.hf-pc{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 16px;border:1px dashed var(--ln);border-radius:14px;min-width:0}
+.hf-pc b{font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.hf-pc span{font-size:14px;line-height:1.4;color:var(--mut);overflow-wrap:anywhere}
+.hf-pc .btn{margin-top:4px}
+@media (max-width:420px){.hf{padding:14px}.hf-l{font-size:16px}.hf-all{padding-left:14px;padding-right:14px}}
+@media (prefers-reduced-motion:reduce){.hf-it{animation:none}}
+</style>
 <link rel="preconnect" href="https://www.googletagmanager.com">
 <link rel="preconnect" href="https://mc.yandex.ru">
 <!-- Аналитика владельца сайта (project.json → counters) -->
@@ -966,6 +998,79 @@ footer .share{margin-top:14px}</style>
   <div class="x2-card" data-wa="https://wa.me/77011311163?text=Здравствуйте!%20Пишу%20с%20сайта%20mir-auto.kz.%20Нужна%20помощь%20с%20авто%20в%20Астане."><p class="x2-t">Что случилось?</p><div class="x2-chips"><button type="button" class="x2-chip" aria-pressed="false" data-hint="Прочитаем ошибки всех блоков, посмотрим живые параметры и найдём причину, а не просто сотрём код." data-href="/kompyuternaya-diagnostika-astana">Горит Check</button><button type="button" class="x2-chip" aria-pressed="false" data-hint="Проверим питание и проводку блока, затем отремонтируем плату или заменим блок с адаптацией." data-href="/remont-ebu-astana">Нет связи с ЭБУ</button><button type="button" class="x2-chip" aria-pressed="false" data-hint="Проверим ключ, антенну и блок, восстановим запуск." data-href="/remont-immobilaizera">Не видит ключ</button><button type="button" class="x2-chip" aria-pressed="false" data-hint="Найдём обрыв, замыкание или утечку тока замерами и починим проводку." data-href="/avtoelektrik-astana">Не работает электрика</button><button type="button" class="x2-chip" aria-pressed="false" data-hint="Проверим стартер и генератор под нагрузкой и отремонтируем." data-href="/remont-generatora-astana">Горит значок батареи</button><button type="button" class="x2-chip" aria-pressed="false" data-hint="Прикурим от пускового устройства, 12 и 24 В. Если батарея садится снова, найдём, куда уходит заряд." data-href="/prikurit-i-zavesti-avto-astana">Сел аккумулятор</button></div><div class="x2-out" hidden></div></div></div><div class="hero-side"><div class="x2-callw"><a class="x2-call" href="tel:+77011311163"><span class="ci" aria-hidden="true">📞</span><b>Вызвать мастера</b></a><p class="x2-cs"><span class="ti" hidden aria-hidden="true">⚡</span><span class="tt">выезд <b>15–30 минут</b></span></p><div class="hero-art"><svg class="hz" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><circle class="bg" cx="200" cy="156" r="128"/><rect class="sh" x="34" y="262" width="330" height="10" rx="5"/><path class="p" d="M40 238V214q2-14 16-17l40-6 32-28q8-7 20-7h84q13 0 22 8l30 27 28 6q15 3 17 18v23q0 7-7 7H47q-7 0-7-7z"/><path class="g" d="M140 166q5-5 13-5h30v30h-68zM193 161h36q8 0 13 5l24 25h-73z"/><path class="k" d="M40 238V214q2-14 16-17l40-6 32-28q8-7 20-7h84q13 0 22 8l30 27 28 6q15 3 17 18v23q0 7-7 7H47q-7 0-7-7z"/><circle class="kf" cx="104" cy="244" r="24"/><circle class="p" cx="104" cy="244" r="11"/><circle class="kf" cx="104" cy="244" r="3"/><circle class="kf" cx="268" cy="244" r="24"/><circle class="p" cx="268" cy="244" r="11"/><circle class="kf" cx="268" cy="244" r="3"/><rect class="a" x="276" y="70" width="92" height="64" rx="8"/><rect class="k" x="276" y="70" width="92" height="64" rx="8"/><rect class="kf" x="292" y="58" width="16" height="12" rx="2"/><rect class="kf" x="336" y="58" width="16" height="12" rx="2"/><path class="p" d="M318 82l-14 26h14l-6 20 22-30h-14l8-16z"/><path class="k" style="stroke-width:2" d="M318 82l-14 26h14l-6 20 22-30h-14l8-16z"/><path class="al" style="stroke-width:4;stroke-linecap:round;stroke-linejoin:round" d="M40 64 l22 0 l8 -24 l10 44 l8 -20 l22 0 l8 -24 l10 44 l8 -20 l20 0"/><rect class="k" x="28" y="30" width="176" height="64" rx="10"/><path class="k" style="stroke-dasharray:4 6" d="M276 102q-40 0-60 40"/></svg></div></div></div></div>
 </section>
 <section class="tstrip"><div class="wrap"><ul class="ts"><li><span class="ti" aria-hidden="true">🕐</span><span class="tt">круглосуточно, <b>24/7</b></span></li><li><span class="ti" aria-hidden="true">📍</span><span class="tt nb">по всей Астане</span></li><li><span class="ti" aria-hidden="true">🚗</span><span class="tt">легковые и грузовые, <b>12/24 В</b></span></li></ul></div></section>
+<section class="sec hf-sec" id="poisk" aria-label="Поиск мастера в Астане"><div class="wrap"><form class="hf" id="hfind" role="search" action="/uslugi" method="get" data-json="/assets/napravleniya.json" novalidate><label class="hf-l" for="hf-q">Мастера Астаны — что случилось или что нужно?</label><div class="hf-row"><input id="hf-q" class="hf-q" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="не заводится, автоэлектрик…" aria-describedby="hf-st" aria-controls="hf-res"><a class="btn ghost hf-all" href="/uslugi">Все услуги</a></div><p class="hf-st" id="hf-st" role="status" aria-live="polite"></p><div class="hf-res" id="hf-res" hidden></div></form></div><script>/* ── поиск направлений на главной (tools/home_find.py): список — /assets/napravleniya.json, рисуется только после ввода ── */
+(function(){
+  var f=document.getElementById('hfind');if(!f)return;
+  var q=document.getElementById('hf-q'),box=document.getElementById('hf-res'),st=document.getElementById('hf-st'),D=null,wait=null,tm=0,cur='';
+  function norm(s){return (s||'').toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/g,' ').trim();}
+  function load(cb){if(D)return cb();if(wait){wait.push(cb);return;}wait=[cb];
+    fetch(f.getAttribute('data-json'),{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){D=j;var w=wait;wait=null;w.forEach(function(x){x();});})
+    .catch(function(){wait=null;st.textContent='Список не загрузился — откройте «Все услуги».';});}
+  function stem(w){return w.length>=7?w.slice(0,-2):(w.length>=5?w.slice(0,-1):w);}
+  /* очки ключа: вхождение основы целиком > слово с другим окончанием > незаконченное слово (печатает) */
+  function hit(n,ws,last,k){
+    if((' '+n).indexOf(' '+k)>=0)return 10+k.length;
+    var kw=k.split(' '),ok=0,i,j;
+    for(i=0;i<kw.length;i++){var s=stem(kw[i]);if(kw[i].length<3){ok++;continue;}
+      for(j=0;j<ws.length;j++){if(ws[j].indexOf(s)===0||(s.length>=4&&s.indexOf(ws[j])===0&&ws[j].length>=4)){ok++;break;}}}
+    if(ok===kw.length)return 6+k.length;
+    if(last.length>=3)for(i=0;i<kw.length;i++)if(kw[i].indexOf(last)===0)return Math.min(9,2+last.length);
+    return 0;}
+  /* [очки, по симптому?]: симптом считается, когда он совпал лучше названия направления */
+  function score(it,n,ws,last){var bk=0,bs=0,i,x;
+    for(i=0;i<it.k.length;i++){x=hit(n,ws,last,it.k[i]);if(x>bk)bk=x;}
+    for(i=0;i<(it.s||[]).length;i++){x=hit(n,ws,last,it.s[i]);if(x>bs)bs=x;}
+    return [Math.max(bk,bs),bs>bk&&bs>=6];}
+  function code(t){var m=(t||'').toUpperCase().replace(/Р/g,'P').replace(/У/g,'U').match(/(?:^|[^A-Z0-9])([PUBC])\s?-?([0-9][0-9A-F]{3})(?![0-9A-Z])/);return m?m[1]+m[2]:'';}
+  function el(tag,cls,txt){var d=document.createElement(tag);if(cls)d.className=cls;if(txt!=null)d.textContent=txt;return d;}
+  function card(href,icon,title,sub,cls,ext){var a=el('a','hf-it'+(cls?' '+cls:''));a.href=href;if(ext){a.target='_blank';a.rel='noopener';}
+    a.appendChild(el('span','e',icon)).setAttribute('aria-hidden','true');a.appendChild(el('b',null,title));if(sub)a.appendChild(el('span','m',sub));return a;}
+  function ask(t){var op=document.querySelector('.pbot-fab')||document.querySelector('.pbot-open'),inp=document.getElementById('pbotInput'),
+      send=document.getElementById('pbotSend'),log=document.getElementById('pbotLog'),n=0;
+    if(!op||!inp||!send){location.href=f.getAttribute('action');return;}
+    op.click();
+    (function go(){if(log&&log.children.length){inp.value=t;send.click();return;}if(++n<60)setTimeout(go,100);else{inp.value=t;try{inp.focus();}catch(e){}}})();}
+  function render(t){
+    var n=norm(t);cur=t;box.innerHTML='';
+    if(n.length<2){box.hidden=true;st.textContent='';return;}
+    var ws=n.split(' '),last=ws[ws.length-1],L=[],sym=false,i,c=code(t);
+    for(i=0;i<D.items.length;i++){var r=score(D.items[i],n,ws,last);if(r[0]>0){L.push([r[0],i]);if(r[1])sym=true;}}
+    L.sort(function(a,b){return (b[0]-a[0])||(a[1]-b[1]);});
+    if(L.length&&L[0][0]>=10)L=L.filter(function(x){return x[0]>=10;});   /* есть точное совпадение — недопечатанные не показываем */
+    L=L.slice(0,D.max||6);
+    if(c&&D.code_url){var has=false;for(i=0;i<L.length;i++)if(D.items[L[i][1]].u===D.code_url)has=true;
+      if(!has)for(i=0;i<D.items.length;i++)if(D.items[i].u===D.code_url){L.unshift([99,i]);break;}}
+    L.forEach(function(x){var it=D.items[x[1]];box.appendChild(card(it.u,it.i,it.n,[it.h,it.m?(D.master_word+' '+it.m):''].filter(Boolean).join(' · ')));});
+    if(c||sym){var A=D.app,cu=A.u,ct=A.t,cx=A.x;
+      if(c){ct=c+' — '+A.code_t;cx=A.code_x;cu=A.code_root;
+        loadCodes(function(P){if(P&&P.index.indexOf(c.toLowerCase())>=0){var a=box.querySelector('.hf-it.app');if(a&&cur===t)a.href=P.url.replace('{code}',c.toLowerCase());}});}
+      box.appendChild(card(cu,A.i,ct,cx,'app',true));}
+    var more=el('div','hf-more');
+    if(!L.length)more.appendChild(el('span','muted',D.none));
+    var b=el('button','btn '+(L.length?'ghost':'primary')+' hf-ask',D.ask);b.type='button';b.addEventListener('click',function(){ask(cur);});more.appendChild(b);
+    box.appendChild(more);box.hidden=false;
+    st.textContent=L.length?(D.found+' '+L.length):'';
+  }
+  var CP=null,cw=null;
+  function loadCodes(cb){if(CP!==null)return cb(CP);if(cw){cw.push(cb);return;}cw=[cb];
+    fetch('/assets/pomoshnik.json').then(function(r){return r.json();}).then(function(j){CP=(j.plugins&&j.plugins.codes)||false;})
+    .catch(function(){CP=false;}).then(function(){var w=cw;cw=null;w.forEach(function(x){x(CP);});});}
+  function upd(){var t=q.value;clearTimeout(tm);tm=setTimeout(function(){load(function(){render(t);});},120);}
+  q.addEventListener('focus',function(){load(function(){});},{once:true});
+  q.addEventListener('input',upd);
+  q.addEventListener('search',upd);
+  function links(){return [].slice.call(box.querySelectorAll('a.hf-it,.hf-ask'));}
+  q.addEventListener('keydown',function(e){if(e.key==='ArrowDown'){var l=links();if(l.length){e.preventDefault();l[0].focus();}}
+    else if(e.key==='Escape'){q.value='';render('');}});
+  box.addEventListener('keydown',function(e){var l=links(),i=l.indexOf(document.activeElement);if(i<0)return;
+    if(e.key==='ArrowDown'&&i<l.length-1){e.preventDefault();l[i+1].focus();}
+    else if(e.key==='ArrowUp'){e.preventDefault();(i?l[i-1]:q).focus();}
+    else if(e.key==='Escape'){e.preventDefault();q.focus();}});
+  f.addEventListener('submit',function(e){e.preventDefault();var t=q.value.trim();if(!t)return;
+    load(function(){render(t);var l=[].slice.call(box.querySelectorAll('a.hf-it:not(.app)'));
+      if(l.length===1)location.href=l[0].href;else if(l.length)l[0].focus();else ask(t);});});
+})();</script></section>
+<section class="sec hf-promo-sec" aria-label="Для мастеров и бизнеса"><div class="wrap"><div class="hf-promo"><div class="hf-pc"><b>Вы мастер в Астане?</b><span>Добавим ваше направление на сайт.</span><a class="btn wa" href="https://wa.me/77011211110?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%AF%20%D0%BC%D0%B0%D1%81%D1%82%D0%B5%D1%80%20%D0%B2%20%D0%90%D1%81%D1%82%D0%B0%D0%BD%D0%B5%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%B4%D0%BE%D0%B1%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D1%81%D0%B2%D0%BE%D1%91%20%D0%BD%D0%B0%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BD%D0%B0%20%D1%81%D0%B0%D0%B9%D1%82%20mir-auto.kz.%20%D0%9D%D0%B0%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%3A%20" target="_blank" rel="noopener">Написать в WhatsApp</a></div><div class="hf-pc"><b>Нужен сайт под ваш бизнес?</b><span>OneService — индивидуальный сайт под вашу деятельность.</span><a class="btn ghost" href="https://oneservice.kz" target="_blank" rel="nofollow noopener">oneservice.kz</a></div></div></div></section>
 <section class="sec" id="simptomy">
   <div class="wrap">
     <div class="sec-head"><span class="tag">По симптому</span><h2>Что случилось?</h2></div>
