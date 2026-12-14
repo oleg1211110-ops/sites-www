@@ -762,6 +762,68 @@ details[open]::details-content{block-size:auto}
 .sz-merc,.sz-bulb{fill:#e07a1f;transition:y .3s,height .3s,fill .3s}.sz-merc.cold,.sz-bulb.cold{fill:#2f7fd1}
 @media (prefers-reduced-motion: reduce){.gx-spin,.gx-plan,.gx-n.on,.ad .ad-line,.ad-kick{animation:none}}
 
+.vs{--v-dirt:color-mix(in srgb,color-mix(in srgb,var(--acc2) 67%,var(--acc)) 45%,var(--bg));--v-dirt2:color-mix(in srgb,color-mix(in srgb,var(--acc2) 67%,var(--acc)) 62%,var(--bg))}
+.vs .scn{max-width:560px;margin:0 auto}
+.vs-ab{margin:6px 0 0}.vs .vs-ab[hidden]{display:none}.vs-ab .chip{cursor:pointer;font-family:inherit}
+.vs .v-st{fill:var(--tx);font:700 12px Arial,Helvetica,sans-serif}
+.vs .v-t{fill:var(--tx);font:700 11px Arial,Helvetica,sans-serif}
+.vs .v-ts{fill:var(--mut);font:600 10px Arial,Helvetica,sans-serif}
+.vs .v-dot-bad{fill:var(--acc2)}.vs .v-dot-ok{fill:var(--ok)}.vs tspan.v-dot-bad,.vs tspan.v-dot-ok{font-size:15px}
+.vs .v-body{fill:var(--panel2);stroke:var(--tx);stroke-width:2.2}
+.vs .v-win{fill:var(--mut);opacity:.35}.vs .v-wh{fill:var(--tx)}.vs .v-hub{fill:var(--panel2)}
+.vs .v-ln{fill:none;stroke:var(--mut);stroke-width:1.4}
+.vs .v-link{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:5 5}
+.vs .v-acc{fill:var(--acc)}.vs .v-bad{fill:var(--acc2)}.vs .v-ok{fill:var(--ok)}
+@keyframes vs-a{0%,40%{opacity:1}55%,100%{opacity:0}}
+@keyframes vs-b{0%,45%{opacity:0}60%,100%{opacity:1}}
+@keyframes vs-dash{to{stroke-dashoffset:-40}}
+.vs .va{animation:vs-a 7s ease-in-out infinite alternate}
+.vs .vb{opacity:0;animation:vs-b 7s ease-in-out infinite alternate}
+.vs.st-a .va,.vs.st-b .vb{animation:none;opacity:1}
+.vs.st-a .vb,.vs.st-b .va{animation:none;opacity:0}
+@media (prefers-reduced-motion:no-preference){.vs .v-link{animation:vs-dash 2s linear infinite}}
+@media (prefers-reduced-motion:reduce){.vs *{animation:none!important}.vs .va{opacity:0}.vs .vb{opacity:1}.vs.st-a .va{opacity:1}.vs.st-a .vb{opacity:0}}
+
+.vs-kp_obuchenie .ax{fill:none;stroke:var(--tx);stroke-width:2}
+.vs-kp_obuchenie .bad{fill:none;stroke:var(--acc2);stroke-width:4;stroke-linejoin:round}
+.vs-kp_obuchenie .good{fill:none;stroke:var(--ok);stroke-width:4;stroke-dasharray:420;stroke-dashoffset:0}
+.vs-kp_obuchenie .hit{fill:var(--acc2)}.vs-kp_obuchenie .pt{fill:var(--ok)}
+@keyframes vs-kp_obuchenie-hit{0%,100%{r:7}50%{r:12}}
+@keyframes vs-kp_obuchenie-draw{0%{stroke-dashoffset:420}60%,100%{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:no-preference){
+.vs-kp_obuchenie .hit{animation:vs-kp_obuchenie-hit .8s ease-in-out infinite}
+.vs-kp_obuchenie .good{animation:vs-kp_obuchenie-draw 3s ease-in-out infinite}
+}
+
+.vs-kp_usloviya .box{fill:var(--panel);stroke:var(--tx);stroke-width:1.8}
+.vs-kp_usloviya .tk{fill:none;stroke:var(--ok);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.vs-kp_usloviya .cr{fill:none;stroke:var(--acc2);stroke-width:3.4;stroke-linecap:round}
+.vs-kp_usloviya .lamp{stroke:var(--tx);stroke-width:2.4}
+.vs-kp_usloviya .lamp.off{fill:var(--panel2)}.vs-kp_usloviya .lamp.on{fill:color-mix(in srgb,var(--ok) 30%,var(--panel))}
+.vs-kp_usloviya .go{fill:var(--ok)}
+@keyframes vs-kp_usloviya-t{0%,10%{opacity:0}30%,100%{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+.vs-kp_usloviya .t0{animation:vs-kp_usloviya-t 3s ease-out infinite}
+.vs-kp_usloviya .t1{animation:vs-kp_usloviya-t 3s ease-out .3s infinite}
+.vs-kp_usloviya .t2{animation:vs-kp_usloviya-t 3s ease-out .6s infinite}
+.vs-kp_usloviya .t3{animation:vs-kp_usloviya-t 3s ease-out .9s infinite}
+}
+
+.vs-kp_maslo .rod{stroke:var(--tx);stroke-width:5;fill:none}
+.vs-kp_maslo .ring{fill:var(--acc);stroke:var(--tx);stroke-width:3}
+.vs-kp_maslo .tip{stroke:var(--tx);stroke-width:1.8}
+.vs-kp_maslo .tip.dk{fill:color-mix(in srgb,var(--tx) 65%,var(--acc2))}.vs-kp_maslo .tip.cl{fill:color-mix(in srgb,var(--acc2) 45%,var(--panel))}
+.vs-kp_maslo .mk{stroke:var(--tx);stroke-width:1.6;stroke-dasharray:3 3;fill:none}
+.vs-kp_maslo .met circle{fill:var(--panel)}
+.vs-kp_maslo .smoke path{fill:none;stroke:var(--mut);stroke-width:3;stroke-linecap:round}
+.vs-kp_maslo .drop path{fill:var(--acc2)}
+@keyframes vs-kp_maslo-smoke{0%{transform:translate(0,8px);opacity:0}40%{opacity:1}100%{transform:translate(0,-12px);opacity:0}}
+@keyframes vs-kp_maslo-drop{0%{transform:translate(0,-6px);opacity:0}20%{opacity:1}100%{transform:translate(0,46px);opacity:0}}
+@media (prefers-reduced-motion:no-preference){
+.vs-kp_maslo .smoke{animation:vs-kp_maslo-smoke 2s ease-in infinite}
+.vs-kp_maslo .drop{animation:vs-kp_maslo-drop 1.8s ease-in infinite}
+}
+
 /* дизайн remont-akpp-astana:A2 «Свежий сервис» (tools/site_design.py) */
 @font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/golos-text-400-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F}@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/golos-text-400-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/golos-text-400-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/golos-text-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}body,.form input,.form textarea,button,input,textarea{font-family:'Golos Text',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2,h3,.logo,.btn,.bar .call,.sec-head .tag,.mbar a,.mbar button,.pbot-fab,.hero .badge{font-family:'Golos Text',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2{letter-spacing:-.015em}.task b,.task span,.svc-card b{overflow-wrap:anywhere;hyphens:auto}.task>div{min-width:0}.task{flex-direction:column;gap:6px}nav.menu{gap:clamp(10px,1.3vw,18px)}nav.menu a,.logo{white-space:nowrap}@media(max-width:480px){.cta-eq:has(>.btn:nth-child(3)) .btn{font-size:13px;padding:12px 6px;gap:5px}}
 .band-y .muted,.band-y .step>div{color:var(--onacc)}
@@ -784,7 +846,7 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
 <script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');ym(114851737,'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://remont-akpp-astana.kz/"}, {"@type": "ListItem", "position": 2, "name": "Адаптация АКПП", "item": "https://remont-akpp-astana.kz/adaptatsiya-akpp-astana"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Адаптация АКПП Астана +7(701)2996-599 Дмитрий", "description": "Адаптация АКПП в Астане после ремонта, замены масла, гидроблока или блока управления: сброс старых значений и обучение коробки сканером. От 10 000 ₸, возможен выезд. Мастер Дмитрий.", "provider": {"@type": "AutoRepair", "name": "Ремонт АКПП Астана", "telephone": "+77012996599"}, "areaServed": {"@type": "City", "name": "Астана"}, "url": "https://remont-akpp-astana.kz/adaptatsiya-akpp-astana", "offers": {"@type": "Offer", "priceCurrency": "KZT", "price": "10000", "priceSpecification": {"@type": "PriceSpecification", "minPrice": "10000", "priceCurrency": "KZT"}}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Пинки после ремонта коробки — это адаптация?", "acceptedAnswer": {"@type": "Answer", "text": "Часто да: блок управления помнит поправки под старую, изношенную коробку. Но сначала проверяем ошибки и масло — если причина в гидроблоке или соленоидах, одной адаптацией не обойтись."}}, {"@type": "Question", "name": "Нужна ли адаптация после замены масла в АКПП?", "acceptedAnswer": {"@type": "Answer", "text": "Не всегда. Если после замены масла коробка работает как раньше — ничего делать не нужно. Если появились пинки или задержки при включении D и R — стоит сделать адаптацию."}}, {"@type": "Question", "name": "После отключения аккумулятора коробка пинается — что делать?", "acceptedAnswer": {"@type": "Answer", "text": "На части машин коробка переобучается сама за несколько дней спокойной езды. Если пинки не проходят — нужна адаптация сканером."}}, {"@type": "Question", "name": "Сколько стоит адаптация АКПП в Астане?", "acceptedAnswer": {"@type": "Answer", "text": "От 10 000 ₸. Точную цену назовём, когда узнаем марку, год и коробку."}}, {"@type": "Question", "name": "Можно сделать адаптацию с выездом?", "acceptedAnswer": {"@type": "Answer", "text": "Да, выезд возможен: адаптацию делаем сканером у вас — по Астане и в ближайших населённых пунктах."}}, {"@type": "Question", "name": "Можно сделать адаптацию самому?", "acceptedAnswer": {"@type": "Answer", "text": "Сбросить значения обычным сканером можно, но без правильной процедуры обучения коробка может переключаться хуже. Лучше доверить это мастеру, который знает процедуру для вашей марки."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Пинки после ремонта коробки — это адаптация?", "acceptedAnswer": {"@type": "Answer", "text": "Часто да: блок управления помнит поправки под старую, изношенную коробку. Но сначала проверяем ошибки и масло — если причина в гидроблоке или соленоидах, одной адаптацией не обойтись."}}, {"@type": "Question", "name": "Нужна ли адаптация после замены масла в АКПП?", "acceptedAnswer": {"@type": "Answer", "text": "Не всегда. Если после замены масла коробка работает как раньше — ничего делать не нужно. Если появились пинки или задержки при включении D и R — стоит сделать адаптацию."}}, {"@type": "Question", "name": "После отключения аккумулятора коробка пинается — что делать?", "acceptedAnswer": {"@type": "Answer", "text": "На части машин коробка переобучается сама за несколько дней спокойной езды. Если пинки не проходят — нужна адаптация сканером."}}, {"@type": "Question", "name": "Сколько стоит адаптация АКПП в Астане?", "acceptedAnswer": {"@type": "Answer", "text": "От 10 000 ₸. Точную цену назовём, когда узнаем марку, год и коробку."}}, {"@type": "Question", "name": "Можно сделать адаптацию с выездом?", "acceptedAnswer": {"@type": "Answer", "text": "Да, выезд возможен: адаптацию делаем сканером у вас — по Астане и в ближайших населённых пунктах."}}, {"@type": "Question", "name": "Можно сделать адаптацию самому?", "acceptedAnswer": {"@type": "Answer", "text": "Сбросить значения обычным сканером можно, но без правильной процедуры обучения коробка может переключаться хуже. Лучше доверить это мастеру, который знает процедуру для вашей марки."}}, {"@type": "Question", "name": "Нужно ли прогревать коробку перед адаптацией?", "acceptedAnswer": {"@type": "Answer", "text": "Да, обычно процедуре нужна рабочая температура масла. Сканер её покажет."}}, {"@type": "Question", "name": "Почему аккумулятор должен быть заряжен?", "acceptedAnswer": {"@type": "Answer", "text": "При просадке напряжения процедура может прерваться, и значения сохранятся неполностью."}}, {"@type": "Question", "name": "Сколько занимает адаптация?", "acceptedAnswer": {"@type": "Answer", "text": "Зависит от марки и процедуры: где-то сканером на месте, где-то в движении по циклу. Назовём, когда узнаем коробку."}}, {"@type": "Question", "name": "Нужно повторять адаптацию потом?", "acceptedAnswer": {"@type": "Answer", "text": "Обычно нет, если коробка исправна. После замены узлов или блока — делают снова."}}]}</script>
 <link rel="preload" href="/assets/fonts/golos-text-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var d=document.documentElement;function f(){var r=document.querySelector('header.bar .row');if(!r)return;d.classList.remove('nav-fold');if(innerWidth<=820)return;var R=r.getBoundingClientRect().right,m=0,k=r.children;for(var i=0;i<k.length;i++){var b=k[i].getBoundingClientRect();if(b.width&&b.right>m)m=b.right}if(m>R+1)d.classList.add('nav-fold')}document.addEventListener('DOMContentLoaded',f);addEventListener('resize',f);addEventListener('load',f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f)})();</script>
 </head>
@@ -815,7 +877,7 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
 <section class="hero" style="padding:30px 0 24px">
   <div class="wrap">
     <h1>Адаптация АКПП Астана +7(701)2996-599 Дмитрий</h1>
-    <p class="lead">Коробка после ремонта, замены масла или блока пинается и переключается невпопад? Часто ей нужна адаптация — «обучение» под новые детали. Делаем сканером, от 10 000 ₸, возможен выезд.</p>
+    <p class="lead">Коробка после ремонта, замены масла или блока пинается и переключается невпопад? Часто ей нужна адаптация — «обучение» под новые детали. Адаптацию АКПП в Астане делаем сканером, от 10 000 ₸, возможен выезд.</p>
     <div class="cta cta-eq">
       <a class="btn primary" href="tel:+77012996599">📞 Позвонить</a>
       <a class="btn wa" href="https://wa.me/77012996599?text=Здравствуйте!%20Нужна%20адаптация%20АКПП">WhatsApp</a>
@@ -841,10 +903,46 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
 <h2>🛠 Как проходит адаптация</h2>
 <ol><li><strong>Проверяем ошибки и масло</strong> — уровень, состояние, температуру: процедуре обычно нужна прогретая коробка.</li><li><strong>Сбрасываем старые значения</strong> в блоке управления коробкой.</li><li><strong>Запускаем обучение</strong> — у каждой марки своя процедура: где-то сканером на месте, где-то в движении по заданному циклу.</li><li><strong>Проверяем на ходу</strong> — как включаются D и R, как идут переключения на разгоне и при сбросе газа.</li></ol>
 <p>Если после адаптации пинки остаются, причина глубже — в <a href="/remont-gidrobloka-akpp-astana">гидроблоке и соленоидах</a> или в износе. Тогда скажем честно и посчитаем ремонт до начала работ.</p>
+<h2>🧠 Что меняется в коробке после ремонта</h2>
+<p>Новый или восстановленный узел ведёт себя иначе, чем старый: зазоры меньше, соленоиды откликаются точнее, масло свежее. Старые поправки блока рассчитаны на изношенную коробку и дают лишнее давление или задержку — отсюда жёсткое включение передач. Адаптация возвращает расчёт под то, что стоит сейчас.</p>
+<figure class="scn-wrap vs vs-kp_obuchenie" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="График давления при включении передачи: со старыми значениями резкий пик и толчок, после адаптации плавный подъём"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> пинок: давление бьёт скачком</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> плавно: давление растёт ровно</text></g><path class="ax" d="M36 40 V166 H340"/><text class="v-ts" x="40" y="48">давление</text><text class="v-ts" x="340" y="182" text-anchor="end">время</text><g class="va"><path class="bad" d="M36 160 H120 L142 58 L164 128 L190 96 L330 96"/><circle class="hit" cx="142" cy="58" r="7"/></g><g class="vb"><path class="good" d="M36 160 H120 C170 160 170 96 222 96 H330"/><circle class="pt" cx="222" cy="96" r="6"/></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Старые значения</button><button type="button" class="chip" data-s="b" aria-pressed="false">После обучения</button></div><figcaption><b>Адаптация подстраивает давление включения под нынешний износ</b><br>Со старыми значениями передача входит пинком, после обучения — плавно.</figcaption></figure>
+<h2>✅ Как подготовить машину к адаптации</h2>
+<p>Процедура не пройдёт или даст кривой результат, если не выполнены простые условия:</p>
+<ul><li>ошибок по коробке нет, причина их устранена;</li>
+<li>уровень масла по инструкции, тип масла подходит коробке;</li>
+<li>коробка прогрета до рабочей температуры;</li>
+<li>аккумулятор заряжен, напряжение в норме;</li>
+<li>двигатель работает ровно, без пропусков и плавающих оборотов — иначе блок учится на «кривом» крутящем моменте.</li></ul>
+<p>Если что-то из этого не так, сначала <a href="/diagnostika-akpp-astana">диагностика</a>, потом обучение.</p>
+<figure class="scn-wrap vs vs-kp_usloviya" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Список условий перед адаптацией: пока не выполнены — процедуру не запускают; выполнены — запускают"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> сначала доделать</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> можно запускать</text></g><rect class="box" x="36" y="44" width="16" height="16" rx="3"/><text class="v-t" x="62" y="56">ошибок по коробке нет</text><rect class="box" x="36" y="76" width="16" height="16" rx="3"/><text class="v-t" x="62" y="88">масло по уровню</text><rect class="box" x="36" y="108" width="16" height="16" rx="3"/><text class="v-t" x="62" y="120">коробка прогрета</text><rect class="box" x="36" y="140" width="16" height="16" rx="3"/><text class="v-t" x="62" y="152">аккумулятор заряжен</text><g class="va"><path class="cr" d="M38 78 l12 12 m0 -12 l-12 12 M38 110 l12 12 m0 -12 l-12 12"/><circle class="lamp off" cx="292" cy="108" r="30"/><text class="v-ts" x="292" y="160" text-anchor="middle">стоп</text></g><g class="vb"><path class="tk t0" d="M38 51 l5 6 l10 -12"/><path class="tk t1" d="M38 83 l5 6 l10 -12"/><path class="tk t2" d="M38 115 l5 6 l10 -12"/><path class="tk t3" d="M38 147 l5 6 l10 -12"/><circle class="lamp on" cx="292" cy="108" r="30"/><path class="go" d="M284 94 L306 108 L284 122 Z"/><text class="v-ts" x="292" y="160" text-anchor="middle">пуск обучения</text></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Не готова</button><button type="button" class="chip" data-s="b" aria-pressed="false">Готова</button></div><figcaption><b>Обучение идёт только на подготовленной коробке</b><br>Ошибки, уровень масла, прогрев и заряд аккумулятора проверяют до запуска процедуры.</figcaption></figure>
+<h2>🚦 Что будет после адаптации</h2>
+<p>Несколько дней коробка дообучается в обычной езде: ездите спокойно, без резких стартов и длинных пробуксовок. Небольшие отличия в переключениях в первые поездки бывают, а вот удары, пробуксовка и аварийный режим — повод сразу вернуться. Если после обучения пинки остались, причину ищем в <a href="/remont-gidrobloka-akpp-astana">гидроблоке и соленоидах</a> или в износе.</p>
+<h2>⚖️ Чем адаптация не является</h2>
+<p>Это не ремонт и не «прошивка тюнинга». Она не уберёт пробуксовку изношенных фрикционов, не починит залипший клапан и не заменит недостающее масло. Поэтому при горящем Check Engine, запахе гари или металле в масле мы сначала ищем неисправность. Похожую картину — удары и пинки — разбирали в статье <a href="/news/tolchki-pri-pereklyuchenii-akpp-prichiny-i-chto">толчки при переключении АКПП</a>.</p>
+<figure class="scn-wrap vs vs-kp_maslo" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Два щупа: тёмное масло с запахом гари и стружкой и чистое красное масло"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> гарь и металл на щупе</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> чистое, без запаха гари</text></g><g class="va"><path class="rod" d="M60 70 H240"/><circle class="ring" cx="44" cy="70" r="16"/><rect class="tip dk" x="240" y="58" width="92" height="24" rx="8"/><path class="mk" d="M262 52 V88 M308 52 V88"/><text class="v-ts" x="262" y="44" text-anchor="middle">мин</text><text class="v-ts" x="308" y="44" text-anchor="middle">макс</text><g class="met"><circle cx="266" cy="68" r="2.4"/><circle cx="278" cy="75" r="2.4"/><circle cx="292" cy="66" r="2.4"/><circle cx="304" cy="73" r="2.4"/><circle cx="318" cy="69" r="2.4"/><circle cx="252" cy="74" r="2.4"/></g><g class="smoke"><path d="M286 116 q-8 14 0 28 M308 118 q-8 14 0 28"/></g></g><g class="vb"><path class="rod" d="M60 70 H240"/><circle class="ring" cx="44" cy="70" r="16"/><rect class="tip cl" x="240" y="58" width="92" height="24" rx="8"/><path class="mk" d="M262 52 V88 M308 52 V88"/><text class="v-ts" x="262" y="44" text-anchor="middle">мин</text><text class="v-ts" x="308" y="44" text-anchor="middle">макс</text><g class="drop"><path d="M286 98 q-9 14 0 20 q9 -6 0 -20"/></g></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Тревожное</button><button type="button" class="chip" data-s="b" aria-pressed="false">Нормальное</button></div><figcaption><b>Тёмное масло с гарью и металлом — сначала диагностика</b><br>Только по цвету всю коробку не оценить: смотрим запах, металл и поведение на ходу.</figcaption></figure>
+<h2>📋 Что назвать по телефону</h2>
+<p>Марку, модель, год, тип коробки и что с ней делали: ремонт, замена гидроблока, масла, аккумулятора или блока управления. Напишите, что чувствуете: пинок при 1–2, задержка на D или R, рывок при торможении. Этого хватит, чтобы мастер прикинул процедуру и время выезда.</p>
+<h2>🚐 Выезд: что понадобится от вас</h2>
+<p>Для адаптации на месте нужны ключ от машины, свободный доступ к диагностическому разъёму под панелью и заряженный аккумулятор. Если процедура требует поездки по заданному циклу, понадобится участок дороги, где можно спокойно разогнаться и тормозить без пробок. Скажите об этом заранее: в плотном потоке часть шагов не выполнить.</p>
+<h2>🧾 Если пинки появились после замены масла</h2>
+<p>Бывает, что залили не тот тип жидкости, не тот объём или не проверили уровень на прогретой коробке. Тогда адаптация не поможет: сначала приводят масло в порядок, а уже потом обучают. Сохраните чек или название залитой жидкости и покажите мастеру.</p>
+<p>Подробнее о таких симптомах: <a href="/news/pinaetsya-akpp-prichiny-i-chto-delat">почему пинается АКПП и что делать водителю</a> и <a href="/news/ryvki-i-tolchki-pri-pereklyuchenii-akpp">рывки и толчки при переключении передач</a>.</p>
 <h2>💰 Цена и выезд</h2>
 <p>Адаптация АКПП — <strong>от 10 000 ₸</strong>. Точную цену назовём, когда узнаем марку, год и коробку: процедуры у машин разные.</p>
-<p>Возможен выезд: адаптацию сканером можно сделать у вас — дома или на работе, по Астане и в ближайших населённых пунктах. Позвоните или напишите в WhatsApp мастеру Дмитрию — договоримся о времени.</p></div>
-      <div class="prose kody-b"><h2>Коды ошибок по теме — разбор</h2><p>Что значит код, что проверить самому и когда ехать к мастеру — разборы в «Помощнике автоэлектрика».</p><ul class="kody-l"><li><a href="https://help.avtoelektrik-pro.kz/kody/p0730/"><b>P0730</b></a> — неправильное передаточное число в коробке</li><li><a href="https://help.avtoelektrik-pro.kz/kody/p0741/"><b>P0741</b></a> — муфта блокировки гидротрансформатора не включается</li><li><a href="https://help.avtoelektrik-pro.kz/kody/p0868/"><b>P0868</b></a> — низкое давление масла в коробке</li></ul></div>
+<p>Возможен выезд: адаптацию сканером можно сделать у вас — дома или на работе, по Астане и в ближайших населённых пунктах. Позвоните или напишите в WhatsApp мастеру Дмитрию — договоримся о времени.</p>
+<script>(function(){if(window.__vs)return;window.__vs=1;[].forEach.call(document.querySelectorAll('.vs[data-ab]'),function(f){var g=f.querySelector('.vs-ab');if(!g)return;g.hidden=false;
+var bs=g.querySelectorAll('button');[].forEach.call(bs,function(b){b.addEventListener('click',function(){var s=b.getAttribute('data-s'),on=!f.classList.contains('st-'+s);
+f.classList.remove('st-a','st-b');[].forEach.call(bs,function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false');});
+if(on){f.classList.add('st-'+s);b.classList.add('on');b.setAttribute('aria-pressed','true');}});});});var lb,im,cp,last;function close(){if(!lb||lb.hidden)return;lb.hidden=true;document.documentElement.style.overflow='';if(last)last.focus();}
+function open(a){if(!lb){lb=document.createElement('div');lb.className='vs-lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Фото');
+lb.innerHTML='<button type="button" class="vs-lb-x" aria-label="Закрыть">×</button><img alt=""><p></p>';document.body.appendChild(lb);
+im=lb.querySelector('img');cp=lb.querySelector('p');lb.addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});}
+var i=a.querySelector('img'),w=a.querySelector('source[type="image/webp"]'),ss=w&&(w.getAttribute('srcset')||'').split(',').pop().trim().split(' ')[0];
+last=a;im.src=ss||(i&&i.currentSrc)||a.getAttribute('href');im.alt=i?i.alt:'';cp.textContent=a.getAttribute('data-cap')||'';
+lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelector('.vs-lb-x').focus();}
+[].forEach.call(document.querySelectorAll('.vs-ph-a'),function(a){a.addEventListener('click',function(e){e.preventDefault();open(a);});});})();</script></div>
+      <div class="prose kody-b"><h2>Коды ошибок по теме — разбор</h2><p>Что значит код, что проверить самому и когда ехать к мастеру — разборы в «Помощнике автоэлектрика».</p><ul class="kody-l"><li><a href="https://help.avtoelektrik-pro.kz/kody/p0730/"><b>P0730</b></a> — неправильное передаточное число в коробке</li><li><a href="https://help.avtoelektrik-pro.kz/kody/p0741/"><b>P0741</b></a> — муфта блокировки гидротрансформатора не включается</li><li><a href="https://help.avtoelektrik-pro.kz/kody/p0868/"><b>P0868</b></a> — низкое давление масла в коробке</li><li><a href="https://help.avtoelektrik-pro.kz/kody/p0731/"><b>P0731</b></a> — неверное передаточное число на 1-й передаче</li><li><a href="https://help.avtoelektrik-pro.kz/kody/p0736/"><b>P0736</b></a> — неверное передаточное число на задней передаче</li><li><a href="https://help.avtoelektrik-pro.kz/kody/p0894/"><b>P0894</b></a> — пробуксовка фрикциона или ленты в коробке</li></ul></div>
       
       <div class="cta" style="margin-top:18px"><button type="button" class="btn primary ao-share" data-sh-t="Адаптация АКПП Астана +7(701)2996-599 Дмитрий" data-sh-u="https://remont-akpp-astana.kz/adaptatsiya-akpp-astana">Поделиться</button></div>
     </div>
@@ -895,6 +993,11 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
 <details class="q"><summary><span aria-hidden="true">🚗</span> Можно сделать адаптацию с выездом?</summary><div class="a">Да, выезд возможен: адаптацию делаем сканером у вас — по Астане и в ближайших населённых пунктах.</div></details>
 <div class="fg"><span aria-hidden="true">🔍</span> Сам или мастер</div>
 <details class="q"><summary><span aria-hidden="true">🚫</span> Можно сделать адаптацию самому?</summary><div class="a">Сбросить значения обычным сканером можно, но без правильной процедуры обучения коробка может переключаться хуже. Лучше доверить это мастеру, который знает процедуру для вашей марки.</div></details>
+<div class="fg"><span aria-hidden="true">🧰</span> Условия и порядок</div>
+<details class="q"><summary><span aria-hidden="true">🌡</span> Нужно ли прогревать коробку перед адаптацией?</summary><div class="a">Да, обычно процедуре нужна рабочая температура масла. Сканер её покажет.</div></details>
+<details class="q"><summary><span aria-hidden="true">🔋</span> Почему аккумулятор должен быть заряжен?</summary><div class="a">При просадке напряжения процедура может прерваться, и значения сохранятся неполностью.</div></details>
+<details class="q"><summary><span aria-hidden="true">🕒</span> Сколько занимает адаптация?</summary><div class="a">Зависит от марки и процедуры: где-то сканером на месте, где-то в движении по циклу. Назовём, когда узнаем коробку.</div></details>
+<details class="q"><summary><span aria-hidden="true">🔁</span> Нужно повторять адаптацию потом?</summary><div class="a">Обычно нет, если коробка исправна. После замены узлов или блока — делают снова.</div></details>
 </div>
   </div>
 </section>
@@ -980,6 +1083,6 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
   </div>
 </div>
 
-<script src="/assets/app.js" defer></script>
+<script src="/assets/app.js?v=5b7a4f3a" defer></script>
 </body>
 </html>
