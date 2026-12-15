@@ -21,3 +21,5 @@ remont-akpp-almaty.kz — БОЕВАЯ версия (08.12.2026): https://remont
 сюда НЕ переключать, пока Олег не скажет «да» и не будет собрана боевая версия (AEP_PROD=1).
 Прежняя 1:1-копия Тильды (tilda_freeze) — в истории этого репозитория, коммит 8bd3bcc (откат: git revert).
 redirects-nginx.conf — 23 штуки 301 со старых /tpost/… на /news/… (нужны при переключении домена).
+
+15.12 ветка pozicii-remont-akpp-almaty-1512 (НЕ боевая, ждёт «Главную»): новые страницы /diagnostika-akpp-almaty и /remont-gidrotransformatora-almaty, меню, хаб, ссылки с соседей. AEP_PROD=1 из avtoelektrik-src ветка pozicii-1512. Гейт v1.22.5 ✓.
