@@ -25,3 +25,4 @@ FAQ, помощник водителя и перелинковка — авто�
 redirects-nginx.conf — 27 штук 301 со старых /tpost/… на /news/… (нужны при переключении домена).
 
 15.12 ветка pozicii-taksi-astana-1512 (НЕ боевая): направления /taksi-astana-almaty и /taksi-astana-ekibastuz (тексты статей переехали, 301). Из avtoelektrik-src ветка pozicii-1512.
+16.12 ветка taksi-perelinkovka-1612 (НЕ боевая, поверх pozicii-taksi-astana-1512): хаб /uslugi «Направления» (меню), новая /taksi-miniven-astana, свой текст на маршрутах 1 500+ своих слов, перелинковка (Похожие направления, ссылки из статей), 301 /tpost/djrkfns621… → /uslugi. Из avtoelektrik-src b2c1ff61a (ветка taksi-perelinkovka-1612), AEP_PROD=1. Гейт v1.22.5: красное — только статьи → страницы (одобрено Олегом 15.12) и ссылки WhatsApp карагандинских пунктов схемы на 4 северо-восточных страницах (нужно слово Олега); поплывший текст 0 из 38.
