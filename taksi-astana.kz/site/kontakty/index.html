@@ -814,10 +814,48 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://taksi-astana.kz/"}, {"@type": "ListItem", "position": 2, "name": "Контакты", "item": "https://taksi-astana.kz/kontakty"}]}</script>
 <link rel="preload" href="/assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var d=document.documentElement;function f(){var r=document.querySelector('header.bar .row');if(!r)return;d.classList.remove('nav-fold');if(innerWidth<=820)return;var R=r.getBoundingClientRect().right,m=0,k=r.children;for(var i=0;i<k.length;i++){var b=k[i].getBoundingClientRect();if(b.width&&b.right>m)m=b.right}if(m>R+1)d.classList.add('nav-fold')}document.addEventListener('DOMContentLoaded',f);addEventListener('resize',f);addEventListener('load',f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f)})();</script>
-</head>
+<script>try{if(sessionStorage.getItem('msSplash-taksi-astana'))document.documentElement.classList.add('ms-seen')}catch(e){}</script></head>
 <body>
 <a class="skip" href="#content">К содержимому</a>
 <noscript><div><img src="https://mc.yandex.ru/watch/114851700" style="position:absolute;left:-9999px" alt="" /></div></noscript>
+
+<!--zastavka-->
+
+<style>#ms{--z-bg:var(--bg,#0f1317);--z-tx:var(--tx,var(--ink,#eef1f3));--z-mut:var(--mut,var(--muted,#8a929a));--z-acc:var(--acc,#ffb400);--z-onacc:var(--onacc,#141414);--z-ln:var(--ln,var(--line,#343a40));--z-pn:var(--panel,var(--card,#1a1f25));--z-acct:var(--acct,var(--z-acc));position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;margin:0;padding:20px 16px;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;background:var(--z-bg);color:var(--z-tx);line-height:1.2;text-align:center;animation:ms-out .25s ease 1.75s forwards}
+html.ms-seen #ms{display:none}
+#ms.ms-gone{opacity:0;pointer-events:none;transition:opacity .2s ease}
+@media (prefers-reduced-motion:reduce){#ms{display:none}}
+#ms svg{display:block;max-width:none;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#ms i,#ms b{font-style:normal}
+#ms [data-t]::after{content:attr(data-t)}
+#ms .ms-skip{position:absolute;z-index:2;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:auto;margin:0;padding:11px 14px;font-weight:600;font-size:13px;line-height:1;font-family:inherit;color:var(--z-mut);background:var(--z-pn);border:1px solid var(--z-ln);border-radius:9px;cursor:pointer}
+@keyframes ms-out{to{opacity:0;visibility:hidden}}
+@keyframes ms-up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes ms-in{to{opacity:1}}
+#ms{background:radial-gradient(75% 45% at 50% 48%,color-mix(in srgb,var(--z-acc) 11%,transparent),transparent 72%),var(--z-bg)}
+#ms .ms-name{font-weight:800;font-size:25px;max-width:17em;opacity:0;animation:ms-up .3s ease .05s forwards}
+#ms .ms-tag{margin-top:8px;font-weight:600;font-size:14px;color:var(--z-mut);max-width:24em;opacity:0;animation:ms-up .3s ease .15s forwards}
+#ms .ms-scene{width:min(84vw,330px);flex:none;display:flex;justify-content:center;margin:20px 0 18px}
+#ms .ms-scene svg{width:100%;height:auto;max-height:44vh;overflow:visible}
+#ms .ms-st{font-weight:800;font-size:16px;color:var(--z-acct);max-width:22em;opacity:0;animation:ms-up .25s ease 1.15s forwards}
+#ms .p{fill:var(--z-pn)}
+#ms .a{fill:var(--z-acc);stroke:none}
+#ms .as{stroke:var(--z-acc)}
+#ms .m{stroke:var(--z-mut);stroke-width:2}
+#ms .mf{fill:var(--z-mut);stroke:none}
+#ms .o{opacity:0;animation:ms-in .25s ease var(--d,0s) forwards}
+#ms .dr{stroke-dasharray:100;stroke-dashoffset:100;animation:ms-draw .4s ease var(--d,0s) forwards}
+@keyframes ms-draw{to{stroke-dashoffset:0}}
+@media (max-height:520px){#ms .ms-scene{margin:8px 0 6px;width:min(84vw,230px)}#ms .ms-name{font-size:19px}#ms .ms-tag{display:none}#ms .ms-st{font-size:14px}}
+@media (min-width:821px) and (min-height:720px){#ms .ms-scene{width:420px;margin:30px 0 26px}#ms .ms-name{font-size:32px}#ms .ms-tag{font-size:16px}#ms .ms-st{font-size:19px}}
+#ms .t-ch{animation:ms-ch 1.7s linear forwards}@keyframes ms-ch{to{transform:translateX(52px)}}#ms .t-car{transform:translateX(-300px);animation:ms-car 1.65s cubic-bezier(.3,0,.4,1) .05s forwards}@keyframes ms-car{0%{transform:translateX(-300px)}34%,68%{transform:translateX(0)}100%{transform:translateX(64px)}}#ms .t-beam{opacity:0;animation:ms-beam2 .25s ease .68s forwards}@keyframes ms-beam2{to{opacity:.3}}#ms .t-road{animation:ms-road 1.9s linear forwards}@keyframes ms-road{to{stroke-dashoffset:184}}#ms{--z-bg:var(--hbg);--z-tx:var(--htx);--z-acc:var(--onacc);--z-acct:var(--onacc);--z-onacc:var(--hbg);--z-mut:var(--hmut);--z-ln:var(--hln);--z-pn:var(--hbg);}</style>
+<div id="ms" data-scene="taksi" role="status" aria-label="Такси Астана — межгород от двери до двери"><div class="ms-name" data-t="Такси Астана" aria-hidden="true"></div><div class="ms-tag" data-t="межгород от двери до двери" aria-hidden="true"></div><div class="ms-scene" aria-hidden="true"><svg viewBox="4 4 292 164"><clipPath id="ms-tx"><rect x="4" y="0" width="292" height="40"/></clipPath><g clip-path="url(#ms-tx)"><g class="t-ch"><rect class="a" x="-52" y="8" width="13" height="13"/><rect class="a" x="-39" y="21" width="13" height="13"/><rect class="a" x="-26" y="8" width="13" height="13"/><rect class="a" x="-13" y="21" width="13" height="13"/><rect class="a" x="0" y="8" width="13" height="13"/><rect class="a" x="13" y="21" width="13" height="13"/><rect class="a" x="26" y="8" width="13" height="13"/><rect class="a" x="39" y="21" width="13" height="13"/><rect class="a" x="52" y="8" width="13" height="13"/><rect class="a" x="65" y="21" width="13" height="13"/><rect class="a" x="78" y="8" width="13" height="13"/><rect class="a" x="91" y="21" width="13" height="13"/><rect class="a" x="104" y="8" width="13" height="13"/><rect class="a" x="117" y="21" width="13" height="13"/><rect class="a" x="130" y="8" width="13" height="13"/><rect class="a" x="143" y="21" width="13" height="13"/><rect class="a" x="156" y="8" width="13" height="13"/><rect class="a" x="169" y="21" width="13" height="13"/><rect class="a" x="182" y="8" width="13" height="13"/><rect class="a" x="195" y="21" width="13" height="13"/><rect class="a" x="208" y="8" width="13" height="13"/><rect class="a" x="221" y="21" width="13" height="13"/><rect class="a" x="234" y="8" width="13" height="13"/><rect class="a" x="247" y="21" width="13" height="13"/><rect class="a" x="260" y="8" width="13" height="13"/><rect class="a" x="273" y="21" width="13" height="13"/><rect class="a" x="286" y="8" width="13" height="13"/><rect class="a" x="299" y="21" width="13" height="13"/><rect class="a" x="312" y="8" width="13" height="13"/><rect class="a" x="325" y="21" width="13" height="13"/><rect class="a" x="338" y="8" width="13" height="13"/><rect class="a" x="351" y="21" width="13" height="13"/></g></g><path class="m t-road" style="stroke-width:4;stroke-dasharray:26 20" d="M-20 156H320"/><g class="t-car"><polygon class="a t-beam" points="240,106 318,90 318,134 240,116"/><rect class="a" x="124" y="50" width="38" height="14" rx="4"/><path class="a" d="M46 122V104Q46 96 56 94L76 90L100 68Q106 63 116 63H170Q182 63 190 72L210 92L232 97Q244 100 244 112V126Q244 132 236 132H54Q46 132 46 122Z"/><path style="fill:var(--z-bg);stroke:none" d="M88 90L106 73Q109 71 114 71H138V90ZM146 71H170Q178 71 183 77L196 90H146Z"/><rect x="84" y="101" width="9" height="7" style="fill:var(--z-bg);stroke:none"/><rect x="93" y="108" width="9" height="7" style="fill:var(--z-bg);stroke:none"/><rect x="102" y="101" width="9" height="7" style="fill:var(--z-bg);stroke:none"/><rect x="111" y="108" width="9" height="7" style="fill:var(--z-bg);stroke:none"/><rect x="120" y="101" width="9" height="7" style="fill:var(--z-bg);stroke:none"/><rect x="129" y="108" width="9" height="7" style="fill:var(--z-bg);stroke:none"/><rect x="138" y="101" width="9" height="7" style="fill:var(--z-bg);stroke:none"/><rect x="147" y="108" width="9" height="7" style="fill:var(--z-bg);stroke:none"/><rect x="156" y="101" width="9" height="7" style="fill:var(--z-bg);stroke:none"/><rect x="165" y="108" width="9" height="7" style="fill:var(--z-bg);stroke:none"/><rect x="174" y="101" width="9" height="7" style="fill:var(--z-bg);stroke:none"/><rect x="183" y="108" width="9" height="7" style="fill:var(--z-bg);stroke:none"/><rect x="192" y="101" width="9" height="7" style="fill:var(--z-bg);stroke:none"/><rect x="201" y="108" width="9" height="7" style="fill:var(--z-bg);stroke:none"/><circle cx="88" cy="134" r="17" style="fill:var(--z-bg);stroke:var(--z-tx);stroke-width:7"/><circle cx="204" cy="134" r="17" style="fill:var(--z-bg);stroke:var(--z-tx);stroke-width:7"/><circle class="a t-lamp" cx="238" cy="111" r="6" style="fill:var(--z-tx)"/></g></svg></div><div class="ms-st" data-t="✓ работаем 24/7" aria-hidden="true"></div><button class="ms-skip" type="button" aria-label="Пропустить заставку" data-t="пропустить ›"></button></div>
+<script>(function(){var s=document.getElementById('ms');if(!s)return;var no=false;
+try{no=matchMedia('(prefers-reduced-motion:reduce)').matches||!!sessionStorage.getItem('msSplash-taksi-astana');sessionStorage.setItem('msSplash-taksi-astana','1')}catch(e){}
+function rm(){if(s.parentNode)s.parentNode.removeChild(s)}
+if(no){rm();return}
+s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,220)});setTimeout(rm,2050)})();</script>
+<!--/zastavka-->
 <header class="bar">
   <div class="wrap row">
     <a class="logo" href="/"><span class="spark">🚕</span>Такси Астана</a>
