@@ -912,6 +912,80 @@ nav.menu .mad-l a+a{border-top:1px solid var(--ln)}
 /* карточки услуг «.task» на телефоне: значок над названием — длинное слово (иммобилайзера, Компьютерная) целиком влезает в карточку */
 @media (max-width:440px){.task{flex-direction:column;gap:6px}.task>span:last-child{min-width:0}}
 
+.vs{--v-dirt:color-mix(in srgb,color-mix(in srgb,var(--acc2) 67%,var(--acc)) 45%,var(--bg));--v-dirt2:color-mix(in srgb,color-mix(in srgb,var(--acc2) 67%,var(--acc)) 62%,var(--bg))}
+.vs .scn{max-width:560px;margin:0 auto}
+.vs-ab{margin:6px 0 0}.vs .vs-ab[hidden]{display:none}.vs-ab .chip{cursor:pointer;font-family:inherit}
+.vs .v-st{fill:var(--tx);font:700 12px Arial,Helvetica,sans-serif}
+.vs .v-t{fill:var(--tx);font:700 11px Arial,Helvetica,sans-serif}
+.vs .v-ts{fill:var(--mut);font:600 10px Arial,Helvetica,sans-serif}
+.vs .v-dot-bad{fill:var(--acc2)}.vs .v-dot-ok{fill:var(--ok)}.vs tspan.v-dot-bad,.vs tspan.v-dot-ok{font-size:15px}
+.vs .v-body{fill:var(--panel2);stroke:var(--tx);stroke-width:2.2}
+.vs .v-win{fill:var(--mut);opacity:.35}.vs .v-wh{fill:var(--tx)}.vs .v-hub{fill:var(--panel2)}
+.vs .v-ln{fill:none;stroke:var(--mut);stroke-width:1.4}
+.vs .v-link{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:5 5}
+.vs .v-acc{fill:var(--acc)}.vs .v-bad{fill:var(--acc2)}.vs .v-ok{fill:var(--ok)}
+@keyframes vs-a{0%,40%{opacity:1}55%,100%{opacity:0}}
+@keyframes vs-b{0%,45%{opacity:0}60%,100%{opacity:1}}
+@keyframes vs-dash{to{stroke-dashoffset:-40}}
+.vs .va{animation:vs-a 7s ease-in-out infinite alternate}
+.vs .vb{opacity:0;animation:vs-b 7s ease-in-out infinite alternate}
+.vs.st-a .va,.vs.st-b .vb{animation:none;opacity:1}
+.vs.st-a .vb,.vs.st-b .va{animation:none;opacity:0}
+@media (prefers-reduced-motion:no-preference){.vs .v-link{animation:vs-dash 2s linear infinite}}
+@media (prefers-reduced-motion:reduce){.vs *{animation:none!important}.vs .va{opacity:0}.vs .vb{opacity:1}.vs.st-a .va{opacity:1}.vs.st-a .vb{opacity:0}}
+
+.vs-ma_otogrev_pushka .ot_pk-road{stroke:var(--ln);stroke-width:2;stroke-dasharray:14 10}
+.vs-ma_otogrev_pushka .ot_pk-fr{fill:var(--mut);font:700 14px Arial,sans-serif}
+.vs-ma_otogrev_pushka .ot_pk-gun{fill:var(--panel2);stroke:var(--acc);stroke-width:2.2}
+.vs-ma_otogrev_pushka .ot_pk-noz{fill:var(--mut);stroke:var(--tx);stroke-width:1.4}
+.vs-ma_otogrev_pushka .ot_pk-fan{fill:var(--bg);stroke:var(--mut);stroke-width:2}
+.vs-ma_otogrev_pushka .ot_pk-hose{fill:none;stroke:var(--mut);stroke-width:7;stroke-linecap:round}
+.vs-ma_otogrev_pushka .ot_pk-hw{fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round}
+.vs-ma_otogrev_pushka .ot_pk-d{fill:var(--acc)}
+@keyframes vs-ma_otogrev_pushka-fl{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes vs-ma_otogrev_pushka-hot{0%{transform:translateY(6px);opacity:0}50%{opacity:1}100%{transform:translateY(-8px);opacity:0}}
+@keyframes vs-ma_otogrev_pushka-dr{0%{transform:translateY(-4px);opacity:0}30%{opacity:1}100%{transform:translateY(14px);opacity:0}}
+@media (prefers-reduced-motion:no-preference){
+.vs-ma_otogrev_pushka .ot_pk-fl{animation:vs-ma_otogrev_pushka-fl 2s ease-in-out infinite}
+.vs-ma_otogrev_pushka .ot_pk-hot{animation:vs-ma_otogrev_pushka-hot 1.6s ease-in-out infinite}
+.vs-ma_otogrev_pushka .ot_pk-dr{animation:vs-ma_otogrev_pushka-dr 1.8s ease-in infinite}
+}
+
+.vs-ma_otogrev_solyarka .ot_sl-tank{fill:var(--panel);stroke:var(--mut);stroke-width:2}
+.vs-ma_otogrev_solyarka .ot_sl-ln{fill:none;stroke:var(--ln);stroke-width:5}
+.vs-ma_otogrev_solyarka .ot_sl-flt{fill:var(--panel2);stroke:var(--tx);stroke-width:2.2}
+.vs-ma_otogrev_solyarka .ot_sl-fk{fill:color-mix(in srgb,var(--tx) 75%,var(--bg))}
+.vs-ma_otogrev_solyarka .ot_sl-hw{fill:none;stroke:var(--acc);stroke-width:2.2;stroke-linecap:round}
+.vs-ma_otogrev_solyarka .ot_sl-flow{fill:none;stroke:var(--acc);stroke-width:3;stroke-dasharray:5 8}
+.vs-ma_otogrev_solyarka .ot_sl-eng{fill:var(--panel);stroke:var(--mut);stroke-width:2}
+.vs-ma_otogrev_solyarka .ot_sl-pis{fill:var(--ok)}
+@keyframes vs-ma_otogrev_solyarka-flow{to{stroke-dashoffset:-26}}
+@keyframes vs-ma_otogrev_solyarka-heat{0%{transform:translateY(6px);opacity:0}50%{opacity:1}100%{transform:translateY(-6px);opacity:0}}
+@keyframes vs-ma_otogrev_solyarka-pis{0%,100%{transform:scale(.7)}50%{transform:scale(1.2)}}
+@media (prefers-reduced-motion:no-preference){
+.vs-ma_otogrev_solyarka .ot_sl-flow{animation:vs-ma_otogrev_solyarka-flow 1s linear infinite}
+.vs-ma_otogrev_solyarka .ot_sl-heat{animation:vs-ma_otogrev_solyarka-heat 2s ease-in-out infinite}
+.vs-ma_otogrev_solyarka .ot_sl-pis{transform-box:fill-box;transform-origin:center;animation:vs-ma_otogrev_solyarka-pis .7s ease-in-out infinite}
+}
+
+.vs-ma_start_peregrev .st_pg-b{fill:var(--panel2);stroke:var(--tx);stroke-width:2}
+.vs-ma_start_peregrev .st_pg-r{fill:var(--mut);stroke:var(--tx);stroke-width:1.6}
+.vs-ma_start_peregrev .st_pg-hot{fill:color-mix(in srgb,var(--acc2) 70%,var(--panel2));stroke:var(--acc2);stroke-width:3}
+.vs-ma_start_peregrev .st_pg-cool{fill:color-mix(in srgb,var(--ok) 25%,var(--panel2));stroke:var(--ok);stroke-width:3}
+.vs-ma_start_peregrev .st_pg-sm{fill:none;stroke:var(--mut);stroke-width:3;stroke-linecap:round}
+.vs-ma_start_peregrev .st_pg-long{fill:var(--acc2)}
+.vs-ma_start_peregrev .st_pg-p{fill:var(--acc)}
+.vs-ma_start_peregrev .st_pg-pause{stroke:var(--ok);stroke-width:2;stroke-dasharray:3 4}
+.vs-ma_start_peregrev .st_pg-ax{stroke:var(--ln);stroke-width:1.5}
+@keyframes vs-ma_start_peregrev-hot{0%,100%{opacity:.7}50%{opacity:1}}
+@keyframes vs-ma_start_peregrev-smoke{0%{transform:translateY(8px);opacity:0}40%{opacity:1}100%{transform:translateY(-8px);opacity:0}}
+@keyframes vs-ma_start_peregrev-p{0%,100%{opacity:1}50%{opacity:.45}}
+@media (prefers-reduced-motion:no-preference){
+.vs-ma_start_peregrev .st_pg-hot{animation:vs-ma_start_peregrev-hot 1.2s ease-in-out infinite}
+.vs-ma_start_peregrev .st_pg-smoke{animation:vs-ma_start_peregrev-smoke 2s ease-out infinite}
+.vs-ma_start_peregrev .st_pg-p{animation:vs-ma_start_peregrev-p 1.6s ease-in-out infinite}
+}
+
 /* дизайн mir-auto:B2 «Ночной выезд» (tools/site_design.py) */
 @font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}body,.form input,.form textarea,button,input,textarea{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2,h3,.logo,.btn,.bar .call,.sec-head .tag,.mbar a,.mbar button,.pbot-fab,.hero .badge{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2{letter-spacing:-.015em}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 700;font-display:swap;src:url(/assets/fonts/jetbrains-mono-500-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 700;font-display:swap;src:url(/assets/fonts/jetbrains-mono-500-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 700;font-display:swap;src:url(/assets/fonts/jetbrains-mono-500-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 700;font-display:swap;src:url(/assets/fonts/jetbrains-mono-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}.price-row .p,.fl-p,.ts .tt b,.x2-big b,.x2-route .rt-n{font-family:'JetBrains Mono',ui-monospace,monospace;letter-spacing:-.02em}@media(max-width:759px){.ts .tt b{font-size:17px}}.task b,.task span,.svc-card b{overflow-wrap:anywhere;hyphens:auto}.task>div{min-width:0}.task{flex-direction:column;gap:6px}nav.menu{gap:clamp(10px,1.3vw,18px)}nav.menu a,.logo{white-space:nowrap}@media(max-width:480px){.cta-eq:has(>.btn:nth-child(3)) .btn{font-size:13px;padding:12px 6px;gap:5px}}
 .band-y .muted,.band-y .step>div{color:var(--onacc)}
@@ -1021,7 +1095,9 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 <h1>Дизельный Toyota Land Cruiser Prado не завёлся — вызвали отогрев авто</h1>
       <div class="meta"><span>📅 2026-09-30</span><span>Мир Авто</span></div>
       <picture><source type="image/webp" srcset="/assets/img/8d80be3acd2b6c5754e4-800w.webp 800w, /assets/img/8d80be3acd2b6c5754e4.webp 1536w" sizes="100vw"><img width="1536" height="1024" class="cover reveal" src="/assets/img/8d80be3acd2b6c5754e4.png" alt="Отогрев Toyota Land Cruiser Prado — дизель не завёлся после простоя" loading="eager" decoding="async"></picture>
-      <div class="prose"><p>Очередной зимний выезд на <strong>отогрев автомобиля</strong> потребовался владельцу дизельного <strong>Toyota Land Cruiser Prado</strong> в ЖК Millennium. Автомобиль оставили на несколько часов, а когда понадобилось ехать дальше, двигатель уже не запустился.</p>
+      <div class="prose">
+<figure class="scn-wrap vs vs-ma_otogrev_pushka" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Грузовик с кабиной над мотором на морозе: иней на кабине и раме, холодный мотор; тепловая пушка гонит тёплый воздух под кабину, иней тает и мотор прогревается"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> мороз: иней, мотор холодный</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> тёплый воздух идёт под кабину — оттаивает</text></g><line class="ot_pk-road" x1="0" y1="176" x2="360" y2="176"/><g transform="translate(6,40) scale(0.74)"><rect class="v-body" x="10" y="40" width="196" height="92" rx="4"/><path class="v-body" d="M212 140 L212 60 Q212 52 220 52 L292 52 L304 62 L304 140 Z"/><path class="v-win" d="M278 60 L298 60 L298 96 L278 96 Z"/><path class="v-win" d="M224 60 L270 60 L270 96 L224 96 Z"/><rect class="v-body" x="6" y="132" width="302" height="10" rx="2"/><circle class="v-wh" cx="52" cy="152" r="17"/><circle class="v-hub" cx="52" cy="152" r="6"/><circle class="v-wh" cx="100" cy="152" r="17"/><circle class="v-hub" cx="100" cy="152" r="6"/><circle class="v-wh" cx="262" cy="152" r="17"/><circle class="v-hub" cx="262" cy="152" r="6"/></g><g class="va"><g class="ot_pk-fl"><text class="ot_pk-fr" x="226" y="84">*</text><text class="ot_pk-fr" x="262" y="78">*</text><text class="ot_pk-fr" x="240" y="100">*</text><text class="ot_pk-fr" x="284" y="92">*</text><text class="ot_pk-fr" x="110" y="80">*</text><text class="ot_pk-fr" x="60" y="96">*</text></g><text class="v-ts" x="180" y="196" text-anchor="middle">всё покрыто инеем</text></g><g transform="translate(262,150)"><rect class="ot_pk-gun" x="0" y="-10" width="56" height="28" rx="5"/><rect class="ot_pk-noz" x="-14" y="-4" width="14" height="16" rx="2"/><circle class="ot_pk-fan" cx="34" cy="4" r="9"/></g><g class="vb"><path class="ot_pk-hose" d="M248 154 Q220 164 188 142 L160 128"/><g class="ot_pk-hot"><path class="ot_pk-hw" d="M170 140 q6 -8 0 -16 M190 136 q6 -8 0 -16 M210 134 q6 -8 0 -16 M230 132 q6 -8 0 -16"/></g><g class="ot_pk-dr"><circle class="ot_pk-d" cx="70" cy="134" r="2.4"/><circle class="ot_pk-d" cx="140" cy="140" r="2.4"/></g><text class="v-ts" x="180" y="196" text-anchor="middle">греем ровно, потом пробуем запуск</text></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Мороз</button><button type="button" class="chip" data-s="b" aria-pressed="false">Греем пушкой</button></div><figcaption><b>Как греем: тепловая пушка и шланг — тепло под кабину и к мотору, без огня</b><br>Ставим пушку так, чтобы воздух шёл к двигателю и аккумуляторам, а не в стекло. Греем ровно, потом пробуем запуск и смотрим, что стало причиной.</figcaption></figure>
+<p>Очередной зимний выезд на <strong>отогрев автомобиля</strong> потребовался владельцу дизельного <strong>Toyota Land Cruiser Prado</strong> в ЖК Millennium. Автомобиль оставили на несколько часов, а когда понадобилось ехать дальше, двигатель уже не запустился.</p>
 <p>Самостоятельные попытки запуска результата не дали. Чтобы не <a href="/prikurit-i-zavesti-avto-astana">разряжать аккумулятор многочисленными прокрутками</a> стартера, владелец решил вызвать <strong>отогрев авто с выездом</strong>.</p><h3>🚙 Несколько часов простоя — и Prado перестал заводиться</h3>
 <p>Для появления проблемы автомобилю не обязательно простоять всю ночь. При низкой температуре даже нескольких часов на улице иногда достаточно, чтобы запуск дизельного двигателя стал затруднённым.</p>
 <p>Особенно это заметно зимой, когда одновременно приходится учитывать состояние:</p>
@@ -1029,7 +1105,9 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 <p>В нашем случае <strong>Toyota Land Cruiser Prado находился несколько часов без движения возле ЖК Millennium</strong>, после чего двигатель не удалось запустить обычным способом.</p><h3>🌡 Почему дизель может не завестись после нескольких часов на морозе</h3>
 <p>Одна из особенностей дизельных автомобилей — чувствительность топливной системы к низкой температуре.</p>
 <p>На морозе дизельное топливо может становиться более вязким. При определённых условиях содержащиеся в нём парафины начинают кристаллизоваться и затрудняют прохождение топлива через фильтр.</p>
-<p>Но причина зимнего незапуска не всегда заключается именно в замёрзшем топливе. Поэтому важно учитывать состояние аккумулятора, работу свечей накаливания и другие факторы.</p><h3>🔥 Вызвали отогрев Toyota Land Cruiser Prado</h3>
+<p>Но причина зимнего незапуска не всегда заключается именно в замёрзшем топливе. Поэтому важно учитывать состояние аккумулятора, работу свечей накаливания и другие факторы.</p>
+<figure class="scn-wrap vs vs-ma_otogrev_solyarka" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Топливная система дизеля: бак, фильтр и мотор. В мороз в фильтре застыли хлопья парафина и топливо не проходит; после прогрева топливо течёт к мотору"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> мороз: фильтр забит хлопьями — топливо стоит</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> прогрели — топливо идёт к мотору</text></g><rect class="ot_sl-tank" x="18" y="96" width="62" height="58" rx="8"/><text class="v-ts" x="49" y="172" text-anchor="middle">бак</text><path class="ot_sl-ln" d="M80 125 L146 125 M196 125 L270 125"/><rect class="ot_sl-flt" x="146" y="92" width="50" height="68" rx="9"/><text class="v-ts" x="171" y="178" text-anchor="middle">фильтр</text><g class="va"><circle class="ot_sl-fk" cx="156" cy="112" r="4"/><circle class="ot_sl-fk" cx="168" cy="120" r="5"/><circle class="ot_sl-fk" cx="178" cy="108" r="4"/><circle class="ot_sl-fk" cx="162" cy="132" r="5"/><circle class="ot_sl-fk" cx="176" cy="134" r="4"/><circle class="ot_sl-fk" cx="170" cy="100" r="3"/><circle class="ot_sl-fk" cx="184" cy="122" r="3"/></g><g class="vb"><g class="ot_sl-heat"><path class="ot_sl-hw" d="M150 86 q5 -7 0 -14 q-5 -7 0 -14 M172 86 q5 -7 0 -14 q-5 -7 0 -14 M194 86 q5 -7 0 -14 q-5 -7 0 -14"/></g><path class="ot_sl-flow" d="M80 125 L146 125 M196 125 L270 125"/></g><rect class="ot_sl-eng" x="270" y="96" width="76" height="58" rx="8"/><text class="v-ts" x="308" y="172" text-anchor="middle">мотор</text><g class="va"><text class="v-ts" x="308" y="130" text-anchor="middle">стоит</text></g><g class="vb"><circle class="ot_sl-pis" cx="308" cy="125" r="10"/></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Топливо застыло</button><button type="button" class="chip" data-s="b" aria-pressed="false">Прогрели</button></div><figcaption><b>Дизель на морозе: солярка загустела в фильтре — мотору нечего впрыскивать</b><br>Греем фильтр, магистраль и бак тёплым воздухом, а не огнём. Когда топливо снова течёт, запускаем и смотрим, откуда взялась проблема.</figcaption></figure>
+<h3>🔥 Вызвали отогрев Toyota Land Cruiser Prado</h3>
 <p>После неудачных самостоятельных попыток запуска был вызван мастер для <strong>отогрева автомобиля на месте</strong>.</p>
 <p>Специалист приехал к Toyota Land Cruiser Prado в ЖК Millennium и приступил к работе.</p>
 <p>При отогреве важно постепенно прогреть автомобиль и создать условия, при которых двигатель и его системы смогут нормально работать при запуске.</p>
@@ -1037,7 +1115,9 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 <p>🚙 Toyota Land Cruiser Prado снова был готов к поездке.</p><h3>⚠️ Почему не стоит долго крутить стартер</h3>
 <p>Когда дизельный автомобиль не запускается на морозе, многократные попытки запуска могут привести к тому, что аккумулятор окончательно разрядится.</p>
 <p>Если <a href="/news/mini-cooper-countryman-ne-zavelsya-utrom-v-zhk-severnoe-siyanie">стартер с каждой попыткой начинает вращаться медленнее</a>, лучше остановиться и сначала разобраться с причиной.</p>
-<p>В противном случае к первоначальной проблеме добавится ещё одна — <strong>разряженный аккумулятор</strong>.</p><h3>🔥 Отогрев дизельного автомобиля с выездом</h3>
+<p>В противном случае к первоначальной проблеме добавится ещё одна — <strong>разряженный аккумулятор</strong>.</p>
+<figure class="scn-wrap vs vs-ma_start_peregrev" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Стартер и шкала времени: при долгой прокрутке подряд стартер краснеет от перегрева и дымит; при коротких попытках с паузами стартер остаётся холодным"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> крутят подряд — стартер перегревается</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> короткие попытки с паузами — остывает</text></g><g transform="translate(70,100)"><rect class="st_pg-b" x="-46" y="-30" width="92" height="60" rx="14"/><rect class="st_pg-r" x="46" y="-12" width="22" height="24" rx="4"/><g class="va"><rect class="st_pg-hot" x="-46" y="-30" width="92" height="60" rx="14"/><g class="st_pg-smoke"><path class="st_pg-sm" d="M-20 -34 q-6 -10 0 -18 q6 -8 0 -16 M6 -34 q-6 -10 0 -18 q6 -8 0 -16 M28 -34 q-6 -10 0 -18 q6 -8 0 -16"/></g></g><g class="vb"><rect class="st_pg-cool" x="-46" y="-30" width="92" height="60" rx="14"/></g><text class="v-ts" y="52" text-anchor="middle">стартер</text></g><g class="va"><rect class="st_pg-long" x="150" y="96" width="190" height="16" rx="3"/><text class="v-ts" x="245" y="132" text-anchor="middle">долгая прокрутка без пауз</text></g><g class="vb"><rect class="st_pg-p" x="150" y="96" width="34" height="16" rx="3"/><rect class="st_pg-p" x="208" y="96" width="34" height="16" rx="3"/><rect class="st_pg-p" x="266" y="96" width="34" height="16" rx="3"/><path class="st_pg-pause" d="M186 104 L206 104 M244 104 L264 104"/><text class="v-ts" x="245" y="132" text-anchor="middle">попытка — пауза — попытка</text></g><line class="st_pg-ax" x1="150" y1="116" x2="340" y2="116"/><text class="v-ts" x="340" y="146" text-anchor="end">время →</text></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Крутят подряд</button><button type="button" class="chip" data-s="b" aria-pressed="false">Попытка — пауза</button></div><figcaption><b>Не заводится — не крутим стартер подряд: он греется быстрее, чем кажется</b><br>Долгая прокрутка садит батарею и перегревает обмотки. Лучше короткая попытка, пауза и звонок мастеру — так стартер остаётся целым.</figcaption></figure>
+<h3>🔥 Отогрев дизельного автомобиля с выездом</h3>
 <p>Если машина замёрзла возле дома, на парковке или во дворе, не обязательно искать способ самостоятельно доставлять её в тёплый бокс.</p>
 <p>Можно заказать <strong>отогрев автомобиля с выездом непосредственно к месту его нахождения</strong>.</p>
 <p>Такая помощь особенно актуальна, когда:</p>
@@ -1053,7 +1133,19 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 <p>Да, услуга выполняется с выездом к месту нахождения автомобиля, если условия позволяют безопасно провести работы.</p>
 <p><strong>Отогреваете только дизельные автомобили?</strong></p>
 <p>Нет. Выездной отогрев может потребоваться как дизельным, так и бензиновым автомобилям в зависимости от причины зимнего незапуска.</p>
-<p><strong><a href="/otogrev-gruzovyh-avto-astana">Отогрев авто</a></strong></p></div>
+<p><strong><a href="/otogrev-gruzovyh-avto-astana">Отогрев авто</a></strong></p>
+<script>(function(){if(window.__vs)return;window.__vs=1;[].forEach.call(document.querySelectorAll('.vs[data-ab]'),function(f){var g=f.querySelector('.vs-ab');if(!g)return;g.hidden=false;
+var bs=g.querySelectorAll('button');[].forEach.call(bs,function(b){b.addEventListener('click',function(){var s=b.getAttribute('data-s'),on=!f.classList.contains('st-'+s);
+f.classList.remove('st-a','st-b');[].forEach.call(bs,function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false');});
+if(on){f.classList.add('st-'+s);b.classList.add('on');b.setAttribute('aria-pressed','true');}});});});var lb,im,cp,last;function close(){if(!lb||lb.hidden)return;lb.hidden=true;document.documentElement.style.overflow='';if(last)last.focus();}
+function open(a){if(!lb){lb=document.createElement('div');lb.className='vs-lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Фото');
+lb.innerHTML='<button type="button" class="vs-lb-x" aria-label="Закрыть">×</button><img alt=""><p></p>';document.body.appendChild(lb);
+im=lb.querySelector('img');cp=lb.querySelector('p');lb.addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});}
+var i=a.querySelector('img'),w=a.querySelector('source[type="image/webp"]'),ss=w&&(w.getAttribute('srcset')||'').split(',').pop().trim().split(' ')[0];
+last=a;im.src=ss||(i&&i.currentSrc)||a.getAttribute('href');im.alt=i?i.alt:'';cp.textContent=a.getAttribute('data-cap')||'';
+lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelector('.vs-lb-x').focus();}
+[].forEach.call(document.querySelectorAll('.vs-ph-a'),function(a){a.addEventListener('click',function(e){e.preventDefault();open(a);});});})();</script></div>
       <div class="prose kody-b"><h2>Сначала сам — проверьте в приложении</h2><p>Пока ждёте мастера, проверьте то, что можно сделать самому.</p><ul class="kody-l"><li><a href="https://help.avtoelektrik-pro.kz/znachki/svechi-nakala/" target="_blank" rel="noopener">Значок свечей накала на дизеле — что значит</a></li><li><a href="https://help.avtoelektrik-pro.kz/kursy/podogrev-dizelya-i-dvigatelya/" target="_blank" rel="noopener">Онлайн-курс «Подогрев дизеля и двигателя»</a></li></ul><p class="kody-app" style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn ghost" style="text-decoration:none" href="https://help.avtoelektrik-pro.kz/#sprosi=%D0%94%D0%B8%D0%B7%D0%B5%D0%BB%D1%8C%20%D0%BD%D0%B5%20%D0%B7%D0%B0%D0%B2%D0%BE%D0%B4%D0%B8%D1%82%D1%81%D1%8F%20%D0%B2%20%D0%BC%D0%BE%D1%80%D0%BE%D0%B7%20%E2%80%94%20%D1%87%D1%82%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B8%D1%82%D1%8C%20%D1%81%D0%B0%D0%BC%D0%BE%D0%BC%D1%83%3F" target="_blank" rel="noopener">📲 Спросить помощника: «Дизель не заводится в мороз — что проверить самому?»</a></p></div>
       <div class="kursy-b"><div class="prose"><h2>Разобраться самому — курс по теме</h2><p>Онлайн-уроки АвтоЭлектрик PRO: как это устроено и что проверить самому — на сайте и в приложении.</p></div><div class="sh-mini"><a class="mini" href="https://help.avtoelektrik-pro.kz/kursy/podogrev-dizelya-i-dvigatelya/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🎓</span><b>Подогрев дизеля и двигателя</b><span class="muted">10 уроков · почему дизель в мороз не заводится</span></a><a class="mini" href="https://help.avtoelektrik-pro.kz/kursy/dlya-voditeley/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🎓</span><b>Для водителей</b><span class="muted">47 уроков · электрика машины простыми словами</span></a></div><p class="kc-pr">Хотите практику вживую — один на один с мастером в Астане, после онлайн-курса: <a href="/kursy-avtoelektrika-astana">курсы автоэлектрика в Астане</a></p></div>
       <div class="cta" style="margin-top:18px"><button type="button" class="btn primary ao-share" data-sh-t="Дизельный Toyota Land Cruiser Prado не завёлся — вызвали отогрев авто" data-sh-u="https://mir-auto.kz/news/dizelnyy-toyota-land-cruiser-prado-ne-zavelsya-vyzvali-otogrev-avto">Поделиться</button></div>
