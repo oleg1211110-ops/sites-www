@@ -912,80 +912,6 @@ nav.menu .mad-l a+a{border-top:1px solid var(--ln)}
 /* карточки услуг «.task» на телефоне: значок над названием — длинное слово (иммобилайзера, Компьютерная) целиком влезает в карточку */
 @media (max-width:440px){.task{flex-direction:column;gap:6px}.task>span:last-child{min-width:0}}
 
-.vs{--v-dirt:color-mix(in srgb,color-mix(in srgb,var(--acc2) 67%,var(--acc)) 45%,var(--bg));--v-dirt2:color-mix(in srgb,color-mix(in srgb,var(--acc2) 67%,var(--acc)) 62%,var(--bg))}
-.vs .scn{max-width:560px;margin:0 auto}
-.vs-ab{margin:6px 0 0}.vs .vs-ab[hidden]{display:none}.vs-ab .chip{cursor:pointer;font-family:inherit}
-.vs .v-st{fill:var(--tx);font:700 12px Arial,Helvetica,sans-serif}
-.vs .v-t{fill:var(--tx);font:700 11px Arial,Helvetica,sans-serif}
-.vs .v-ts{fill:var(--mut);font:600 10px Arial,Helvetica,sans-serif}
-.vs .v-dot-bad{fill:var(--acc2)}.vs .v-dot-ok{fill:var(--ok)}.vs tspan.v-dot-bad,.vs tspan.v-dot-ok{font-size:15px}
-.vs .v-body{fill:var(--panel2);stroke:var(--tx);stroke-width:2.2}
-.vs .v-win{fill:var(--mut);opacity:.35}.vs .v-wh{fill:var(--tx)}.vs .v-hub{fill:var(--panel2)}
-.vs .v-ln{fill:none;stroke:var(--mut);stroke-width:1.4}
-.vs .v-link{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:5 5}
-.vs .v-acc{fill:var(--acc)}.vs .v-bad{fill:var(--acc2)}.vs .v-ok{fill:var(--ok)}
-@keyframes vs-a{0%,40%{opacity:1}55%,100%{opacity:0}}
-@keyframes vs-b{0%,45%{opacity:0}60%,100%{opacity:1}}
-@keyframes vs-dash{to{stroke-dashoffset:-40}}
-.vs .va{animation:vs-a 7s ease-in-out infinite alternate}
-.vs .vb{opacity:0;animation:vs-b 7s ease-in-out infinite alternate}
-.vs.st-a .va,.vs.st-b .vb{animation:none;opacity:1}
-.vs.st-a .vb,.vs.st-b .va{animation:none;opacity:0}
-@media (prefers-reduced-motion:no-preference){.vs .v-link{animation:vs-dash 2s linear infinite}}
-@media (prefers-reduced-motion:reduce){.vs *{animation:none!important}.vs .va{opacity:0}.vs .vb{opacity:1}.vs.st-a .va{opacity:1}.vs.st-a .vb{opacity:0}}
-
-.vs-ma_otogrev_pushka .ot_pk-road{stroke:var(--ln);stroke-width:2;stroke-dasharray:14 10}
-.vs-ma_otogrev_pushka .ot_pk-fr{fill:var(--mut);font:700 14px Arial,sans-serif}
-.vs-ma_otogrev_pushka .ot_pk-gun{fill:var(--panel2);stroke:var(--acc);stroke-width:2.2}
-.vs-ma_otogrev_pushka .ot_pk-noz{fill:var(--mut);stroke:var(--tx);stroke-width:1.4}
-.vs-ma_otogrev_pushka .ot_pk-fan{fill:var(--bg);stroke:var(--mut);stroke-width:2}
-.vs-ma_otogrev_pushka .ot_pk-hose{fill:none;stroke:var(--mut);stroke-width:7;stroke-linecap:round}
-.vs-ma_otogrev_pushka .ot_pk-hw{fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round}
-.vs-ma_otogrev_pushka .ot_pk-d{fill:var(--acc)}
-@keyframes vs-ma_otogrev_pushka-fl{0%,100%{opacity:1}50%{opacity:.35}}
-@keyframes vs-ma_otogrev_pushka-hot{0%{transform:translateY(6px);opacity:0}50%{opacity:1}100%{transform:translateY(-8px);opacity:0}}
-@keyframes vs-ma_otogrev_pushka-dr{0%{transform:translateY(-4px);opacity:0}30%{opacity:1}100%{transform:translateY(14px);opacity:0}}
-@media (prefers-reduced-motion:no-preference){
-.vs-ma_otogrev_pushka .ot_pk-fl{animation:vs-ma_otogrev_pushka-fl 2s ease-in-out infinite}
-.vs-ma_otogrev_pushka .ot_pk-hot{animation:vs-ma_otogrev_pushka-hot 1.6s ease-in-out infinite}
-.vs-ma_otogrev_pushka .ot_pk-dr{animation:vs-ma_otogrev_pushka-dr 1.8s ease-in infinite}
-}
-
-.vs-ma_ae_zima .ae_zm-fl{fill:var(--mut);font:700 14px Arial,sans-serif}
-.vs-ma_ae_zima .ae_zm-ice{fill:color-mix(in srgb,var(--tx) 55%,var(--bg));opacity:.7}
-.vs-ma_ae_zima .ae_zm-beam0{fill:var(--mut);opacity:.35}
-.vs-ma_ae_zima .ae_zm-beam{fill:var(--acc);opacity:.6}
-.vs-ma_ae_zima .ae_zm-heat{fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round}
-.vs-ma_ae_zima .ae_zm-b{stroke-width:1.5}
-.vs-ma_ae_zima .ae_zm-on{fill:var(--ok);stroke:var(--ok)}
-.vs-ma_ae_zima .ae_zm-off{fill:none;stroke:var(--mut)}
-@keyframes vs-ma_ae_zima-snow{0%{transform:translateY(-8px);opacity:0}30%{opacity:1}100%{transform:translateY(58px);opacity:0}}
-@keyframes vs-ma_ae_zima-beam{0%,100%{opacity:.35}50%{opacity:.7}}
-@keyframes vs-ma_ae_zima-heat{0%{opacity:0;transform:translateY(4px)}50%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
-@media (prefers-reduced-motion:no-preference){
-.vs-ma_ae_zima .ae_zm-snow{animation:vs-ma_ae_zima-snow 3s linear infinite}
-.vs-ma_ae_zima .ae_zm-beam{animation:vs-ma_ae_zima-beam 1.6s ease-in-out infinite}
-.vs-ma_ae_zima .ae_zm-heat{animation:vs-ma_ae_zima-heat 1.8s ease-in-out infinite}
-}
-
-.vs-ma_start_peregrev .st_pg-b{fill:var(--panel2);stroke:var(--tx);stroke-width:2}
-.vs-ma_start_peregrev .st_pg-r{fill:var(--mut);stroke:var(--tx);stroke-width:1.6}
-.vs-ma_start_peregrev .st_pg-hot{fill:color-mix(in srgb,var(--acc2) 70%,var(--panel2));stroke:var(--acc2);stroke-width:3}
-.vs-ma_start_peregrev .st_pg-cool{fill:color-mix(in srgb,var(--ok) 25%,var(--panel2));stroke:var(--ok);stroke-width:3}
-.vs-ma_start_peregrev .st_pg-sm{fill:none;stroke:var(--mut);stroke-width:3;stroke-linecap:round}
-.vs-ma_start_peregrev .st_pg-long{fill:var(--acc2)}
-.vs-ma_start_peregrev .st_pg-p{fill:var(--acc)}
-.vs-ma_start_peregrev .st_pg-pause{stroke:var(--ok);stroke-width:2;stroke-dasharray:3 4}
-.vs-ma_start_peregrev .st_pg-ax{stroke:var(--ln);stroke-width:1.5}
-@keyframes vs-ma_start_peregrev-hot{0%,100%{opacity:.7}50%{opacity:1}}
-@keyframes vs-ma_start_peregrev-smoke{0%{transform:translateY(8px);opacity:0}40%{opacity:1}100%{transform:translateY(-8px);opacity:0}}
-@keyframes vs-ma_start_peregrev-p{0%,100%{opacity:1}50%{opacity:.45}}
-@media (prefers-reduced-motion:no-preference){
-.vs-ma_start_peregrev .st_pg-hot{animation:vs-ma_start_peregrev-hot 1.2s ease-in-out infinite}
-.vs-ma_start_peregrev .st_pg-smoke{animation:vs-ma_start_peregrev-smoke 2s ease-out infinite}
-.vs-ma_start_peregrev .st_pg-p{animation:vs-ma_start_peregrev-p 1.6s ease-in-out infinite}
-}
-
 /* дизайн mir-auto:B2 «Ночной выезд» (tools/site_design.py) */
 @font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}body,.form input,.form textarea,button,input,textarea{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2,h3,.logo,.btn,.bar .call,.sec-head .tag,.mbar a,.mbar button,.pbot-fab,.hero .badge{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2{letter-spacing:-.015em}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 700;font-display:swap;src:url(/assets/fonts/jetbrains-mono-500-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 700;font-display:swap;src:url(/assets/fonts/jetbrains-mono-500-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 700;font-display:swap;src:url(/assets/fonts/jetbrains-mono-500-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 700;font-display:swap;src:url(/assets/fonts/jetbrains-mono-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}.price-row .p,.fl-p,.ts .tt b,.x2-big b,.x2-route .rt-n{font-family:'JetBrains Mono',ui-monospace,monospace;letter-spacing:-.02em}@media(max-width:759px){.ts .tt b{font-size:17px}}.task b,.task span,.svc-card b{overflow-wrap:anywhere;hyphens:auto}.task>div{min-width:0}.task{flex-direction:column;gap:6px}nav.menu{gap:clamp(10px,1.3vw,18px)}nav.menu a,.logo{white-space:nowrap}@media(max-width:480px){.cta-eq:has(>.btn:nth-child(3)) .btn{font-size:13px;padding:12px 6px;gap:5px}}
 .band-y .muted,.band-y .step>div{color:var(--onacc)}
@@ -1095,9 +1021,7 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 <h1>Mini Cooper Countryman не завёлся утром в ЖК «Северное сияние»</h1>
       <div class="meta"><span>📅 2026-09-30</span><span>Мир Авто</span></div>
       <picture><source type="image/webp" srcset="/assets/img/8502026b8eb7259cde9f-800w.webp 800w, /assets/img/8502026b8eb7259cde9f.webp 1536w" sizes="100vw"><img width="1536" height="1024" class="cover reveal" src="/assets/img/8502026b8eb7259cde9f.png" alt="Mini Cooper Countryman не завёлся утром — отогрев и запуск авто с выездом" loading="eager" decoding="async"></picture>
-      <div class="prose">
-<figure class="scn-wrap vs vs-ma_otogrev_pushka" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Грузовик с кабиной над мотором на морозе: иней на кабине и раме, холодный мотор; тепловая пушка гонит тёплый воздух под кабину, иней тает и мотор прогревается"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> мороз: иней, мотор холодный</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> тёплый воздух идёт под кабину — оттаивает</text></g><line class="ot_pk-road" x1="0" y1="176" x2="360" y2="176"/><g transform="translate(6,40) scale(0.74)"><rect class="v-body" x="10" y="40" width="196" height="92" rx="4"/><path class="v-body" d="M212 140 L212 60 Q212 52 220 52 L292 52 L304 62 L304 140 Z"/><path class="v-win" d="M278 60 L298 60 L298 96 L278 96 Z"/><path class="v-win" d="M224 60 L270 60 L270 96 L224 96 Z"/><rect class="v-body" x="6" y="132" width="302" height="10" rx="2"/><circle class="v-wh" cx="52" cy="152" r="17"/><circle class="v-hub" cx="52" cy="152" r="6"/><circle class="v-wh" cx="100" cy="152" r="17"/><circle class="v-hub" cx="100" cy="152" r="6"/><circle class="v-wh" cx="262" cy="152" r="17"/><circle class="v-hub" cx="262" cy="152" r="6"/></g><g class="va"><g class="ot_pk-fl"><text class="ot_pk-fr" x="226" y="84">*</text><text class="ot_pk-fr" x="262" y="78">*</text><text class="ot_pk-fr" x="240" y="100">*</text><text class="ot_pk-fr" x="284" y="92">*</text><text class="ot_pk-fr" x="110" y="80">*</text><text class="ot_pk-fr" x="60" y="96">*</text></g><text class="v-ts" x="180" y="196" text-anchor="middle">всё покрыто инеем</text></g><g transform="translate(262,150)"><rect class="ot_pk-gun" x="0" y="-10" width="56" height="28" rx="5"/><rect class="ot_pk-noz" x="-14" y="-4" width="14" height="16" rx="2"/><circle class="ot_pk-fan" cx="34" cy="4" r="9"/></g><g class="vb"><path class="ot_pk-hose" d="M248 154 Q220 164 188 142 L160 128"/><g class="ot_pk-hot"><path class="ot_pk-hw" d="M170 140 q6 -8 0 -16 M190 136 q6 -8 0 -16 M210 134 q6 -8 0 -16 M230 132 q6 -8 0 -16"/></g><g class="ot_pk-dr"><circle class="ot_pk-d" cx="70" cy="134" r="2.4"/><circle class="ot_pk-d" cx="140" cy="140" r="2.4"/></g><text class="v-ts" x="180" y="196" text-anchor="middle">греем ровно, потом пробуем запуск</text></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Мороз</button><button type="button" class="chip" data-s="b" aria-pressed="false">Греем пушкой</button></div><figcaption><b>Как греем: тепловая пушка и шланг — тепло под кабину и к мотору, без огня</b><br>Ставим пушку так, чтобы воздух шёл к двигателю и аккумуляторам, а не в стекло. Греем ровно, потом пробуем запуск и смотрим, что стало причиной.</figcaption></figure>
-<p>Очередной зимний выезд потребовался владельцу <strong>Mini Cooper Countryman</strong> в ЖК «Северное сияние». Утром автомобиль не завёлся, несмотря на несколько самостоятельных попыток запуска.</p>
+      <div class="prose"><p>Очередной зимний выезд потребовался владельцу <strong>Mini Cooper Countryman</strong> в ЖК «Северное сияние». Утром автомобиль не завёлся, несмотря на несколько самостоятельных попыток запуска.</p>
 <p>Владелец продолжал пытаться запустить двигатель, но результата не было. После нескольких прокруток стартера ситуация осложнилась ещё больше — <strong>аккумулятор разрядился</strong>, и дальнейшие попытки запуска уже не имели смысла.</p>
 <p>После этого владелец Mini Cooper Countryman обратился к нам за помощью.</p><h3>🚗 Утром автомобиль отказался заводиться</h3>
 <p>Зимой подобная ситуация встречается достаточно часто. Автомобиль вечером оставляют на парковке полностью исправным, а утром двигатель уже не запускается.</p>
@@ -1107,8 +1031,6 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 <p>Каждая попытка запуска двигателя требует от аккумулятора большого количества энергии. Особенно серьёзная нагрузка возникает зимой, когда двигатель и технические жидкости охлаждены.</p>
 <p>После нескольких неудачных попыток стартер начал работать всё слабее, а затем заряда аккумулятора стало недостаточно для дальнейшего запуска.</p>
 <p>Получилась распространённая зимняя ситуация: первоначально автомобиль просто <strong>не завёлся на холоде</strong>, а после многочисленных попыток дополнительно <strong>сел аккумулятор</strong>.</p>
-<figure class="scn-wrap vs vs-ma_ae_zima" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Легковая зимой: в холод слабый заряд и тусклый свет фар, не работает обогрев; после проверки заряд в норме, фары яркие, обогрев и пуск работают"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> мороз: слабый пуск, свет тусклый</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> проверили заряд, свет и обогрев</text></g><g class="va"><g class="ae_zm-snow"><text class="ae_zm-fl" x="40" y="34">*</text><text class="ae_zm-fl" x="96" y="40">*</text><text class="ae_zm-fl" x="160" y="32">*</text><text class="ae_zm-fl" x="226" y="44">*</text><text class="ae_zm-fl" x="292" y="34">*</text><text class="ae_zm-fl" x="330" y="48">*</text><text class="ae_zm-fl" x="64" y="56">*</text></g></g><g transform="translate(14,40) scale(0.62)"><path class="v-body" d="M24 150 L24 124 Q26 106 48 102 L104 96 L144 64 Q154 56 170 56 L262 56 Q278 56 290 66 L330 98 L368 104 Q386 108 388 126 L388 150 Z"/><path class="v-win" d="M128 94 L156 68 L206 68 L206 94 Z"/><path class="v-win" d="M214 94 L214 68 L266 68 L302 94 Z"/><circle class="v-wh" cx="94" cy="152" r="22"/><circle class="v-hub" cx="94" cy="152" r="8"/><circle class="v-wh" cx="320" cy="152" r="22"/><circle class="v-hub" cx="320" cy="152" r="8"/><path class="ae_zm-ice" d="M128 94 L156 68 L206 68 L206 94 Z"/></g><g class="va"><path class="ae_zm-beam0" d="M260 116 L296 106 L296 130 Z"/></g><g class="vb"><path class="ae_zm-beam" d="M260 116 L330 84 L330 148 Z"/><path class="ae_zm-heat" d="M84 74 q4 -6 0 -12 q-4 -6 0 -12 M104 74 q4 -6 0 -12 q-4 -6 0 -12"/></g><text class="v-ts" x="40" y="168">заряд батареи</text><g class="va"><rect class="ae_zm-b ae_zm-on" x="40" y="174" width="12" height="14" rx="2"/><rect class="ae_zm-b ae_zm-on" x="56" y="174" width="12" height="14" rx="2"/><rect class="ae_zm-b ae_zm-off" x="72" y="174" width="12" height="14" rx="2"/><rect class="ae_zm-b ae_zm-off" x="88" y="174" width="12" height="14" rx="2"/><rect class="ae_zm-b ae_zm-off" x="104" y="174" width="12" height="14" rx="2"/></g><g class="vb"><rect class="ae_zm-b ae_zm-on" x="40" y="174" width="12" height="14" rx="2"/><rect class="ae_zm-b ae_zm-on" x="56" y="174" width="12" height="14" rx="2"/><rect class="ae_zm-b ae_zm-on" x="72" y="174" width="12" height="14" rx="2"/><rect class="ae_zm-b ae_zm-on" x="88" y="174" width="12" height="14" rx="2"/><rect class="ae_zm-b ae_zm-on" x="104" y="174" width="12" height="14" rx="2"/></g><g class="va"><text class="v-ts" x="180" y="190">стекло в инее, цепь не греет</text></g><g class="vb"><text class="v-ts" x="180" y="190">обогрев и свет в норме</text></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">До проверки</button><button type="button" class="chip" data-s="b" aria-pressed="false">После проверки</button></div><figcaption><b>Перед морозами проверяем электрику: заряд, свет, обогрев — до того, как встанет</b><br>В холод батарея отдаёт меньше, а нагрузка выше. Смотрим запас по заряду и состояние контактов, пока машина ещё заводится.</figcaption></figure>
-
 <p>Продолжать крутить стартер в такой ситуации уже не стоит.</p><h3>☎️ Владелец обратился к нам за помощью</h3>
 <p>После того как самостоятельно запустить Mini Cooper Countryman не получилось, владелец автомобиля связался с нами.</p>
 <p>Был выполнен <strong>выезд непосредственно к автомобилю в ЖК «Северное сияние»</strong>.</p>
@@ -1121,27 +1043,13 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 <p>Если двигатель не запустился после нескольких нормальных попыток, бесконечно продолжать запуск не рекомендуется.</p>
 <p>В мороз аккумулятор и без того работает в более тяжёлых условиях. Каждая следующая прокрутка стартера дополнительно уменьшает оставшийся заряд.</p>
 <p>В результате можно получить полностью разряженную АКБ, даже если изначально её заряда было достаточно для нескольких попыток.</p>
-<p>Если слышно, что <a href="/news/mashina-ne-zavelas-utrom-v-moroz-15-c-vyzvali-mastera">стартер начинает вращаться медленнее</a>, лучше остановиться и разобраться с причиной.</p>
-<figure class="scn-wrap vs vs-ma_start_peregrev" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Стартер и шкала времени: при долгой прокрутке подряд стартер краснеет от перегрева и дымит; при коротких попытках с паузами стартер остаётся холодным"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> крутят подряд — стартер перегревается</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> короткие попытки с паузами — остывает</text></g><g transform="translate(70,100)"><rect class="st_pg-b" x="-46" y="-30" width="92" height="60" rx="14"/><rect class="st_pg-r" x="46" y="-12" width="22" height="24" rx="4"/><g class="va"><rect class="st_pg-hot" x="-46" y="-30" width="92" height="60" rx="14"/><g class="st_pg-smoke"><path class="st_pg-sm" d="M-20 -34 q-6 -10 0 -18 q6 -8 0 -16 M6 -34 q-6 -10 0 -18 q6 -8 0 -16 M28 -34 q-6 -10 0 -18 q6 -8 0 -16"/></g></g><g class="vb"><rect class="st_pg-cool" x="-46" y="-30" width="92" height="60" rx="14"/></g><text class="v-ts" y="52" text-anchor="middle">стартер</text></g><g class="va"><rect class="st_pg-long" x="150" y="96" width="190" height="16" rx="3"/><text class="v-ts" x="245" y="132" text-anchor="middle">долгая прокрутка без пауз</text></g><g class="vb"><rect class="st_pg-p" x="150" y="96" width="34" height="16" rx="3"/><rect class="st_pg-p" x="208" y="96" width="34" height="16" rx="3"/><rect class="st_pg-p" x="266" y="96" width="34" height="16" rx="3"/><path class="st_pg-pause" d="M186 104 L206 104 M244 104 L264 104"/><text class="v-ts" x="245" y="132" text-anchor="middle">попытка — пауза — попытка</text></g><line class="st_pg-ax" x1="150" y1="116" x2="340" y2="116"/><text class="v-ts" x="340" y="146" text-anchor="end">время →</text></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Крутят подряд</button><button type="button" class="chip" data-s="b" aria-pressed="false">Попытка — пауза</button></div><figcaption><b>Не заводится — не крутим стартер подряд: он греется быстрее, чем кажется</b><br>Долгая прокрутка садит батарею и перегревает обмотки. Лучше короткая попытка, пауза и звонок мастеру — так стартер остаётся целым.</figcaption></figure>
-<h3>🛠 Отогрев и запуск автомобиля с выездом</h3>
+<p>Если слышно, что <a href="/news/mashina-ne-zavelas-utrom-v-moroz-15-c-vyzvali-mastera">стартер начинает вращаться медленнее</a>, лучше остановиться и разобраться с причиной.</p><h3>🛠 Отогрев и запуск автомобиля с выездом</h3>
 <p>Если автомобиль утром не заводится возле дома, во дворе или на парковке жилого комплекса, помощь можно выполнить непосредственно на месте.</p>
 <p>Выезжаем, когда:</p>
 <ul><li>❄️ автомобиль замёрз и не заводится;</li><li>🔋 после попыток запуска сел аккумулятор;</li><li>⚡ стартер уже не может нормально прокрутить двигатель;</li><li>🚗 требуется помощь с запуском автомобиля;</li><li>🔥 необходим отогрев машины перед запуском.</li></ul>
 <p>В этот раз помощь понадобилась владельцу <strong>Mini Cooper Countryman в ЖК «Северное сияние»</strong>. После холодной ночи автомобиль утром не завёлся, а самостоятельные попытки запуска привели к разряду аккумулятора.</p>
 <p>После обращения к нам специалист приехал на место, выполнил необходимые работы и <strong>автомобиль удалось успешно запустить</strong>.</p>
-<p><strong><a href="/otogrev-gruzovyh-avto-astana">Отогрев авто</a></strong></p>
-<script>(function(){if(window.__vs)return;window.__vs=1;[].forEach.call(document.querySelectorAll('.vs[data-ab]'),function(f){var g=f.querySelector('.vs-ab');if(!g)return;g.hidden=false;
-var bs=g.querySelectorAll('button');[].forEach.call(bs,function(b){b.addEventListener('click',function(){var s=b.getAttribute('data-s'),on=!f.classList.contains('st-'+s);
-f.classList.remove('st-a','st-b');[].forEach.call(bs,function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false');});
-if(on){f.classList.add('st-'+s);b.classList.add('on');b.setAttribute('aria-pressed','true');}});});});var lb,im,cp,last;function close(){if(!lb||lb.hidden)return;lb.hidden=true;document.documentElement.style.overflow='';if(last)last.focus();}
-function open(a){if(!lb){lb=document.createElement('div');lb.className='vs-lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Фото');
-lb.innerHTML='<button type="button" class="vs-lb-x" aria-label="Закрыть">×</button><img alt=""><p></p>';document.body.appendChild(lb);
-im=lb.querySelector('img');cp=lb.querySelector('p');lb.addEventListener('click',close);
-document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});}
-var i=a.querySelector('img'),w=a.querySelector('source[type="image/webp"]'),ss=w&&(w.getAttribute('srcset')||'').split(',').pop().trim().split(' ')[0];
-last=a;im.src=ss||(i&&i.currentSrc)||a.getAttribute('href');im.alt=i?i.alt:'';cp.textContent=a.getAttribute('data-cap')||'';
-lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelector('.vs-lb-x').focus();}
-[].forEach.call(document.querySelectorAll('.vs-ph-a'),function(a){a.addEventListener('click',function(e){e.preventDefault();open(a);});});})();</script></div>
+<p><strong><a href="/otogrev-gruzovyh-avto-astana">Отогрев авто</a></strong></p></div>
       <div class="prose kody-b"><h2>Сначала сам — проверьте в приложении</h2><p>Пока ждёте мастера, проверьте то, что можно сделать самому.</p><ul class="kody-l"><li><a href="https://help.avtoelektrik-pro.kz/kody/p0335/" target="_blank" rel="noopener"><b>P0335</b></a> — нет сигнала датчика коленвала: одна из причин, почему не заводится</li><li><a href="https://help.avtoelektrik-pro.kz/kursy/dlya-voditeley/" target="_blank" rel="noopener">Бесплатный курс «Электрика автомобиля для водителей»</a></li></ul><p class="kody-app" style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn ghost" style="text-decoration:none" href="https://help.avtoelektrik-pro.kz/#sprosi=%D0%9D%D0%B5%20%D0%B7%D0%B0%D0%B2%D0%BE%D0%B4%D0%B8%D1%82%D1%81%D1%8F%20%D0%B2%20%D0%BC%D0%BE%D1%80%D0%BE%D0%B7%20%E2%80%94%20%D1%81%20%D1%87%D0%B5%D0%B3%D0%BE%20%D0%BD%D0%B0%D1%87%D0%B0%D1%82%D1%8C%3F" target="_blank" rel="noopener">📲 Спросить помощника: «Не заводится в мороз — с чего начать?»</a></p></div>
       <div class="kursy-b"><div class="prose"><h2>Разобраться самому — курс по теме</h2><p>Онлайн-уроки АвтоЭлектрик PRO: как это устроено и что проверить самому — на сайте и в приложении.</p></div><div class="sh-mini"><a class="mini" href="https://help.avtoelektrik-pro.kz/kursy/dlya-voditeley/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🎓</span><b>Для водителей</b><span class="muted">47 уроков · электрика машины простыми словами</span></a></div><p class="kc-pr">Хотите практику вживую — один на один с мастером в Астане, после онлайн-курса: <a href="/kursy-avtoelektrika-astana">курсы автоэлектрика в Астане</a></p></div>
       <div class="cta" style="margin-top:18px"><button type="button" class="btn primary ao-share" data-sh-t="Mini Cooper Countryman не завёлся утром в ЖК «Северное сияние»" data-sh-u="https://mir-auto.kz/news/mini-cooper-countryman-ne-zavelsya-utrom-v-zhk-severnoe-siyanie">Поделиться</button></div>
