@@ -43,6 +43,8 @@ header.bar{position:sticky;top:0;z-index:50;background:var(--barbg);backdrop-fil
 nav.menu{display:flex;gap:18px;margin-left:auto;font-size:14.5px;font-weight:600}
 nav.menu a{color:var(--mut)}nav.menu a:hover{color:var(--tx)}
 .bar .call{display:inline-flex;align-items:center;gap:7px;background:var(--acc);color:var(--onacc);font-weight:800;padding:9px 15px;border-radius:10px;white-space:nowrap}
+/* шапка 821–1040 px (17.12, пункт «Курсы» — Олег 16.12 «Да ставь в меню»): пункты в одну строку, телефон не уезжает за край */
+@media(min-width:821px) and (max-width:1040px){.bar .row{gap:10px}.logo{font-size:16px;gap:7px}.logo .spark{width:26px;height:26px;font-size:16px}nav.menu{gap:10px;font-size:13.5px}nav.menu a{white-space:nowrap}.bar .call{padding:8px 11px;font-size:14px;gap:5px}}
 .burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--ln);border-radius:10px;background:var(--panel);cursor:pointer;align-items:center;justify-content:center}
 .burger span,.burger span::before,.burger span::after{content:"";display:block;width:20px;height:2px;background:var(--tx);position:relative}
 .burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
@@ -188,6 +190,9 @@ details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
    показываем (Олег 09.12.2026: «Да убирай» — как на главной в «Подробно»). Звонок и WhatsApp остаются на первом экране,
    в «Контактах», в подвале и в плавающей панели. Разметку виджета не трогаем: его скрипт сам ставит ссылку в .wa. */
 .ao-w .card .btns,.ao-w .aoe .btns,.ao-w .btns:has(a[href^="tel:"]){display:none!important}
+/* 17.12: заголовок карточки виджета help на 821 px не влезал («Грузовик: бортсеть 24 В…» — 121 px в 112 px):
+   шрифт тянется от ширины экрана, длинное слово переносится, а не вылезает. Правило гейта «поплывший текст». */
+.ao-w .aox .card h3{font-size:clamp(17px,calc(1.4vw + 8px),22px);overflow-wrap:break-word;hyphens:auto}
 .faqx .fg{font-size:17px;font-weight:700;color:var(--acct);margin:24px 0 10px;padding-top:12px;border-top:1px solid var(--ln);display:flex;align-items:center;gap:8px;letter-spacing:.2px}
 .faqx .fg:first-of-type{border-top:0;padding-top:0;margin-top:4px}
 .faqx details.q summary{font-weight:600}
@@ -1149,7 +1154,7 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 <p>Щётки, регулятор напряжения, диодный мост, подшипники, обгонную муфту шкива. Если ремонт выходит дороже разумного или повреждён корпус, предложим замену узла — скажем об этом до начала работ.</p>
 <figure class="scn-wrap vs vs-ma_gen_shetki" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Контактное кольцо ротора генератора и щётка: стёртая щётка не доходит до кольца, искрит, ток в обмотку не идёт; новая щётка прижата пружиной, ток идёт и ротор получает возбуждение"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> щётка стёрта — искра, тока нет</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> щётка прижата — ток идёт в обмотку</text></g><rect class="gn_sh-hold" x="126" y="42" width="48" height="26" rx="4"/><g transform="translate(150,134)"><circle class="gn_sh-ring" r="44"/><circle class="gn_sh-ring2" r="30"/><g class="gn_sh-spin"><line class="gn_sh-mark" x1="0" y1="-38" x2="0" y2="-30"/><line class="gn_sh-mark" x1="0" y1="30" x2="0" y2="38"/></g></g><text class="v-ts" x="150" y="196" text-anchor="middle">контактное кольцо ротора</text><g class="va"><rect class="gn_sh-br gn_sh-worn" x="140" y="68" width="20" height="8" rx="2"/><path class="gn_sh-sp" d="M150 52 l-7 5 l14 5 l-14 5 l14 5 l-7 5"/><g class="gn_sh-spark"><path class="gn_sh-sk" d="M132 86 l-8 -6 M150 84 l0 -10 M168 86 l8 -6"/></g><text class="v-ts" x="240" y="84" text-anchor="start">зазор, искра</text></g><g class="vb"><rect class="gn_sh-br" x="140" y="68" width="20" height="22" rx="2"/><path class="gn_sh-sp" d="M150 52 l-7 5 l14 5 l-14 5 l14 5 l-7 5"/><path class="gn_sh-flow" d="M174 55 L240 55 L240 134 L196 134"/><text class="v-ts" x="248" y="84" text-anchor="start">контакт</text><path class="gn_sh-okm" d="M300 74 L308 82 L322 66"/></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Щётка стёрта</button><button type="button" class="chip" data-s="b" aria-pressed="false">Щётка новая</button></div><figcaption><b>Что ремонтируем в генераторе: щётки, кольца, регулятор, диодный мост</b><br>Стёртая щётка или грязное кольцо — искра и нет возбуждения, заряд пропадает. Меняем щёточный узел, чистим кольца, проверяем диоды.</figcaption></figure>
 <h2>Ремонт или замена генератора</h2>
-<p>Щётки, регулятор, диодный мост, подшипники и муфта шкива меняются отдельно, и если корпус, обмотки целы, ремонт обычно выгоднее. Замена целого узла разумна, когда обмотка сгорела, корпус треснул или нужной запчасти нет, а узел стоит ненамного дороже ремонта. Это мы обсуждаем до начала работ. Ремонт с гарантией, гарантия входит в стоимость.</p><p>После установки проверяем зарядку на тёплом и холодном моторе, натяжение и состояние ремня. Если вместе с генератором меняли аккумулятор или у машины умная зарядка, не забываем про регистрацию. Устаревший или повреждённый ремень лучше заменить сразу: он поработает недолго и снова станет причиной тех же жалоб. Если от повторных поломок уже устали и подозреваете «что-то в проводке», можно сначала показать машину <a href="/avtoelektrik-astana">автоэлектрику</a> для общей проверки.</p>
+<p>Щётки, регулятор, диодный мост, подшипники и муфта шкива меняются отдельно, и если корпус, обмотки целы, ремонт обычно выгоднее. Замена целого узла разумна, когда обмотка сгорела, корпус треснул или нужной запчасти нет, а узел стоит ненамного дороже ремонта. Это мы обсуждаем до начала работ. Ремонт с гарантией, гарантия входит в стоимость.</p><p>После установки проверяем зарядку на тёплом и холодном моторе, натяжение и состояние ремня. Если вместе с генератором меняли аккумулятор или у машины умная зарядка, не забываем про регистрацию. Устаревший или повреждённый ремень лучше заменить сразу: он поработает недолго и снова станет причиной тех же жалоб. Ремень ГРМ — другой: он спрятан под кожухом и меняется по регламенту мотора, это отдельная работа — <a href="/zamena-grm-astana">замена ремня ГРМ</a>, у неё свой мастер. Если от повторных поломок уже устали и подозреваете «что-то в проводке», можно сначала показать машину <a href="/avtoelektrik-astana">автоэлектрику</a> для общей проверки.</p>
 <h2>12 и 24 В</h2>
 <p>Чиним генераторы легковых, внедорожников, микроавтобусов, грузовиков и спецтехники. На грузовиках 24 В батарей две: прежде чем грешить на генератор, проверяем обе и перемычки между ними.</p>
 <h2>Чего не делать, когда горит значок батареи</h2>
@@ -1308,7 +1313,7 @@ lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelecto
   </div>
 </div>
 
-<script src="/assets/app.js?v=eca76272" defer></script>
+<script src="/assets/app.js?v=9fa43ab4" defer></script>
 <script src="/assets/share.js?v=e0bc5830" defer></script>
 <script src="/assets/music.js" defer></script>
 </body>
