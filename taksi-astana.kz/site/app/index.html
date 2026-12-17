@@ -336,6 +336,7 @@ window.addEventListener('hashchange',route);
 
 /* ---------- заявки и звонки → счётчики («заявка») ---------- */
 document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a)return;var u=a.getAttribute('href');
+  if(/^https?:\/\//i.test(u)&&a.host&&a.host!==location.host){a.target='_blank';a.rel=((a.getAttribute('rel')||'').replace(/\bnoopener\b/,'')+' noopener').trim();}   /* 17.12: внешняя ссылка — в новой вкладке (tools/ext_links.py) */
   if(u.indexOf('https://wa.me/')===0)ev('app_lead',{method:'whatsapp',screen:(location.hash||'#').slice(1)||navIds[0]});
   else if(u.indexOf('tel:')===0)ev('app_lead',{method:'call',screen:(location.hash||'#').slice(1)||navIds[0]});},true);
 
