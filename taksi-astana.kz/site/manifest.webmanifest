@@ -1,15 +1,13 @@
 {
- "id": "/app/",
- "name": "Такси Астана — приложение",
+ "name": "Такси Астана — Астана",
  "short_name": "Такси Астана",
- "description": "Такси Астана — приложение: поездка, куда едем, услуги, история, вопросы. Заявка в WhatsApp в один тап, открывается и без интернета.",
- "lang": "ru",
- "start_url": "/app/",
+ "start_url": "/",
  "scope": "/",
  "display": "standalone",
- "orientation": "portrait",
  "background_color": "#FAF8F3",
  "theme_color": "#FAF8F3",
+ "lang": "ru",
+ "description": "Надежное такси Астана 🚕🚕🚕 – Караганда. Междугородние поездки от Олега 24/7, комфортные авто, опытные водители, выгодные цены. Закажите такси прямо сейчас!",
  "icons": [
   {
    "src": "/assets/icon-192.png",
@@ -28,24 +26,6 @@
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
-  }
- ],
- "shortcuts": [
-  {
-   "name": "Поездка",
-   "url": "/app/#zayavka"
-  },
-  {
-   "name": "Куда едем",
-   "url": "/app/#route"
-  },
-  {
-   "name": "Услуги",
-   "url": "/app/#ceny"
-  },
-  {
-   "name": "История",
-   "url": "/app/#zakazy"
   }
  ]
 }
