@@ -88,7 +88,7 @@ $all('form.form').forEach(function(f){
     if(!ok)return;
     var name=(f.querySelector('[name=name]')||{}).value||'', phone=(f.querySelector('[name=phone]')||{}).value||'', msg=(f.querySelector('[name=msg]')||{}).value||'';
     var txt='Заявка с сайта:\nИмя: '+name+'\nТелефон: '+phone+(msg?('\nВопрос: '+msg):'');
-    window.open(wa(txt),'_blank');
+    window.open(wa(txt),'_blank','noopener');
     toast("\u041e\u0442\u043a\u0440\u044b\u0432\u0430\u044e WhatsApp \u2014 \u043d\u0430\u043f\u0438\u0448\u0438\u0442\u0435, \u0447\u0442\u043e \u043d\u0443\u0436\u043d\u043e, \u043e\u0442\u0432\u0435\u0442\u0438\u043c");
     f.reset();
   });

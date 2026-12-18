@@ -43,6 +43,8 @@ header.bar{position:sticky;top:0;z-index:50;background:var(--barbg);backdrop-fil
 nav.menu{display:flex;gap:18px;margin-left:auto;font-size:14.5px;font-weight:600}
 nav.menu a{color:var(--mut)}nav.menu a:hover{color:var(--tx)}
 .bar .call{display:inline-flex;align-items:center;gap:7px;background:var(--acc);color:var(--onacc);font-weight:800;padding:9px 15px;border-radius:10px;white-space:nowrap}
+/* шапка 821–1040 px (17.12, пункт «Курсы» — Олег 16.12 «Да ставь в меню»): пункты в одну строку, телефон не уезжает за край */
+@media(min-width:821px) and (max-width:1040px){.bar .row{gap:10px}.logo{font-size:16px;gap:7px}.logo .spark{width:26px;height:26px;font-size:16px}nav.menu{gap:10px;font-size:13.5px}nav.menu a{white-space:nowrap}.bar .call{padding:8px 11px;font-size:14px;gap:5px}}
 .burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--ln);border-radius:10px;background:var(--panel);cursor:pointer;align-items:center;justify-content:center}
 .burger span,.burger span::before,.burger span::after{content:"";display:block;width:20px;height:2px;background:var(--tx);position:relative}
 .burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
@@ -188,6 +190,9 @@ details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
    показываем (Олег 09.12.2026: «Да убирай» — как на главной в «Подробно»). Звонок и WhatsApp остаются на первом экране,
    в «Контактах», в подвале и в плавающей панели. Разметку виджета не трогаем: его скрипт сам ставит ссылку в .wa. */
 .ao-w .card .btns,.ao-w .aoe .btns,.ao-w .btns:has(a[href^="tel:"]){display:none!important}
+/* 17.12: заголовок карточки виджета help на 821 px не влезал («Грузовик: бортсеть 24 В…» — 121 px в 112 px):
+   шрифт тянется от ширины экрана, длинное слово переносится, а не вылезает. Правило гейта «поплывший текст». */
+.ao-w .aox .card h3{font-size:clamp(17px,calc(1.4vw + 8px),22px);overflow-wrap:break-word;hyphens:auto}
 .faqx .fg{font-size:17px;font-weight:700;color:var(--acct);margin:24px 0 10px;padding-top:12px;border-top:1px solid var(--ln);display:flex;align-items:center;gap:8px;letter-spacing:.2px}
 .faqx .fg:first-of-type{border-top:0;padding-top:0;margin-top:4px}
 .faqx details.q summary{font-weight:600}
@@ -971,6 +976,19 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 <h2>Если захотите написать</h2>
 <p>Начинается всё с короткого разговора о деле: что продаёте, кому и откуда клиенты приходят сейчас. Дальше идём по шагам, расписанным на странице <a href="/kak-rabotaem">«Как идёт работа»</a>. Телефон, WhatsApp и почта собраны в <a href="/kontakty">контактах</a>.</p>
 <figure class="scn-wrap vs vs-os_onas_proverka"><svg class="scn" viewBox="0 0 360 228" role="img" aria-label="Четыре способа проверить студию самому"><rect class="o-info" x="8" y="166" width="344" height="58" rx="10"/><g class="o-hint"><text class="o-m" x="180" y="199" text-anchor="middle">Нажмите на строку</text></g><g class="o-tap" tabindex="0"><rect class="o-tr" x="8" y="4" width="344" height="34" rx="9"/><text class="o-t" x="22" y="26">Откройте работы из портфолио</text><path class="o-la" d="M334 16 l6 5 l-6 5"/><g class="o-more"><text class="o-t" x="20" y="191">Засеките, за сколько секунд ясно,</text><text class="o-t" x="20" y="209">что делает сервис</text></g></g><g class="o-tap" tabindex="0"><rect class="o-tr" x="8" y="44" width="344" height="34" rx="9"/><text class="o-t" x="22" y="66">Поставьте наше приложение</text><path class="o-la" d="M334 56 l6 5 l-6 5"/><g class="o-more"><text class="o-t" x="20" y="191">АвтоЭлектрик PRO — из Google Play</text><text class="o-t" x="20" y="209">или App Store</text></g></g><g class="o-tap" tabindex="0"><rect class="o-tr" x="8" y="84" width="344" height="34" rx="9"/><text class="o-t" x="22" y="106">Загляните на pdd-pro.kz</text><path class="o-la" d="M334 96 l6 5 l-6 5"/><g class="o-more"><text class="o-t" x="20" y="191">Наш собственный проект</text><text class="o-t" x="20" y="209">про правила движения</text></g></g><g class="o-tap" tabindex="0"><rect class="o-tr" x="8" y="124" width="344" height="34" rx="9"/><text class="o-t" x="22" y="146">Пройдите тем же путём свой сайт</text><path class="o-la" d="M334 136 l6 5 l-6 5"/><g class="o-more"><text class="o-t" x="20" y="191">Глазами незнакомого человека,</text><text class="o-t" x="20" y="209">с телефона</text></g></g></svg><figcaption><b>Проверьте нас до разговора</b><br>Нажмите на строку.</figcaption></figure>
+<h2>Как устроена работа</h2>
+<p>Порядок один для любого направления. Сначала короткий разговор о деле: что за бизнес, чего хотите, какой бюджет. Потом план или прототип — показываем, как будет, до того как делать. Дальше разработка на проверенной основе, запуск с проверкой на телефоне и настройкой аналитики и ведение — поддержка, реклама и доработки по мере роста. Каждый шаг подробно описан на странице <a href="/kak-rabotaem">«Как идёт работа»</a>.</p>
+<h2>С какими задачами приходят</h2>
+<ul>
+<li>В интернете бизнес не виден — начинают с сайта и карточки на картах.</li>
+<li>Сайт есть, а звонков нет — сначала выясняют причину: открывается ли он на телефоне, заметна ли кнопка звонка, находится ли он в поиске.</li>
+<li>Заявки нужны уже сейчас — тогда подключают Google Рекламу.</li>
+<li>Клиенты приходят снова и снова — есть смысл в приложении.</li>
+<li>Всё запущено, но заниматься этим некому — это сопровождение.</li>
+</ul>
+<p>Какая услуга нужна именно вам, подробнее — на странице <a href="/uslugi">услуг</a>.</p>
+<h2>Что можно взять отдельно</h2>
+<p>Сайт, приложение, Google Рекламу и сопровождение берут по отдельности или вместе. Начинают обычно с того, что даст результат быстрее, остальное добавляют позже. Среди проектов есть сайты для Алматы и Астаны, а ещё готовые сайты и страницы, которые можно взять в аренду помесячно, — каталог на странице <a href="/arenda-saytov">«Аренда сайтов»</a>.</p>
 <h2>Документы и доступы</h2><p>Работаем как ИП OneService, город Алматы. Какие данные мы получаем от вас и как попросить их удалить, сказано в <a href="/politika-konfidencialnosti">политике о персональных данных</a>. Про пароли и права на аккаунты — отдельная страница <a href="/bezopasnost">«Безопасность и доступы»</a>.</p>
 <script>(function(){if(window.__vs)return;window.__vs=1;[].forEach.call(document.querySelectorAll('.vs[data-ab]'),function(f){var g=f.querySelector('.vs-ab');if(!g)return;g.hidden=false;
 var bs=g.querySelectorAll('button');[].forEach.call(bs,function(b){b.addEventListener('click',function(){var s=b.getAttribute('data-s'),on=!f.classList.contains('st-'+s);
@@ -1048,7 +1066,7 @@ lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelecto
 </main>
 <footer>
   <div class="wrap">
-    
+    <nav class="foot-links fnav" aria-label="Разделы сайта"><a href="/uslugi">Услуги</a><a href="/portfolio">Портфолио</a><a href="/arenda-saytov">Аренда сайтов</a><a href="/tseny">Цены</a><a href="/kak-rabotaem">Как идёт работа</a><a href="/o-nas">О нас</a><a href="/bezopasnost">Безопасность и доступы</a><a href="/politika-konfidencialnosti">Политика конфиденциальности</a><a href="/kontakty">Контакты</a></nav>
     <div class="sm">© OneService · Алматы · <a href="tel:+77011211110">+7 701 121 11 10</a>
       <!-- «OneService» позже станет ссылкой на общий сайт по рекламе -->
       <details class="dev"><summary>Разработка — <b>OneService</b></summary>
@@ -1078,6 +1096,6 @@ lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelecto
   </div>
 </div>
 
-<script src="/assets/app.js?v=eca76272" defer></script>
+<script src="/assets/app.js?v=7613595c" defer></script>
 </body>
 </html>
