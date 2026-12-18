@@ -43,6 +43,8 @@ header.bar{position:sticky;top:0;z-index:50;background:var(--barbg);backdrop-fil
 nav.menu{display:flex;gap:18px;margin-left:auto;font-size:14.5px;font-weight:600}
 nav.menu a{color:var(--mut)}nav.menu a:hover{color:var(--tx)}
 .bar .call{display:inline-flex;align-items:center;gap:7px;background:var(--acc);color:var(--onacc);font-weight:800;padding:9px 15px;border-radius:10px;white-space:nowrap}
+/* шапка 821–1040 px (17.12, пункт «Курсы» — Олег 16.12 «Да ставь в меню»): пункты в одну строку, телефон не уезжает за край */
+@media(min-width:821px) and (max-width:1040px){.bar .row{gap:10px}.logo{font-size:16px;gap:7px}.logo .spark{width:26px;height:26px;font-size:16px}nav.menu{gap:10px;font-size:13.5px}nav.menu a{white-space:nowrap}.bar .call{padding:8px 11px;font-size:14px;gap:5px}}
 .burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--ln);border-radius:10px;background:var(--panel);cursor:pointer;align-items:center;justify-content:center}
 .burger span,.burger span::before,.burger span::after{content:"";display:block;width:20px;height:2px;background:var(--tx);position:relative}
 .burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
@@ -188,6 +190,9 @@ details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
    показываем (Олег 09.12.2026: «Да убирай» — как на главной в «Подробно»). Звонок и WhatsApp остаются на первом экране,
    в «Контактах», в подвале и в плавающей панели. Разметку виджета не трогаем: его скрипт сам ставит ссылку в .wa. */
 .ao-w .card .btns,.ao-w .aoe .btns,.ao-w .btns:has(a[href^="tel:"]){display:none!important}
+/* 17.12: заголовок карточки виджета help на 821 px не влезал («Грузовик: бортсеть 24 В…» — 121 px в 112 px):
+   шрифт тянется от ширины экрана, длинное слово переносится, а не вылезает. Правило гейта «поплывший текст». */
+.ao-w .aox .card h3{font-size:clamp(17px,calc(1.4vw + 8px),22px);overflow-wrap:break-word;hyphens:auto}
 .faqx .fg{font-size:17px;font-weight:700;color:var(--acct);margin:24px 0 10px;padding-top:12px;border-top:1px solid var(--ln);display:flex;align-items:center;gap:8px;letter-spacing:.2px}
 .faqx .fg:first-of-type{border-top:0;padding-top:0;margin-top:4px}
 .faqx details.q summary{font-weight:600}
@@ -762,6 +767,28 @@ details[open]::details-content{block-size:auto}
 .sz-merc,.sz-bulb{fill:#e07a1f;transition:y .3s,height .3s,fill .3s}.sz-merc.cold,.sz-bulb.cold{fill:#2f7fd1}
 @media (prefers-reduced-motion: reduce){.gx-spin,.gx-plan,.gx-n.on,.ad .ad-line,.ad-kick{animation:none}}
 
+.vs{--v-dirt:color-mix(in srgb,color-mix(in srgb,var(--acc2) 67%,var(--acc)) 45%,var(--bg));--v-dirt2:color-mix(in srgb,color-mix(in srgb,var(--acc2) 67%,var(--acc)) 62%,var(--bg))}
+.vs .scn{max-width:560px;margin:0 auto}
+.vs-ab{margin:6px 0 0}.vs .vs-ab[hidden]{display:none}.vs-ab .chip{cursor:pointer;font-family:inherit}
+.vs .v-st{fill:var(--tx);font:700 12px Arial,Helvetica,sans-serif}
+.vs .v-t{fill:var(--tx);font:700 11px Arial,Helvetica,sans-serif}
+.vs .v-ts{fill:var(--mut);font:600 10px Arial,Helvetica,sans-serif}
+.vs .v-dot-bad{fill:var(--acc2)}.vs .v-dot-ok{fill:var(--ok)}.vs tspan.v-dot-bad,.vs tspan.v-dot-ok{font-size:15px}
+.vs .v-body{fill:var(--panel2);stroke:var(--tx);stroke-width:2.2}
+.vs .v-win{fill:var(--mut);opacity:.35}.vs .v-wh{fill:var(--tx)}.vs .v-hub{fill:var(--panel2)}
+.vs .v-ln{fill:none;stroke:var(--mut);stroke-width:1.4}
+.vs .v-link{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:5 5}
+.vs .v-acc{fill:var(--acc)}.vs .v-bad{fill:var(--acc2)}.vs .v-ok{fill:var(--ok)}
+@keyframes vs-a{0%,40%{opacity:1}55%,100%{opacity:0}}
+@keyframes vs-b{0%,45%{opacity:0}60%,100%{opacity:1}}
+@keyframes vs-dash{to{stroke-dashoffset:-40}}
+.vs .va{animation:vs-a 7s ease-in-out infinite alternate}
+.vs .vb{opacity:0;animation:vs-b 7s ease-in-out infinite alternate}
+.vs.st-a .va,.vs.st-b .vb{animation:none;opacity:1}
+.vs.st-a .vb,.vs.st-b .va{animation:none;opacity:0}
+@media (prefers-reduced-motion:no-preference){.vs .v-link{animation:vs-dash 2s linear infinite}}
+@media (prefers-reduced-motion:reduce){.vs *{animation:none!important}.vs .va{opacity:0}.vs .vb{opacity:1}.vs.st-a .va{opacity:1}.vs.st-a .vb{opacity:0}}
+
 /* дизайн remont-akpp-astana:A2 «Свежий сервис» (tools/site_design.py) */
 @font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/golos-text-400-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F}@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/golos-text-400-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/golos-text-400-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/golos-text-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}body,.form input,.form textarea,button,input,textarea{font-family:'Golos Text',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2,h3,.logo,.btn,.bar .call,.sec-head .tag,.mbar a,.mbar button,.pbot-fab,.hero .badge{font-family:'Golos Text',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2{letter-spacing:-.015em}.task b,.task span,.svc-card b{overflow-wrap:anywhere;hyphens:auto}.task>div{min-width:0}.task{flex-direction:column;gap:6px}nav.menu{gap:clamp(10px,1.3vw,18px)}nav.menu a,.logo{white-space:nowrap}@media(max-width:480px){.cta-eq:has(>.btn:nth-child(3)) .btn{font-size:13px;padding:12px 6px;gap:5px}}
 .band-y .muted,.band-y .step>div{color:var(--onacc)}
@@ -835,6 +862,7 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
     <input type="checkbox" id="nav-t">
     <label class="burger" for="nav-t" aria-label="Меню"><span></span></label>
     <nav class="menu" aria-label="Меню">
+      <a href="/uslugi">Услуги</a>
       <a href="/diagnostika-akpp-astana">Диагностика</a>
       <a href="/remont-gidrobloka-akpp-astana">Гидроблок</a>
       <a href="/remont-variatora-astana">Вариатор</a>
@@ -858,7 +886,7 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
       <!--hero--><style>.mfx{position:absolute;left:0;right:0;top:0;height:540px;max-height:100%;overflow:hidden;pointer-events:none;z-index:-1;opacity:var(--mfx-o,1);background:radial-gradient(30% 36% at 68% 0%,color-mix(in srgb,var(--acc) 9%,transparent),transparent 100%)}:has(>.mfx){position:relative;isolation:isolate}@media (min-width:821px){.x2 .hero-tx:has(>.mfx){position:static;isolation:auto}.x2:has(.mfx){position:relative;isolation:isolate}.x2 .mfx{height:100%}}:has(>.mfx)>:is(p,.meta,nav){text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 9px var(--bg)}:has(>.mfx) :is(.btn,.cta,.cta a){text-shadow:none}html.js .prose.reveal{opacity:1;transform:none;transition:none;animation:none}.mfx>svg{position:absolute;fill:none;stroke:var(--acc);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.mfx .p1{right:0;top:0}.mfx .p2{left:0;top:170px}.mfx .p3{right:0;top:330px}.mfx .l{opacity:.2}.mfx .r{opacity:.55;stroke-width:2.4;stroke-dasharray:9 91;animation:mfx-run 4.2s linear infinite}.mfx .d{fill:var(--acc);stroke:none;opacity:.4;animation:mfx-float 4s ease-in-out infinite alternate}@keyframes mfx-run{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}@keyframes mfx-float{to{transform:translateY(-9px);opacity:.12}}@media (prefers-reduced-motion:reduce){.mfx *{animation:none!important}}.mfx .g1{animation:mfx-g1 22s linear infinite}.mfx .g2{animation:mfx-g2 22s linear infinite}@keyframes mfx-g1{to{transform:rotate(360deg)}}@keyframes mfx-g2{to{transform:rotate(-504deg)}}</style><div class="mfx mfx-gears" aria-hidden="true"><svg class="p1" width="200" height="220" viewBox="0 0 200 220"><g class="l"><g transform="translate(158 46)"><g class="g1"><path d="M42.6 -5.8L51.9 -3.7L51.9 3.7L42.6 5.8L40.9 13.3L48.3 19.1L45.1 25.9L35.9 23.7L31.1 29.7L35.3 38.2L29.4 42.9L22.1 36.9L15.1 40.3L15.2 49.7L7.9 51.4L3.9 42.8L-3.9 42.8L-7.9 51.4L-15.2 49.7L-15.1 40.3L-22.1 36.9L-29.4 42.9L-35.3 38.2L-31.1 29.7L-35.9 23.7L-45.1 25.9L-48.3 19.1L-40.9 13.3L-42.6 5.8L-51.9 3.7L-51.9 -3.7L-42.6 -5.8L-40.9 -13.3L-48.3 -19.1L-45.1 -25.9L-35.9 -23.7L-31.1 -29.7L-35.3 -38.2L-29.4 -42.9L-22.1 -36.9L-15.1 -40.3L-15.2 -49.7L-7.9 -51.4L-3.9 -42.8L3.9 -42.8L7.9 -51.4L15.2 -49.7L15.1 -40.3L22.1 -36.9L29.4 -42.9L35.3 -38.2L31.1 -29.7L35.9 -23.7L45.1 -25.9L48.3 -19.1L40.9 -13.3Z"/><circle r="26"/><circle r="9"/></g></g><g transform="translate(90 108)"><g class="g2"><path d="M29.0 -1.4L38.0 1.5L36.9 9.0L27.5 9.3L24.3 15.9L29.8 23.5L24.5 29.0L16.7 23.7L10.3 27.1L10.3 36.6L2.8 37.9L-0.4 29.0L-7.6 28.0L-13.1 35.7L-20.0 32.3L-17.4 23.2L-22.6 18.2L-31.6 21.1L-35.2 14.4L-27.7 8.6L-29.0 1.4L-38.0 -1.5L-36.9 -9.0L-27.5 -9.3L-24.3 -15.9L-29.8 -23.5L-24.5 -29.0L-16.7 -23.7L-10.3 -27.1L-10.3 -36.6L-2.8 -37.9L0.4 -29.0L7.6 -28.0L13.1 -35.7L20.0 -32.3L17.4 -23.2L22.6 -18.2L31.6 -21.1L35.2 -14.4L27.7 -8.6Z"/><circle r="18"/><circle r="6"/></g></g></g><circle class="d" style="animation-delay:-0.0s" cx="60" cy="40" r="2.4"/><circle class="d" style="animation-delay:-0.7s" cx="170" cy="150" r="2"/></svg><svg class="p2" width="130" height="200" viewBox="0 0 130 200"><g class="l"><g transform="translate(10 104)"><g class="g1"><path d="M38.5 -6.1L47.8 -4.0L47.8 4.0L38.5 6.1L36.4 14.0L43.4 20.4L39.4 27.4L30.3 24.5L24.5 30.3L27.4 39.4L20.4 43.4L14.0 36.4L6.1 38.5L4.0 47.8L-4.0 47.8L-6.1 38.5L-14.0 36.4L-20.4 43.4L-27.4 39.4L-24.5 30.3L-30.3 24.5L-39.4 27.4L-43.4 20.4L-36.4 14.0L-38.5 6.1L-47.8 4.0L-47.8 -4.0L-38.5 -6.1L-36.4 -14.0L-43.4 -20.4L-39.4 -27.4L-30.3 -24.5L-24.5 -30.3L-27.4 -39.4L-20.4 -43.4L-14.0 -36.4L-6.1 -38.5L-4.0 -47.8L4.0 -47.8L6.1 -38.5L14.0 -36.4L20.4 -43.4L27.4 -39.4L24.5 -30.3L30.3 -24.5L39.4 -27.4L43.4 -20.4L36.4 -14.0Z"/><circle r="24"/><circle r="8"/></g></g></g><path class="l" d="M0 182h30q12 0 12 12v6"/><path class="r" pathLength="100" style="animation-delay:-0.0s" d="M0 182h30q12 0 12 12v6"/></svg><svg class="p3" width="190" height="130" viewBox="0 0 190 130"><path class="l" d="M190 40h-60q-12 0-12 12v28q0 12-12 12H52"/><path class="r" pathLength="100" style="animation-delay:-0.0s" d="M190 40h-60q-12 0-12 12v28q0 12-12 12H52"/><circle class="d" style="animation-delay:-0.0s" cx="52" cy="92" r="3"/></svg></div><!--/hero-->
 <h1>Что нужно знать о ремонте АКПП: сроки, цены, симптомы поломки</h1>
       <div class="meta"><span>📅 2025-06-30</span><span>Ремонт АКПП Астана</span></div>
-      <img width="500" height="345" class="cover reveal" src="/assets/img/fcf0fcd3bf622b759cdc.jpg" alt="Что нужно знать о ремонте АКПП: сроки, цены, симптомы поломки" loading="eager" decoding="async">
+      <picture><source type="image/webp" srcset="/assets/img/fcf0fcd3bf622b759cdc.webp"><img width="500" height="345" class="cover reveal" src="/assets/img/fcf0fcd3bf622b759cdc.jpg" alt="Что нужно знать о ремонте АКПП: сроки, цены, симптомы поломки" loading="eager" decoding="async"></picture>
       <div class="prose"><h2>🚘 Что нужно знать о ремонте АКПП: сроки, симптомы, цены и ответы на частые вопросы</h2>
 <p>Автоматическая коробка передач (АКПП) — один из самых сложных и чувствительных узлов автомобиля. Она обеспечивает комфорт в движении, но требует внимания к состоянию и своевременного обслуживания. В этой статье разберёмся, <strong>когда стоит обращаться в сервис</strong>, <strong>сколько стоит ремонт АКПП</strong>, и <strong>на что обратить внимание, чтобы избежать серьёзных проблем</strong>.</p>
 <h2>❓ Какие коробки мы обслуживаем?</h2>
@@ -888,13 +916,27 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 <p>Да. На все виды работ предоставляется гарантия от <strong>3 до 12 месяцев</strong>, в зависимости от объёма ремонта и типа коробки. Условия гарантии оговариваются заранее и прописываются в договоре.</p>
 <h2>📅 Нужно ли записываться?</h2>
 <p>✅ Да, особенно если вы хотите сэкономить время. Запись на диагностику позволяет мастерам заранее подготовиться к приёму автомобиля и сократить время простоя.</p>
+<figure class="scn-wrap vs vs-aa_hub_zvonok" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Четыре карточки: марка и год, тип коробки, что делали с машиной, как проявляется; сначала звонок «не едет», потом заполненные карточки"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> слишком коротко</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> достаточно подробно</text></g><rect x="24" y="50" width="150" height="46" rx="10" style="fill:var(--panel);stroke:var(--mut);stroke-width:1.8"/><text class="v-ts" x="99" y="78" text-anchor="middle">марка и год</text><rect x="184" y="50" width="150" height="46" rx="10" style="fill:var(--panel);stroke:var(--mut);stroke-width:1.8"/><text class="v-ts" x="259" y="78" text-anchor="middle">тип коробки</text><rect x="24" y="110" width="150" height="46" rx="10" style="fill:var(--panel);stroke:var(--mut);stroke-width:1.8"/><text class="v-ts" x="99" y="138" text-anchor="middle">что делали</text><rect x="184" y="110" width="150" height="46" rx="10" style="fill:var(--panel);stroke:var(--mut);stroke-width:1.8"/><text class="v-ts" x="259" y="138" text-anchor="middle">как проявляется</text><g class="va"><text class="v-ts" x="180" y="178" text-anchor="middle" style="fill:var(--acc2)">«коробка не едет» — мало для начала</text><circle cx="330" cy="28" r="11" style="fill:var(--panel);stroke:var(--acc2);stroke-width:2"/><path d="M326 24 l8 8 M334 24 l-8 8" style="fill:none;stroke:var(--acc2);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"/></g><g class="vb"><circle cx="150" cy="76" r="8" style="fill:var(--panel);stroke:var(--ok);stroke-width:2"/><path d="M145 76 l3.5 3.5 l6.5 -7" style="fill:none;stroke:var(--ok);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"/><circle cx="310" cy="76" r="8" style="fill:var(--panel);stroke:var(--ok);stroke-width:2"/><path d="M305 76 l3.5 3.5 l6.5 -7" style="fill:none;stroke:var(--ok);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"/><circle cx="150" cy="136" r="8" style="fill:var(--panel);stroke:var(--ok);stroke-width:2"/><path d="M145 136 l3.5 3.5 l6.5 -7" style="fill:none;stroke:var(--ok);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"/><circle cx="310" cy="136" r="8" style="fill:var(--panel);stroke:var(--ok);stroke-width:2"/><path d="M305 136 l3.5 3.5 l6.5 -7" style="fill:none;stroke:var(--ok);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"/><text class="v-ts" x="180" y="180" text-anchor="middle" style="fill:var(--ok)">достаточно, чтобы подготовиться</text></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">«Не едет»</button><button type="button" class="chip" data-s="b" aria-pressed="false">Четыре пункта</button></div><figcaption><b>Четыре слова по телефону — и мастер знает, с чего начать</b><br>Марка и год, тип коробки, что с ней делали и как это проявляется. Остальное уточним при записи.</figcaption></figure>
+
 <h2>🧭 Только ли по Астане?</h2>
 <p>Основная мастерская находится в Астане, но многие клиенты приезжают из пригородов и близлежащих районов. Также возможна эвакуация автомобиля в случае серьёзной неисправности.</p><h3>📌 Важно</h3>
 <p>Если ваша АКПП начала вести себя необычно — <strong>не ждите</strong>, пока коробка окончательно выйдет из строя. Чем раньше вы обратитесь, тем больше шансов отделаться лёгким ремонтом и сохранить кошелёк.</p>
 <p>🔧 Если вы ищете проверенный сервис по ремонту АКПП в Астане — выбирайте специалистов с опытом, гарантией и прозрачным подходом к работе.</p>
 <h2>📍 Где находится и как записаться</h2>
 <p>
-<ul><li>Адрес: <strong>г. Астана, Бозбиик 24</strong> — удобно добраться; возможна эвакуация автомобиля при необходимости</li><li>Телефон для связи: <strong><a class="tel-in" href="tel:+77012996599">8 (701) 299‑65‑99</a></strong>; WhatsApp/Telegram доступны круглосуточно</li><li>Режим работы: без выходных, ежедневно с 9:00 до 20:00</li></ul></p></div>
+<ul><li>Адрес: <strong>г. Астана, Бозбиик 24</strong> — удобно добраться; возможна эвакуация автомобиля при необходимости</li><li>Телефон для связи: <strong><a class="tel-in" href="tel:+77012996599">8 (701) 299‑65‑99</a></strong>; WhatsApp/Telegram доступны круглосуточно</li><li>Режим работы: без выходных, ежедневно с 9:00 до 20:00</li></ul></p>
+<script>(function(){if(window.__vs)return;window.__vs=1;[].forEach.call(document.querySelectorAll('.vs[data-ab]'),function(f){var g=f.querySelector('.vs-ab');if(!g)return;g.hidden=false;
+var bs=g.querySelectorAll('button');[].forEach.call(bs,function(b){b.addEventListener('click',function(){var s=b.getAttribute('data-s'),on=!f.classList.contains('st-'+s);
+f.classList.remove('st-a','st-b');[].forEach.call(bs,function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false');});
+if(on){f.classList.add('st-'+s);b.classList.add('on');b.setAttribute('aria-pressed','true');}});});});var lb,im,cp,last;function close(){if(!lb||lb.hidden)return;lb.hidden=true;document.documentElement.style.overflow='';if(last)last.focus();}
+function open(a){if(!lb){lb=document.createElement('div');lb.className='vs-lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Фото');
+lb.innerHTML='<button type="button" class="vs-lb-x" aria-label="Закрыть">×</button><img alt=""><p></p>';document.body.appendChild(lb);
+im=lb.querySelector('img');cp=lb.querySelector('p');lb.addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});}
+var i=a.querySelector('img'),w=a.querySelector('source[type="image/webp"]'),ss=w&&(w.getAttribute('srcset')||'').split(',').pop().trim().split(' ')[0];
+last=a;im.src=ss||(i&&i.currentSrc)||a.getAttribute('href');im.alt=i?i.alt:'';cp.textContent=a.getAttribute('data-cap')||'';
+lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelector('.vs-lb-x').focus();}
+[].forEach.call(document.querySelectorAll('.vs-ph-a'),function(a){a.addEventListener('click',function(e){e.preventDefault();open(a);});});})();</script></div>
       <div class="cta" style="margin-top:18px"><button type="button" class="btn primary ao-share" data-sh-t="Что нужно знать о ремонте АКПП: сроки, цены, симптомы поломки" data-sh-u="https://remont-akpp-astana.kz/news/chto-nuzhno-znat-o-remonte-akpp-sroki-tseny">Поделиться</button></div>
     </article>
     <aside>
@@ -922,7 +964,7 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
     <div class="hscroll" role="list"><a class="post-card reveal" href="/news/remont-akpp-hyundai-veloster-avtomobil-ehal"><picture><source type="image/webp" srcset="/assets/img/525fae82b503d8df4228-800w.webp 800w, /assets/img/525fae82b503d8df4228.webp 1672w" sizes="100vw"><img width="1672" height="941" src="/assets/img/525fae82b503d8df4228.png" alt="Ремонт АКПП Hyundai Veloster" loading="lazy" decoding="async"></picture><div class="b"><div class="t">Ремонт АКПП Hyundai Veloster — автомобиль ехал только назад</div><div class="d">📅 2026-10-23</div></div></a>
 <a class="post-card reveal" href="/news/kapitalnyy-remont-akpp-mini-cooper-countryman"><picture><source type="image/webp" srcset="/assets/img/97aa6caa0988f369c641-800w.webp 800w, /assets/img/97aa6caa0988f369c641.webp 1672w" sizes="100vw"><img width="1672" height="941" src="/assets/img/97aa6caa0988f369c641.png" alt="Ремонт АКПП Mini Cooper Countryman" loading="lazy" decoding="async"></picture><div class="b"><div class="t">Капитальный ремонт АКПП Mini Cooper Countryman</div><div class="d">📅 2026-10-07</div></div></a>
 <a class="post-card reveal" href="/news/remont-akpp-kia-sportage-2016-vosstanovlenie"><picture><source type="image/webp" srcset="/assets/img/6c712f484fbf7edb196c-800w.webp 800w, /assets/img/6c712f484fbf7edb196c.webp 1672w" sizes="100vw"><img width="1672" height="941" src="/assets/img/6c712f484fbf7edb196c.png" alt="Ремонт АКПП Kia Sportage 2016 — восстановление работы коробки" loading="lazy" decoding="async"></picture><div class="b"><div class="t">Ремонт АКПП Kia Sportage 2016 — восстановление работы коробки</div><div class="d">📅 2026-09-26</div></div></a>
-<a class="post-card reveal" href="/news/oshibki-akpp-po-elektronike-kogda-razbirat"><picture><source type="image/webp" media="(max-width:520px)" srcset="/assets/img/edffb4585186b74587a0-800w.webp"><img width="1536" height="1024" src="/assets/img/edffb4585186b74587a0.jpg" alt="Ошибки АКПП по электронике — когда разбирать коробку рано" loading="lazy" decoding="async"></picture><div class="b"><div class="t">Ошибки АКПП по электронике — когда разбирать коробку рано</div><div class="d">📅 2026-09-09</div></div></a></div>
+<a class="post-card reveal" href="/news/oshibki-akpp-po-elektronike-kogda-razbirat"><picture><source type="image/webp" srcset="/assets/img/edffb4585186b74587a0-800w.webp 800w, /assets/img/edffb4585186b74587a0.webp 1536w" sizes="100vw"><img width="1536" height="1024" src="/assets/img/edffb4585186b74587a0.jpg" alt="Ошибки АКПП по электронике — когда разбирать коробку рано" loading="lazy" decoding="async"></picture><div class="b"><div class="t">Ошибки АКПП по электронике — когда разбирать коробку рано</div><div class="d">📅 2026-09-09</div></div></a></div>
   </div>
 </section>
 <section class="sec" id="kontakty">
@@ -952,7 +994,7 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
       </div>
     </div>
     <nav class="quick-nav" aria-label="Разделы сайта">
-      <a href="/diagnostika-akpp-astana">Диагностика</a><a href="/remont-gidrobloka-akpp-astana">Гидроблок</a><a href="/remont-variatora-astana">Вариатор</a><a href="/zamena-masla-akpp-astana">Замена масла</a><a href="/adaptatsiya-akpp-astana">Адаптация</a><a href="/#simptomy">Что с коробкой?</a><a href="/#ceny">Цены</a><a href="/news">Статьи</a><a href="/kontakty">Контакты</a>
+      <a href="/uslugi">Услуги</a><a href="/diagnostika-akpp-astana">Диагностика</a><a href="/remont-gidrobloka-akpp-astana">Гидроблок</a><a href="/remont-variatora-astana">Вариатор</a><a href="/zamena-masla-akpp-astana">Замена масла</a><a href="/adaptatsiya-akpp-astana">Адаптация</a><a href="/#simptomy">Что с коробкой?</a><a href="/#ceny">Цены</a><a href="/news">Статьи</a><a href="/kontakty">Контакты</a>
     </nav>
   </div>
 </section>
@@ -990,6 +1032,6 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
   </div>
 </div>
 
-<script src="/assets/app.js" defer></script>
+<script src="/assets/app.js?v=b8145df6" defer></script>
 </body>
 </html>
