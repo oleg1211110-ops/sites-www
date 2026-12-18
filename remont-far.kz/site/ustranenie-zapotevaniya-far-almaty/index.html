@@ -43,6 +43,8 @@ header.bar{position:sticky;top:0;z-index:50;background:var(--barbg);backdrop-fil
 nav.menu{display:flex;gap:18px;margin-left:auto;font-size:14.5px;font-weight:600}
 nav.menu a{color:var(--mut)}nav.menu a:hover{color:var(--tx)}
 .bar .call{display:inline-flex;align-items:center;gap:7px;background:var(--acc);color:var(--onacc);font-weight:800;padding:9px 15px;border-radius:10px;white-space:nowrap}
+/* шапка 821–1040 px (17.12, пункт «Курсы» — Олег 16.12 «Да ставь в меню»): пункты в одну строку, телефон не уезжает за край */
+@media(min-width:821px) and (max-width:1040px){.bar .row{gap:10px}.logo{font-size:16px;gap:7px}.logo .spark{width:26px;height:26px;font-size:16px}nav.menu{gap:10px;font-size:13.5px}nav.menu a{white-space:nowrap}.bar .call{padding:8px 11px;font-size:14px;gap:5px}}
 .burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--ln);border-radius:10px;background:var(--panel);cursor:pointer;align-items:center;justify-content:center}
 .burger span,.burger span::before,.burger span::after{content:"";display:block;width:20px;height:2px;background:var(--tx);position:relative}
 .burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
@@ -188,6 +190,9 @@ details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
    показываем (Олег 09.12.2026: «Да убирай» — как на главной в «Подробно»). Звонок и WhatsApp остаются на первом экране,
    в «Контактах», в подвале и в плавающей панели. Разметку виджета не трогаем: его скрипт сам ставит ссылку в .wa. */
 .ao-w .card .btns,.ao-w .aoe .btns,.ao-w .btns:has(a[href^="tel:"]){display:none!important}
+/* 17.12: заголовок карточки виджета help на 821 px не влезал («Грузовик: бортсеть 24 В…» — 121 px в 112 px):
+   шрифт тянется от ширины экрана, длинное слово переносится, а не вылезает. Правило гейта «поплывший текст». */
+.ao-w .aox .card h3{font-size:clamp(17px,calc(1.4vw + 8px),22px);overflow-wrap:break-word;hyphens:auto}
 .faqx .fg{font-size:17px;font-weight:700;color:var(--acct);margin:24px 0 10px;padding-top:12px;border-top:1px solid var(--ln);display:flex;align-items:center;gap:8px;letter-spacing:.2px}
 .faqx .fg:first-of-type{border-top:0;padding-top:0;margin-top:4px}
 .faqx details.q summary{font-weight:600}
@@ -1030,6 +1035,15 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 <li>После замены лампы проверяйте, что крышка села ровно и закрылась.</li>
 </ul>
 <p>Если одна причина — не вода, а общая неисправность оптики, пригодится разбор <a href="/news/prichiny-neispravnostey-far">«Топ-5 причин неисправностей фар»</a> и статья <a href="/news/germetizatsiya-i-restavratsiya-far">о полной герметизации и реставрации фар</a>. Разбитое стекло меняют отдельно — это <a href="/zamena-stekla-fary-almaty">замена стекла фары</a>, а сломанные ушки крепления — <a href="/remont-korpusa-i-krepleniy-far-almaty">ремонт корпуса и креплений</a>.</p>
+<h2>Конденсат или протечка: как отличить</h2>
+<p>Лёгкий туман на стекле изнутри после мойки, дождя или резкого перепада температур — это ещё не поломка: фара «дышит» через вентиляцию, и тонкая плёнка влаги обычно уходит сама, когда свет включён и стекло прогрелось. Тревожные признаки другие: капли и потёки на стекле остаются на сутки и дольше, на дне фары стоит вода, туман возвращается после каждой мойки или дождя, стекло изнутри покрылось белёсым налётом.</p>
+<p>Если фара прояснилась за несколько часов — понаблюдайте. Если нет — лучше показать её, пока вода не добралась до отражателя и контактов.</p>
+<h2>Что запомнить и сказать мастеру</h2>
+<ul><li>когда впервые заметили влагу: после мойки, дождя, замены лампы, ремонта бампера или ДТП;</li><li>одна фара или обе — одинаковые ли капли;</li><li>уходит ли туман с включённым светом и за сколько;</li><li>меняли ли лампу и села ли крышка на место до конца;</li><li>разбирали ли фару раньше и кто.</li></ul>
+<p>По этим ответам заранее видно, где искать: в крышке лампы, вентиляции, трещине или шве стекла. Фото фары днём и вечером с включённым светом тоже помогает.</p>
+<figure class="scn-wrap vs vs-rf_zvonok" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Телефон с сообщением: сначала одна фраза «плохо светит», затем четыре пункта, которые стоит назвать мастеру"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> одна расплывчатая фраза</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> четыре ясных пункта</text></g><rect x="24" y="40" width="96" height="140" rx="14" style="fill:var(--panel2);stroke:var(--tx);stroke-width:2.6"/><rect x="34" y="56" width="76" height="100" rx="6" style="fill:var(--panel);stroke:var(--mut);stroke-width:1.6"/><circle cx="72" cy="168" r="5" style="fill:var(--mut);stroke:var(--tx);stroke-width:1.6"/><g class="va"><rect x="140" y="70" width="196" height="44" rx="10" style="fill:var(--panel2);stroke:var(--acc2);stroke-width:2.4"/><text class="v-ts" x="238" y="98" text-anchor="middle" style="fill:var(--acc2)">«Плохо светит…»</text><text class="v-ts" x="238" y="140" text-anchor="middle" style="fill:var(--mut)">что именно не так — пока не ясно</text></g><g class="vb"><text class="v-ts" x="160" y="66" text-anchor="start">фото днём и с включённым светом</text><circle cx="146" cy="62" r="8" style="fill:var(--panel);stroke:var(--ok);stroke-width:2"/><path d="M141 62 l3.5 3.5 l6.5 -7" style="fill:none;stroke:var(--ok);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"/><text class="v-ts" x="160" y="96" text-anchor="start">марка, модель и год</text><circle cx="146" cy="92" r="8" style="fill:var(--panel);stroke:var(--ok);stroke-width:2"/><path d="M141 92 l3.5 3.5 l6.5 -7" style="fill:none;stroke:var(--ok);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"/><text class="v-ts" x="160" y="126" text-anchor="start">что случилось с фарой</text><circle cx="146" cy="122" r="8" style="fill:var(--panel);stroke:var(--ok);stroke-width:2"/><path d="M141 122 l3.5 3.5 l6.5 -7" style="fill:none;stroke:var(--ok);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"/><text class="v-ts" x="160" y="156" text-anchor="start">что делали с машиной</text><circle cx="146" cy="152" r="8" style="fill:var(--panel);stroke:var(--ok);stroke-width:2"/><path d="M141 152 l3.5 3.5 l6.5 -7" style="fill:none;stroke:var(--ok);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"/></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Расплывчато</button><button type="button" class="chip" data-s="b" aria-pressed="false">Четыре пункта</button></div><figcaption><b>Что прислать мастеру до визита</b><br>Фото фары днём и вечером с включённым светом, марка и год, что делали с машиной: мыли под напором, снимали бампер, меняли лампу.</figcaption></figure>
+<h2>Чего лучше не делать самому</h2>
+<p>Не сверлите дыры в корпусе «для просушки» и не заливайте шов обычным силиконом: влага уйдёт ненадолго, а лишние отверстия и грязный шов потом мешают нормальной герметизации. Не сушите фару феном вплотную: стекло и покрытие отражателя от перегрева портятся. Не включайте ксеноновую фару, если внутри стоит вода.</p>
 <h2>Преимущества работы с нами</h2><ul><li>Опыт более 20 лет</li><li>Работаем со всеми марками авто (легковые, грузовые, спецтехника)</li><li>Используем только качественные герметики и материалы</li><li>Быстрое устранение запотевания — от 1 часа</li><li>Доступные цены — от 8000 тг</li><li>Возможен выезд по Алматы и Алматинской области</li></ul>
 <h2>💰 Цены на устранение запотевания</h2>
 <p>Цена зависит от марки автомобиля и состояния фары:</p>
@@ -1188,6 +1202,6 @@ lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelecto
   </div>
 </div>
 
-<script src="/assets/app.js" defer></script>
+<script src="/assets/app.js?v=b8145df6" defer></script>
 </body>
 </html>
