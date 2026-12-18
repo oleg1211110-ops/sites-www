@@ -43,6 +43,8 @@ header.bar{position:sticky;top:0;z-index:50;background:var(--barbg);backdrop-fil
 nav.menu{display:flex;gap:18px;margin-left:auto;font-size:14.5px;font-weight:600}
 nav.menu a{color:var(--mut)}nav.menu a:hover{color:var(--tx)}
 .bar .call{display:inline-flex;align-items:center;gap:7px;background:var(--acc);color:var(--onacc);font-weight:800;padding:9px 15px;border-radius:10px;white-space:nowrap}
+/* шапка 821–1040 px (17.12, пункт «Курсы» — Олег 16.12 «Да ставь в меню»): пункты в одну строку, телефон не уезжает за край */
+@media(min-width:821px) and (max-width:1040px){.bar .row{gap:10px}.logo{font-size:16px;gap:7px}.logo .spark{width:26px;height:26px;font-size:16px}nav.menu{gap:10px;font-size:13.5px}nav.menu a{white-space:nowrap}.bar .call{padding:8px 11px;font-size:14px;gap:5px}}
 .burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--ln);border-radius:10px;background:var(--panel);cursor:pointer;align-items:center;justify-content:center}
 .burger span,.burger span::before,.burger span::after{content:"";display:block;width:20px;height:2px;background:var(--tx);position:relative}
 .burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
@@ -188,6 +190,9 @@ details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
    показываем (Олег 09.12.2026: «Да убирай» — как на главной в «Подробно»). Звонок и WhatsApp остаются на первом экране,
    в «Контактах», в подвале и в плавающей панели. Разметку виджета не трогаем: его скрипт сам ставит ссылку в .wa. */
 .ao-w .card .btns,.ao-w .aoe .btns,.ao-w .btns:has(a[href^="tel:"]){display:none!important}
+/* 17.12: заголовок карточки виджета help на 821 px не влезал («Грузовик: бортсеть 24 В…» — 121 px в 112 px):
+   шрифт тянется от ширины экрана, длинное слово переносится, а не вылезает. Правило гейта «поплывший текст». */
+.ao-w .aox .card h3{font-size:clamp(17px,calc(1.4vw + 8px),22px);overflow-wrap:break-word;hyphens:auto}
 .faqx .fg{font-size:17px;font-weight:700;color:var(--acct);margin:24px 0 10px;padding-top:12px;border-top:1px solid var(--ln);display:flex;align-items:center;gap:8px;letter-spacing:.2px}
 .faqx .fg:first-of-type{border-top:0;padding-top:0;margin-top:4px}
 .faqx details.q summary{font-weight:600}
@@ -1033,6 +1038,66 @@ details[open]::details-content{block-size:auto}
 .vs-pk_spisok .t3{animation:vs-pk_spisok-t 3.2s ease-out 1.2s infinite}
 }
 
+.vs-pk_dubel .pp{fill:none;stroke:var(--tx);stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+.vs-pk_dubel .pi{fill:none;stroke:var(--panel2);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.vs-pk_dubel .bx{fill:var(--panel2);stroke:var(--tx);stroke-width:2.2;stroke-linejoin:round}
+.vs-pk_dubel .gr{stroke:var(--mut);stroke-width:1.6;stroke-dasharray:6 5;fill:none}
+.vs-pk_dubel .dirt{fill:var(--v-dirt2)}
+.vs-pk_dubel .dirtl{fill:var(--v-dirt)}
+.vs-pk_dubel .wt{fill:none;stroke:var(--acc2);stroke-width:5;stroke-dasharray:11 11;stroke-linecap:round}
+.vs-pk_dubel .wf{fill:color-mix(in srgb,var(--acc2) 35%,var(--panel));stroke:none}
+.vs-pk_dubel .ac{fill:var(--acc);stroke:var(--tx);stroke-width:1.6;stroke-linejoin:round}
+.vs-pk_dubel .acs{fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.vs-pk_dubel .okf{fill:var(--ok);stroke:none}
+.vs-pk_dubel .oks{fill:none;stroke:var(--ok);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.vs-pk_dubel .badf{fill:var(--acc2);stroke:none}
+.vs-pk_dubel .ln{fill:none;stroke:var(--mut);stroke-width:1.6;stroke-linecap:round}
+.vs-pk_dubel .tl{fill:none;stroke:var(--tx);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.vs-pk_dubel .ice{fill:color-mix(in srgb,var(--acc2) 16%,var(--panel));stroke:var(--acc2);stroke-width:1.6;stroke-linejoin:round}
+.vs-pk_dubel .wh{fill:var(--panel);stroke:var(--tx);stroke-width:2}
+@keyframes vs-pk_dubel-fl{to{stroke-dashoffset:-44}}
+@keyframes vs-pk_dubel-bob{0%,100%{transform:translate(0,0)}50%{transform:translate(0,var(--d,6px))}}
+@keyframes vs-pk_dubel-fall{0%{transform:translate(0,-6px);opacity:0}20%{opacity:1}100%{transform:translate(0,var(--d,26px));opacity:0}}
+@keyframes vs-pk_dubel-fade{0%,15%{opacity:1;transform:scale(1)}70%,100%{opacity:0;transform:scale(.3)}}
+@keyframes vs-pk_dubel-pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+.vs-pk_dubel .wt{animation:vs-pk_dubel-fl 1s linear infinite}
+.vs-pk_dubel .bob{animation:vs-pk_dubel-bob 1.1s ease-in-out infinite}
+.vs-pk_dubel .fall{animation:vs-pk_dubel-fall 1.6s ease-in infinite}
+.vs-pk_dubel .fade{animation:vs-pk_dubel-fade 3.4s ease-in infinite;transform-box:fill-box;transform-origin:center}
+.vs-pk_dubel .pulse{animation:vs-pk_dubel-pulse 1.4s ease-in-out infinite}
+}
+
+.vs-pk_protechka .pp{fill:none;stroke:var(--tx);stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+.vs-pk_protechka .pi{fill:none;stroke:var(--panel2);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.vs-pk_protechka .bx{fill:var(--panel2);stroke:var(--tx);stroke-width:2.2;stroke-linejoin:round}
+.vs-pk_protechka .gr{stroke:var(--mut);stroke-width:1.6;stroke-dasharray:6 5;fill:none}
+.vs-pk_protechka .dirt{fill:var(--v-dirt2)}
+.vs-pk_protechka .dirtl{fill:var(--v-dirt)}
+.vs-pk_protechka .wt{fill:none;stroke:var(--acc2);stroke-width:5;stroke-dasharray:11 11;stroke-linecap:round}
+.vs-pk_protechka .wf{fill:color-mix(in srgb,var(--acc2) 35%,var(--panel));stroke:none}
+.vs-pk_protechka .ac{fill:var(--acc);stroke:var(--tx);stroke-width:1.6;stroke-linejoin:round}
+.vs-pk_protechka .acs{fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.vs-pk_protechka .okf{fill:var(--ok);stroke:none}
+.vs-pk_protechka .oks{fill:none;stroke:var(--ok);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.vs-pk_protechka .badf{fill:var(--acc2);stroke:none}
+.vs-pk_protechka .ln{fill:none;stroke:var(--mut);stroke-width:1.6;stroke-linecap:round}
+.vs-pk_protechka .tl{fill:none;stroke:var(--tx);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.vs-pk_protechka .ice{fill:color-mix(in srgb,var(--acc2) 16%,var(--panel));stroke:var(--acc2);stroke-width:1.6;stroke-linejoin:round}
+.vs-pk_protechka .wh{fill:var(--panel);stroke:var(--tx);stroke-width:2}
+@keyframes vs-pk_protechka-fl{to{stroke-dashoffset:-44}}
+@keyframes vs-pk_protechka-bob{0%,100%{transform:translate(0,0)}50%{transform:translate(0,var(--d,6px))}}
+@keyframes vs-pk_protechka-fall{0%{transform:translate(0,-6px);opacity:0}20%{opacity:1}100%{transform:translate(0,var(--d,26px));opacity:0}}
+@keyframes vs-pk_protechka-fade{0%,15%{opacity:1;transform:scale(1)}70%,100%{opacity:0;transform:scale(.3)}}
+@keyframes vs-pk_protechka-pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+.vs-pk_protechka .wt{animation:vs-pk_protechka-fl 1s linear infinite}
+.vs-pk_protechka .bob{animation:vs-pk_protechka-bob 1.1s ease-in-out infinite}
+.vs-pk_protechka .fall{animation:vs-pk_protechka-fall 1.6s ease-in infinite}
+.vs-pk_protechka .fade{animation:vs-pk_protechka-fade 3.4s ease-in infinite;transform-box:fill-box;transform-origin:center}
+.vs-pk_protechka .pulse{animation:vs-pk_protechka-pulse 1.4s ease-in-out infinite}
+}
+
 /* дизайн prochistka-kanalizacii:A2 «Чистая вода» (tools/site_design.py) */
 @font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}body,.form input,.form textarea,button,input,textarea{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2,h3,.logo,.btn,.bar .call,.sec-head .tag,.mbar a,.mbar button,.pbot-fab,.hero .badge{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2{letter-spacing:-.015em}.task b,.task span,.svc-card b{overflow-wrap:anywhere;hyphens:auto}.task>div{min-width:0}.task{flex-direction:column;gap:6px}nav.menu{gap:clamp(10px,1.3vw,18px)}nav.menu a,.logo{white-space:nowrap}@media(max-width:480px){.cta-eq:has(>.btn:nth-child(3)) .btn{font-size:13px;padding:12px 6px;gap:5px}}
 .band-y .muted,.band-y .step>div{color:var(--onacc)}
@@ -1056,7 +1121,7 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-D8RDHTY079"></script>
 <script>gtag('js',new Date());gtag('config','G-D8RDHTY079');</script>
 <script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');ym(114851716,'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://prochistka-kanalizacii.kz/"}, {"@type": "ListItem", "position": 2, "name": "Муж на час", "item": "https://prochistka-kanalizacii.kz/muzh-na-chas"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://prochistka-kanalizacii.kz/"}, {"@type": "ListItem", "position": 2, "name": "Услуги", "item": "https://prochistka-kanalizacii.kz/uslugi"}, {"@type": "ListItem", "position": 3, "name": "Муж на час", "item": "https://prochistka-kanalizacii.kz/muzh-na-chas"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "🕧 Муж на час Астана Владимир +7(701)32-34-216", "description": "Услуга «муж на час» в Астане от мастера Владимира. Сантехника, электрика, сборка мебели, установка техники, мелкий бытовой ремонт. Быстрый выезд, профессиональные инструменты, гарантия на работы.", "provider": {"@type": "Plumber", "name": "Прочистка канализации Астана", "telephone": "+77013234216"}, "areaServed": {"@type": "City", "name": "Астана"}, "url": "https://prochistka-kanalizacii.kz/muzh-na-chas"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "❓ Можно вызвать мастера сегодня?", "acceptedAnswer": {"@type": "Answer", "text": "💬 Да, если есть свободное время, возможен выезд день в день."}}, {"@type": "Question", "name": "❓ Вы работаете по всем районам Астаны?", "acceptedAnswer": {"@type": "Answer", "text": "💬 Да, Есиль, Алматинский, Байконурский + пригороды."}}, {"@type": "Question", "name": "❓ Что если нужно выполнить несколько задач сразу?", "acceptedAnswer": {"@type": "Answer", "text": "💬 Это удобно — мастер выполнит комплекс работ за один визит."}}, {"@type": "Question", "name": "❓ Сколько по времени занимает работа?", "acceptedAnswer": {"@type": "Answer", "text": "💬 От 15 минут до нескольких часов — зависит от сложности."}}, {"@type": "Question", "name": "❓ Работаете с нестандартными задачами?", "acceptedAnswer": {"@type": "Answer", "text": "💬Да — Владимир часто решает то, от чего другие мастера отказываются."}}, {"@type": "Question", "name": "❓ Есть гарантия?", "acceptedAnswer": {"@type": "Answer", "text": "💬 Да, на все работы даётся гарантия."}}, {"@type": "Question", "name": "❓ Какие работы выполняет муж на час?", "acceptedAnswer": {"@type": "Answer", "text": "Сборка мебели, установка полок, карнизов, зеркал, телевизоров, ремонт фурнитуры и другие небольшие бытовые работы."}}, {"@type": "Question", "name": "❓ Можно вызвать мастера только ради одной работы?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Например, только для установки телевизора или карниза."}}, {"@type": "Question", "name": "❓ Можно выполнить несколько работ за один вызов?", "acceptedAnswer": {"@type": "Answer", "text": "Да, и это один из самых удобных вариантов. Желательно заранее составить полный список."}}, {"@type": "Question", "name": "❓ Собираете мебель?", "acceptedAnswer": {"@type": "Answer", "text": "Да, можно заказать сборку различных видов домашней и офисной мебели."}}, {"@type": "Question", "name": "❓ Можно повесить телевизор?", "acceptedAnswer": {"@type": "Answer", "text": "Да, при наличии подходящего кронштейна и возможности надёжного крепления к стене."}}, {"@type": "Question", "name": "❓ Устанавливаете карнизы?", "acceptedAnswer": {"@type": "Answer", "text": "Да, карниз устанавливается с учётом конструкции и материала основания."}}, {"@type": "Question", "name": "❓ Можно повесить зеркало на плитку?", "acceptedAnswer": {"@type": "Answer", "text": "Возможность монтажа определяется по месту. При сверлении плитки требуется аккуратность и подходящий инструмент."}}, {"@type": "Question", "name": "❓ Работаете в офисах?", "acceptedAnswer": {"@type": "Answer", "text": "Да, домашний мастер может выполнять мелкие монтажные и ремонтные работы в офисах и других помещениях."}}, {"@type": "Question", "name": "❓ Нужно ли покупать крепёж заранее?", "acceptedAnswer": {"@type": "Answer", "text": "Если штатный крепёж имеется — желательно подготовить его. Если нет, лучше заранее сообщить, что именно требуется установить."}}, {"@type": "Question", "name": "❓ Сколько стоит вызов мастера?", "acceptedAnswer": {"@type": "Answer", "text": "Стоимость зависит от количества и сложности работ. Для предварительной оценки желательно перечислить все задачи и при возможности предоставить фотографии."}}]}</script>
 <link rel="preload" href="/assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -1109,7 +1174,7 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
     <input type="checkbox" id="nav-t">
     <label class="burger" for="nav-t" aria-label="Меню"><span></span></label>
     <nav class="menu" aria-label="Меню">
-      <a href="/#uslugi">Услуги</a>
+      <a href="/uslugi">Услуги</a>
       <a href="/gidrodinamicheskaya-prochistka-astana">Гидродинамическая</a>
       <a href="/montazh-stroitelstvo-ustanovka-septika">Септик</a>
       <a href="/santekhnik">Сантехник</a>
@@ -1124,7 +1189,7 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 <main id="content">
 <script>window.__SITE_WA="77013234216";window.__SITE_TEL="+77013234216";</script>
 
-<div class="wrap crumbs"><a href="/">Главная</a> › Муж на час</div>
+<div class="wrap crumbs"><a href="/">Главная</a> › <a href="/uslugi">Услуги</a> › Муж на час</div>
 <section class="hero" style="padding:30px 0 24px">
   <div class="wrap">
     <!--hero--><style>.mfx{position:absolute;left:0;right:0;top:0;height:540px;max-height:100%;overflow:hidden;pointer-events:none;z-index:-1;opacity:var(--mfx-o,1);background:radial-gradient(30% 36% at 68% 0%,color-mix(in srgb,var(--acc) 9%,transparent),transparent 100%)}:has(>.mfx){position:relative;isolation:isolate}@media (min-width:821px){.x2 .hero-tx:has(>.mfx){position:static;isolation:auto}.x2:has(.mfx){position:relative;isolation:isolate}.x2 .mfx{height:100%}}:has(>.mfx)>:is(p,.meta,nav){text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 9px var(--bg)}:has(>.mfx) :is(.btn,.cta,.cta a){text-shadow:none}html.js .prose.reveal{opacity:1;transform:none;transition:none;animation:none}.mfx>svg{position:absolute;fill:none;stroke:var(--acc);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.mfx .p1{right:0;top:0}.mfx .p2{left:0;top:170px}.mfx .p3{right:0;top:330px}.mfx .l{opacity:.2}.mfx .r{opacity:.55;stroke-width:2.4;stroke-dasharray:9 91;animation:mfx-run 4.2s linear infinite}.mfx .d{fill:var(--acc);stroke:none;opacity:.4;animation:mfx-float 4s ease-in-out infinite alternate}@keyframes mfx-run{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}@keyframes mfx-float{to{transform:translateY(-9px);opacity:.12}}@media (prefers-reduced-motion:reduce){.mfx *{animation:none!important}}.mfx .wt{stroke-width:3.4;stroke-dasharray:11 15;opacity:.42;animation:mfx-water 1.6s linear infinite}@keyframes mfx-water{to{stroke-dashoffset:-52}}.mfx .dr{fill:var(--acc);stroke:none;opacity:.3;animation:mfx-drop 2.6s ease-in infinite}@keyframes mfx-drop{0%{transform:translateY(-8px);opacity:0}30%{opacity:.4}100%{transform:translateY(34px);opacity:0}}.mh{position:relative;width:100%;max-width:560px;aspect-ratio:12/5;margin:0 0 14px;border-radius:18px;overflow:hidden;border:1px solid var(--ln);background:radial-gradient(120% 95% at 82% 0%,color-mix(in srgb,var(--acc) 17%,transparent),transparent 62%),var(--panel)}
@@ -1156,7 +1221,7 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
       <a class="btn primary" href="tel:+77013234216">📞 Заказать</a>
       <a class="btn wa" href="https://wa.me/77013234216?text=Здравствуйте!%20Пишу%20с%20сайта%20prochistka-kanalizacii.kz.%20Нужен%20мастер%20(муж%20на%20час)." target="_blank" rel="noopener">WhatsApp</a>
     </div>
-    <img width="1200" height="800" class="hero-ph" src="/assets/img/ef618d272f8a3bb6e3f4.jpg" alt="🕧 Муж на час Астана Владимир +7(701)32-34-216" loading="eager" decoding="async">
+    <picture><source type="image/webp" srcset="/assets/img/ef618d272f8a3bb6e3f4.webp"><img width="1200" height="800" class="hero-ph" src="/assets/img/ef618d272f8a3bb6e3f4.jpg" alt="🕧 Муж на час Астана Владимир +7(701)32-34-216" loading="eager" decoding="async"></picture>
   </div>
 </section>
 <section class="sec ask-sec" style="padding:18px 0 0"><div class="wrap"><div class="askblock"><div class="askblock-txt"><b><span aria-hidden="true">🧭</span> Накопились мелкие дела по дому?</b><span>Перечислите, что нужно сделать, — мастер сделает это за один выезд.</span></div><button type="button" class="pbot-open askblock-btn" data-page="/muzh-na-chas">💬 Разобрать с помощником</button></div></div></section>
@@ -1248,6 +1313,7 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 <p>Один и тот же дюбель нельзя считать универсальным для всех стен.</p>
 <p>Особенно это важно при монтаже тяжёлых:</p>
 <ul><li>📺 телевизоров;</li><li>🗄️ шкафов;</li><li>📚 полок;</li><li>🪞 зеркал;</li><li>🔧 других навесных конструкций.</li></ul>
+<figure class="scn-wrap vs vs-pk_dubel" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Стена в разрезе: в гипсокартоне раскрывающийся анкер зацепляется за обратную сторону листа, в бетоне держит пластиковый дюбель"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> пустотелая стена — раскрывающийся анкер</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> сплошная стена — дюбель с шурупом</text></g><g class="va"><rect class="bx" x="120" y="40" width="22" height="130"/><rect class="bx" x="214" y="40" width="22" height="130"/><path class="tl" d="M100 104 H142" style="stroke-width:5"/><path class="ac" d="M142 94 L172 104 L142 114 Z"/><path class="tl" d="M214 86 L172 104 L214 122"/><path class="ln" d="M142 104 H214"/><text class="v-ts" x="180" y="186" text-anchor="middle">пустота между листами</text></g><g class="vb"><rect class="bx" x="120" y="40" width="116" height="130"/><path class="ln" d="M130 60 H226 M130 90 H226 M130 120 H226 M130 150 H226" style="stroke-dasharray:14 6"/><rect class="ac" x="150" y="98" width="62" height="12" rx="3"/><path class="tl" d="M100 104 H214" style="stroke-width:4"/><path class="ln" d="M160 98 L164 110 M172 98 L176 110 M184 98 L188 110 M196 98 L200 110"/></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Гипсокартон</button><button type="button" class="chip" data-s="b" aria-pressed="false">Бетон и кирпич</button></div><figcaption><b>Крепёж подбирают под стену: гипсокартон держат одни анкеры, кирпич и бетон — другие</b><br>Тяжёлое, как телевизор или полка с книгами, нельзя вешать на один обычный дюбель в пустотелую стену.</figcaption></figure>
 <h2>🪛 Мастер с инструментом</h2>
 <p>Для бытового ремонта могут понадобиться:</p>
 <ul><li>🔨 ручной инструмент;</li><li>🪛 шуруповёрт;</li><li>🧱 инструмент для сверления;</li><li>📐 уровень;</li><li>📏 рулетка;</li><li>🔧 ключи;</li><li>🧰 другой монтажный инструмент.</li></ul>
@@ -1285,6 +1351,7 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 <p>Например:</p>
 <ul><li>🚿 заменить душевой шланг;</li><li>🧰 заменить сифон;</li><li>🚰 установить отдельный сантехнический аксессуар;</li><li>🔧 подтянуть доступное соединение.</li></ul>
 <p>Для серьёзных протечек, труб, канализации и полноценного сантехнического ремонта лучше использовать отдельную услугу <strong>«Сантехник Астана»</strong>.</p>
+<figure class="scn-wrap vs vs-pk_protechka" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Труба с краном-вентилем: при открытом кране из места протечки капает вода, при закрытом протечка прекращается"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> вода течёт из соединения</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> кран закрыт — течь остановилась</text></g><path class="pp" d="M40 80 H110 M150 80 H230 V152" style="stroke-width:10"/><rect class="bx" x="106" y="66" width="48" height="28" rx="6"/><g class="va"><path class="tl" d="M130 66 V44 M118 44 H142"/><path class="wt" d="M40 80 H100 M160 80 H230 V140"/><g class="fall" style="--d:28px"><path class="wf" d="M230 160 q-5 8 0 10 q5 -2 0 -10z"/></g><g class="fall" style="--d:28px;animation-delay:.6s"><path class="wf" d="M238 158 q-5 8 0 10 q5 -2 0 -10z"/></g><path class="wf" d="M200 190 Q232 178 264 190 Z"/></g><g class="vb"><path class="tl" d="M118 62 H142" style="stroke-width:5"/><path class="ac" d="M118 56 H142 V46 H118 Z"/><path class="oks" d="M214 152 L224 162 L246 138"/></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Течёт</button><button type="button" class="chip" data-s="b" aria-pressed="false">Кран закрыт</button></div><figcaption><b>Течёт — первым делом перекройте воду: кран на стояке или на вводе в квартиру</b><br>Найти этот кран лучше заранее, пока ничего не случилось, и показать всем в доме.</figcaption></figure>
 <h2>⚡ Что относится к электромонтажным работам?</h2>
 <p>Если задача связана с электричеством, важно заранее сообщить об этом.</p>
 <p>Например:</p>
@@ -1364,7 +1431,7 @@ lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelecto
 <section class="sec band-s" id="pohozhie">
   <div class="wrap">
     <div class="sec-head"><span class="tag">Ещё</span><h2>Похожие услуги</h2></div>
-    <div class="tasks"><a class="task reveal" href="/santekhnik"><span class="i">🔧</span><span><b>Сантехник</b><span>протечки, смесители, трубы</span></span></a><a class="task reveal" href="/prochistka-trub-krot-mashinoy-astana"><span class="i">🔧</span><span><b>Прочистка труб Крот-машиной в Астане</b><span></span></span></a></div>
+    <div class="tasks"><a class="task reveal" href="/santekhnik"><span class="i">🔧</span><span><b>Сантехник</b><span>протечки, смесители, трубы</span></span></a><a class="task reveal" href="/prochistka-trub-krot-mashinoy-astana"><span class="i">🌀</span><span><b>Прочистка труб Крот-машиной</b><span>плотные и длинные засоры</span></span></a><a class="task reveal" href="/"><span class="i">🌀</span><span><b>Прочистка канализации в Астане</b><span>засоры в квартире, доме и офисе — всё о прочистке</span></span></a><a class="task reveal" href="/ustranenie-zasora-rakoviny-vanny-astana"><span class="i">🚿</span><span><b>Засор раковины, мойки, ванны</b><span>вода не уходит — сифон, трос, аппарат</span></span></a><a class="task reveal" href="/prochistka-unitaza-astana"><span class="i">🚽</span><span><b>Прочистка унитаза</b><span>вода стоит или уходит медленно</span></span></a><a class="task reveal" href="/gidrodinamicheskaya-prochistka-astana"><span class="i">💧</span><span><b>Гидродинамическая прочистка</b><span>против жира и повторных засоров</span></span></a><a class="task reveal" href="/uslugi"><span class="i">🚿</span><span><b>Услуги</b><span></span></span></a></div><p style="margin-top:14px"><a class="btn ghost" href="/uslugi">Все услуги</a></p>
   </div>
 </section>
 
@@ -1412,7 +1479,7 @@ lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelecto
       
     </div>
     <nav class="quick-nav" aria-label="Разделы сайта">
-      <a href="/#uslugi">Услуги</a><a href="/gidrodinamicheskaya-prochistka-astana">Гидродинамическая</a><a href="/montazh-stroitelstvo-ustanovka-septika">Септик</a><a href="/santekhnik">Сантехник</a><a href="/muzh-na-chas">Муж на час</a><a href="/news">Новости</a><a href="/kontakty">Контакты</a>
+      <a href="/uslugi">Услуги</a><a href="/gidrodinamicheskaya-prochistka-astana">Гидродинамическая</a><a href="/montazh-stroitelstvo-ustanovka-septika">Септик</a><a href="/santekhnik">Сантехник</a><a href="/muzh-na-chas">Муж на час</a><a href="/news">Новости</a><a href="/kontakty">Контакты</a>
     </nav>
   </div>
 </section>
@@ -1450,6 +1517,6 @@ lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelecto
   </div>
 </div>
 
-<script src="/assets/app.js?v=5b7a4f3a" defer></script>
+<script src="/assets/app.js?v=9fa43ab4" defer></script>
 </body>
 </html>

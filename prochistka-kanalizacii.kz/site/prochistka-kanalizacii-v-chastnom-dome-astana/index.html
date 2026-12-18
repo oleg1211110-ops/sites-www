@@ -43,6 +43,8 @@ header.bar{position:sticky;top:0;z-index:50;background:var(--barbg);backdrop-fil
 nav.menu{display:flex;gap:18px;margin-left:auto;font-size:14.5px;font-weight:600}
 nav.menu a{color:var(--mut)}nav.menu a:hover{color:var(--tx)}
 .bar .call{display:inline-flex;align-items:center;gap:7px;background:var(--acc);color:var(--onacc);font-weight:800;padding:9px 15px;border-radius:10px;white-space:nowrap}
+/* шапка 821–1040 px (17.12, пункт «Курсы» — Олег 16.12 «Да ставь в меню»): пункты в одну строку, телефон не уезжает за край */
+@media(min-width:821px) and (max-width:1040px){.bar .row{gap:10px}.logo{font-size:16px;gap:7px}.logo .spark{width:26px;height:26px;font-size:16px}nav.menu{gap:10px;font-size:13.5px}nav.menu a{white-space:nowrap}.bar .call{padding:8px 11px;font-size:14px;gap:5px}}
 .burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--ln);border-radius:10px;background:var(--panel);cursor:pointer;align-items:center;justify-content:center}
 .burger span,.burger span::before,.burger span::after{content:"";display:block;width:20px;height:2px;background:var(--tx);position:relative}
 .burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
@@ -188,6 +190,9 @@ details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
    показываем (Олег 09.12.2026: «Да убирай» — как на главной в «Подробно»). Звонок и WhatsApp остаются на первом экране,
    в «Контактах», в подвале и в плавающей панели. Разметку виджета не трогаем: его скрипт сам ставит ссылку в .wa. */
 .ao-w .card .btns,.ao-w .aoe .btns,.ao-w .btns:has(a[href^="tel:"]){display:none!important}
+/* 17.12: заголовок карточки виджета help на 821 px не влезал («Грузовик: бортсеть 24 В…» — 121 px в 112 px):
+   шрифт тянется от ширины экрана, длинное слово переносится, а не вылезает. Правило гейта «поплывший текст». */
+.ao-w .aox .card h3{font-size:clamp(17px,calc(1.4vw + 8px),22px);overflow-wrap:break-word;hyphens:auto}
 .faqx .fg{font-size:17px;font-weight:700;color:var(--acct);margin:24px 0 10px;padding-top:12px;border-top:1px solid var(--ln);display:flex;align-items:center;gap:8px;letter-spacing:.2px}
 .faqx .fg:first-of-type{border-top:0;padding-top:0;margin-top:4px}
 .faqx details.q summary{font-weight:600}
@@ -985,6 +990,173 @@ details[open]::details-content{block-size:auto}
 }
 @media (prefers-reduced-motion:reduce){.pic *{animation:none!important}.pic .pa{opacity:0}.pic .pb{opacity:1}.pic.ab-a .pa{opacity:1}.pic.ab-a .pb{opacity:0}}
 
+.vs{--v-dirt:color-mix(in srgb,color-mix(in srgb,var(--acc2) 67%,var(--acc)) 45%,var(--bg));--v-dirt2:color-mix(in srgb,color-mix(in srgb,var(--acc2) 67%,var(--acc)) 62%,var(--bg))}
+.vs .scn{max-width:560px;margin:0 auto}
+.vs-ab{margin:6px 0 0}.vs .vs-ab[hidden]{display:none}.vs-ab .chip{cursor:pointer;font-family:inherit}
+.vs .v-st{fill:var(--tx);font:700 12px Arial,Helvetica,sans-serif}
+.vs .v-t{fill:var(--tx);font:700 11px Arial,Helvetica,sans-serif}
+.vs .v-ts{fill:var(--mut);font:600 10px Arial,Helvetica,sans-serif}
+.vs .v-dot-bad{fill:var(--acc2)}.vs .v-dot-ok{fill:var(--ok)}.vs tspan.v-dot-bad,.vs tspan.v-dot-ok{font-size:15px}
+.vs .v-body{fill:var(--panel2);stroke:var(--tx);stroke-width:2.2}
+.vs .v-win{fill:var(--mut);opacity:.35}.vs .v-wh{fill:var(--tx)}.vs .v-hub{fill:var(--panel2)}
+.vs .v-ln{fill:none;stroke:var(--mut);stroke-width:1.4}
+.vs .v-link{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:5 5}
+.vs .v-acc{fill:var(--acc)}.vs .v-bad{fill:var(--acc2)}.vs .v-ok{fill:var(--ok)}
+@keyframes vs-a{0%,40%{opacity:1}55%,100%{opacity:0}}
+@keyframes vs-b{0%,45%{opacity:0}60%,100%{opacity:1}}
+@keyframes vs-dash{to{stroke-dashoffset:-40}}
+.vs .va{animation:vs-a 7s ease-in-out infinite alternate}
+.vs .vb{opacity:0;animation:vs-b 7s ease-in-out infinite alternate}
+.vs.st-a .va,.vs.st-b .vb{animation:none;opacity:1}
+.vs.st-a .vb,.vs.st-b .va{animation:none;opacity:0}
+@media (prefers-reduced-motion:no-preference){.vs .v-link{animation:vs-dash 2s linear infinite}}
+@media (prefers-reduced-motion:reduce){.vs *{animation:none!important}.vs .va{opacity:0}.vs .vb{opacity:1}.vs.st-a .va{opacity:1}.vs.st-a .vb{opacity:0}}
+
+.vs-pk_dom_liniya .pp{fill:none;stroke:var(--tx);stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+.vs-pk_dom_liniya .pi{fill:none;stroke:var(--panel2);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.vs-pk_dom_liniya .bx{fill:var(--panel2);stroke:var(--tx);stroke-width:2.2;stroke-linejoin:round}
+.vs-pk_dom_liniya .gr{stroke:var(--mut);stroke-width:1.6;stroke-dasharray:6 5;fill:none}
+.vs-pk_dom_liniya .dirt{fill:var(--v-dirt2)}
+.vs-pk_dom_liniya .dirtl{fill:var(--v-dirt)}
+.vs-pk_dom_liniya .wt{fill:none;stroke:var(--acc2);stroke-width:5;stroke-dasharray:11 11;stroke-linecap:round}
+.vs-pk_dom_liniya .wf{fill:color-mix(in srgb,var(--acc2) 35%,var(--panel));stroke:none}
+.vs-pk_dom_liniya .ac{fill:var(--acc);stroke:var(--tx);stroke-width:1.6;stroke-linejoin:round}
+.vs-pk_dom_liniya .acs{fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.vs-pk_dom_liniya .okf{fill:var(--ok);stroke:none}
+.vs-pk_dom_liniya .oks{fill:none;stroke:var(--ok);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.vs-pk_dom_liniya .badf{fill:var(--acc2);stroke:none}
+.vs-pk_dom_liniya .ln{fill:none;stroke:var(--mut);stroke-width:1.6;stroke-linecap:round}
+.vs-pk_dom_liniya .tl{fill:none;stroke:var(--tx);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.vs-pk_dom_liniya .ice{fill:color-mix(in srgb,var(--acc2) 16%,var(--panel));stroke:var(--acc2);stroke-width:1.6;stroke-linejoin:round}
+.vs-pk_dom_liniya .wh{fill:var(--panel);stroke:var(--tx);stroke-width:2}
+@keyframes vs-pk_dom_liniya-fl{to{stroke-dashoffset:-44}}
+@keyframes vs-pk_dom_liniya-bob{0%,100%{transform:translate(0,0)}50%{transform:translate(0,var(--d,6px))}}
+@keyframes vs-pk_dom_liniya-fall{0%{transform:translate(0,-6px);opacity:0}20%{opacity:1}100%{transform:translate(0,var(--d,26px));opacity:0}}
+@keyframes vs-pk_dom_liniya-fade{0%,15%{opacity:1;transform:scale(1)}70%,100%{opacity:0;transform:scale(.3)}}
+@keyframes vs-pk_dom_liniya-pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+.vs-pk_dom_liniya .wt{animation:vs-pk_dom_liniya-fl 1s linear infinite}
+.vs-pk_dom_liniya .bob{animation:vs-pk_dom_liniya-bob 1.1s ease-in-out infinite}
+.vs-pk_dom_liniya .fall{animation:vs-pk_dom_liniya-fall 1.6s ease-in infinite}
+.vs-pk_dom_liniya .fade{animation:vs-pk_dom_liniya-fade 3.4s ease-in infinite;transform-box:fill-box;transform-origin:center}
+.vs-pk_dom_liniya .pulse{animation:vs-pk_dom_liniya-pulse 1.4s ease-in-out infinite}
+}
+
+.vs-pk_dom_prosadka .pp{fill:none;stroke:var(--tx);stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+.vs-pk_dom_prosadka .pi{fill:none;stroke:var(--panel2);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.vs-pk_dom_prosadka .bx{fill:var(--panel2);stroke:var(--tx);stroke-width:2.2;stroke-linejoin:round}
+.vs-pk_dom_prosadka .gr{stroke:var(--mut);stroke-width:1.6;stroke-dasharray:6 5;fill:none}
+.vs-pk_dom_prosadka .dirt{fill:var(--v-dirt2)}
+.vs-pk_dom_prosadka .dirtl{fill:var(--v-dirt)}
+.vs-pk_dom_prosadka .wt{fill:none;stroke:var(--acc2);stroke-width:5;stroke-dasharray:11 11;stroke-linecap:round}
+.vs-pk_dom_prosadka .wf{fill:color-mix(in srgb,var(--acc2) 35%,var(--panel));stroke:none}
+.vs-pk_dom_prosadka .ac{fill:var(--acc);stroke:var(--tx);stroke-width:1.6;stroke-linejoin:round}
+.vs-pk_dom_prosadka .acs{fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.vs-pk_dom_prosadka .okf{fill:var(--ok);stroke:none}
+.vs-pk_dom_prosadka .oks{fill:none;stroke:var(--ok);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.vs-pk_dom_prosadka .badf{fill:var(--acc2);stroke:none}
+.vs-pk_dom_prosadka .ln{fill:none;stroke:var(--mut);stroke-width:1.6;stroke-linecap:round}
+.vs-pk_dom_prosadka .tl{fill:none;stroke:var(--tx);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.vs-pk_dom_prosadka .ice{fill:color-mix(in srgb,var(--acc2) 16%,var(--panel));stroke:var(--acc2);stroke-width:1.6;stroke-linejoin:round}
+.vs-pk_dom_prosadka .wh{fill:var(--panel);stroke:var(--tx);stroke-width:2}
+@keyframes vs-pk_dom_prosadka-fl{to{stroke-dashoffset:-44}}
+@keyframes vs-pk_dom_prosadka-bob{0%,100%{transform:translate(0,0)}50%{transform:translate(0,var(--d,6px))}}
+@keyframes vs-pk_dom_prosadka-fall{0%{transform:translate(0,-6px);opacity:0}20%{opacity:1}100%{transform:translate(0,var(--d,26px));opacity:0}}
+@keyframes vs-pk_dom_prosadka-fade{0%,15%{opacity:1;transform:scale(1)}70%,100%{opacity:0;transform:scale(.3)}}
+@keyframes vs-pk_dom_prosadka-pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+.vs-pk_dom_prosadka .wt{animation:vs-pk_dom_prosadka-fl 1s linear infinite}
+.vs-pk_dom_prosadka .bob{animation:vs-pk_dom_prosadka-bob 1.1s ease-in-out infinite}
+.vs-pk_dom_prosadka .fall{animation:vs-pk_dom_prosadka-fall 1.6s ease-in infinite}
+.vs-pk_dom_prosadka .fade{animation:vs-pk_dom_prosadka-fade 3.4s ease-in infinite;transform-box:fill-box;transform-origin:center}
+.vs-pk_dom_prosadka .pulse{animation:vs-pk_dom_prosadka-pulse 1.4s ease-in-out infinite}
+}
+
+.vs-pk_otk_uroven .pp{fill:none;stroke:var(--tx);stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+.vs-pk_otk_uroven .pi{fill:none;stroke:var(--panel2);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.vs-pk_otk_uroven .bx{fill:var(--panel2);stroke:var(--tx);stroke-width:2.2;stroke-linejoin:round}
+.vs-pk_otk_uroven .gr{stroke:var(--mut);stroke-width:1.6;stroke-dasharray:6 5;fill:none}
+.vs-pk_otk_uroven .dirt{fill:var(--v-dirt2)}
+.vs-pk_otk_uroven .dirtl{fill:var(--v-dirt)}
+.vs-pk_otk_uroven .wt{fill:none;stroke:var(--acc2);stroke-width:5;stroke-dasharray:11 11;stroke-linecap:round}
+.vs-pk_otk_uroven .wf{fill:color-mix(in srgb,var(--acc2) 35%,var(--panel));stroke:none}
+.vs-pk_otk_uroven .ac{fill:var(--acc);stroke:var(--tx);stroke-width:1.6;stroke-linejoin:round}
+.vs-pk_otk_uroven .acs{fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.vs-pk_otk_uroven .okf{fill:var(--ok);stroke:none}
+.vs-pk_otk_uroven .oks{fill:none;stroke:var(--ok);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.vs-pk_otk_uroven .badf{fill:var(--acc2);stroke:none}
+.vs-pk_otk_uroven .ln{fill:none;stroke:var(--mut);stroke-width:1.6;stroke-linecap:round}
+.vs-pk_otk_uroven .tl{fill:none;stroke:var(--tx);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.vs-pk_otk_uroven .ice{fill:color-mix(in srgb,var(--acc2) 16%,var(--panel));stroke:var(--acc2);stroke-width:1.6;stroke-linejoin:round}
+.vs-pk_otk_uroven .wh{fill:var(--panel);stroke:var(--tx);stroke-width:2}
+@keyframes vs-pk_otk_uroven-fl{to{stroke-dashoffset:-44}}
+@keyframes vs-pk_otk_uroven-bob{0%,100%{transform:translate(0,0)}50%{transform:translate(0,var(--d,6px))}}
+@keyframes vs-pk_otk_uroven-fall{0%{transform:translate(0,-6px);opacity:0}20%{opacity:1}100%{transform:translate(0,var(--d,26px));opacity:0}}
+@keyframes vs-pk_otk_uroven-fade{0%,15%{opacity:1;transform:scale(1)}70%,100%{opacity:0;transform:scale(.3)}}
+@keyframes vs-pk_otk_uroven-pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+.vs-pk_otk_uroven .wt{animation:vs-pk_otk_uroven-fl 1s linear infinite}
+.vs-pk_otk_uroven .bob{animation:vs-pk_otk_uroven-bob 1.1s ease-in-out infinite}
+.vs-pk_otk_uroven .fall{animation:vs-pk_otk_uroven-fall 1.6s ease-in infinite}
+.vs-pk_otk_uroven .fade{animation:vs-pk_otk_uroven-fade 3.4s ease-in infinite;transform-box:fill-box;transform-origin:center}
+.vs-pk_otk_uroven .pulse{animation:vs-pk_otk_uroven-pulse 1.4s ease-in-out infinite}
+}
+
+.vs-pk_himiya .pp{fill:none;stroke:var(--tx);stroke-width:36;stroke-linecap:round}
+.vs-pk_himiya .pi{fill:none;stroke:var(--panel2);stroke-width:30;stroke-linecap:round}
+.vs-pk_himiya .water{fill:none;stroke:color-mix(in srgb,var(--acc2) 40%,var(--panel));stroke-width:28}
+.vs-pk_himiya .water2 path{fill:none;stroke:var(--acc2);stroke-width:5;stroke-dasharray:10 12;opacity:.6}
+.vs-pk_himiya .clog circle,.vs-pk_himiya .out circle{fill:var(--v-dirt)}
+.vs-pk_himiya .chem{stroke:var(--acc);stroke-width:20;stroke-linecap:round;fill:none}
+.vs-pk_himiya .bub circle{fill:none;stroke:var(--mut);stroke-width:1.6}
+.vs-pk_himiya .bt{fill:var(--acc);stroke:var(--tx);stroke-width:1.6}
+.vs-pk_himiya .cable{stroke:var(--tx);stroke-width:4;stroke-dasharray:9 4;fill:none}
+.vs-pk_himiya .head{fill:var(--acc);stroke:var(--tx);stroke-width:1.6}
+@keyframes vs-pk_himiya-bub{0%{transform:translate(0,6px);opacity:1}100%{transform:translate(0,-14px);opacity:0}}
+@keyframes vs-pk_himiya-flow{to{stroke-dashoffset:-44}}
+@keyframes vs-pk_himiya-spin{0%,100%{transform:translate(0,-3px)}50%{transform:translate(0,3px)}}
+@keyframes vs-pk_himiya-out{0%{transform:translate(-110px,30px);opacity:0}30%{opacity:1}100%{transform:translate(20px,0);opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+.vs-pk_himiya .bub{animation:vs-pk_himiya-bub 1.6s linear infinite}
+.vs-pk_himiya .water2 path{animation:vs-pk_himiya-flow 1s linear infinite}
+.vs-pk_himiya .spin{animation:vs-pk_himiya-spin .3s linear infinite}
+.vs-pk_himiya .out{animation:vs-pk_himiya-out 3s ease-out infinite}
+}
+
+.vs-pk_vyezd .pp{fill:none;stroke:var(--tx);stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+.vs-pk_vyezd .pi{fill:none;stroke:var(--panel2);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.vs-pk_vyezd .bx{fill:var(--panel2);stroke:var(--tx);stroke-width:2.2;stroke-linejoin:round}
+.vs-pk_vyezd .gr{stroke:var(--mut);stroke-width:1.6;stroke-dasharray:6 5;fill:none}
+.vs-pk_vyezd .dirt{fill:var(--v-dirt2)}
+.vs-pk_vyezd .dirtl{fill:var(--v-dirt)}
+.vs-pk_vyezd .wt{fill:none;stroke:var(--acc2);stroke-width:5;stroke-dasharray:11 11;stroke-linecap:round}
+.vs-pk_vyezd .wf{fill:color-mix(in srgb,var(--acc2) 35%,var(--panel));stroke:none}
+.vs-pk_vyezd .ac{fill:var(--acc);stroke:var(--tx);stroke-width:1.6;stroke-linejoin:round}
+.vs-pk_vyezd .acs{fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.vs-pk_vyezd .okf{fill:var(--ok);stroke:none}
+.vs-pk_vyezd .oks{fill:none;stroke:var(--ok);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.vs-pk_vyezd .badf{fill:var(--acc2);stroke:none}
+.vs-pk_vyezd .ln{fill:none;stroke:var(--mut);stroke-width:1.6;stroke-linecap:round}
+.vs-pk_vyezd .tl{fill:none;stroke:var(--tx);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.vs-pk_vyezd .ice{fill:color-mix(in srgb,var(--acc2) 16%,var(--panel));stroke:var(--acc2);stroke-width:1.6;stroke-linejoin:round}
+.vs-pk_vyezd .wh{fill:var(--panel);stroke:var(--tx);stroke-width:2}
+@keyframes vs-pk_vyezd-fl{to{stroke-dashoffset:-44}}
+@keyframes vs-pk_vyezd-bob{0%,100%{transform:translate(0,0)}50%{transform:translate(0,var(--d,6px))}}
+@keyframes vs-pk_vyezd-fall{0%{transform:translate(0,-6px);opacity:0}20%{opacity:1}100%{transform:translate(0,var(--d,26px));opacity:0}}
+@keyframes vs-pk_vyezd-fade{0%,15%{opacity:1;transform:scale(1)}70%,100%{opacity:0;transform:scale(.3)}}
+@keyframes vs-pk_vyezd-pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+.vs-pk_vyezd .wt{animation:vs-pk_vyezd-fl 1s linear infinite}
+.vs-pk_vyezd .bob{animation:vs-pk_vyezd-bob 1.1s ease-in-out infinite}
+.vs-pk_vyezd .fall{animation:vs-pk_vyezd-fall 1.6s ease-in infinite}
+.vs-pk_vyezd .fade{animation:vs-pk_vyezd-fade 3.4s ease-in infinite;transform-box:fill-box;transform-origin:center}
+.vs-pk_vyezd .pulse{animation:vs-pk_vyezd-pulse 1.4s ease-in-out infinite}
+}
+
+.vs-pk_vyezd .car{transform:translate(50px,176px)}
+@keyframes vs-pk_vyezd-drive{0%{transform:translate(50px,176px)}35%{transform:translate(50px,120px)}85%{transform:translate(270px,120px)}100%{transform:translate(270px,66px)}}
+@media (prefers-reduced-motion:no-preference){.vs-pk_vyezd .car{animation:vs-pk_vyezd-drive 5s ease-in-out infinite}}
+
 /* дизайн prochistka-kanalizacii:A2 «Чистая вода» (tools/site_design.py) */
 @font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}body,.form input,.form textarea,button,input,textarea{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2,h3,.logo,.btn,.bar .call,.sec-head .tag,.mbar a,.mbar button,.pbot-fab,.hero .badge{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2{letter-spacing:-.015em}.task b,.task span,.svc-card b{overflow-wrap:anywhere;hyphens:auto}.task>div{min-width:0}.task{flex-direction:column;gap:6px}nav.menu{gap:clamp(10px,1.3vw,18px)}nav.menu a,.logo{white-space:nowrap}@media(max-width:480px){.cta-eq:has(>.btn:nth-child(3)) .btn{font-size:13px;padding:12px 6px;gap:5px}}
 .band-y .muted,.band-y .step>div{color:var(--onacc)}
@@ -1008,9 +1180,9 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-D8RDHTY079"></script>
 <script>gtag('js',new Date());gtag('config','G-D8RDHTY079');</script>
 <script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');ym(114851716,'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://prochistka-kanalizacii.kz/"}, {"@type": "ListItem", "position": 2, "name": "Канализация в частном доме", "item": "https://prochistka-kanalizacii.kz/prochistka-kanalizacii-v-chastnom-dome-astana"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://prochistka-kanalizacii.kz/"}, {"@type": "ListItem", "position": 2, "name": "Услуги", "item": "https://prochistka-kanalizacii.kz/uslugi"}, {"@type": "ListItem", "position": 3, "name": "Канализация в частном доме", "item": "https://prochistka-kanalizacii.kz/prochistka-kanalizacii-v-chastnom-dome-astana"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Прочистка канализации в частном доме Астана +7(777)56-31-078 Мейрамбек", "description": "Прочистка канализации в частном доме и коттедже в Астане: внутренняя разводка, наружная линия, участок до септика или колодца. Выезд мастера. +7 777 563 10 78", "provider": {"@type": "Plumber", "name": "Прочистка канализации Астана", "telephone": "+77775631078"}, "areaServed": {"@type": "City", "name": "Астана"}, "url": "https://prochistka-kanalizacii.kz/prochistka-kanalizacii-v-chastnom-dome-astana"}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Где бывает засор в частном доме?", "acceptedAnswer": {"@type": "Answer", "text": "Во внутренней канализации — кухня, ванная, туалет, общий выпуск из дома; в наружной линии от дома до септика или колодца; в дворовой канализации и на других наружных участках."}}, {"@type": "Question", "name": "С чего начинаете?", "acceptedAnswer": {"@type": "Answer", "text": "Выясняем, где проблема: в одном приборе или во всём доме сразу, и проверяем участок от дома до септика или колодца."}}, {"@type": "Question", "name": "А если дело в септике?", "acceptedAnswer": {"@type": "Answer", "text": "Когда засоры связаны с переполненным или неправильно установленным септиком — смотрите страницы «Откачка септика» и «Монтаж и установка септика»."}}, {"@type": "Question", "name": "Каким способом прочищаете?", "acceptedAnswer": {"@type": "Answer", "text": "Трос, электромеханическое оборудование или гидродинамика — выбираем по ситуации."}}, {"@type": "Question", "name": "Сколько стоит?", "acceptedAnswer": {"@type": "Answer", "text": "Цена зависит от сложности засора, места, длины участка и способа очистки. Опишите ситуацию по телефону или в WhatsApp — назовём стоимость до начала работ."}}, {"@type": "Question", "name": "Вода совсем не уходит — что делать?", "acceptedAnswer": {"@type": "Answer", "text": "Звоните сразу, не ждите: приезжаем по всей Астане."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Где бывает засор в частном доме?", "acceptedAnswer": {"@type": "Answer", "text": "Во внутренней канализации — кухня, ванная, туалет, общий выпуск из дома; в наружной линии от дома до септика или колодца; в дворовой канализации и на других наружных участках."}}, {"@type": "Question", "name": "С чего начинаете?", "acceptedAnswer": {"@type": "Answer", "text": "Выясняем, где проблема: в одном приборе или во всём доме сразу, и проверяем участок от дома до септика или колодца."}}, {"@type": "Question", "name": "А если дело в септике?", "acceptedAnswer": {"@type": "Answer", "text": "Когда засоры связаны с переполненным или неправильно установленным септиком — смотрите страницы «Откачка септика» и «Монтаж и установка септика»."}}, {"@type": "Question", "name": "Каким способом прочищаете?", "acceptedAnswer": {"@type": "Answer", "text": "Трос, электромеханическое оборудование или гидродинамика — выбираем по ситуации."}}, {"@type": "Question", "name": "Сколько стоит?", "acceptedAnswer": {"@type": "Answer", "text": "Цена зависит от сложности засора, места, длины участка и способа очистки. Опишите ситуацию по телефону или в WhatsApp — назовём стоимость до начала работ."}}, {"@type": "Question", "name": "Вода совсем не уходит — что делать?", "acceptedAnswer": {"@type": "Answer", "text": "Звоните сразу, не ждите: приезжаем по всей Астане."}}, {"@type": "Question", "name": "Почему в частном доме вода стоит во всех приборах сразу?", "acceptedAnswer": {"@type": "Answer", "text": "Чаще всего пробка на общем выпуске или в наружной линии, либо переполнен септик. Мастер сначала смотрит колодец, чтобы понять, до какого места вода идёт свободно."}}, {"@type": "Question", "name": "Нужно ли раскапывать участок для прочистки?", "acceptedAnswer": {"@type": "Answer", "text": "Как правило, нет: трос или шланг заводят через ревизию или колодец. Раскопка нужна, если труба раздавлена, просела или разошлась на стыке."}}, {"@type": "Question", "name": "Можно ли прочистить трубу, если нет колодца у дома?", "acceptedAnswer": {"@type": "Answer", "text": "Да, через ревизию внутри дома или через сифон и унитаз. Но без колодца сложнее найти место засора, поэтому на длинных линиях колодец рекомендуем добавить."}}, {"@type": "Question", "name": "Что делать, если засор появляется каждую весну?", "acceptedAnswer": {"@type": "Answer", "text": "Скорее всего, в линии есть мелкий участок или провис, где зимой вода стоит и замерзает. Нужен осмотр и, возможно, утепление или выправление уклона."}}, {"@type": "Question", "name": "Вредит ли прочистка септику?", "acceptedAnswer": {"@type": "Answer", "text": "Механические способы и вода под давлением не вредят. Агрессивную химию в септик с бактериями лучше не лить."}}, {"@type": "Question", "name": "Как понять, что корни проросли в трубу?", "acceptedAnswer": {"@type": "Answer", "text": "Засор повторяется в одном и том же месте, трос упирается в упругую преграду. Точно покажет осмотр камерой."}}, {"@type": "Question", "name": "Прочищаете ли вы наружную линию до септика?", "acceptedAnswer": {"@type": "Answer", "text": "Да, мастер проходит участок от дома через колодец до септика или ямы и проверяет, что вода идёт свободно."}}, {"@type": "Question", "name": "Нужна ли прочистка, если запах пошёл из колодца?", "acceptedAnswer": {"@type": "Answer", "text": "Запах бывает при переполнении септика и при застое воды в трубе. Сначала проверяют уровень, и только потом решают, нужна откачка или прочистка."}}]}</script>
 <link rel="preload" href="/assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var d=document.documentElement;function f(){var r=document.querySelector('header.bar .row');if(!r)return;d.classList.remove('nav-fold');if(innerWidth<=820)return;var R=r.getBoundingClientRect().right,m=0,k=r.children;for(var i=0;i<k.length;i++){var b=k[i].getBoundingClientRect();if(b.width&&b.right>m)m=b.right}if(m>R+1)d.classList.add('nav-fold')}document.addEventListener('DOMContentLoaded',f);addEventListener('resize',f);addEventListener('load',f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f)})();</script>
 <script>try{if(sessionStorage.getItem('msSplash-prochistka-kanalizacii'))document.documentElement.classList.add('ms-seen')}catch(e){}</script></head>
@@ -1061,7 +1233,7 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
     <input type="checkbox" id="nav-t">
     <label class="burger" for="nav-t" aria-label="Меню"><span></span></label>
     <nav class="menu" aria-label="Меню">
-      <a href="/#uslugi">Услуги</a>
+      <a href="/uslugi">Услуги</a>
       <a href="/gidrodinamicheskaya-prochistka-astana">Гидродинамическая</a>
       <a href="/montazh-stroitelstvo-ustanovka-septika">Септик</a>
       <a href="/santekhnik">Сантехник</a>
@@ -1075,7 +1247,7 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 </header>
 <main id="content">
 
-<div class="wrap crumbs"><a href="/">Главная</a> › Канализация в частном доме</div>
+<div class="wrap crumbs"><a href="/">Главная</a> › <a href="/uslugi">Услуги</a> › Канализация в частном доме</div>
 <section class="hero" style="padding:30px 0 24px">
   <div class="wrap">
     <!--hero--><style>.mfx{position:absolute;left:0;right:0;top:0;height:540px;max-height:100%;overflow:hidden;pointer-events:none;z-index:-1;opacity:var(--mfx-o,1);background:radial-gradient(30% 36% at 68% 0%,color-mix(in srgb,var(--acc) 9%,transparent),transparent 100%)}:has(>.mfx){position:relative;isolation:isolate}@media (min-width:821px){.x2 .hero-tx:has(>.mfx){position:static;isolation:auto}.x2:has(.mfx){position:relative;isolation:isolate}.x2 .mfx{height:100%}}:has(>.mfx)>:is(p,.meta,nav){text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 9px var(--bg)}:has(>.mfx) :is(.btn,.cta,.cta a){text-shadow:none}html.js .prose.reveal{opacity:1;transform:none;transition:none;animation:none}.mfx>svg{position:absolute;fill:none;stroke:var(--acc);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.mfx .p1{right:0;top:0}.mfx .p2{left:0;top:170px}.mfx .p3{right:0;top:330px}.mfx .l{opacity:.2}.mfx .r{opacity:.55;stroke-width:2.4;stroke-dasharray:9 91;animation:mfx-run 4.2s linear infinite}.mfx .d{fill:var(--acc);stroke:none;opacity:.4;animation:mfx-float 4s ease-in-out infinite alternate}@keyframes mfx-run{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}@keyframes mfx-float{to{transform:translateY(-9px);opacity:.12}}@media (prefers-reduced-motion:reduce){.mfx *{animation:none!important}}.mfx .wt{stroke-width:3.4;stroke-dasharray:11 15;opacity:.42;animation:mfx-water 1.6s linear infinite}@keyframes mfx-water{to{stroke-dashoffset:-52}}.mfx .dr{fill:var(--acc);stroke:none;opacity:.3;animation:mfx-drop 2.6s ease-in infinite}@keyframes mfx-drop{0%{transform:translateY(-8px);opacity:0}30%{opacity:.4}100%{transform:translateY(34px);opacity:0}}.mh{position:relative;width:100%;max-width:560px;aspect-ratio:12/5;margin:0 0 14px;border-radius:18px;overflow:hidden;border:1px solid var(--ln);background:radial-gradient(120% 95% at 82% 0%,color-mix(in srgb,var(--acc) 17%,transparent),transparent 62%),var(--panel)}
@@ -1123,11 +1295,102 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 <h2>Стоимость</h2>
 <p>Цена зависит от сложности засора, места, длины прочищаемого участка и способа очистки. Опишите ситуацию по телефону или в WhatsApp — назовём стоимость до начала работ.</p>
 <h2>Выезд по Астане</h2>
-<p>Приезжаем по всей Астане. Мастер — Мейрамбек. Если канализация забилась полностью и вода не уходит — звоните сразу, не ждите.</p><div class="avx-links"><b>Смотрите также:</b> <a href="/">Прочистка канализации</a> · <a href="/prochistka-unitaza-astana">Прочистка унитаза</a> · <a href="/prochistka-kanalizacii-v-chastnom-dome-astana">Частный дом</a> · <a href="/gidrodinamicheskaya-prochistka-astana">Гидродинамическая прочистка</a> · <a href="/santekhnik">Сантехник</a> · <a href="/montazh-stroitelstvo-ustanovka-septika">Септик</a></div>
+<p>Приезжаем по всей Астане. Мастер — Мейрамбек. Если канализация забилась полностью и вода не уходит — звоните сразу, не ждите.</p>
+<h2>Из чего состоит канализация частного дома</h2>
+<p>В квартире труба уходит в общий стояк, и дальше за неё отвечает дом. В частном доме вся линия — ваша, и в ней несколько участков, на каждом из которых засор ведёт себя по-своему.</p>
+<ul>
+<li><b>Внутренняя разводка</b> — трубы от унитаза, раковин, ванны, душа, стиральной и посудомоечной машин до общего выпуска из дома.</li>
+<li><b>Выпуск</b> — участок, где труба выходит через фундамент или цоколь на улицу. Он чаще всего промерзает и проседает.</li>
+<li><b>Наружная линия</b> — труба в земле от дома до колодца и дальше до септика, выгребной ямы или станции биоочистки.</li>
+<li><b>Ревизии и колодцы</b> — места, через которые мастер заводит трос или шланг и смотрит, где вода остановилась.</li>
+<li><b>Септик или яма</b> — конечная точка, и если она переполнена, вода возвращается в дом, сколько бы вы ни прочищали трубы.</li>
+<li><b>Вентиляция стояка</b> — труба, которая выходит на крышу и пропускает воздух; без неё в трубах разрежение, вода уходит плохо и булькает.</li>
+</ul>
+
+<h2>Как понять, где именно засор</h2>
+<p>Мастер задаёт несколько вопросов, ответы на которые вы можете проверить сами за пару минут. Это сильно сокращает поиск и позволяет сразу взять нужное оборудование.</p>
+<ul>
+<li>Не уходит вода только из одного прибора — например, раковины на кухне. Засор в его ветке или сифоне, до общей линии он не доходит.</li>
+<li>Вода медленно уходит сразу из нескольких приборов, а при сливе унитаза булькает в ванне — пробка на общем отводе или выпуске.</li>
+<li>Всё работает, но в колодце на улице вода стоит у входной трубы или выше — засор в наружной линии или переполнен септик.</li>
+<li>Засор появился сразу после ремонта, перестановки сантехники или копки на участке — возможна повреждённая или раздавленная труба.</li>
+<li>Засор появился после сильного мороза — вероятно, замёрз выпуск или труба мелко проложена; об этом отдельная страница про <a href="/otogrev-kanalizacii-astana">отогрев канализации</a>.</li>
+</ul>
+<p>Откройте крышку колодца (если это безопасно, не наклоняясь над ним) и посмотрите, стоит ли вода. Если в колодце вода чистая и ниже входной трубы, а в доме вода стоит, значит, засор между домом и колодцем. Если в колодце вода выше входной трубы — между колодцем и септиком или в самом септике.</p>
+<figure class="scn-wrap vs vs-pk_dom_liniya" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Схема частного дома: выпуск, колодец и септик; метка засора на ветке одного прибора или на наружной линии"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> стоит один прибор</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> стоит всё сразу</text></g><path class="bx" d="M14 112 L52 78 L90 112 V168 H14 Z"/><path class="pp" d="M90 150 H300" style="stroke-width:10"/><rect class="bx" x="154" y="132" width="34" height="36" rx="5"/><text class="v-ts" x="171" y="184" text-anchor="middle">колодец</text><rect class="bx" x="296" y="116" width="54" height="52" rx="6"/><text class="v-ts" x="323" y="184" text-anchor="middle">септик</text><path class="pp" d="M32 132 V148 H90" style="stroke-width:8"/><path class="pp" d="M62 132 V148" style="stroke-width:8"/><text class="v-ts" x="52" y="104" text-anchor="middle">дом</text><g class="va"><circle class="badf pulse" cx="32" cy="128" r="9"/><text class="v-t" x="32" y="132" text-anchor="middle" style="fill:var(--bg)">!</text><text class="v-ts" x="110" y="64">причина — в разводке</text><text class="v-ts" x="110" y="78">самого прибора</text></g><g class="vb"><circle class="badf pulse" cx="238" cy="150" r="9"/><text class="v-t" x="238" y="154" text-anchor="middle" style="fill:var(--bg)">!</text><text class="v-ts" x="110" y="64">причина — на общей</text><text class="v-ts" x="110" y="78">или наружной линии</text></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Не уходит один прибор</button><button type="button" class="chip" data-s="b" aria-pressed="false">Не уходит всё сразу</button></div><figcaption><b>Не уходит один прибор — засор в его ветке, все сразу — на общей линии</b><br>От этого зависит, где мастер открывает ревизию и с какой стороны идёт прочистка.</figcaption></figure>
+<h2>Что делает мастер на участке</h2>
+<p>Сначала осматривает ревизии и колодцы, чтобы понять, где вода остановилась. Затем выбирает способ. Ручной или электрический трос подходит для внутренней разводки и короткого выпуска. Для длинной наружной линии, где нужно пройти несколько метров с поворотами, берут электромеханическую машину: подробности — в разделе про <a href="/prochistka-trub-krot-mashinoy-astana">прочистку Крот-машиной</a>. Если труба обросла налётом и засоры повторяются, помогает <a href="/gidrodinamicheskaya-prochistka-astana">гидродинамическая промывка</a>.</p>
+<p>Когда непонятно, что внутри — песок, провал, корни или предмет, трубу осматривают камерой, о ней мы рассказали в статье про <a href="/news/videodiagnostika-trub">видеодиагностику труб</a>. После прочистки наливают воду и проверяют, что она проходит по всей линии до колодца и дальше без задержек.</p>
+
+<h2>Почему засоры в частном доме возвращаются</h2>
+<p>Если засор повторяется через неделю или месяц, причина, как правило, не в «плохой прочистке», а в том, что в линии осталась причина засора. Самые частые:</p>
+<ul>
+<li><b>Недостаточный уклон или провис.</b> На прямом участке с нужным уклоном вода уносит осадок сама. Там, где труба просела, вода стоит и копит осадок.</li>
+<li><b>Налёт и жир.</b> Кухонная линия зарастает, и просвет трубы постепенно сужается.</li>
+<li><b>Песок и глина.</b> Если стык негерметичен или труба разошлась, грунт попадает внутрь и забивает линию.</li>
+<li><b>Корни.</b> Корни деревьев и кустов находят стыки и прорастают внутрь; это видно по тому, что засор появляется каждый сезон в одном и том же месте.</li>
+<li><b>Переполненный септик.</b> Прочищать трубу перед переполненным септиком бесполезно.</li>
+<li><b>Неправильная вентиляция.</b> Без стояка с выходом на крышу вода сливается с бульканьем и сифонит.</li>
+</ul>
+<p>Мастер видит эти признаки во время работы и скажет, нужна ли только прочистка или ещё и ремонт участка. Для просевшей трубы прочистка снимает симптом, но не причину, и надёжнее выправить уклон.</p>
+<figure class="scn-wrap vs vs-pk_dom_prosadka" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Труба от дома к колодцу: в варианте «было» провисает и держит воду с осадком, в варианте «стало» идёт ровно под уклоном"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> провис держит воду и осадок</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> ровный уклон — вода уходит</text></g><line class="gr" x1="0" y1="96" x2="360" y2="96"/><path class="bx" d="M14 70 L44 48 L74 70 V120 H14 Z"/><rect class="bx" x="316" y="108" width="34" height="46" rx="5"/><g class="va"><path class="pp" d="M74 116 H130 Q176 176 222 130 L318 124" style="stroke-width:10"/><path class="wf" d="M130 116 Q176 168 222 126 Z"/><g class="dirt"><circle cx="158" cy="150" r="5"/><circle cx="178" cy="156" r="6"/><circle cx="198" cy="150" r="5"/></g></g><g class="vb"><path class="pp" d="M74 116 L318 140" style="stroke-width:10"/><path class="wt" d="M74 116 L318 140"/></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Труба провисла</button><button type="button" class="chip" data-s="b" aria-pressed="false">Уклон выправлен</button></div><figcaption><b>Просевший участок держит воду и осадок — засор возвращается снова и снова</b><br>Прочистка уберёт пробку, но причину даёт только выправленный уклон.</figcaption></figure>
+<h2>Дача и дом, где живут не круглый год</h2>
+<p>В сезонном доме засор чаще всего проявляется весной, когда в нём снова начинают жить. За зиму в трубах стоит вода или она замёрзла, высыхают гидрозатворы, откуда и запах. Перед заселением налейте воду во все сифоны и трапы, слейте несколько раз бачок и проверьте колодец. Если вода не уходит, не пытайтесь продавливать трубу большим напором из шланга: можно сместить стыки. Вызовите мастера: он найдёт, где вода остановилась, и пройдёт участок.</p>
+<p>Если дом пустует зимой, подумайте о том, как не допустить замерзания воды в приборах и выпуске. Что можно сделать заранее, мастер подскажет по месту — зависит от дома, глубины трубы и утепления.</p>
+
+<h2>Септик, яма или станция: как это влияет на прочистку</h2>
+<p>Если вода стоит во всех приборах и в колодце, первым делом проверяют септик. Переполненный септик выглядит как засор: вода не уходит, пахнет, в колодце высокий уровень. Но прочисткой его не вылечить, нужна откачка. Если септик откачали, а вода всё равно не уходит, значит, пробка на линии до него. Об этом — в разделе <a href="/otkachka-septika-vygrebnoy-yamy-astana">откачка септика и выгребной ямы</a>.</p>
+<p>Если септик стоит давно и переполняется слишком часто, он может быть мал для вашей семьи или неправильно смонтирован. Подробно об объёме, уклоне и установке написано на странице про <a href="/montazh-stroitelstvo-ustanovka-septika">монтаж септика</a>.</p>
+<p>Станции биоочистки и септики с бактериями требуют отдельной осторожности: агрессивная химия убивает полезные бактерии и ухудшает работу. Для таких систем мы выбираем механический и водяной способы, а не химию.</p>
+<figure class="scn-wrap vs vs-pk_otk_uroven" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Колодец или септик в разрезе: уровень стоков ниже входной трубы — запас есть; у входной трубы — пора вызывать машину"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> уровень ниже входной трубы</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> уровень у входной трубы — пора</text></g><rect class="bx" x="140" y="38" width="124" height="148" rx="4"/><path class="pp" d="M30 70 H140" style="stroke-width:12"/><text class="v-ts" x="34" y="94">входная труба</text><g class="va"><path class="wf" d="M144 130 H260 V184 H144 Z"/><path class="ln" d="M144 130 H260"/><path class="oks" d="M200 150 L210 160 L232 136"/></g><g class="vb"><path class="wf" d="M144 76 H260 V184 H144 Z"/><path class="acs pulse" d="M144 76 H260"/><g class="dirt"><circle cx="176" cy="150" r="7"/><circle cx="214" cy="162" r="8"/><circle cx="238" cy="140" r="6"/></g><circle class="badf pulse" cx="300" cy="76" r="10"/><text class="v-t" x="300" y="80" text-anchor="middle" style="fill:var(--bg)">!</text></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Запас есть</button><button type="button" class="chip" data-s="b" aria-pressed="false">Пора откачивать</button></div><figcaption><b>Уровень у входной трубы — пора откачивать: дальше стоки пойдут обратно в дом</b><br>Смотрите на него не только после засора, но и в плановый осмотр, особенно весной.</figcaption></figure>
+<h2>Что не стоит делать самостоятельно</h2>
+<ul>
+<li>Не заливайте в трубы химию, если дом подключён к септику с бактериями: она может остановить его работу.</li>
+<li>Не спускайтесь в колодец и не наклоняйтесь над ним: в колодцах скапливаются газы, от которых теряют сознание.</li>
+<li>Не продавливайте засор напором воды из садового шланга на всю мощность — можно разорвать соединение или вытолкнуть грязь в другую сторону.</li>
+<li>Не поднимайте крышки под снегом и льдом: можно повредить их и упасть.</li>
+<li>Не пытайтесь вырезать засорённый участок пластиковой трубы без ремонтного комплекта: придётся менять больше, чем нужно.</li>
+</ul>
+<figure class="scn-wrap vs vs-pk_himiya" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Колено трубы с комком: средство из бутылки не доходит до пробки; трос с насадкой крутится и вытаскивает комок"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> вода стоит, пробка на месте</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> комок вытащили — вода пошла</text></g><path class="pp" d="M70 40 V120 Q70 160 112 160 H346"/><path class="pi" d="M70 40 V120 Q70 160 112 160 H346"/><g class="va"><path class="water" d="M70 76 V120 Q70 160 112 160 H178"/><g class="clog"><circle cx="190" cy="160" r="13"/><circle cx="206" cy="154" r="10"/><circle cx="204" cy="167" r="9"/></g><path class="chem" d="M70 76 V104"/><g class="bub"><circle cx="70" cy="70" r="4"/><circle cx="78" cy="58" r="3"/><circle cx="62" cy="50" r="2.5"/></g><g transform="translate(118,36)"><rect class="bt" x="0" y="8" width="26" height="40" rx="6"/><rect class="bt" x="8" y="0" width="10" height="9"/></g></g><g class="vb"><g class="water2"><path d="M70 40 V120 Q70 160 112 160 H346"/></g><path class="cable" d="M346 160 H150"/><g class="spin"><path class="head" d="M150 150 L128 160 L150 170 Z"/></g><g class="out"><circle cx="300" cy="126" r="9"/><circle cx="313" cy="132" r="7"/></g></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Залили средство</button><button type="button" class="chip" data-s="b" aria-pressed="false">Крот-машина</button></div><figcaption><b>Химия не растворит тряпку и салфетки — их нужно вытащить</b><br>Средство остаётся в стоячей воде сверху, а пробка сидит дальше по трубе.</figcaption></figure>
+<h2>Колодец и ревизия: что подготовить до приезда</h2>
+<p>Освободите подход к колодцу и ревизиям: зимой — очистите от снега, летом — уберите вазоны и мусор. Откройте или покажите, где крышки, если они не на виду. Если есть схема прокладки труб или вы помните, где проходит линия, расскажите: так мастер быстрее найдёт нужный колодец. Уберите вещи из-под раковины и из помещения, где идёт ревизия. Приготовьте ветошь, ведро и таз.</p>
+<figure class="scn-wrap vs vs-pk_vyezd"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Схема улиц: машина мастера движется по кварталу к дому с меткой"><path class="ln" d="M0 60 H360 M0 120 H360 M0 176 H360 M50 20 V200 M140 20 V200 M230 20 V200 M310 20 V200" style="stroke-width:10;opacity:.45"/><rect class="bx" x="244" y="28" width="52" height="40" rx="5"/><rect class="bx" x="62" y="132" width="64" height="36" rx="5"/><rect class="bx" x="154" y="132" width="64" height="36" rx="5"/><circle class="ac pulse" cx="270" cy="48" r="10"/><path class="acs" d="M50 176 V120 H270 V60" style="stroke-dasharray:4 6"/><g class="car"><rect class="ac" x="-14" y="-8" width="28" height="14" rx="4"/><circle class="wh" cx="-8" cy="7" r="4"/><circle class="wh" cx="8" cy="7" r="4"/></g></svg><figcaption><b>Мастер едет по городу к адресу — район и подъезд называйте при звонке</b><br>Чем точнее адрес и этаж, тем быстрее найдём дом и подъезд.</figcaption></figure>
+<h2>Когда одной прочистки недостаточно и нужен ремонт</h2>
+<p>Бывает так, что трос идёт свободно, а вода всё равно не уходит или засор появляется через несколько дней. Тогда причина в самой трубе: просадка, излом, раздавленный участок, смещённая муфта, провал грунта. Прочистка здесь снимает симптом ненадолго. Мастер скажет, на каком расстоянии от колодца дефект и что для его устранения понадобится — раскопка и замена участка. Ремонт трубы в земле — отдельная работа; обсудим сроки и порядок после осмотра.</p>
+
+<h2>Что назвать по телефону или написать в WhatsApp</h2>
+<ul>
+<li>адрес в Астане и район, подъезд к дому и участку;</li>
+<li>какие приборы не уходят — один, несколько или все;</li>
+<li>что с колодцем: виден ли уровень, есть ли запах;</li>
+<li>септик, яма или станция, когда её откачивали;</li>
+<li>были ли морозы, ремонт, копка на участке перед засором;</li>
+<li>что уже пробовали делать.</li>
+</ul>
+<p>Мы приезжаем по всей Астане, в том числе в посёлки и дачные массивы в пределах города и пригорода, по договорённости о времени. Статьи о прочистке в частном доме: <a href="/news/prochistka-kanalizatsii-v-chastnom-dome">прочистка канализации в частном доме</a> и <a href="/news/zatopilo-septik-vesnoy">что делать, если затопило септик весной</a>.</p>
+<h2>Что вы получите после прочистки</h2>
+<p>После работы мастер не просто уходит, а коротко рассказывает, где был засор, из чего он состоял и почему мог появиться. Если причина понятна — например, жир на кухонной линии или салфетки, — он подскажет, как этого избежать. Если причина в самой линии — просадка, малый уклон, корни, переполненный септик, — скажет об этом прямо и объяснит, что с этим делать дальше. Заранее обещать, что засор не вернётся, нельзя: это зависит от состояния линии и от того, что в неё попадает.</p>
+<h2>Как часто осматривать линию</h2>
+<p>Если засоры бывали, имеет смысл дважды в год заглядывать в колодцы: весной, когда сходит снег и поднимается грунтовая вода, и осенью, перед морозами. Достаточно посмотреть, стоит ли вода выше входной трубы, нет ли песка и ила на дне, плотно ли закрыта крышка. Уровень в септике удобно отслеживать по тому же колодцу. Такие мелочи позволяют заметить проблему до того, как вода пойдёт обратно в дом.</p>
+<h2>Если дом подключён к общей сети</h2>
+<p>В некоторых посёлках и районах частные дома подключены к общему коллектору. Тогда граница вашей части проходит по колодцу врезки: линию от дома до него мы прочистим, а сам общий коллектор относится к организации, которая его обслуживает. Если вода стоит и в колодце на границе участка, и у соседей, скорее всего, засор на общей линии, и сообщить о нём нужно её владельцу. Мастер посмотрит и подскажет, где проходит граница.</p>
+<div class="avx-links"><b>Смотрите также:</b> <a href="/">Прочистка канализации</a> · <a href="/prochistka-unitaza-astana">Прочистка унитаза</a> · <a href="/prochistka-kanalizacii-v-chastnom-dome-astana">Частный дом</a> · <a href="/gidrodinamicheskaya-prochistka-astana">Гидродинамическая прочистка</a> · <a href="/santekhnik">Сантехник</a> · <a href="/montazh-stroitelstvo-ustanovka-septika">Септик</a></div>
 <p>Наши мастера готовы выехать в любой район города и устранить засор <strong>в течение 1 часа</strong>. Работаем круглосуточно!</p>
 <ul><li>📞 Телефон: <strong><u><a href="tel:+7(777)56-31-078">+7(777)56-31-078</a></u></strong></li><li>📲 WhatsApp: <strong><u><a href="https://wa.me/77775631078" target="_blank" rel="noopener">+7(777)56-31-078</a></u></strong></li></ul>
 <p>Работаем 24/7 без выходных</p>
-<p>Выезд в любой район Астаны</p></div>
+<p>Выезд в любой район Астаны</p>
+<script>(function(){if(window.__vs)return;window.__vs=1;[].forEach.call(document.querySelectorAll('.vs[data-ab]'),function(f){var g=f.querySelector('.vs-ab');if(!g)return;g.hidden=false;
+var bs=g.querySelectorAll('button');[].forEach.call(bs,function(b){b.addEventListener('click',function(){var s=b.getAttribute('data-s'),on=!f.classList.contains('st-'+s);
+f.classList.remove('st-a','st-b');[].forEach.call(bs,function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false');});
+if(on){f.classList.add('st-'+s);b.classList.add('on');b.setAttribute('aria-pressed','true');}});});});var lb,im,cp,last;function close(){if(!lb||lb.hidden)return;lb.hidden=true;document.documentElement.style.overflow='';if(last)last.focus();}
+function open(a){if(!lb){lb=document.createElement('div');lb.className='vs-lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Фото');
+lb.innerHTML='<button type="button" class="vs-lb-x" aria-label="Закрыть">×</button><img alt=""><p></p>';document.body.appendChild(lb);
+im=lb.querySelector('img');cp=lb.querySelector('p');lb.addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});}
+var i=a.querySelector('img'),w=a.querySelector('source[type="image/webp"]'),ss=w&&(w.getAttribute('srcset')||'').split(',').pop().trim().split(' ')[0];
+last=a;im.src=ss||(i&&i.currentSrc)||a.getAttribute('href');im.alt=i?i.alt:'';cp.textContent=a.getAttribute('data-cap')||'';
+lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelector('.vs-lb-x').focus();}
+[].forEach.call(document.querySelectorAll('.vs-ph-a'),function(a){a.addEventListener('click',function(e){e.preventDefault();open(a);});});})();</script></div>
       
       <div class="cta" style="margin-top:18px"><button type="button" class="btn primary ao-share" data-sh-t="Прочистка канализации в частном доме Астана +7(777)56-31-078 Мейрамбек" data-sh-u="https://prochistka-kanalizacii.kz/prochistka-kanalizacii-v-chastnom-dome-astana">Поделиться</button></div>
     </div>
@@ -1154,7 +1417,12 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
     </aside>
   </div>
 </section>
-
+<section class="sec band-s" id="pohozhie">
+  <div class="wrap">
+    <div class="sec-head"><span class="tag">Ещё</span><h2>Похожие услуги</h2></div>
+    <div class="tasks"><a class="task reveal" href="/"><span class="i">🌀</span><span><b>Прочистка канализации в Астане</b><span>засоры в квартире, доме и офисе — всё о прочистке</span></span></a><a class="task reveal" href="/ustranenie-zasora-rakoviny-vanny-astana"><span class="i">🚿</span><span><b>Засор раковины, мойки, ванны</b><span>вода не уходит — сифон, трос, аппарат</span></span></a><a class="task reveal" href="/prochistka-unitaza-astana"><span class="i">🚽</span><span><b>Прочистка унитаза</b><span>вода стоит или уходит медленно</span></span></a><a class="task reveal" href="/prochistka-trub-krot-mashinoy-astana"><span class="i">🌀</span><span><b>Прочистка труб Крот-машиной</b><span>плотные и длинные засоры</span></span></a><a class="task reveal" href="/gidrodinamicheskaya-prochistka-astana"><span class="i">💧</span><span><b>Гидродинамическая прочистка</b><span>против жира и повторных засоров</span></span></a><a class="task reveal" href="/otkachka-septika-vygrebnoy-yamy-astana"><span class="i">🚛</span><span><b>Откачка септика и ямы</b><span>ассенизаторская машина</span></span></a><a class="task reveal" href="/uslugi"><span class="i">🚿</span><span><b>Услуги</b><span></span></span></a></div><p style="margin-top:14px"><a class="btn ghost" href="/uslugi">Все услуги</a></p>
+  </div>
+</section>
 
 
 
@@ -1172,6 +1440,15 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 <details class="q"><summary><span aria-hidden="true">🔧</span> Каким способом прочищаете?</summary><div class="a">Трос, электромеханическое оборудование или гидродинамика — выбираем по ситуации.</div></details>
 <details class="q"><summary><span aria-hidden="true">💰</span> Сколько стоит?</summary><div class="a">Цена зависит от сложности засора, места, длины участка и способа очистки. Опишите ситуацию по телефону или в WhatsApp — назовём стоимость до начала работ.</div></details>
 <details class="q"><summary><span aria-hidden="true">🚨</span> Вода совсем не уходит — что делать?</summary><div class="a">Звоните сразу, не ждите: приезжаем по всей Астане.</div></details>
+<div class="fg"><span aria-hidden="true">🏠</span> Ещё вопросы о частном доме</div>
+<details class="q"><summary><span aria-hidden="true">❓</span> Почему в частном доме вода стоит во всех приборах сразу?</summary><div class="a">Чаще всего пробка на общем выпуске или в наружной линии, либо переполнен септик. Мастер сначала смотрит колодец, чтобы понять, до какого места вода идёт свободно.</div></details>
+<details class="q"><summary><span aria-hidden="true">🔎</span> Нужно ли раскапывать участок для прочистки?</summary><div class="a">Как правило, нет: трос или шланг заводят через ревизию или колодец. Раскопка нужна, если труба раздавлена, просела или разошлась на стыке.</div></details>
+<details class="q"><summary><span aria-hidden="true">🧰</span> Можно ли прочистить трубу, если нет колодца у дома?</summary><div class="a">Да, через ревизию внутри дома или через сифон и унитаз. Но без колодца сложнее найти место засора, поэтому на длинных линиях колодец рекомендуем добавить.</div></details>
+<details class="q"><summary><span aria-hidden="true">⚠️</span> Что делать, если засор появляется каждую весну?</summary><div class="a">Скорее всего, в линии есть мелкий участок или провис, где зимой вода стоит и замерзает. Нужен осмотр и, возможно, утепление или выправление уклона.</div></details>
+<details class="q"><summary><span aria-hidden="true">🚽</span> Вредит ли прочистка септику?</summary><div class="a">Механические способы и вода под давлением не вредят. Агрессивную химию в септик с бактериями лучше не лить.</div></details>
+<details class="q"><summary><span aria-hidden="true">🛠</span> Как понять, что корни проросли в трубу?</summary><div class="a">Засор повторяется в одном и том же месте, трос упирается в упругую преграду. Точно покажет осмотр камерой.</div></details>
+<details class="q"><summary><span aria-hidden="true">💬</span> Прочищаете ли вы наружную линию до септика?</summary><div class="a">Да, мастер проходит участок от дома через колодец до септика или ямы и проверяет, что вода идёт свободно.</div></details>
+<details class="q"><summary><span aria-hidden="true">📍</span> Нужна ли прочистка, если запах пошёл из колодца?</summary><div class="a">Запах бывает при переполнении септика и при застое воды в трубе. Сначала проверяют уровень, и только потом решают, нужна откачка или прочистка.</div></details>
 </div>
   </div>
 </section>
@@ -1179,7 +1456,7 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
   <div class="wrap">
     <div class="sec-head"><span class="tag">Отзывы</span><h2>Отзывы клиентов</h2></div>
     <p class="muted" style="margin:-8px 0 14px">Отзывы клиентов из 2ГИС — как есть, скриншотами.</p>
-    <div class="shots" role="list" aria-label="Отзывы клиентов"><img width="1220" height="668" src="/assets/img/0a947036d656cb78538b.jpg" alt="Прочистить канализацию Астана отзывы" loading="lazy" decoding="async"><img width="1220" height="680" src="/assets/img/afac3927e7da50979445.jpg" alt="Прочистить канализацию отзывы" loading="lazy" decoding="async"><img width="1220" height="674" src="/assets/img/5afe395af7d879c684bb.jpg" alt="Прочистка отзывы" loading="lazy" decoding="async"><img width="1220" height="477" src="/assets/img/e4965ead987b315e0e25.jpg" alt="Прочистка Астана отзывы" loading="lazy" decoding="async"><img width="1220" height="527" src="/assets/img/63fdd79d39884b89e519.jpg" alt="Прочистить канализацию Астана отзывы" loading="lazy" decoding="async"><img width="1220" height="535" src="/assets/img/c4b15b7824cfd108ee0a.jpg" alt="Отзыв клиента" loading="lazy" decoding="async"><img width="1220" height="649" src="/assets/img/80f4cd4bf053e283f07a.jpg" alt="Отзыв клиента" loading="lazy" decoding="async"><img width="1220" height="466" src="/assets/img/c172ca2d1045205a22fa.jpg" alt="Отзыв клиента" loading="lazy" decoding="async"><img width="1220" height="668" src="/assets/img/20b1feed69facc921271.jpg" alt="Отзыв клиента" loading="lazy" decoding="async"><img width="1220" height="660" src="/assets/img/e0ed779f2eafed877f14.jpg" alt="Отзыв клиента" loading="lazy" decoding="async"><img width="1220" height="651" src="/assets/img/cfbea3232065475364dd.jpg" alt="Отзыв клиента" loading="lazy" decoding="async"><img width="1220" height="664" src="/assets/img/c50267ad20f0c4c33bba.jpg" alt="Отзыв клиента" loading="lazy" decoding="async"><img width="1220" height="668" src="/assets/img/303b5b353421745b3609.jpg" alt="Отзыв клиента" loading="lazy" decoding="async"><img width="1220" height="673" src="/assets/img/142d3938e1dcef4dea5e.jpg" alt="Отзыв клиента" loading="lazy" decoding="async"></div>
+    <div class="shots" role="list" aria-label="Отзывы клиентов"><picture><source type="image/webp" srcset="/assets/img/0a947036d656cb78538b.webp"><img width="1220" height="668" src="/assets/img/0a947036d656cb78538b.jpg" alt="Прочистить канализацию Астана отзывы" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="/assets/img/afac3927e7da50979445.webp"><img width="1220" height="680" src="/assets/img/afac3927e7da50979445.jpg" alt="Прочистить канализацию отзывы" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="/assets/img/5afe395af7d879c684bb.webp"><img width="1220" height="674" src="/assets/img/5afe395af7d879c684bb.jpg" alt="Прочистка отзывы" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="/assets/img/e4965ead987b315e0e25.webp"><img width="1220" height="477" src="/assets/img/e4965ead987b315e0e25.jpg" alt="Прочистка Астана отзывы" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="/assets/img/63fdd79d39884b89e519.webp"><img width="1220" height="527" src="/assets/img/63fdd79d39884b89e519.jpg" alt="Прочистить канализацию Астана отзывы" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="/assets/img/c4b15b7824cfd108ee0a.webp"><img width="1220" height="535" src="/assets/img/c4b15b7824cfd108ee0a.jpg" alt="Отзыв клиента" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="/assets/img/80f4cd4bf053e283f07a.webp"><img width="1220" height="649" src="/assets/img/80f4cd4bf053e283f07a.jpg" alt="Отзыв клиента" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="/assets/img/c172ca2d1045205a22fa.webp"><img width="1220" height="466" src="/assets/img/c172ca2d1045205a22fa.jpg" alt="Отзыв клиента" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="/assets/img/20b1feed69facc921271.webp"><img width="1220" height="668" src="/assets/img/20b1feed69facc921271.jpg" alt="Отзыв клиента" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="/assets/img/e0ed779f2eafed877f14.webp"><img width="1220" height="660" src="/assets/img/e0ed779f2eafed877f14.jpg" alt="Отзыв клиента" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="/assets/img/cfbea3232065475364dd.webp"><img width="1220" height="651" src="/assets/img/cfbea3232065475364dd.jpg" alt="Отзыв клиента" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="/assets/img/c50267ad20f0c4c33bba.webp"><img width="1220" height="664" src="/assets/img/c50267ad20f0c4c33bba.jpg" alt="Отзыв клиента" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="/assets/img/303b5b353421745b3609.webp"><img width="1220" height="668" src="/assets/img/303b5b353421745b3609.jpg" alt="Отзыв клиента" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="/assets/img/142d3938e1dcef4dea5e.webp"><img width="1220" height="673" src="/assets/img/142d3938e1dcef4dea5e.jpg" alt="Отзыв клиента" loading="lazy" decoding="async"></picture></div>
   </div>
 </section>
 
@@ -1200,7 +1477,7 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
       
     </div>
     <nav class="quick-nav" aria-label="Разделы сайта">
-      <a href="/#uslugi">Услуги</a><a href="/gidrodinamicheskaya-prochistka-astana">Гидродинамическая</a><a href="/montazh-stroitelstvo-ustanovka-septika">Септик</a><a href="/santekhnik">Сантехник</a><a href="/muzh-na-chas">Муж на час</a><a href="/news">Новости</a><a href="/kontakty">Контакты</a>
+      <a href="/uslugi">Услуги</a><a href="/gidrodinamicheskaya-prochistka-astana">Гидродинамическая</a><a href="/montazh-stroitelstvo-ustanovka-septika">Септик</a><a href="/santekhnik">Сантехник</a><a href="/muzh-na-chas">Муж на час</a><a href="/news">Новости</a><a href="/kontakty">Контакты</a>
     </nav>
   </div>
 </section>
@@ -1238,6 +1515,6 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
   </div>
 </div>
 
-<script src="/assets/app.js" defer></script>
+<script src="/assets/app.js?v=9fa43ab4" defer></script>
 </body>
 </html>
