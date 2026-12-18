@@ -29,3 +29,5 @@ remont-rulevoj-rejki.kz — БОЕВАЯ версия (08.12.2026): https://remo
 сюда НЕ переключать, пока Олег не скажет «да» и не будет собрана боевая версия (AEP_PROD=1).
 Прежняя 1:1-копия Тильды (tilda_freeze) — в истории этого репозитория, коммит 8bd3bcc (откат: git revert).
 redirects-nginx.conf — 28 штук 301 со старых /tpost/… на /news/… (нужны при переключении домена).
+
+15.12 ветка pozicii-remont-rulevoj-rejki-1512 (НЕ боевая): новые /diagnostika-rulevoj-rejki-almaty и /remont-rulevoj-kolonki-kardanchika-reduktora-almaty; 3 статьи (колонка, карданчик, редуктор) склеены в страницу, 301. Из avtoelektrik-src ветка pozicii-1512.

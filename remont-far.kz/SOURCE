@@ -26,3 +26,5 @@ remont-far.kz — БОЕВАЯ версия (08.12.2026): https://remont-far.kz/
 сюда НЕ переключать, пока Олег не скажет «да» и не будет собрана боевая версия (AEP_PROD=1, счётчик — только GA4 владельца G-48BPJ3RNG9).
 Прежний предпросмотр (sites_static, родная тема WP-выгрузки) — в истории этого репозитория, коммит e4cb14f (откат: git revert).
 redirects-nginx.conf — 16 штук 301 со старых /tpost/… на /news/… (нужны при переключении домена).
+
+15.12 ветка pozicii-remont-far-1512 (НЕ боевая): новая страница /remont-zadnih-fonarey-ptf-almaty (задние фонари и ПТФ). Из avtoelektrik-src ветка pozicii-1512.
