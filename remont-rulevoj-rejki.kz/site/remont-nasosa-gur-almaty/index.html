@@ -43,6 +43,8 @@ header.bar{position:sticky;top:0;z-index:50;background:var(--barbg);backdrop-fil
 nav.menu{display:flex;gap:18px;margin-left:auto;font-size:14.5px;font-weight:600}
 nav.menu a{color:var(--mut)}nav.menu a:hover{color:var(--tx)}
 .bar .call{display:inline-flex;align-items:center;gap:7px;background:var(--acc);color:var(--onacc);font-weight:800;padding:9px 15px;border-radius:10px;white-space:nowrap}
+/* шапка 821–1040 px (17.12, пункт «Курсы» — Олег 16.12 «Да ставь в меню»): пункты в одну строку, телефон не уезжает за край */
+@media(min-width:821px) and (max-width:1040px){.bar .row{gap:10px}.logo{font-size:16px;gap:7px}.logo .spark{width:26px;height:26px;font-size:16px}nav.menu{gap:10px;font-size:13.5px}nav.menu a{white-space:nowrap}.bar .call{padding:8px 11px;font-size:14px;gap:5px}}
 .burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--ln);border-radius:10px;background:var(--panel);cursor:pointer;align-items:center;justify-content:center}
 .burger span,.burger span::before,.burger span::after{content:"";display:block;width:20px;height:2px;background:var(--tx);position:relative}
 .burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
@@ -188,6 +190,9 @@ details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
    показываем (Олег 09.12.2026: «Да убирай» — как на главной в «Подробно»). Звонок и WhatsApp остаются на первом экране,
    в «Контактах», в подвале и в плавающей панели. Разметку виджета не трогаем: его скрипт сам ставит ссылку в .wa. */
 .ao-w .card .btns,.ao-w .aoe .btns,.ao-w .btns:has(a[href^="tel:"]){display:none!important}
+/* 17.12: заголовок карточки виджета help на 821 px не влезал («Грузовик: бортсеть 24 В…» — 121 px в 112 px):
+   шрифт тянется от ширины экрана, длинное слово переносится, а не вылезает. Правило гейта «поплывший текст». */
+.ao-w .aox .card h3{font-size:clamp(17px,calc(1.4vw + 8px),22px);overflow-wrap:break-word;hyphens:auto}
 .faqx .fg{font-size:17px;font-weight:700;color:var(--acct);margin:24px 0 10px;padding-top:12px;border-top:1px solid var(--ln);display:flex;align-items:center;gap:8px;letter-spacing:.2px}
 .faqx .fg:first-of-type{border-top:0;padding-top:0;margin-top:4px}
 .faqx details.q summary{font-weight:600}
@@ -805,7 +810,7 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KC6HWR74SY"></script>
 <script>gtag('js',new Date());gtag('config','G-KC6HWR74SY');</script>
 <script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');ym(114851748,'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://remont-rulevoj-rejki.kz/"}, {"@type": "ListItem", "position": 2, "name": "Ремонт насоса ГУР", "item": "https://remont-rulevoj-rejki.kz/remont-nasosa-gur-almaty"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://remont-rulevoj-rejki.kz/"}, {"@type": "ListItem", "position": 2, "name": "Услуги", "item": "https://remont-rulevoj-rejki.kz/uslugi"}, {"@type": "ListItem", "position": 3, "name": "Ремонт насоса ГУР", "item": "https://remont-rulevoj-rejki.kz/remont-nasosa-gur-almaty"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Ремонт насоса ГУР Алматы +7(747)83-02-815 Валерий", "description": "Ремонт насоса гидроусилителя руля (ГУР) в Алматы. Диагностика, устранение течей, замена подшипников и сальников. Качественно, с гарантией.", "provider": {"@type": "AutoRepair", "name": "Ремонт рулевых реек Алматы", "telephone": "+77478302815"}, "areaServed": {"@type": "City", "name": "Алматы"}, "url": "https://remont-rulevoj-rejki.kz/remont-nasosa-gur-almaty"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько стоит ремонт насоса ГУР?", "acceptedAnswer": {"@type": "Answer", "text": "Зависит от марки автомобиля и от того, что изношено в насосе: сальники, подшипник или вся рабочая часть. Точная стоимость определяется после диагностики. Опишите по телефону, что гудит или течёт, — сориентируем."}}, {"@type": "Question", "name": "Что выгоднее — ремонт или новый насос?", "acceptedAnswer": {"@type": "Answer", "text": "Если изношены сальники или подшипник, обычно выгоднее ремонт с ремкомплектом. Если разбит корпус или рабочая часть, насос меняют. Что выгоднее в вашем случае, видно после диагностики."}}, {"@type": "Question", "name": "Можно ездить, если насос ГУР гудит?", "acceptedAnswer": {"@type": "Answer", "text": "Недолго и осторожно. Сначала проверьте уровень жидкости и долейте нужную. Если гул не уходит или жидкость снова уходит — не тяните: без жидкости насос быстро изнашивается, а руль может резко потяжелеть."}}, {"@type": "Question", "name": "Течёт жидкость ГУР — это точно насос?", "acceptedAnswer": {"@type": "Answer", "text": "Не обязательно. Течь бывает на шлангах, соединениях, бачке и на самой рейке — тогда масло видно на пыльниках. Поэтому сначала выполняется диагностика всей системы."}}, {"@type": "Question", "name": "Нужно ли менять жидкость при ремонте насоса?", "acceptedAnswer": {"@type": "Answer", "text": "Обычно да: систему промывают и заливают свежую жидкость. В старой остаются грязь и стружка, они быстро изнашивают отремонтированный насос."}}, {"@type": "Question", "name": "Насос гудит только утром в мороз — это поломка?", "acceptedAnswer": {"@type": "Answer", "text": "Не обязательно: холодная жидкость густая и насос первые минуты шумит. Если гул остаётся после прогрева или руль тяжёлый — пора проверять уровень, жидкость и сам насос."}}, {"@type": "Question", "name": "В бачке пена — что это значит?", "acceptedAnswer": {"@type": "Answer", "text": "Система подсасывает воздух: не хватает жидкости, негерметичен всасывающий шланг или жидкость не та. С пеной долго ездить нельзя — насос изнашивается."}}, {"@type": "Question", "name": "Можно ли долить жидкость другого цвета?", "acceptedAnswer": {"@type": "Answer", "text": "Только если она того же типа, что указан производителем. Цвет сам по себе тип не гарантирует, поэтому смотрите крышку бачка или инструкцию."}}, {"@type": "Question", "name": "Как понять, что течёт рейка, а не насос?", "acceptedAnswer": {"@type": "Answer", "text": "Загляните в пыльники рейки: если внутри масло, уплотнения рейки уже пропускают. Если мокро вокруг насоса и шлангов — ищите там. Точно покажет осмотр на подъёмнике."}}, {"@type": "Question", "name": "Насос заменили, а он всё равно воет — почему?", "acceptedAnswer": {"@type": "Answer", "text": "Чаще всего в системе остался воздух или старая жидкость со стружкой. Проверяют прокачку, чистоту системы и то, не был ли насос неисправен только по звуку — причина могла быть в рейке или шланге."}}, {"@type": "Question", "name": "Сколько занимает ремонт насоса ГУР?", "acceptedAnswer": {"@type": "Answer", "text": "Зависит от машины и от того, что изношено. Срок называют после осмотра и проверки наличия ремкомплекта."}}, {"@type": "Question", "name": "Можно ли доехать на ремонт своим ходом?", "acceptedAnswer": {"@type": "Answer", "text": "Если жидкость в норме и руль крутится — да, но без резких поворотов на месте. Если жидкость вытекла, лучше не ездить: насос работает всухую, а руль может резко стать тяжёлым."}}]}</script>
 <link rel="preload" href="/assets/fonts/unbounded-600-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
@@ -859,6 +864,7 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
     <input type="checkbox" id="nav-t">
     <label class="burger" for="nav-t" aria-label="Меню"><span></span></label>
     <nav class="menu" aria-label="Меню">
+      <a href="/uslugi">Услуги</a>
       <a href="/#ceny">Цены</a>
       <a href="/diagnostika-rulevoj-rejki-almaty">Диагностика</a>
       <a href="/remont-rulevoj-kolonki-kardanchika-reduktora-almaty">Колонка, карданчик</a>
@@ -877,7 +883,7 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 </header>
 <main id="content">
 
-<div class="wrap crumbs"><a href="/">Главная</a> › Ремонт насоса ГУР</div>
+<div class="wrap crumbs"><a href="/">Главная</a> › <a href="/uslugi">Услуги</a> › Ремонт насоса ГУР</div>
 <section class="hero" style="padding:30px 0 24px">
   <div class="wrap">
     <!--hero--><style>.mfx{position:absolute;left:0;right:0;top:0;height:540px;max-height:100%;overflow:hidden;pointer-events:none;z-index:-1;opacity:var(--mfx-o,1);background:radial-gradient(30% 36% at 68% 0%,color-mix(in srgb,var(--acc) 9%,transparent),transparent 100%)}:has(>.mfx){position:relative;isolation:isolate}@media (min-width:821px){.x2 .hero-tx:has(>.mfx){position:static;isolation:auto}.x2:has(.mfx){position:relative;isolation:isolate}.x2 .mfx{height:100%}}:has(>.mfx)>:is(p,.meta,nav){text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 9px var(--bg)}:has(>.mfx) :is(.btn,.cta,.cta a){text-shadow:none}html.js .prose.reveal{opacity:1;transform:none;transition:none;animation:none}.mfx>svg{position:absolute;fill:none;stroke:var(--acc);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.mfx .p1{right:0;top:0}.mfx .p2{left:0;top:170px}.mfx .p3{right:0;top:330px}.mfx .l{opacity:.2}.mfx .r{opacity:.55;stroke-width:2.4;stroke-dasharray:9 91;animation:mfx-run 4.2s linear infinite}.mfx .d{fill:var(--acc);stroke:none;opacity:.4;animation:mfx-float 4s ease-in-out infinite alternate}@keyframes mfx-run{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}@keyframes mfx-float{to{transform:translateY(-9px);opacity:.12}}@media (prefers-reduced-motion:reduce){.mfx *{animation:none!important}}.mfx .sw{transform-origin:140px 70px;animation:mfx-steer 5.5s ease-in-out infinite alternate}@keyframes mfx-steer{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}.mh{position:relative;width:100%;max-width:560px;aspect-ratio:12/5;margin:0 0 14px;border-radius:18px;overflow:hidden;border:1px solid var(--ln);background:radial-gradient(120% 95% at 82% 0%,color-mix(in srgb,var(--acc) 17%,transparent),transparent 62%),var(--panel)}
@@ -983,7 +989,7 @@ lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelecto
 <section class="sec band-s" id="pohozhie">
   <div class="wrap">
     <div class="sec-head"><span class="tag">Ещё</span><h2>Похожие услуги</h2></div>
-    <div class="tasks"><a class="task reveal" href="/"><span class="i">🔧</span><span><b>Ремонт рулевых реек</b><span>от 50 000 ₸ — ГУР и ЭУР, обычно 1 день</span></span></a><a class="task reveal" href="/geometriya-avto"><span class="i">🎯</span><span><b>Геометрия, развал-схождение</b><span>от 8000 тг</span></span></a><a class="task reveal" href="/remont-rulevykh-nakonechnikov"><span class="i">🔩</span><span><b>Рулевые наконечники</b><span>ремонт и реставрация</span></span></a></div>
+    <div class="tasks"><a class="task reveal" href="/"><span class="i">🔧</span><span><b>Ремонт рулевых реек</b><span>от 50 000 ₸ — ГУР и ЭУР, обычно 1 день</span></span></a><a class="task reveal" href="/geometriya-avto"><span class="i">🎯</span><span><b>Геометрия, развал-схождение</b><span>от 8000 тг</span></span></a><a class="task reveal" href="/remont-rulevykh-nakonechnikov"><span class="i">🔩</span><span><b>Рулевые наконечники</b><span>ремонт и реставрация</span></span></a><a class="task reveal" href="/diagnostika-rulevoj-rejki-almaty"><span class="i">🔎</span><span><b>Диагностика рулевой рейки</b><span>стук, люфт, течь, EPS — найдём, что виновато</span></span></a><a class="task reveal" href="/remont-rulevoj-kolonki-kardanchika-reduktora-almaty"><span class="i">🧭</span><span><b>Колонка, карданчик, редуктор</b><span>люфт, щелчки, заедание, течь · после диагностики</span></span></a><a class="task reveal" href="/remont-sharovykh-opor"><span class="i">⚙️</span><span><b>Шаровые опоры</b><span>ремонт и реставрация</span></span></a><a class="task reveal" href="/uslugi"><span class="i">⚙️</span><span><b>Услуги</b><span></span></span></a></div><p style="margin-top:14px"><a class="btn ghost" href="/uslugi">Все услуги</a></p>
   </div>
 </section>
 
@@ -1058,7 +1064,7 @@ lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelecto
       </div>
     </div>
     <nav class="quick-nav" aria-label="Разделы сайта">
-      <a href="/#ceny">Цены</a><a href="/diagnostika-rulevoj-rejki-almaty">Диагностика</a><a href="/remont-rulevoj-kolonki-kardanchika-reduktora-almaty">Колонка, карданчик</a><a href="/remont-nasosa-gur-almaty">Насос ГУР</a><a href="/geometriya-avto">Геометрия</a><a href="/remont-rulevykh-nakonechnikov">Наконечники</a><a href="/remont-sharovykh-opor">Шаровые</a><a href="/motorist-almaty">Моторист</a><a href="/#simptomy">Что с рулём?</a><a href="/news">Статьи</a><a href="/kontakty">Контакты</a>
+      <a href="/uslugi">Услуги</a><a href="/#ceny">Цены</a><a href="/diagnostika-rulevoj-rejki-almaty">Диагностика</a><a href="/remont-rulevoj-kolonki-kardanchika-reduktora-almaty">Колонка, карданчик</a><a href="/remont-nasosa-gur-almaty">Насос ГУР</a><a href="/geometriya-avto">Геометрия</a><a href="/remont-rulevykh-nakonechnikov">Наконечники</a><a href="/remont-sharovykh-opor">Шаровые</a><a href="/motorist-almaty">Моторист</a><a href="/#simptomy">Что с рулём?</a><a href="/news">Статьи</a><a href="/kontakty">Контакты</a>
     </nav>
   </div>
 </section>
@@ -1096,6 +1102,6 @@ lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelecto
   </div>
 </div>
 
-<script src="/assets/app.js" defer></script>
+<script src="/assets/app.js?v=b8145df6" defer></script>
 </body>
 </html>
