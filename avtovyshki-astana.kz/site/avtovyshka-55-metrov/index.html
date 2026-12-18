@@ -43,6 +43,8 @@ header.bar{position:sticky;top:0;z-index:50;background:var(--barbg);backdrop-fil
 nav.menu{display:flex;gap:18px;margin-left:auto;font-size:14.5px;font-weight:600}
 nav.menu a{color:var(--mut)}nav.menu a:hover{color:var(--tx)}
 .bar .call{display:inline-flex;align-items:center;gap:7px;background:var(--acc);color:var(--onacc);font-weight:800;padding:9px 15px;border-radius:10px;white-space:nowrap}
+/* шапка 821–1040 px (17.12, пункт «Курсы» — Олег 16.12 «Да ставь в меню»): пункты в одну строку, телефон не уезжает за край */
+@media(min-width:821px) and (max-width:1040px){.bar .row{gap:10px}.logo{font-size:16px;gap:7px}.logo .spark{width:26px;height:26px;font-size:16px}nav.menu{gap:10px;font-size:13.5px}nav.menu a{white-space:nowrap}.bar .call{padding:8px 11px;font-size:14px;gap:5px}}
 .burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--ln);border-radius:10px;background:var(--panel);cursor:pointer;align-items:center;justify-content:center}
 .burger span,.burger span::before,.burger span::after{content:"";display:block;width:20px;height:2px;background:var(--tx);position:relative}
 .burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
@@ -188,6 +190,9 @@ details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
    показываем (Олег 09.12.2026: «Да убирай» — как на главной в «Подробно»). Звонок и WhatsApp остаются на первом экране,
    в «Контактах», в подвале и в плавающей панели. Разметку виджета не трогаем: его скрипт сам ставит ссылку в .wa. */
 .ao-w .card .btns,.ao-w .aoe .btns,.ao-w .btns:has(a[href^="tel:"]){display:none!important}
+/* 17.12: заголовок карточки виджета help на 821 px не влезал («Грузовик: бортсеть 24 В…» — 121 px в 112 px):
+   шрифт тянется от ширины экрана, длинное слово переносится, а не вылезает. Правило гейта «поплывший текст». */
+.ao-w .aox .card h3{font-size:clamp(17px,calc(1.4vw + 8px),22px);overflow-wrap:break-word;hyphens:auto}
 .faqx .fg{font-size:17px;font-weight:700;color:var(--acct);margin:24px 0 10px;padding-top:12px;border-top:1px solid var(--ln);display:flex;align-items:center;gap:8px;letter-spacing:.2px}
 .faqx .fg:first-of-type{border-top:0;padding-top:0;margin-top:4px}
 .faqx details.q summary{font-weight:600}
@@ -767,6 +772,78 @@ details[open]::details-content{block-size:auto}
 
 @keyframes vs-av_parkovka-wait{0%,100%{transform:translate(0,0)}50%{transform:translate(6px,0)}}
 @media (prefers-reduced-motion:no-preference){.vs-av_parkovka .wait{animation:vs-av_parkovka-wait 1.8s ease-in-out infinite}}
+.vs-av_uchastki .gr{stroke:var(--mut);stroke-width:2}
+.vs-av_uchastki .tk-fr{fill:var(--mut)}
+.vs-av_uchastki .tk-cab{fill:var(--acc);stroke:var(--tx);stroke-width:1.6}
+.vs-av_uchastki .tk-tur{fill:var(--acc);stroke:var(--tx);stroke-width:1.6}
+.vs-av_uchastki .v-wh{fill:var(--panel2);stroke:var(--tx);stroke-width:2}
+.vs-av_uchastki .v-hub{fill:var(--tx)}
+.vs-av_uchastki .bm{fill:none;stroke:var(--acc);stroke-width:7;stroke-linecap:round}
+.vs-av_uchastki .bsk{fill:var(--panel2);stroke:var(--tx);stroke-width:2}
+.vs-av_uchastki .man circle,.vs-av_uchastki .man path{fill:var(--tx);stroke:var(--tx);stroke-width:3;stroke-linecap:round}
+.vs-av_uchastki .leg{fill:none;stroke:var(--tx);stroke-width:3}
+.vs-av_uchastki .ft{fill:none;stroke:var(--tx);stroke-width:5;stroke-linecap:round}
+.vs-av_uchastki .bld{fill:var(--panel2);stroke:var(--mut);stroke-width:2}
+.vs-av_uchastki .wd{fill:var(--mut);opacity:.45}
+.vs-av_uchastki .x{fill:var(--acc2)}
+.vs-av_uchastki .ok{fill:var(--ok)}
+
+.vs-av_uchastki .st0{fill:color-mix(in srgb,var(--ok) 30%,var(--bg))}
+.vs-av_uchastki .st1{fill:color-mix(in srgb,var(--acc) 22%,var(--bg))}
+.vs-av_uchastki .st2{fill:color-mix(in srgb,var(--acc2) 22%,var(--bg))}
+.vs-av_uchastki .off{fill:none;stroke:var(--ln);stroke-width:1.5;stroke-dasharray:5 4}
+.vs-av_uchastki .reach{fill:none;stroke:var(--acc2);stroke-width:2.5;stroke-dasharray:6 5}
+@keyframes vs-av_uchastki-p{0%,100%{opacity:1}50%{opacity:.45}}
+@media (prefers-reduced-motion:no-preference){.vs-av_uchastki .vb .st1{animation:vs-av_uchastki-p 2s ease-in-out infinite .3s}.vs-av_uchastki .vb .st2{animation:vs-av_uchastki-p 2s ease-in-out infinite .6s}}
+.vs-av_zayavka .gr{stroke:var(--mut);stroke-width:2}
+.vs-av_zayavka .tk-fr{fill:var(--mut)}
+.vs-av_zayavka .tk-cab{fill:var(--acc);stroke:var(--tx);stroke-width:1.6}
+.vs-av_zayavka .tk-tur{fill:var(--acc);stroke:var(--tx);stroke-width:1.6}
+.vs-av_zayavka .v-wh{fill:var(--panel2);stroke:var(--tx);stroke-width:2}
+.vs-av_zayavka .v-hub{fill:var(--tx)}
+.vs-av_zayavka .bm{fill:none;stroke:var(--acc);stroke-width:7;stroke-linecap:round}
+.vs-av_zayavka .bsk{fill:var(--panel2);stroke:var(--tx);stroke-width:2}
+.vs-av_zayavka .man circle,.vs-av_zayavka .man path{fill:var(--tx);stroke:var(--tx);stroke-width:3;stroke-linecap:round}
+.vs-av_zayavka .leg{fill:none;stroke:var(--tx);stroke-width:3}
+.vs-av_zayavka .ft{fill:none;stroke:var(--tx);stroke-width:5;stroke-linecap:round}
+.vs-av_zayavka .bld{fill:var(--panel2);stroke:var(--mut);stroke-width:2}
+.vs-av_zayavka .wd{fill:var(--mut);opacity:.45}
+.vs-av_zayavka .x{fill:var(--acc2)}
+.vs-av_zayavka .ok{fill:var(--ok)}
+
+.vs-av_zayavka .ph{fill:var(--panel2);stroke:var(--tx);stroke-width:2.5}
+.vs-av_zayavka .bub{fill:var(--bg);stroke:var(--mut);stroke-width:2}
+.vs-av_zayavka .chk{fill:none;stroke:var(--tx);stroke-width:2}
+.vs-av_zayavka .tick{fill:none;stroke:var(--ok);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.vs-av_zayavka .q{font-size:30px}
+@keyframes vs-av_zayavka-q{0%,100%{opacity:1}50%{opacity:.3}}
+@media (prefers-reduced-motion:no-preference){.vs-av_zayavka .q{animation:vs-av_zayavka-q 1.4s ease-in-out infinite}}
+.vs-av_veter .gr{stroke:var(--mut);stroke-width:2}
+.vs-av_veter .tk-fr{fill:var(--mut)}
+.vs-av_veter .tk-cab{fill:var(--acc);stroke:var(--tx);stroke-width:1.6}
+.vs-av_veter .tk-tur{fill:var(--acc);stroke:var(--tx);stroke-width:1.6}
+.vs-av_veter .v-wh{fill:var(--panel2);stroke:var(--tx);stroke-width:2}
+.vs-av_veter .v-hub{fill:var(--tx)}
+.vs-av_veter .bm{fill:none;stroke:var(--acc);stroke-width:7;stroke-linecap:round}
+.vs-av_veter .bsk{fill:var(--panel2);stroke:var(--tx);stroke-width:2}
+.vs-av_veter .man circle,.vs-av_veter .man path{fill:var(--tx);stroke:var(--tx);stroke-width:3;stroke-linecap:round}
+.vs-av_veter .leg{fill:none;stroke:var(--tx);stroke-width:3}
+.vs-av_veter .ft{fill:none;stroke:var(--tx);stroke-width:5;stroke-linecap:round}
+.vs-av_veter .bld{fill:var(--panel2);stroke:var(--mut);stroke-width:2}
+.vs-av_veter .wd{fill:var(--mut);opacity:.45}
+.vs-av_veter .x{fill:var(--acc2)}
+.vs-av_veter .ok{fill:var(--ok)}
+
+.vs-av_veter .wind{fill:none;stroke:var(--acc2);stroke-width:3;stroke-linecap:round;stroke-dasharray:22 10}
+.vs-av_veter .sun{fill:none;stroke:var(--acc2);stroke-width:3}
+.vs-av_veter .ray{fill:none;stroke:var(--acc2);stroke-width:3;stroke-linecap:round}
+.vs-av_veter .sway{transform-origin:137px 124px}
+@keyframes vs-av_veter-wind{to{stroke-dashoffset:-64}}
+@keyframes vs-av_veter-sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+@media (prefers-reduced-motion:no-preference){
+.vs-av_veter .wind{animation:vs-av_veter-wind .8s linear infinite}
+.vs-av_veter .sway{animation:vs-av_veter-sway 1.3s ease-in-out infinite}
+}
 
 /* дизайн avtovyshki-astana:B2 «Ночная смена» (tools/site_design.py) */
 @font-face{font-family:'Unbounded';font-style:normal;font-weight:600 900;font-display:swap;src:url(/assets/fonts/unbounded-600-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F}@font-face{font-family:'Unbounded';font-style:normal;font-weight:600 900;font-display:swap;src:url(/assets/fonts/unbounded-600-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:'Unbounded';font-style:normal;font-weight:600 900;font-display:swap;src:url(/assets/fonts/unbounded-600-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'Unbounded';font-style:normal;font-weight:600 900;font-display:swap;src:url(/assets/fonts/unbounded-600-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/golos-text-400-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F}@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/golos-text-400-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/golos-text-400-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/golos-text-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}body,.form input,.form textarea,button,input,textarea{font-family:'Golos Text',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2,h3,.logo,.sec-head .tag{font-family:'Unbounded',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1{font-size:clamp(20px,4.2vw,34px);letter-spacing:-.01em;line-height:1.25}h2{font-size:clamp(18px,3vw,25px);letter-spacing:-.005em}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 700;font-display:swap;src:url(/assets/fonts/jetbrains-mono-500-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 700;font-display:swap;src:url(/assets/fonts/jetbrains-mono-500-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 700;font-display:swap;src:url(/assets/fonts/jetbrains-mono-500-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 700;font-display:swap;src:url(/assets/fonts/jetbrains-mono-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}.price-row .p,.fl-p,.ts .tt b,.x2-big b,.x2-route .rt-n{font-family:'JetBrains Mono',ui-monospace,monospace;letter-spacing:-.02em}@media(max-width:759px){.ts .tt b{font-size:17px}}.task b,.task span,.svc-card b{overflow-wrap:anywhere;hyphens:auto}.task>div{min-width:0}.task{flex-direction:column;gap:6px}nav.menu{gap:clamp(10px,1.3vw,18px)}nav.menu a,.logo{white-space:nowrap}@media(max-width:480px){.cta-eq:has(>.btn:nth-child(3)) .btn{font-size:13px;padding:12px 6px;gap:5px}}
@@ -932,6 +1009,21 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 <p>Для самой большой машины важно место:</p><ul><li>ровная площадка под опоры — их надо выставить полностью;</li><li>свободное от припаркованных машин место, договоритесь заранее;</li><li>предупредите, если рядом провода;</li><li>знайте этаж или высоту, до которой нужно дотянуться.</li></ul><p>Точные характеристики машины — вылет стрелы и грузоподъёмность люльки — уточним по телефону.<!--ЖДЁМ:specs--></p>
 <h2>Безопасность и погода</h2>
 <p>Работаем только с оператором. Обученный машинист ставит вышку на опоры и управляет стрелой, клиент работает в люльке.</p><p>На большой высоте ветер ощутимо сильнее, чем внизу. Оператор решает на месте: в сильный ветер и грозу люльку не поднимают, работу переносим. Большой баннер в ветер работает как парус.</p><p>О допусках оператора и документах на технику — спросите, расскажем.<!--ЖДЁМ:permits--></p>
+<h2>Самые высокие фасады: порядок работ</h2>
+<p>На высотных фасадах порядок работ определяет результат. Сначала верхние секции, потом нижние; сначала места, куда проще добраться, потом сложные. Это экономит время и снижает число переездов, а значит, и оплачиваемые часы.</p><p>Перед выездом составьте схему фасада и разделите её на участки по ширине стрелы. Для каждого участка определите, сколько времени он займёт и можно ли его закрыть из одной точки. Если у здания несколько сторон, подумайте, с какой начать, чтобы к вечеру закончить хотя бы одну полностью. Вышку 55 метров берут, когда работа находится на самых верхних этажах.</p>
+<figure class="scn-wrap vs vs-av_uchastki" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Широкий фасад дома: из одной точки стрела закрывает лишь часть стены; машина переезжает вдоль дома и последовательно закрывает всю стену"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> достаёт только часть стены</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> переезжаем — закрываем всю</text></g><line class="gr" x1="0" y1="170" x2="360" y2="170"/><rect class="bld" x="196" y="46" width="150" height="124"/><g class="va"><rect class="st0" x="196" y="46" width="50" height="124"/><rect class="st1 off" x="246" y="46" width="50" height="124"/><rect class="st2 off" x="296" y="46" width="50" height="124"/><path class="reach" d="M150 60 Q246 40 246 170"/></g><g class="vb"><rect class="st0" x="196" y="46" width="50" height="124"/><rect class="st1" x="246" y="46" width="50" height="124"/><rect class="st2" x="296" y="46" width="50" height="124"/><text class="v-ts" x="271" y="190" text-anchor="middle">участок 1 → 2 → 3</text></g><g transform="translate(4,170)"><rect class="tk-fr" x="0" y="-30" width="132" height="12" rx="3"/><rect class="tk-cab" x="96" y="-64" width="36" height="36" rx="5"/><rect class="v-win" x="112" y="-58" width="17" height="14"/><rect class="tk-tur" x="34" y="-46" width="24" height="17" rx="3"/><circle class="v-wh" cx="22" cy="-10" r="11"/><circle class="v-wh" cx="108" cy="-10" r="11"/><circle class="v-hub" cx="22" cy="-10" r="4"/><circle class="v-hub" cx="108" cy="-10" r="4"/></g><path class="leg" d="M8 146 h-14 v24 M132 146 h14 v24"/><path class="ft" d="M-13 170 h14 M139 170 h14"/><path class="bm" d="M49 124 L150 82"/><g class="man"><circle cx="154" cy="64" r="4"/><path d="M154 68 v10"/></g><rect class="bsk" x="142" y="76" width="24" height="12" rx="2"/></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Из одной точки</button><button type="button" class="chip" data-s="b" aria-pressed="false">Участками вдоль стены</button></div><figcaption><b>Длинный фасад делают участками: машина переезжает вдоль стены</b><br>Вылет стрелы ограничен — за один заезд закрывается только часть стены. Заложите это во время работы.</figcaption></figure>
+<h2>Заявка на 55 метров: какие данные нужны</h2>
+<p>Для самой высокой машины мы просим больше сведений, потому что цена ошибки выше. Нужны этаж или высота работ, адрес, расстояние от стены до места стоянки и фото подъезда. Если рядом высокие деревья, козырьки или навесы — отметьте их.</p><p>Опишите задачу: что именно нужно сделать и сколько точек. Если вы знаете, сколько людей поднимется в люльку и какой нужен инструмент, напишите. Это поможет назвать время работы и стоимость заранее. Минимальный заказ — от 1 часа плюс подача, но при сложной работе реальное время почти всегда больше, поэтому мы предпочитаем уточнить всё заранее.</p>
+<figure class="scn-wrap vs vs-av_zayavka" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Телефон с сообщением: сначала короткая фраза «нужна вышка» и вопросительный знак; затем четыре пункта — что делать, адрес, этаж и фото"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> мало данных — придётся переспрашивать</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> хватает, чтобы подобрать машину</text></g><rect class="ph" x="112" y="28" width="136" height="150" rx="14"/><g class="va"><rect class="bub" x="126" y="62" width="108" height="30" rx="10"/><text class="v-t" x="180" y="82" text-anchor="middle">нужна вышка</text><text class="v-t x q" x="180" y="128" text-anchor="middle">?</text></g><g class="vb"><g><rect class="chk" x="136" y="46" width="14" height="14" rx="3"/><path class="tick" d="M139 54 l4 4 l7 -9"/><text class="v-t" x="160" y="58">что делаем</text></g><g><rect class="chk" x="136" y="70" width="14" height="14" rx="3"/><path class="tick" d="M139 78 l4 4 l7 -9"/><text class="v-t" x="160" y="82">адрес</text></g><g><rect class="chk" x="136" y="94" width="14" height="14" rx="3"/><path class="tick" d="M139 102 l4 4 l7 -9"/><text class="v-t" x="160" y="106">этаж или высота</text></g><g><rect class="chk" x="136" y="118" width="14" height="14" rx="3"/><path class="tick" d="M139 126 l4 4 l7 -9"/><text class="v-t" x="160" y="130">фото места</text></g></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Только «нужна вышка»</button><button type="button" class="chip" data-s="b" aria-pressed="false">Что, где, этаж, фото</button></div><figcaption><b>Что, где и на какой высоте — и цену назовут до выезда</b><br>Чем точнее первое сообщение, тем быстрее подберут машину. Фото места в WhatsApp — лучший помощник.</figcaption></figure>
+<h2>Вывески и подсветка на 18–19 этажах</h2>
+<p>Обслуживание рекламных конструкций, подсветки и антенн на самых верхних этажах — типичная задача для этой вышки. Здесь важно заранее согласовать доступ: в высотных зданиях доступ к фасаду часто контролирует управляющая компания.</p><p>Проверьте, как крепится конструкция, и какие инструменты нужны. Если нужна замена деталей, принесите их проверенными: подниматься второй раз за новой лампой слишком дорого. Подсветку и электрические элементы включайте и проверяйте на земле. Для работ с электричеством приглашайте квалифицированного электрика, а мы доставим его на нужную высоту.</p>
+<h2>Тесный двор и узкий проезд</h2>
+<p>Высокие дома нередко стоят во дворах с узкими проездами, арками и парковками. Машина с высокой стрелой — крупная, и ей нужно место не только для работы, но и для заезда. Измерьте ширину и высоту арки, проверьте, нет ли поворотов, на которых большая машина не развернётся.</p><p>Если проезд ограничен, пришлите фото въезда и места стоянки: по ним мы определим, пройдёт ли техника. Иногда выгоднее поставить машину на улице и проходить большую часть высоты стрелой, но тогда нужно больше запас по высоте. Все эти варианты мы рассмотрим до выезда, чтобы вы не потратили время на объекте.</p>
+<h2>Погода и запас по времени</h2>
+<p>Для высотных работ погода — основной фактор. Дождь, гололёд и ветер ограничивают возможность подниматься в люльку, особенно на 55 метрах. Решает оператор на месте.</p><p>Если работа не терпит отлагательств, подумайте о запасном дне заранее: позвоните накануне, уточните прогноз и обсудите перенос, если потребуется. Не берите на день слишком много задач: лучше сделать меньше, но качественно. Если вы работаете по графику заказчика, сообщите ему, что погода может сдвинуть сроки.</p>
+<figure class="scn-wrap vs vs-av_veter" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Автовышка с поднятой люлькой: при сильном ветре люлька раскачивается и работу откладывают; в тихую погоду работают"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> ветер — работу переносим</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> тихо — работаем</text></g><line class="gr" x1="0" y1="170" x2="360" y2="170"/><g class="va"><path class="wind" d="M12 52 h60"/><path class="wind" d="M40 74 h60"/><path class="wind" d="M8 98 h60"/><path class="wind" d="M262 44 h60"/><path class="wind" d="M280 80 h60"/><g transform="translate(92,170)"><rect class="tk-fr" x="0" y="-30" width="132" height="12" rx="3"/><rect class="tk-cab" x="96" y="-64" width="36" height="36" rx="5"/><rect class="v-win" x="112" y="-58" width="17" height="14"/><rect class="tk-tur" x="34" y="-46" width="24" height="17" rx="3"/><circle class="v-wh" cx="22" cy="-10" r="11"/><circle class="v-wh" cx="108" cy="-10" r="11"/><circle class="v-hub" cx="22" cy="-10" r="4"/><circle class="v-hub" cx="108" cy="-10" r="4"/></g><path class="leg" d="M96 146 h-14 v24 M220 146 h14 v24"/><path class="ft" d="M75 170 h14 M227 170 h14"/><g class="sway"><path class="bm" d="M137 124 L222 48"/><rect class="bsk" x="214" y="42" width="24" height="12" rx="2"/></g><text class="v-t x" x="304" y="124" text-anchor="middle">ждём</text></g><g class="vb"><g transform="translate(92,170)"><rect class="tk-fr" x="0" y="-30" width="132" height="12" rx="3"/><rect class="tk-cab" x="96" y="-64" width="36" height="36" rx="5"/><rect class="v-win" x="112" y="-58" width="17" height="14"/><rect class="tk-tur" x="34" y="-46" width="24" height="17" rx="3"/><circle class="v-wh" cx="22" cy="-10" r="11"/><circle class="v-wh" cx="108" cy="-10" r="11"/><circle class="v-hub" cx="22" cy="-10" r="4"/><circle class="v-hub" cx="108" cy="-10" r="4"/></g><path class="leg" d="M96 146 h-14 v24 M220 146 h14 v24"/><path class="ft" d="M75 170 h14 M227 170 h14"/><path class="bm" d="M137 124 L222 48"/><g class="man"><circle cx="226" cy="30" r="4"/><path d="M226 34 v10"/></g><rect class="bsk" x="214" y="42" width="24" height="12" rx="2"/><circle class="sun" cx="314" cy="54" r="14"/><path class="ray" d="M314 30 v-8 M314 78 v8 M290 54 h-8 M338 54 h8"/></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Сильный ветер</button><button type="button" class="chip" data-s="b" aria-pressed="false">Тихая погода</button></div><figcaption><b>В сильный ветер и грозу люльку не поднимают</b><br>Решает оператор на месте: при непогоде работу переносят.</figcaption></figure>
+<h2>Как подготовить объект за день до работ</h2>
+<p>Для самой высокой машины подготовка начинается накануне. Проверьте место стоянки: ровное ли оно, свободно ли от машин и мусора. Убедитесь, что въезд открыт, шлагбаум и ворота будут отперты, а охрана знает о приезде техники.</p><p>Подготовьте инструмент и материалы внизу, чтобы сразу после установки машины начать подъём. Проверьте прогноз: если обещают сильный ветер, лучше заранее обсудить перенос. Позвоните оператору утром в день работ и уточните, всё ли в силе. Такая подготовка занимает немного времени, а экономит часы машины на объекте.</p>
 <h2>Где работаем</h2>
 <p>Каждый день с 8:00 до 20:00 выезжаем по районам Астаны: Алматинский, Байконур, Есиль, Нура, Сарайшык, Сарыарка. Ездим также в Коктал, Ильинку, Железнодорожный и Промышленный. Пригород — по согласованию.</p><p>Назовите адрес, и мы сразу скажем, как подъехать и что с подачей. Или откройте <a href="/#podbor">подбор вышки</a>: выберите работу и этаж, заявка уйдёт в WhatsApp.</p>
 <div class="rev-links" style="flex-wrap:wrap;margin-top:12px"><a class="pill" href="/news/arenda-avtovyshki-esil">Есиль</a><a class="pill" href="/news/avtovyshka-levyy-bereg">Левый берег</a><a class="pill" href="/news/arenda-avtovyshki-saryarka">Сарыарка</a><a class="pill" href="/news/avtovyshka-almatinskiy-rayon">Алматинский</a><a class="pill" href="/news/arenda-avtovyshki-nurinskiy-rayon">Нура</a><a class="pill" href="/news/avtovyshka-koktal-ilinka">Коктал, Ильинка</a></div>
@@ -1064,6 +1156,6 @@ lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelecto
   </div>
 </div>
 
-<script src="/assets/app.js?v=5b7a4f3a" defer></script>
+<script src="/assets/app.js?v=b8145df6" defer></script>
 </body>
 </html>

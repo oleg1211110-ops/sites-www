@@ -43,6 +43,8 @@ header.bar{position:sticky;top:0;z-index:50;background:var(--barbg);backdrop-fil
 nav.menu{display:flex;gap:18px;margin-left:auto;font-size:14.5px;font-weight:600}
 nav.menu a{color:var(--mut)}nav.menu a:hover{color:var(--tx)}
 .bar .call{display:inline-flex;align-items:center;gap:7px;background:var(--acc);color:var(--onacc);font-weight:800;padding:9px 15px;border-radius:10px;white-space:nowrap}
+/* шапка 821–1040 px (17.12, пункт «Курсы» — Олег 16.12 «Да ставь в меню»): пункты в одну строку, телефон не уезжает за край */
+@media(min-width:821px) and (max-width:1040px){.bar .row{gap:10px}.logo{font-size:16px;gap:7px}.logo .spark{width:26px;height:26px;font-size:16px}nav.menu{gap:10px;font-size:13.5px}nav.menu a{white-space:nowrap}.bar .call{padding:8px 11px;font-size:14px;gap:5px}}
 .burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--ln);border-radius:10px;background:var(--panel);cursor:pointer;align-items:center;justify-content:center}
 .burger span,.burger span::before,.burger span::after{content:"";display:block;width:20px;height:2px;background:var(--tx);position:relative}
 .burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
@@ -188,6 +190,9 @@ details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
    показываем (Олег 09.12.2026: «Да убирай» — как на главной в «Подробно»). Звонок и WhatsApp остаются на первом экране,
    в «Контактах», в подвале и в плавающей панели. Разметку виджета не трогаем: его скрипт сам ставит ссылку в .wa. */
 .ao-w .card .btns,.ao-w .aoe .btns,.ao-w .btns:has(a[href^="tel:"]){display:none!important}
+/* 17.12: заголовок карточки виджета help на 821 px не влезал («Грузовик: бортсеть 24 В…» — 121 px в 112 px):
+   шрифт тянется от ширины экрана, длинное слово переносится, а не вылезает. Правило гейта «поплывший текст». */
+.ao-w .aox .card h3{font-size:clamp(17px,calc(1.4vw + 8px),22px);overflow-wrap:break-word;hyphens:auto}
 .faqx .fg{font-size:17px;font-weight:700;color:var(--acct);margin:24px 0 10px;padding-top:12px;border-top:1px solid var(--ln);display:flex;align-items:center;gap:8px;letter-spacing:.2px}
 .faqx .fg:first-of-type{border-top:0;padding-top:0;margin-top:4px}
 .faqx details.q summary{font-weight:600}
@@ -688,6 +693,50 @@ details[open]::details-content{block-size:auto}
 .phrow{display:grid;grid-template-columns:1fr;gap:12px;margin:10px 0 20px}.phrow figure{margin:0;border:1px solid var(--ln);border-radius:12px;overflow:hidden;background:var(--panel)}.phrow img{display:block;width:100%;height:auto}.phrow figcaption{padding:8px 12px;font-size:14px;color:var(--mut);line-height:1.45}@media(min-width:760px){.phrow{grid-template-columns:repeat(3,1fr)}.phrow img{aspect-ratio:4/3;object-fit:cover}}
 @media (prefers-reduced-motion: reduce){.scn-bn .scn-lt,.scn-bn .scn-spark,.scn-tr .scn-cut,.scn-tr .scn-saw,.scn-gl .scn-bulb,.scn-gl .cz-boom,.scn-gl .cz-bk,.scn-hub .scn-mk{animation:none;transition:none}.scn-bn .scn-lt,.scn-gl .scn-bulb{fill:var(--acc)}}
 
+.vs{--v-dirt:color-mix(in srgb,color-mix(in srgb,var(--acc2) 67%,var(--acc)) 45%,var(--bg));--v-dirt2:color-mix(in srgb,color-mix(in srgb,var(--acc2) 67%,var(--acc)) 62%,var(--bg))}
+.vs .scn{max-width:560px;margin:0 auto}
+.vs-ab{margin:6px 0 0}.vs .vs-ab[hidden]{display:none}.vs-ab .chip{cursor:pointer;font-family:inherit}
+.vs .v-st{fill:var(--tx);font:700 12px Arial,Helvetica,sans-serif}
+.vs .v-t{fill:var(--tx);font:700 11px Arial,Helvetica,sans-serif}
+.vs .v-ts{fill:var(--mut);font:600 10px Arial,Helvetica,sans-serif}
+.vs .v-dot-bad{fill:var(--acc2)}.vs .v-dot-ok{fill:var(--ok)}.vs tspan.v-dot-bad,.vs tspan.v-dot-ok{font-size:15px}
+.vs .v-body{fill:var(--panel2);stroke:var(--tx);stroke-width:2.2}
+.vs .v-win{fill:var(--mut);opacity:.35}.vs .v-wh{fill:var(--tx)}.vs .v-hub{fill:var(--panel2)}
+.vs .v-ln{fill:none;stroke:var(--mut);stroke-width:1.4}
+.vs .v-link{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:5 5}
+.vs .v-acc{fill:var(--acc)}.vs .v-bad{fill:var(--acc2)}.vs .v-ok{fill:var(--ok)}
+@keyframes vs-a{0%,40%{opacity:1}55%,100%{opacity:0}}
+@keyframes vs-b{0%,45%{opacity:0}60%,100%{opacity:1}}
+@keyframes vs-dash{to{stroke-dashoffset:-40}}
+.vs .va{animation:vs-a 7s ease-in-out infinite alternate}
+.vs .vb{opacity:0;animation:vs-b 7s ease-in-out infinite alternate}
+.vs.st-a .va,.vs.st-b .vb{animation:none;opacity:1}
+.vs.st-a .vb,.vs.st-b .va{animation:none;opacity:0}
+@media (prefers-reduced-motion:no-preference){.vs .v-link{animation:vs-dash 2s linear infinite}}
+@media (prefers-reduced-motion:reduce){.vs *{animation:none!important}.vs .va{opacity:0}.vs .vb{opacity:1}.vs.st-a .va{opacity:1}.vs.st-a .vb{opacity:0}}
+.vs-av_provoda .gr{stroke:var(--mut);stroke-width:2}
+.vs-av_provoda .tk-fr{fill:var(--mut)}
+.vs-av_provoda .tk-cab{fill:var(--acc);stroke:var(--tx);stroke-width:1.6}
+.vs-av_provoda .tk-tur{fill:var(--acc);stroke:var(--tx);stroke-width:1.6}
+.vs-av_provoda .v-wh{fill:var(--panel2);stroke:var(--tx);stroke-width:2}
+.vs-av_provoda .v-hub{fill:var(--tx)}
+.vs-av_provoda .bm{fill:none;stroke:var(--acc);stroke-width:7;stroke-linecap:round}
+.vs-av_provoda .bsk{fill:var(--panel2);stroke:var(--tx);stroke-width:2}
+.vs-av_provoda .man circle,.vs-av_provoda .man path{fill:var(--tx);stroke:var(--tx);stroke-width:3;stroke-linecap:round}
+.vs-av_provoda .leg{fill:none;stroke:var(--tx);stroke-width:3}
+.vs-av_provoda .ft{fill:none;stroke:var(--tx);stroke-width:5;stroke-linecap:round}
+.vs-av_provoda .bld{fill:var(--panel2);stroke:var(--mut);stroke-width:2}
+.vs-av_provoda .wd{fill:var(--mut);opacity:.45}
+.vs-av_provoda .x{fill:var(--acc2)}
+.vs-av_provoda .ok{fill:var(--ok)}
+
+.vs-av_provoda .pole{fill:none;stroke:var(--tx);stroke-width:4}
+.vs-av_provoda .wire{fill:none;stroke:var(--tx);stroke-width:1.8}
+.vs-av_provoda .spark path{fill:none;stroke:var(--acc2);stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round}
+.vs-av_provoda .gap{fill:none;stroke:var(--ok);stroke-width:2.4}
+@keyframes vs-av_provoda-sp{0%,100%{opacity:1}50%{opacity:.15}}
+@media (prefers-reduced-motion:no-preference){.vs-av_provoda .spark{animation:vs-av_provoda-sp .5s steps(2) infinite}}
+
 /* дизайн avtovyshki-astana:B2 «Ночная смена» (tools/site_design.py) */
 @font-face{font-family:'Unbounded';font-style:normal;font-weight:600 900;font-display:swap;src:url(/assets/fonts/unbounded-600-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F}@font-face{font-family:'Unbounded';font-style:normal;font-weight:600 900;font-display:swap;src:url(/assets/fonts/unbounded-600-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:'Unbounded';font-style:normal;font-weight:600 900;font-display:swap;src:url(/assets/fonts/unbounded-600-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'Unbounded';font-style:normal;font-weight:600 900;font-display:swap;src:url(/assets/fonts/unbounded-600-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/golos-text-400-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F}@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/golos-text-400-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/golos-text-400-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/golos-text-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}body,.form input,.form textarea,button,input,textarea{font-family:'Golos Text',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2,h3,.logo,.sec-head .tag{font-family:'Unbounded',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1{font-size:clamp(20px,4.2vw,34px);letter-spacing:-.01em;line-height:1.25}h2{font-size:clamp(18px,3vw,25px);letter-spacing:-.005em}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 700;font-display:swap;src:url(/assets/fonts/jetbrains-mono-500-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 700;font-display:swap;src:url(/assets/fonts/jetbrains-mono-500-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 700;font-display:swap;src:url(/assets/fonts/jetbrains-mono-500-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 700;font-display:swap;src:url(/assets/fonts/jetbrains-mono-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}.price-row .p,.fl-p,.ts .tt b,.x2-big b,.x2-route .rt-n{font-family:'JetBrains Mono',ui-monospace,monospace;letter-spacing:-.02em}@media(max-width:759px){.ts .tt b{font-size:17px}}.task b,.task span,.svc-card b{overflow-wrap:anywhere;hyphens:auto}.task>div{min-width:0}.task{flex-direction:column;gap:6px}nav.menu{gap:clamp(10px,1.3vw,18px)}nav.menu a,.logo{white-space:nowrap}@media(max-width:480px){.cta-eq:has(>.btn:nth-child(3)) .btn{font-size:13px;padding:12px 6px;gap:5px}}
 .band-y .muted,.band-y .step>div{color:var(--onacc)}
@@ -787,9 +836,23 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
       <div class="meta"><span>📅 2026-01-15</span><span>Автовышка Астана</span></div>
       <picture><source type="image/webp" srcset="/assets/img/652f35ee08066c6730b4-800w.webp 800w, /assets/img/652f35ee08066c6730b4.webp 1680w" sizes="100vw"><img width="1680" height="1120" class="cover reveal" src="/assets/img/652f35ee08066c6730b4.jpg" alt="когда нужна автовышка" loading="eager" decoding="async"></picture>
       <div class="prose"><p>Работы на высоте всегда связаны с повышенным риском, поэтому выбор правильного способа доступа к рабочей зоне имеет ключевое значение. На практике нередко встречаются ситуации, когда попытка выполнить задачу с лестницы, строительных лесов или самодельных конструкций приводит к потере времени, повреждению объекта или созданию опасных условий для работников. Именно в таких случаях использование автовышки становится оптимальным и обоснованным решением.<br><br>Одна из наиболее частых задач — <strong>монтаж и обслуживание наружной рекламы</strong>. Вывески, баннеры, световые короба и рекламные конструкции располагаются на фасадах зданий, часто на высоте нескольких этажей. Без специализированной техники сложно обеспечить точный доступ к месту крепления, а любые ошибки могут привести к повреждению фасада или падению элементов конструкции.<br><br>Широко применяется автовышка и при <strong>обслуживании уличного и промышленного освещения</strong>. Замена ламп, светильников, ремонт кронштейнов и прокладка кабельных линий требуют устойчивой платформы и возможности безопасно работать продолжительное время. Использование автовышки позволяет выполнять такие работы быстрее и с минимальным перекрытием территории.</p>
-<figure><picture><source type="image/webp" media="(max-width:520px)" srcset="/assets/img/f7ead76ac8ad8482af53-800w.webp"><img width="1280" height="960" src="/assets/img/f7ead76ac8ad8482af53.jpg" alt="высотные работы" loading="lazy"></picture></figure>
+<figure><picture><source type="image/webp" srcset="/assets/img/f7ead76ac8ad8482af53-800w.webp 800w, /assets/img/f7ead76ac8ad8482af53.webp 1280w" sizes="100vw"><img width="1280" height="960" src="/assets/img/f7ead76ac8ad8482af53.jpg" alt="высотные работы" loading="lazy"></picture></figure>
 <p>Отдельную категорию составляют <strong>фасадные работы</strong>. Очистка и мойка фасадов, герметизация межпанельных швов, локальный ремонт облицовки или окраска поверхностей невозможны без стабильного доступа к вертикальным плоскостям. Автовышка обеспечивает точное позиционирование люльки и равномерный доступ к нужным участкам здания.<br><br>В зимний период техника особенно востребована для <strong>очистки крыш от снега и наледи</strong>. Скопление снега и образование сосулек представляют серьёзную угрозу для пешеходов и транспорта. Использование автовышки позволяет выполнять такие работы аккуратно, не повреждая кровлю и водосточные системы.<br><br>Также автовышка незаменима при <strong>промышленных и инженерных работах</strong>: обслуживании вентиляционных систем, установке камер видеонаблюдения, ремонте металлоконструкций, монтаже кабельных трасс. Во всех этих случаях важны точность, устойчивость и соблюдение техники безопасности.<br><br>Таким образом, автовышка применяется не только для сложных высотных работ, но и там, где важны скорость, безопасность и качество. Грамотный подход к выбору техники позволяет избежать лишних затрат и значительно сократить сроки выполнения задач.</p>
-<p>📞 Телефон/ Whats App <strong><a href="tel:+77028580636">+7(702)85-80-636</a></strong><br><br>🌐 Сайт: <strong><a href="/">avtovyshki-astana.kz</a></strong></p></div>
+<figure class="scn-wrap vs vs-av_provoda" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Автовышка у линии электропередачи: люлька рядом с проводами — опасно; машина встала так, что между люлькой и проводами есть запас"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> люлька у проводов — нельзя</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> между люлькой и линией запас</text></g><line class="gr" x1="0" y1="170" x2="360" y2="170"/><path class="pole" d="M336 170 V36 M318 44 H352"/><path class="wire" d="M150 48 Q250 62 336 46 M156 62 Q250 76 336 60"/><g class="va"><g transform="translate(72,170)"><rect class="tk-fr" x="0" y="-30" width="132" height="12" rx="3"/><rect class="tk-cab" x="96" y="-64" width="36" height="36" rx="5"/><rect class="v-win" x="112" y="-58" width="17" height="14"/><rect class="tk-tur" x="34" y="-46" width="24" height="17" rx="3"/><circle class="v-wh" cx="22" cy="-10" r="11"/><circle class="v-wh" cx="108" cy="-10" r="11"/><circle class="v-hub" cx="22" cy="-10" r="4"/><circle class="v-hub" cx="108" cy="-10" r="4"/></g><path class="leg" d="M76 146 h-14 v24 M200 146 h14 v24"/><path class="ft" d="M55 170 h14 M207 170 h14"/><path class="bm" d="M117 124 L196 76"/><g class="man"><circle cx="202" cy="60" r="4"/><path d="M202 64 v10"/></g><rect class="bsk" x="190" y="72" width="24" height="12" rx="2"/><g class="spark"><path d="M206 52 l-7 10 h8 l-6 12"/></g></g><g class="vb"><g transform="translate(22,170)"><rect class="tk-fr" x="0" y="-30" width="132" height="12" rx="3"/><rect class="tk-cab" x="96" y="-64" width="36" height="36" rx="5"/><rect class="v-win" x="112" y="-58" width="17" height="14"/><rect class="tk-tur" x="34" y="-46" width="24" height="17" rx="3"/><circle class="v-wh" cx="22" cy="-10" r="11"/><circle class="v-wh" cx="108" cy="-10" r="11"/><circle class="v-hub" cx="22" cy="-10" r="4"/><circle class="v-hub" cx="108" cy="-10" r="4"/></g><path class="leg" d="M26 146 h-14 v24 M150 146 h14 v24"/><path class="ft" d="M5 170 h14 M157 170 h14"/><path class="bm" d="M67 124 L108 74"/><g class="man"><circle cx="112" cy="56" r="4"/><path d="M112 60 v10"/></g><rect class="bsk" x="100" y="68" width="24" height="12" rx="2"/><path class="gap" d="M128 70 H190"/><path class="gap" d="M128 62 v16 M190 62 v16"/><text class="v-t ok" x="158" y="96" text-anchor="middle">запас</text></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Близко к линии</button><button type="button" class="chip" data-s="b" aria-pressed="false">С запасом</button></div><figcaption><b>Провода рядом — скажите об этом при заказе</b><br>Оператор выбирает точку установки так, чтобы стрела и люлька не подходили к линии.</figcaption></figure>
+
+<p>📞 Телефон/ Whats App <strong><a href="tel:+77028580636">+7(702)85-80-636</a></strong><br><br>🌐 Сайт: <strong><a href="/">avtovyshki-astana.kz</a></strong></p>
+<script>(function(){if(window.__vs)return;window.__vs=1;[].forEach.call(document.querySelectorAll('.vs[data-ab]'),function(f){var g=f.querySelector('.vs-ab');if(!g)return;g.hidden=false;
+var bs=g.querySelectorAll('button');[].forEach.call(bs,function(b){b.addEventListener('click',function(){var s=b.getAttribute('data-s'),on=!f.classList.contains('st-'+s);
+f.classList.remove('st-a','st-b');[].forEach.call(bs,function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false');});
+if(on){f.classList.add('st-'+s);b.classList.add('on');b.setAttribute('aria-pressed','true');}});});});var lb,im,cp,last;function close(){if(!lb||lb.hidden)return;lb.hidden=true;document.documentElement.style.overflow='';if(last)last.focus();}
+function open(a){if(!lb){lb=document.createElement('div');lb.className='vs-lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Фото');
+lb.innerHTML='<button type="button" class="vs-lb-x" aria-label="Закрыть">×</button><img alt=""><p></p>';document.body.appendChild(lb);
+im=lb.querySelector('img');cp=lb.querySelector('p');lb.addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});}
+var i=a.querySelector('img'),w=a.querySelector('source[type="image/webp"]'),ss=w&&(w.getAttribute('srcset')||'').split(',').pop().trim().split(' ')[0];
+last=a;im.src=ss||(i&&i.currentSrc)||a.getAttribute('href');im.alt=i?i.alt:'';cp.textContent=a.getAttribute('data-cap')||'';
+lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelector('.vs-lb-x').focus();}
+[].forEach.call(document.querySelectorAll('.vs-ph-a'),function(a){a.addEventListener('click',function(e){e.preventDefault();open(a);});});})();</script></div>
       <div class="cta" style="margin-top:18px"><button type="button" class="btn primary ao-share" data-sh-t="Когда без автовышки не обойтись: типичные задачи для высотных работ" data-sh-u="https://avtovyshki-astana.kz/news/kogda-bez-avtovyshki-ne-oboytis">Поделиться</button></div>
     </article>
     <aside>
@@ -880,6 +943,6 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
   </div>
 </div>
 
-<script src="/assets/app.js" defer></script>
+<script src="/assets/app.js?v=b8145df6" defer></script>
 </body>
 </html>
