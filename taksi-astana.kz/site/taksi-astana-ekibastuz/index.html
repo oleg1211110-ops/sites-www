@@ -43,6 +43,8 @@ header.bar{position:sticky;top:0;z-index:50;background:var(--barbg);backdrop-fil
 nav.menu{display:flex;gap:18px;margin-left:auto;font-size:14.5px;font-weight:600}
 nav.menu a{color:var(--mut)}nav.menu a:hover{color:var(--tx)}
 .bar .call{display:inline-flex;align-items:center;gap:7px;background:var(--acc);color:var(--onacc);font-weight:800;padding:9px 15px;border-radius:10px;white-space:nowrap}
+/* шапка 821–1040 px (17.12, пункт «Курсы» — Олег 16.12 «Да ставь в меню»): пункты в одну строку, телефон не уезжает за край */
+@media(min-width:821px) and (max-width:1040px){.bar .row{gap:10px}.logo{font-size:16px;gap:7px}.logo .spark{width:26px;height:26px;font-size:16px}nav.menu{gap:10px;font-size:13.5px}nav.menu a{white-space:nowrap}.bar .call{padding:8px 11px;font-size:14px;gap:5px}}
 .burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--ln);border-radius:10px;background:var(--panel);cursor:pointer;align-items:center;justify-content:center}
 .burger span,.burger span::before,.burger span::after{content:"";display:block;width:20px;height:2px;background:var(--tx);position:relative}
 .burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
@@ -188,6 +190,9 @@ details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
    показываем (Олег 09.12.2026: «Да убирай» — как на главной в «Подробно»). Звонок и WhatsApp остаются на первом экране,
    в «Контактах», в подвале и в плавающей панели. Разметку виджета не трогаем: его скрипт сам ставит ссылку в .wa. */
 .ao-w .card .btns,.ao-w .aoe .btns,.ao-w .btns:has(a[href^="tel:"]){display:none!important}
+/* 17.12: заголовок карточки виджета help на 821 px не влезал («Грузовик: бортсеть 24 В…» — 121 px в 112 px):
+   шрифт тянется от ширины экрана, длинное слово переносится, а не вылезает. Правило гейта «поплывший текст». */
+.ao-w .aox .card h3{font-size:clamp(17px,calc(1.4vw + 8px),22px);overflow-wrap:break-word;hyphens:auto}
 .faqx .fg{font-size:17px;font-weight:700;color:var(--acct);margin:24px 0 10px;padding-top:12px;border-top:1px solid var(--ln);display:flex;align-items:center;gap:8px;letter-spacing:.2px}
 .faqx .fg:first-of-type{border-top:0;padding-top:0;margin-top:4px}
 .faqx details.q summary{font-weight:600}
@@ -868,6 +873,25 @@ details[open]::details-content{block-size:auto}
 .vs-tx_ostanovka .run2{animation:vs-tx_ostanovka-run2 5s ease-in-out infinite}
 }
 
+.vs-tx_cena tspan.v-dot-bad{fill:var(--mut)}
+.vs-tx_cena .tg{fill:color-mix(in srgb,var(--acc) 55%,var(--panel));stroke:var(--tx);stroke-width:2.2;stroke-linejoin:round}
+.vs-tx_cena .hl{fill:var(--panel);stroke:var(--tx);stroke-width:1.8}
+.vs-tx_cena .q{fill:var(--tx);font-size:34px}
+.vs-tx_cena .ck{fill:none;stroke:var(--ok);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:90;stroke-dashoffset:90}
+@keyframes vs-tx_cena-ck{0%{stroke-dashoffset:90}40%,100%{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:no-preference){.vs-tx_cena .ck{animation:vs-tx_cena-ck 3.2s ease-out infinite}}
+@media (prefers-reduced-motion:reduce){.vs-tx_cena .ck{stroke-dashoffset:0}}
+
+.vs-tx_zakaz tspan.v-dot-bad{fill:var(--mut)}
+.vs-tx_zakaz .bub{fill:var(--panel2);stroke:var(--tx);stroke-width:2}
+.vs-tx_zakaz .ok{fill:var(--ok)}
+.vs-tx_zakaz .q{fill:var(--mut);font-size:30px}
+@keyframes vs-tx_zakaz-r{0%{opacity:0;transform:translateX(-12px)}30%,100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+.vs-tx_zakaz .r{animation:vs-tx_zakaz-r 3.4s ease-out infinite}
+.vs-tx_zakaz .r1{animation-delay:.2s}.vs-tx_zakaz .r2{animation-delay:.4s}.vs-tx_zakaz .r3{animation-delay:.6s}.vs-tx_zakaz .r4{animation-delay:.8s}
+}
+
 /* дизайн taksi-astana:A2 «Трасса» (tools/site_design.py) */
 @font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}body,.form input,.form textarea,button,input,textarea{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2,h3,.logo,.btn,.bar .call,.sec-head .tag,.mbar a,.mbar button,.pbot-fab,.hero .badge{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2{letter-spacing:-.015em}.task b,.task span,.svc-card b{overflow-wrap:anywhere;hyphens:auto}.task>div{min-width:0}.task{flex-direction:column;gap:6px}nav.menu{gap:clamp(10px,1.3vw,18px)}nav.menu a,.logo{white-space:nowrap}@media(max-width:480px){.cta-eq:has(>.btn:nth-child(3)) .btn{font-size:13px;padding:12px 6px;gap:5px}}
 .band-y .muted,.band-y .step>div{color:var(--onacc)}
@@ -1042,6 +1066,7 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 <p>На степной трассе длинные безлюдные отрезки, а видимость и дорожное покрытие зависят от погоды. Водитель сам смотрит за скоростью и отдыхом, а вам достаточно пристегнуться и сообщить, если нужна остановка. О том, как сделать междугороднюю поездку спокойной, мы писали в статье <a href="/news/bezopasnost-v-taksi-kak-sdelat-poezdku-spokoynoy-i-nadezhnoy">безопасность в такси</a>.</p>
 <h2>Цена и как заказать</h2>
 <p>Стоимость называем до поездки и не меняем в пути. Она зависит от класса автомобиля, адресов, числа пассажиров и багажа, времени заказа, ожидания и обратной дороги. Для заказа позвоните или напишите в WhatsApp: назовите адрес в Астане, адрес в Экибастузе, дату и время, число людей и багаж.</p>
+<figure class="scn-wrap vs vs-tx_cena" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Ценник: сначала со знаком вопроса, после согласования — с отметкой, что стоимость названа до выезда"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> не знаете, сколько выйдет</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> знаете до того, как сели</text></g><path class="tg" d="M120 70 L220 70 L252 100 L220 130 L120 130 Q108 130 108 118 L108 82 Q108 70 120 70 Z"/><circle class="hl" cx="226" cy="100" r="5"/><g class="va"><text class="v-t q" x="168" y="112" text-anchor="middle">?</text></g><g class="vb"><path class="ck" d="M150 100 L164 114 L190 86"/><text class="v-ts" x="180" y="162" text-anchor="middle">согласовано заранее</text></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Неизвестно</button><button type="button" class="chip" data-s="b" aria-pressed="false">Названа до выезда</button></div><figcaption><b>Стоимость называем и фиксируем до начала поездки</b><br>Она зависит от класса машины, адресов, числа пассажиров и багажа — всё это уточняем в одном сообщении, цифра согласуется до выезда.</figcaption></figure>
 <h2>Из аэропорта Астаны в Экибастуз</h2>
 <p>Прилетели в столицу на вахту или в командировку? Машина встретит у выхода из зоны прилёта и довезёт прямо до общежития, гостиницы или проходной. Пришлите номер рейса и адрес в Экибастузе, а после посадки напишите в WhatsApp. Дорога — около 350–400 км, обычно 4–5 часов.</p>
 <h2>Семьёй к родным в Экибастуз</h2>
@@ -1052,9 +1077,14 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 <p>Если на смену или в командировку едете вдвоём-втроём с разных адресов в Астане, назовите все адреса при заказе. Мы посчитаем, в каком порядке удобнее всех забрать, чтобы не петлять по городу и выехать на трассу вовремя. Если по дороге нужно заехать за продуктами на неделю или за спецодеждой, скажите заранее — остановку учтём во времени выезда.</p>
 <h2>Срочно в Экибастуз</h2>
 <p>Вызвали на объект внепланово или поменяли график смены? Позвоните — скажем, как скоро подадим машину, и назовём стоимость. В срочной поездке сразу назовите адрес проходной или общежития в Экибастузе и к какому часу нужно там быть: от этого и посчитаем выезд. Ночью машин на трассе меньше, но и придорожные кафе работают не все — возьмите воду и что-нибудь перекусить, особенно если едете сразу после работы.</p>
+<figure class="scn-wrap vs vs-tx_zakaz" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Окно сообщения: сначала короткое «нужно такси» и вопросы в ответ; затем пять строк заявки — откуда, куда, когда, сколько человек и багаж"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> водитель переспрашивает</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> всё понятно сразу</text></g><rect class="bub" x="48" y="34" width="264" height="132" rx="14"/><g class="va"><text class="v-t" x="70" y="76">Нужно такси</text><text class="v-ts" x="70" y="100">— Куда? Во сколько? Сколько человек?</text><text class="v-t q" x="270" y="140">?</text></g><g class="vb"><g class="r r0"><circle class="ok" cx="70" cy="56" r="6"/><text class="v-t" x="86" y="60">откуда забрать</text></g><g class="r r1"><circle class="ok" cx="70" cy="78" r="6"/><text class="v-t" x="86" y="82">куда довезти</text></g><g class="r r2"><circle class="ok" cx="70" cy="100" r="6"/><text class="v-t" x="86" y="104">когда выезд</text></g><g class="r r3"><circle class="ok" cx="70" cy="122" r="6"/><text class="v-t" x="86" y="126">сколько человек</text></g><g class="r r4"><circle class="ok" cx="70" cy="144" r="6"/><text class="v-t" x="86" y="148">что с собой</text></g></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">«Нужно такси»</button><button type="button" class="chip" data-s="b" aria-pressed="false">Полная заявка</button></div><figcaption><b>Одним сообщением: откуда, куда, когда, сколько вас и что с собой</b><br>Так мы сразу подбираем машину и называем стоимость до выезда — без лишних вопросов по дороге.</figcaption></figure>
 <h2>Рядом по трассе и другие направления</h2>
 <p>Дальше по этой же дороге — <a href="/taksi-astana-pavlodar">Павлодар</a>: и если по пути нужно заехать в Экибастуз, скажите об этом при заказе. Из Астаны возим также в <a href="/">Караганду</a>, <a href="/taksi-astana-kokshetau">Кокшетау</a>, <a href="/taksi-astana-borovoe">Боровое</a> и <a href="/taksi-astana-petropavlovsk">Петропавловск</a>. Для дальней дороги есть <a href="/taksi-astana-almaty">такси Астана — Алматы</a>.</p>
 <div class="avx-links"><b>Смотрите также:</b> <a href="/taksi-astana-pavlodar">Такси Астана — Павлодар</a> · <a href="/taksi-astana-almaty">Такси Астана — Алматы</a></div>
+<h2>Экибастуз по пути в Павлодар</h2>
+<p>Экибастуз лежит на дороге в сторону Павлодара, поэтому если ваша поездка продолжается дальше, загляните на страницу <a href="/taksi-astana-pavlodar">такси Астана — Павлодар</a>. До Экибастуза около 350–400 км, в пути 4–5 часов.</p><p>Если едете в Экибастуз и дальше, назовите оба адреса — стоимость и время согласуем сразу на всю поездку.</p>
+<h2>Как договориться о времени выезда</h2>
+<p>Назовите час, к которому нужно быть в Экибастузе — к смене, на встречу или к врачу, — и выезд посчитаем от него с запасом. Если едете группой, скажите число людей и багаж: подберём подходящую машину.</p><p>Зимой в метель время в пути растёт, поэтому для раннего выезда лучше написать накануне вечером.</p>
 <script>(function(){if(window.__vs)return;window.__vs=1;[].forEach.call(document.querySelectorAll('.vs[data-ab]'),function(f){var g=f.querySelector('.vs-ab');if(!g)return;g.hidden=false;
 var bs=g.querySelectorAll('button');[].forEach.call(bs,function(b){b.addEventListener('click',function(){var s=b.getAttribute('data-s'),on=!f.classList.contains('st-'+s);
 f.classList.remove('st-a','st-b');[].forEach.call(bs,function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false');});
@@ -1185,6 +1215,6 @@ lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelecto
   </div>
 </div>
 
-<script src="/assets/app.js?v=eca76272" defer></script>
+<script src="/assets/app.js?v=b8145df6" defer></script>
 </body>
 </html>

@@ -43,6 +43,8 @@ header.bar{position:sticky;top:0;z-index:50;background:var(--barbg);backdrop-fil
 nav.menu{display:flex;gap:18px;margin-left:auto;font-size:14.5px;font-weight:600}
 nav.menu a{color:var(--mut)}nav.menu a:hover{color:var(--tx)}
 .bar .call{display:inline-flex;align-items:center;gap:7px;background:var(--acc);color:var(--onacc);font-weight:800;padding:9px 15px;border-radius:10px;white-space:nowrap}
+/* шапка 821–1040 px (17.12, пункт «Курсы» — Олег 16.12 «Да ставь в меню»): пункты в одну строку, телефон не уезжает за край */
+@media(min-width:821px) and (max-width:1040px){.bar .row{gap:10px}.logo{font-size:16px;gap:7px}.logo .spark{width:26px;height:26px;font-size:16px}nav.menu{gap:10px;font-size:13.5px}nav.menu a{white-space:nowrap}.bar .call{padding:8px 11px;font-size:14px;gap:5px}}
 .burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--ln);border-radius:10px;background:var(--panel);cursor:pointer;align-items:center;justify-content:center}
 .burger span,.burger span::before,.burger span::after{content:"";display:block;width:20px;height:2px;background:var(--tx);position:relative}
 .burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
@@ -188,6 +190,9 @@ details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
    показываем (Олег 09.12.2026: «Да убирай» — как на главной в «Подробно»). Звонок и WhatsApp остаются на первом экране,
    в «Контактах», в подвале и в плавающей панели. Разметку виджета не трогаем: его скрипт сам ставит ссылку в .wa. */
 .ao-w .card .btns,.ao-w .aoe .btns,.ao-w .btns:has(a[href^="tel:"]){display:none!important}
+/* 17.12: заголовок карточки виджета help на 821 px не влезал («Грузовик: бортсеть 24 В…» — 121 px в 112 px):
+   шрифт тянется от ширины экрана, длинное слово переносится, а не вылезает. Правило гейта «поплывший текст». */
+.ao-w .aox .card h3{font-size:clamp(17px,calc(1.4vw + 8px),22px);overflow-wrap:break-word;hyphens:auto}
 .faqx .fg{font-size:17px;font-weight:700;color:var(--acct);margin:24px 0 10px;padding-top:12px;border-top:1px solid var(--ln);display:flex;align-items:center;gap:8px;letter-spacing:.2px}
 .faqx .fg:first-of-type{border-top:0;padding-top:0;margin-top:4px}
 .faqx details.q summary{font-weight:600}
@@ -853,6 +858,15 @@ details[open]::details-content{block-size:auto}
 .vs-tx_odnim_dnem .there{animation:vs-tx_odnim_dnem-car 6s ease-in-out infinite}
 }
 
+.vs-tx_kreslo tspan.v-dot-bad{fill:var(--mut)}
+.vs-tx_kreslo .sb{fill:var(--panel2);stroke:var(--tx);stroke-width:2.2;stroke-linejoin:round}
+.vs-tx_kreslo .ks{fill:color-mix(in srgb,var(--acc) 60%,var(--panel));stroke:var(--tx);stroke-width:1.8}
+.vs-tx_kreslo .hd{fill:var(--panel);stroke:var(--tx);stroke-width:1.8}
+.vs-tx_kreslo .bd{fill:var(--ok);stroke:var(--tx);stroke-width:1.4}
+.vs-tx_kreslo .q{fill:var(--mut);font-size:30px}
+@keyframes vs-tx_kreslo-pop{0%{transform:translateY(-14px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
+@media (prefers-reduced-motion:no-preference){.vs-tx_kreslo .kid{animation:vs-tx_kreslo-pop 3.6s ease-out infinite}}
+
 /* дизайн taksi-astana:A2 «Трасса» (tools/site_design.py) */
 @font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}body,.form input,.form textarea,button,input,textarea{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2,h3,.logo,.btn,.bar .call,.sec-head .tag,.mbar a,.mbar button,.pbot-fab,.hero .badge{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2{letter-spacing:-.015em}.task b,.task span,.svc-card b{overflow-wrap:anywhere;hyphens:auto}.task>div{min-width:0}.task{flex-direction:column;gap:6px}nav.menu{gap:clamp(10px,1.3vw,18px)}nav.menu a,.logo{white-space:nowrap}@media(max-width:480px){.cta-eq:has(>.btn:nth-child(3)) .btn{font-size:13px;padding:12px 6px;gap:5px}}
 .band-y .muted,.band-y .step>div{color:var(--onacc)}
@@ -1031,9 +1045,14 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 <p>Курорт стоит на трассе на север, поэтому отдых легко совместить с поездкой к родным. После Борового можно поехать в <a href="/taksi-astana-kokshetau">Кокшетау</a> или ещё дальше — в <a href="/taksi-astana-petropavlovsk">Петропавловск</a>. Остановку на курорте и дальнейший путь лучше согласовать сразу, чтобы рассчитать время. Все маршруты из столицы собраны на странице <a href="/uslugi">направлений такси</a>, а если после отдыха нужно к родным на юг, есть и <a href="/">поездки в Караганду</a>.</p>
 <h2>Отвезти ребёнка в лагерь и забрать</h2>
 <p>Летом вокруг Борового работают детские лагеря и оздоровительные центры. Родителям удобно, когда ребёнка везут прямо до ворот лагеря, без автобуса с пересадкой. Назовите название лагеря, дату заезда и сколько детей едет — можно собрать в одну машину детей из нескольких семей. Обратную дорогу в конце смены тоже согласуем заранее.</p>
+<figure class="scn-wrap vs vs-tx_kreslo" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Заднее сиденье автомобиля: сначала пустое, после просьбы при заказе на нём стоит детское кресло"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> кресла в машине нет</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> кресло подготовили к подаче</text></g><path class="sb" d="M70 150 L70 70 Q70 60 80 60 L96 60 Q106 60 106 70 L106 120 L250 120 Q262 120 262 132 L262 150 Z"/><line class="v-ln" x1="70" y1="150" x2="262" y2="150"/><g class="va"><text class="v-t q" x="180" y="100" text-anchor="middle">?</text></g><g class="vb"><g class="kid"><rect class="ks" x="116" y="86" width="64" height="34" rx="8"/><rect class="ks" x="112" y="52" width="24" height="60" rx="8"/><circle class="hd" cx="150" cy="70" r="12"/><rect class="bd" x="138" y="82" width="26" height="24" rx="6"/></g><text class="v-ts" x="180" y="182" text-anchor="middle">по запросу</text></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Не сказали</button><button type="button" class="chip" data-s="b" aria-pressed="false">Сказали при заказе</button></div><figcaption><b>Детское кресло — по запросу: скажите о ребёнке при заказе</b><br>Едете с ребёнком — напишите об этом в заявке заранее, чтобы к подаче всё было готово.</figcaption></figure>
 <h2>🎒 Что положить в сумку на курорт</h2>
 <p>На Боровом погода у воды меняется быстро, поэтому даже летом пригодится ветровка, а зимой — сменные варежки и тёплые носки. Возьмите зарядку и наушники на дорогу, воду для детей и лекарства, которые принимаете. Обувь для прогулок по тропам и камням лучше надеть удобную — туфли оставьте на вечер.</p>
 <p>Если везёте продукты для домика или базы, уложите их так, чтобы ничего не раздавили чемоданы: скажите об этом при заказе, место в багажнике подберём.</p>
+<h2>Как рассчитать выезд в Боровое</h2>
+<p>До Борового около 257 км: по платной трассе А1 до развязки на Щучинск и ещё примерно 20 км до посёлка Бурабай, в пути около 3 часов. Выехав в восемь утра, к одиннадцати вы будете на месте, а в праздники и летом по пятницам дорога может занять на час дольше.</p><p>Назовите время заселения или начала программы — выезд посчитаем с запасом.</p>
+<h2>Что сообщить при заказе в Боровое</h2>
+<p>Назовите отель, пансионат или базу отдыха — при необходимости пришлите ссылку на бронь, — дату и время выезда, число пассажиров и багаж. Если едете зимой с лыжами или санками, напишите: возможно, понадобится минивэн.</p><p>С детьми и питомцем тоже скажите заранее, а обратную дорогу удобно согласовать сразу.</p>
 <script>(function(){if(window.__vs)return;window.__vs=1;[].forEach.call(document.querySelectorAll('.vs[data-ab]'),function(f){var g=f.querySelector('.vs-ab');if(!g)return;g.hidden=false;
 var bs=g.querySelectorAll('button');[].forEach.call(bs,function(b){b.addEventListener('click',function(){var s=b.getAttribute('data-s'),on=!f.classList.contains('st-'+s);
 f.classList.remove('st-a','st-b');[].forEach.call(bs,function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false');});
@@ -1162,6 +1181,6 @@ lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelecto
   </div>
 </div>
 
-<script src="/assets/app.js?v=eca76272" defer></script>
+<script src="/assets/app.js?v=b8145df6" defer></script>
 </body>
 </html>

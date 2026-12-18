@@ -43,6 +43,8 @@ header.bar{position:sticky;top:0;z-index:50;background:var(--barbg);backdrop-fil
 nav.menu{display:flex;gap:18px;margin-left:auto;font-size:14.5px;font-weight:600}
 nav.menu a{color:var(--mut)}nav.menu a:hover{color:var(--tx)}
 .bar .call{display:inline-flex;align-items:center;gap:7px;background:var(--acc);color:var(--onacc);font-weight:800;padding:9px 15px;border-radius:10px;white-space:nowrap}
+/* шапка 821–1040 px (17.12, пункт «Курсы» — Олег 16.12 «Да ставь в меню»): пункты в одну строку, телефон не уезжает за край */
+@media(min-width:821px) and (max-width:1040px){.bar .row{gap:10px}.logo{font-size:16px;gap:7px}.logo .spark{width:26px;height:26px;font-size:16px}nav.menu{gap:10px;font-size:13.5px}nav.menu a{white-space:nowrap}.bar .call{padding:8px 11px;font-size:14px;gap:5px}}
 .burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--ln);border-radius:10px;background:var(--panel);cursor:pointer;align-items:center;justify-content:center}
 .burger span,.burger span::before,.burger span::after{content:"";display:block;width:20px;height:2px;background:var(--tx);position:relative}
 .burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
@@ -188,6 +190,9 @@ details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
    показываем (Олег 09.12.2026: «Да убирай» — как на главной в «Подробно»). Звонок и WhatsApp остаются на первом экране,
    в «Контактах», в подвале и в плавающей панели. Разметку виджета не трогаем: его скрипт сам ставит ссылку в .wa. */
 .ao-w .card .btns,.ao-w .aoe .btns,.ao-w .btns:has(a[href^="tel:"]){display:none!important}
+/* 17.12: заголовок карточки виджета help на 821 px не влезал («Грузовик: бортсеть 24 В…» — 121 px в 112 px):
+   шрифт тянется от ширины экрана, длинное слово переносится, а не вылезает. Правило гейта «поплывший текст». */
+.ao-w .aox .card h3{font-size:clamp(17px,calc(1.4vw + 8px),22px);overflow-wrap:break-word;hyphens:auto}
 .faqx .fg{font-size:17px;font-weight:700;color:var(--acct);margin:24px 0 10px;padding-top:12px;border-top:1px solid var(--ln);display:flex;align-items:center;gap:8px;letter-spacing:.2px}
 .faqx .fg:first-of-type{border-top:0;padding-top:0;margin-top:4px}
 .faqx details.q summary{font-weight:600}
@@ -856,6 +861,16 @@ details[open]::details-content{block-size:auto}
 .vs-tx_dveri .zz{animation:vs-tx_dveri-zz 1.2s linear infinite}
 }
 
+.vs-tx_zakaz tspan.v-dot-bad{fill:var(--mut)}
+.vs-tx_zakaz .bub{fill:var(--panel2);stroke:var(--tx);stroke-width:2}
+.vs-tx_zakaz .ok{fill:var(--ok)}
+.vs-tx_zakaz .q{fill:var(--mut);font-size:30px}
+@keyframes vs-tx_zakaz-r{0%{opacity:0;transform:translateX(-12px)}30%,100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+.vs-tx_zakaz .r{animation:vs-tx_zakaz-r 3.4s ease-out infinite}
+.vs-tx_zakaz .r1{animation-delay:.2s}.vs-tx_zakaz .r2{animation-delay:.4s}.vs-tx_zakaz .r3{animation-delay:.6s}.vs-tx_zakaz .r4{animation-delay:.8s}
+}
+
 /* дизайн taksi-astana:A2 «Трасса» (tools/site_design.py) */
 @font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}body,.form input,.form textarea,button,input,textarea{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2,h3,.logo,.btn,.bar .call,.sec-head .tag,.mbar a,.mbar button,.pbot-fab,.hero .badge{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2{letter-spacing:-.015em}.task b,.task span,.svc-card b{overflow-wrap:anywhere;hyphens:auto}.task>div{min-width:0}.task{flex-direction:column;gap:6px}nav.menu{gap:clamp(10px,1.3vw,18px)}nav.menu a,.logo{white-space:nowrap}@media(max-width:480px){.cta-eq:has(>.btn:nth-child(3)) .btn{font-size:13px;padding:12px 6px;gap:5px}}
 .band-y .muted,.band-y .step>div{color:var(--onacc)}
@@ -995,7 +1010,7 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 <li>крайний срок, если горит.</li>
 </ol>
 <p>Получателю напишите заранее, что ему везут передачу, и попросите держать телефон включённым: звонок с незнакомого номера многие не берут, и всё задерживается.</p>
-
+<figure class="scn-wrap vs vs-tx_zakaz" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Окно сообщения: сначала короткое «нужно такси» и вопросы в ответ; затем пять строк заявки — откуда, куда, когда, сколько человек и багаж"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> водитель переспрашивает</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> всё понятно сразу</text></g><rect class="bub" x="48" y="34" width="264" height="132" rx="14"/><g class="va"><text class="v-t" x="70" y="76">Нужно такси</text><text class="v-ts" x="70" y="100">— Куда? Во сколько? Сколько человек?</text><text class="v-t q" x="270" y="140">?</text></g><g class="vb"><g class="r r0"><circle class="ok" cx="70" cy="56" r="6"/><text class="v-t" x="86" y="60">откуда забрать</text></g><g class="r r1"><circle class="ok" cx="70" cy="78" r="6"/><text class="v-t" x="86" y="82">куда довезти</text></g><g class="r r2"><circle class="ok" cx="70" cy="100" r="6"/><text class="v-t" x="86" y="104">когда выезд</text></g><g class="r r3"><circle class="ok" cx="70" cy="122" r="6"/><text class="v-t" x="86" y="126">сколько человек</text></g><g class="r r4"><circle class="ok" cx="70" cy="144" r="6"/><text class="v-t" x="86" y="148">что с собой</text></g></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">«Нужно такси»</button><button type="button" class="chip" data-s="b" aria-pressed="false">Полная заявка</button></div><figcaption><b>Одним сообщением: откуда, куда, когда, сколько вас и что с собой</b><br>Так мы сразу подбираем машину и называем стоимость до выезда — без лишних вопросов по дороге.</figcaption></figure>
 <h2>Как упаковать, чтобы доехало целым</h2>
 <p>Дорога между городами занимает несколько часов, а вещь могут переложить в багажнике, поэтому упаковывайте на совесть:</p>
 <ul>
@@ -1044,6 +1059,12 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 <p>Иногда человек сам едет в другой город и просит захватить для него вещь: сумку, которую не успел собрать, или документы от родственников. Скажите об этом при заказе поездки — посмотрим, как удобнее забрать. А если ехать нужно и вам, и вещам, просто закажите <a href="/uslugi">поездку по нужному направлению</a> и укажите, сколько будет багажа.</p>
 <h2>Передача для студента или пожилых родителей</h2>
 <p>Часто передают не деловые бумаги, а заботу: домашнюю еду студенту в общежитие, тёплые вещи к зиме, лекарства родителям, которые живут в другом городе. Назовите получателя и его телефон, предупредите, что к нему приедут, — передачу отдадут лично в руки. Если получатель пожилой и плохо слышит телефон, укажите ещё один номер — соседа или родственника.</p>
+
+<h2>Что назвать при оформлении передачи</h2>
+<p>Одним сообщением напишите: что передаёте и как это упаковано, откуда забрать в Астане и куда отдать, имя и телефон получателя, удобное время. Чем точнее данные, тем быстрее мы скажем, с какой ближайшей поездкой передача уйдёт, и согласуем стоимость.</p><p>Если передача срочная, лучше позвонить: сразу назовите адрес и направление.</p>
+
+<h2>Чего ждать после отправки</h2>
+<p>Когда передача уходит с водителем, получателю стоит знать, что к нему приедут, и держать телефон рядом. Отдаём лично в руки, а не оставляем у двери.</p><p>Если получатель не может принять передачу сразу, договоритесь о времени заранее. По любым вопросам по передаче пишите в WhatsApp.</p>
 
 <div class="avx-links"><b>Смотрите также:</b> <a href="/">Такси Астана — Караганда</a> · <a href="/taksi-astana-kokshetau">Такси Астана — Кокшетау</a> · <a href="/uslugi">Все направления</a></div>
 <script>(function(){if(window.__vs)return;window.__vs=1;[].forEach.call(document.querySelectorAll('.vs[data-ab]'),function(f){var g=f.querySelector('.vs-ab');if(!g)return;g.hidden=false;
@@ -1173,6 +1194,6 @@ lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelecto
   </div>
 </div>
 
-<script src="/assets/app.js?v=eca76272" defer></script>
+<script src="/assets/app.js?v=b8145df6" defer></script>
 </body>
 </html>

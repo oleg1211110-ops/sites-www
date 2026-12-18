@@ -43,6 +43,8 @@ header.bar{position:sticky;top:0;z-index:50;background:var(--barbg);backdrop-fil
 nav.menu{display:flex;gap:18px;margin-left:auto;font-size:14.5px;font-weight:600}
 nav.menu a{color:var(--mut)}nav.menu a:hover{color:var(--tx)}
 .bar .call{display:inline-flex;align-items:center;gap:7px;background:var(--acc);color:var(--onacc);font-weight:800;padding:9px 15px;border-radius:10px;white-space:nowrap}
+/* шапка 821–1040 px (17.12, пункт «Курсы» — Олег 16.12 «Да ставь в меню»): пункты в одну строку, телефон не уезжает за край */
+@media(min-width:821px) and (max-width:1040px){.bar .row{gap:10px}.logo{font-size:16px;gap:7px}.logo .spark{width:26px;height:26px;font-size:16px}nav.menu{gap:10px;font-size:13.5px}nav.menu a{white-space:nowrap}.bar .call{padding:8px 11px;font-size:14px;gap:5px}}
 .burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--ln);border-radius:10px;background:var(--panel);cursor:pointer;align-items:center;justify-content:center}
 .burger span,.burger span::before,.burger span::after{content:"";display:block;width:20px;height:2px;background:var(--tx);position:relative}
 .burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
@@ -188,6 +190,9 @@ details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
    показываем (Олег 09.12.2026: «Да убирай» — как на главной в «Подробно»). Звонок и WhatsApp остаются на первом экране,
    в «Контактах», в подвале и в плавающей панели. Разметку виджета не трогаем: его скрипт сам ставит ссылку в .wa. */
 .ao-w .card .btns,.ao-w .aoe .btns,.ao-w .btns:has(a[href^="tel:"]){display:none!important}
+/* 17.12: заголовок карточки виджета help на 821 px не влезал («Грузовик: бортсеть 24 В…» — 121 px в 112 px):
+   шрифт тянется от ширины экрана, длинное слово переносится, а не вылезает. Правило гейта «поплывший текст». */
+.ao-w .aox .card h3{font-size:clamp(17px,calc(1.4vw + 8px),22px);overflow-wrap:break-word;hyphens:auto}
 .faqx .fg{font-size:17px;font-weight:700;color:var(--acct);margin:24px 0 10px;padding-top:12px;border-top:1px solid var(--ln);display:flex;align-items:center;gap:8px;letter-spacing:.2px}
 .faqx .fg:first-of-type{border-top:0;padding-top:0;margin-top:4px}
 .faqx details.q summary{font-weight:600}
@@ -855,6 +860,35 @@ details[open]::details-content{block-size:auto}
 .vs-tx_bagazh .in{animation:vs-tx_bagazh-in 3.6s ease-out infinite}
 }
 
+.vs-tx_kreslo tspan.v-dot-bad{fill:var(--mut)}
+.vs-tx_kreslo .sb{fill:var(--panel2);stroke:var(--tx);stroke-width:2.2;stroke-linejoin:round}
+.vs-tx_kreslo .ks{fill:color-mix(in srgb,var(--acc) 60%,var(--panel));stroke:var(--tx);stroke-width:1.8}
+.vs-tx_kreslo .hd{fill:var(--panel);stroke:var(--tx);stroke-width:1.8}
+.vs-tx_kreslo .bd{fill:var(--ok);stroke:var(--tx);stroke-width:1.4}
+.vs-tx_kreslo .q{fill:var(--mut);font-size:30px}
+@keyframes vs-tx_kreslo-pop{0%{transform:translateY(-14px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
+@media (prefers-reduced-motion:no-preference){.vs-tx_kreslo .kid{animation:vs-tx_kreslo-pop 3.6s ease-out infinite}}
+
+.vs-tx_zakaz tspan.v-dot-bad{fill:var(--mut)}
+.vs-tx_zakaz .bub{fill:var(--panel2);stroke:var(--tx);stroke-width:2}
+.vs-tx_zakaz .ok{fill:var(--ok)}
+.vs-tx_zakaz .q{fill:var(--mut);font-size:30px}
+@keyframes vs-tx_zakaz-r{0%{opacity:0;transform:translateX(-12px)}30%,100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+.vs-tx_zakaz .r{animation:vs-tx_zakaz-r 3.4s ease-out infinite}
+.vs-tx_zakaz .r1{animation-delay:.2s}.vs-tx_zakaz .r2{animation-delay:.4s}.vs-tx_zakaz .r3{animation-delay:.6s}.vs-tx_zakaz .r4{animation-delay:.8s}
+}
+
+.vs-tx_pitomec tspan.v-dot-bad{fill:var(--mut)}
+.vs-tx_pitomec .sb{fill:var(--panel2);stroke:var(--tx);stroke-width:2.2;stroke-linejoin:round}
+.vs-tx_pitomec .cr{fill:color-mix(in srgb,var(--acc) 40%,var(--panel));stroke:var(--tx);stroke-width:2}
+.vs-tx_pitomec .hd{fill:var(--panel);stroke:var(--tx);stroke-width:1.8}
+.vs-tx_pitomec .ear{fill:var(--panel);stroke:var(--tx);stroke-width:1.6;stroke-linejoin:round}
+.vs-tx_pitomec .ey{fill:var(--tx)}
+.vs-tx_pitomec .q{fill:var(--mut);font-size:30px}
+@keyframes vs-tx_pitomec-b{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:no-preference){.vs-tx_pitomec .pet{animation:vs-tx_pitomec-b 2.2s ease-in-out infinite}}
+
 /* дизайн taksi-astana:A2 «Трасса» (tools/site_design.py) */
 @font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}body,.form input,.form textarea,button,input,textarea{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2,h3,.logo,.btn,.bar .call,.sec-head .tag,.mbar a,.mbar button,.pbot-fab,.hero .badge{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2{letter-spacing:-.015em}.task b,.task span,.svc-card b{overflow-wrap:anywhere;hyphens:auto}.task>div{min-width:0}.task{flex-direction:column;gap:6px}nav.menu{gap:clamp(10px,1.3vw,18px)}nav.menu a,.logo{white-space:nowrap}@media(max-width:480px){.cta-eq:has(>.btn:nth-child(3)) .btn{font-size:13px;padding:12px 6px;gap:5px}}
 .band-y .muted,.band-y .step>div{color:var(--onacc)}
@@ -998,7 +1032,7 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 <figure class="scn-wrap vs vs-tx_zapas" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Шкала времени: при выезде впритык дорога заканчивается позже нужного часа; с запасом машина приезжает заранее"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> выехали поздно — опоздали</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> выехали раньше — успели</text></g><line class="ax" x1="14" y1="128" x2="346" y2="128"/><line class="fl" x1="272" y1="58" x2="272" y2="128"/><path class="flg" d="M272 58 L300 66 L272 74 Z"/><text class="v-ts" x="272" y="50" text-anchor="middle">нужно быть</text><g class="va"><rect class="rbad" x="118" y="110" width="206" height="14" rx="4"/><text class="v-ts" x="118" y="104">выезд</text><text class="v-t late" x="322" y="180" text-anchor="end">после срока</text><g class="run"><g transform="translate(118,132) scale(0.18)"><path class="v-body" d="M24 150 L24 124 Q26 106 48 102 L104 96 L144 64 Q154 56 170 56 L262 56 Q278 56 290 66 L330 98 L368 104 Q386 108 388 126 L388 150 Z"/><path class="v-win" d="M128 94 L156 68 L206 68 L206 94 Z"/><path class="v-win" d="M214 94 L214 68 L266 68 L302 94 Z"/><circle class="v-wh" cx="94" cy="152" r="22"/><circle class="v-hub" cx="94" cy="152" r="8"/><circle class="v-wh" cx="320" cy="152" r="22"/><circle class="v-hub" cx="320" cy="152" r="8"/></g></g></g><g class="vb"><rect class="rok" x="40" y="110" width="194" height="14" rx="4"/><rect class="res" x="234" y="110" width="38" height="14" rx="4"/><text class="v-ts" x="40" y="104">выезд</text><text class="v-t ok" x="253" y="180" text-anchor="middle">запас</text><g class="run2"><g transform="translate(40,132) scale(0.18)"><path class="v-body" d="M24 150 L24 124 Q26 106 48 102 L104 96 L144 64 Q154 56 170 56 L262 56 Q278 56 290 66 L330 98 L368 104 Q386 108 388 126 L388 150 Z"/><path class="v-win" d="M128 94 L156 68 L206 68 L206 94 Z"/><path class="v-win" d="M214 94 L214 68 L266 68 L302 94 Z"/><circle class="v-wh" cx="94" cy="152" r="22"/><circle class="v-hub" cx="94" cy="152" r="8"/><circle class="v-wh" cx="320" cy="152" r="22"/><circle class="v-hub" cx="320" cy="152" r="8"/></g></g></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Впритык</button><button type="button" class="chip" data-s="b" aria-pressed="false">С запасом</button></div><figcaption><b>К рейсу из Кокшетау выезжайте с запасом</b><br>3,5–4 часа дороги — это без снега и пробок на въезде в столицу.</figcaption></figure>
 <h2>Семьёй, с ребёнком или компанией</h2>
 <p>Четыре часа в пути — уже заметная дорога, особенно для малыша. Возьмите воду, перекус и то, чем занять ребёнка, а размяться остановимся. Детское кресло — по предварительной договорённости. Нескольким людям удобнее один минивэн, чем две легковые.</p>
-
+<figure class="scn-wrap vs vs-tx_kreslo" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Заднее сиденье автомобиля: сначала пустое, после просьбы при заказе на нём стоит детское кресло"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> кресла в машине нет</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> кресло подготовили к подаче</text></g><path class="sb" d="M70 150 L70 70 Q70 60 80 60 L96 60 Q106 60 106 70 L106 120 L250 120 Q262 120 262 132 L262 150 Z"/><line class="v-ln" x1="70" y1="150" x2="262" y2="150"/><g class="va"><text class="v-t q" x="180" y="100" text-anchor="middle">?</text></g><g class="vb"><g class="kid"><rect class="ks" x="116" y="86" width="64" height="34" rx="8"/><rect class="ks" x="112" y="52" width="24" height="60" rx="8"/><circle class="hd" cx="150" cy="70" r="12"/><rect class="bd" x="138" y="82" width="26" height="24" rx="6"/></g><text class="v-ts" x="180" y="182" text-anchor="middle">по запросу</text></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Не сказали</button><button type="button" class="chip" data-s="b" aria-pressed="false">Сказали при заказе</button></div><figcaption><b>Детское кресло — по запросу: скажите о ребёнке при заказе</b><br>Едете с ребёнком — напишите об этом в заявке заранее, чтобы к подаче всё было готово.</figcaption></figure>
 <h2>Когда на трассе тесно</h2>
 <p>Дорога в сторону Щучинска общая с курортным направлением. В праздники, длинные выходные и летом по пятницам машин заметно больше, и путь растягивается. Если поездка выпадает на эти дни, заказывайте пораньше и выезжайте до общего потока.</p>
 
@@ -1016,6 +1050,7 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 
 <h2>Если планы поменялись в последний момент</h2>
 <p>Перенесли приём, отменили встречу или собрались на день раньше — напишите, как только узнали. Нам проще переставить время, чем приехать к пустому подъезду, а вам не придётся объясняться по телефону из очереди. То же самое, если стало больше людей или багажа: может понадобиться машина побольше, и лучше узнать об этом до выезда.</p>
+<figure class="scn-wrap vs vs-tx_zakaz" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Окно сообщения: сначала короткое «нужно такси» и вопросы в ответ; затем пять строк заявки — откуда, куда, когда, сколько человек и багаж"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> водитель переспрашивает</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> всё понятно сразу</text></g><rect class="bub" x="48" y="34" width="264" height="132" rx="14"/><g class="va"><text class="v-t" x="70" y="76">Нужно такси</text><text class="v-ts" x="70" y="100">— Куда? Во сколько? Сколько человек?</text><text class="v-t q" x="270" y="140">?</text></g><g class="vb"><g class="r r0"><circle class="ok" cx="70" cy="56" r="6"/><text class="v-t" x="86" y="60">откуда забрать</text></g><g class="r r1"><circle class="ok" cx="70" cy="78" r="6"/><text class="v-t" x="86" y="82">куда довезти</text></g><g class="r r2"><circle class="ok" cx="70" cy="100" r="6"/><text class="v-t" x="86" y="104">когда выезд</text></g><g class="r r3"><circle class="ok" cx="70" cy="122" r="6"/><text class="v-t" x="86" y="126">сколько человек</text></g><g class="r r4"><circle class="ok" cx="70" cy="144" r="6"/><text class="v-t" x="86" y="148">что с собой</text></g></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">«Нужно такси»</button><button type="button" class="chip" data-s="b" aria-pressed="false">Полная заявка</button></div><figcaption><b>Одним сообщением: откуда, куда, когда, сколько вас и что с собой</b><br>Так мы сразу подбираем машину и называем стоимость до выезда — без лишних вопросов по дороге.</figcaption></figure>
 <h2>Прилетели в Астану — сразу в Кокшетау</h2>
 <p>Своего большого аэропорта рядом нет, поэтому в Кокшетау часто едут прямо из аэропорта Астаны. Машина встретит после получения багажа: пришлите номер рейса и время прилёта, а после посадки напишите в WhatsApp. До Кокшетау около 300 км по трассе А1 — это ещё 3,5–4 часа, так что после перелёта можно спокойно отдохнуть в дороге.</p><p>Обратно к самолёту выезжайте с запасом, особенно зимой: лучше подождать в терминале, чем переживать в пути.</p>
 
@@ -1038,6 +1073,12 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 
 <h2>Можно ли с собакой или кошкой</h2>
 <p>Если с вами едет питомец, скажите об этом, когда заказываете поездку: заранее договоримся о машине и условиях. Возьмите переноску или подстилку и воду, а на трассе попросите остановку, чтобы животное размялось. Если питомец плохо переносит дорогу, накануне посоветуйтесь с ветеринаром.</p>
+<figure class="scn-wrap vs vs-tx_pitomec" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Салон автомобиля: сначала без предупреждения о питомце; после просьбы при заказе на сиденье стоит переноска с питомцем"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> не знаем про питомца</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> место и условия согласованы</text></g><path class="sb" d="M60 164 L60 90 Q60 80 70 80 L86 80 Q96 80 96 90 L96 150 L290 150 Q302 150 302 160 L302 164 Z"/><g class="va"><text class="v-t q" x="200" y="132" text-anchor="middle">?</text></g><g class="vb"><g class="pet"><rect class="cr" x="130" y="96" width="100" height="62" rx="10"/><line class="v-ln" x1="146" y1="102" x2="146" y2="152"/><line class="v-ln" x1="162" y1="102" x2="162" y2="152"/><path class="ear" d="M168 124 L174 108 L184 118 Z"/><path class="ear" d="M200 118 L210 108 L216 124 Z"/><circle class="hd" cx="192" cy="132" r="17"/><circle class="ey" cx="186" cy="130" r="2"/><circle class="ey" cx="198" cy="130" r="2"/></g><text class="v-ts" x="180" y="186" text-anchor="middle">остановка — по просьбе</text></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Не предупредили</button><button type="button" class="chip" data-s="b" aria-pressed="false">Сказали при заказе</button></div><figcaption><b>С питомцем — скажите при заказе</b><br>Кошка к ветеринару или собака на новую квартиру: договоримся о машине и условиях, остановку на трассе сделаем по просьбе.</figcaption></figure>
+<h2>Как разложить поездку в Кокшетау по часам</h2>
+<p>До Кокшетау около 300 км по трассе А1 — это 3,5–4 часа в пути в обычную погоду. Если выезжаете в семь утра, на месте будете к одиннадцати, а если нужно успеть к десяти, выезжать придётся раньше.</p><p>Заложите запас на въезд в город и поиск адреса, а если планируете остановку у Борового или Щучинска, прибавьте время на неё. Назовите час, к которому нужно быть в Кокшетау, — выезд посчитаем от него.</p>
+
+<h2>Что назвать при заказе, чтобы не переспрашивать</h2>
+<p>Назовите адрес в Астане и адрес в Кокшетау, дату и время выезда, число пассажиров и багаж. Скажите, нужна ли остановка по пути — например, в Боровом — и обратная дорога.</p><p>Если с вами едет ребёнок или питомец, напишите об этом сразу: детское кресло — по запросу, а условия для питомца согласуем заранее. Чем точнее заявка, тем быстрее мы называем стоимость.</p>
 
 <div class="avx-links"><b>Смотрите также:</b> <a href="/taksi-astana-borovoe">Такси Астана — Боровое</a> · <a href="/taksi-astana-petropavlovsk">Такси Астана — Петропавловск</a> · <a href="/taksi-astana-ekibastuz">Такси Астана — Экибастуз</a> · <a href="/">Поездка в Караганду</a> · <a href="/uslugi">Все направления</a></div>
 <script>(function(){if(window.__vs)return;window.__vs=1;[].forEach.call(document.querySelectorAll('.vs[data-ab]'),function(f){var g=f.querySelector('.vs-ab');if(!g)return;g.hidden=false;
@@ -1172,6 +1213,6 @@ lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelecto
   </div>
 </div>
 
-<script src="/assets/app.js?v=eca76272" defer></script>
+<script src="/assets/app.js?v=b8145df6" defer></script>
 </body>
 </html>

@@ -43,6 +43,8 @@ header.bar{position:sticky;top:0;z-index:50;background:var(--barbg);backdrop-fil
 nav.menu{display:flex;gap:18px;margin-left:auto;font-size:14.5px;font-weight:600}
 nav.menu a{color:var(--mut)}nav.menu a:hover{color:var(--tx)}
 .bar .call{display:inline-flex;align-items:center;gap:7px;background:var(--acc);color:var(--onacc);font-weight:800;padding:9px 15px;border-radius:10px;white-space:nowrap}
+/* шапка 821–1040 px (17.12, пункт «Курсы» — Олег 16.12 «Да ставь в меню»): пункты в одну строку, телефон не уезжает за край */
+@media(min-width:821px) and (max-width:1040px){.bar .row{gap:10px}.logo{font-size:16px;gap:7px}.logo .spark{width:26px;height:26px;font-size:16px}nav.menu{gap:10px;font-size:13.5px}nav.menu a{white-space:nowrap}.bar .call{padding:8px 11px;font-size:14px;gap:5px}}
 .burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--ln);border-radius:10px;background:var(--panel);cursor:pointer;align-items:center;justify-content:center}
 .burger span,.burger span::before,.burger span::after{content:"";display:block;width:20px;height:2px;background:var(--tx);position:relative}
 .burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
@@ -188,6 +190,9 @@ details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
    показываем (Олег 09.12.2026: «Да убирай» — как на главной в «Подробно»). Звонок и WhatsApp остаются на первом экране,
    в «Контактах», в подвале и в плавающей панели. Разметку виджета не трогаем: его скрипт сам ставит ссылку в .wa. */
 .ao-w .card .btns,.ao-w .aoe .btns,.ao-w .btns:has(a[href^="tel:"]){display:none!important}
+/* 17.12: заголовок карточки виджета help на 821 px не влезал («Грузовик: бортсеть 24 В…» — 121 px в 112 px):
+   шрифт тянется от ширины экрана, длинное слово переносится, а не вылезает. Правило гейта «поплывший текст». */
+.ao-w .aox .card h3{font-size:clamp(17px,calc(1.4vw + 8px),22px);overflow-wrap:break-word;hyphens:auto}
 .faqx .fg{font-size:17px;font-weight:700;color:var(--acct);margin:24px 0 10px;padding-top:12px;border-top:1px solid var(--ln);display:flex;align-items:center;gap:8px;letter-spacing:.2px}
 .faqx .fg:first-of-type{border-top:0;padding-top:0;margin-top:4px}
 .faqx details.q summary{font-weight:600}
@@ -853,6 +858,29 @@ details[open]::details-content{block-size:auto}
 .vs-tx_zapas .run2{animation:vs-tx_zapas-run2 4s ease-out infinite}
 }
 
+.vs-tx_noch tspan.v-dot-bad{fill:var(--mut)}
+.vs-tx_noch .gr{stroke:var(--tx);stroke-width:2}
+.vs-tx_noch .sun{fill:var(--acc)}
+.vs-tx_noch .moon{fill:var(--acc)}
+.vs-tx_noch .st{fill:var(--acc)}
+.vs-tx_noch .beam{fill:color-mix(in srgb,var(--acc) 45%,transparent)}
+@keyframes vs-tx_noch-mv{0%{transform:translate(0,0)}100%{transform:translate(110px,0)}}
+@keyframes vs-tx_noch-tw{0%,100%{opacity:1}50%{opacity:.25}}
+@media (prefers-reduced-motion:no-preference){
+.vs-tx_noch .mv{animation:vs-tx_noch-mv 5s ease-in-out infinite alternate}
+.vs-tx_noch .st{animation:vs-tx_noch-tw 2.4s ease-in-out infinite}
+}
+
+.vs-tx_pitomec tspan.v-dot-bad{fill:var(--mut)}
+.vs-tx_pitomec .sb{fill:var(--panel2);stroke:var(--tx);stroke-width:2.2;stroke-linejoin:round}
+.vs-tx_pitomec .cr{fill:color-mix(in srgb,var(--acc) 40%,var(--panel));stroke:var(--tx);stroke-width:2}
+.vs-tx_pitomec .hd{fill:var(--panel);stroke:var(--tx);stroke-width:1.8}
+.vs-tx_pitomec .ear{fill:var(--panel);stroke:var(--tx);stroke-width:1.6;stroke-linejoin:round}
+.vs-tx_pitomec .ey{fill:var(--tx)}
+.vs-tx_pitomec .q{fill:var(--mut);font-size:30px}
+@keyframes vs-tx_pitomec-b{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:no-preference){.vs-tx_pitomec .pet{animation:vs-tx_pitomec-b 2.2s ease-in-out infinite}}
+
 /* дизайн taksi-astana:A2 «Трасса» (tools/site_design.py) */
 @font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}body,.form input,.form textarea,button,input,textarea{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2,h3,.logo,.btn,.bar .call,.sec-head .tag,.mbar a,.mbar button,.pbot-fab,.hero .badge{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2{letter-spacing:-.015em}.task b,.task span,.svc-card b{overflow-wrap:anywhere;hyphens:auto}.task>div{min-width:0}.task{flex-direction:column;gap:6px}nav.menu{gap:clamp(10px,1.3vw,18px)}nav.menu a,.logo{white-space:nowrap}@media(max-width:480px){.cta-eq:has(>.btn:nth-child(3)) .btn{font-size:13px;padding:12px 6px;gap:5px}}
 .band-y .muted,.band-y .step>div{color:var(--onacc)}
@@ -1023,6 +1051,7 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 
 <h2>Как выбрать время выезда на север</h2>
 <p>На пять-шесть часов дороги лучше выезжать так, чтобы приехать засветло, особенно зимой. Если нужно быть на месте утром, можно выехать ночью и отдохнуть в машине. Назовите, к какому часу нужно попасть в Петропавловск, — посчитаем выезд с учётом погоды и остановок.</p>
+<figure class="scn-wrap vs vs-tx_noch" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Дорога днём с солнцем и та же дорога ночью с луной, звёздами и светом фар: машина подаётся в любое время суток"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> подача днём</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> подача в четыре-пять утра</text></g><line class="gr" x1="0" y1="170" x2="360" y2="170"/><g class="va"><circle class="sun" cx="300" cy="62" r="20"/><g class="mv"><g transform="translate(40,118) scale(0.22)"><path class="v-body" d="M24 150 L24 124 Q26 106 48 102 L104 96 L144 64 Q154 56 170 56 L262 56 Q278 56 290 66 L330 98 L368 104 Q386 108 388 126 L388 150 Z"/><path class="v-win" d="M128 94 L156 68 L206 68 L206 94 Z"/><path class="v-win" d="M214 94 L214 68 L266 68 L302 94 Z"/><circle class="v-wh" cx="94" cy="152" r="22"/><circle class="v-hub" cx="94" cy="152" r="8"/><circle class="v-wh" cx="320" cy="152" r="22"/><circle class="v-hub" cx="320" cy="152" r="8"/></g></g></g><g class="vb"><path class="moon" d="M300 44 a20 20 0 1 0 14 34 a16 16 0 1 1 -14 -34 Z"/><circle class="st" cx="40" cy="52" r="1.8"/><circle class="st" cx="92" cy="40" r="1.8"/><circle class="st" cx="150" cy="58" r="1.8"/><circle class="st" cx="214" cy="44" r="1.8"/><circle class="st" cx="268" cy="62" r="1.8"/><circle class="st" cx="320" cy="46" r="1.8"/><g class="mv"><g transform="translate(40,118) scale(0.22)"><path class="v-body" d="M24 150 L24 124 Q26 106 48 102 L104 96 L144 64 Q154 56 170 56 L262 56 Q278 56 290 66 L330 98 L368 104 Q386 108 388 126 L388 150 Z"/><path class="v-win" d="M128 94 L156 68 L206 68 L206 94 Z"/><path class="v-win" d="M214 94 L214 68 L266 68 L302 94 Z"/><circle class="v-wh" cx="94" cy="152" r="22"/><circle class="v-hub" cx="94" cy="152" r="8"/><circle class="v-wh" cx="320" cy="152" r="22"/><circle class="v-hub" cx="320" cy="152" r="8"/></g><path class="beam" d="M126 140 L206 120 L206 162 Z"/></g><text class="v-ts" x="180" y="192" text-anchor="middle">водитель напишет, когда подъедет к дому</text></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Днём</button><button type="button" class="chip" data-s="b" aria-pressed="false">Затемно</button></div><figcaption><b>Заказы принимаем круглосуточно: время выезда выбираете вы</b><br>Ранний рейс, ночной поезд, приём в клинике к утру — напишите или позвоните, назовите время и адрес.</figcaption></figure>
 <h2>Срочная поездка на север</h2>
 <p>Иногда в Петропавловск нужно выехать сегодня: семейные обстоятельства, срочные документы, отменённый поезд. Позвоните и назовите адрес — скажем, как быстро сможем подать машину, и согласуем стоимость. Для долгой ночной дороги возьмите тёплую одежду и воду, а родных предупредите, когда примерно ждать. Если с вами ребёнок или пожилой человек, скажите об этом — время в пути посчитаем с остановками.</p>
 
@@ -1031,9 +1060,15 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 
 <h2>С собакой или кошкой на север</h2>
 <p>Перевезти питомца на пять-шесть часов дороги можно, если сказать о нём при заказе: договоримся о машине и условиях. Положите в салон переноску, воду и подстилку, а на трассе попросите остановку — животному тоже нужно размяться. Покормить питомца лучше за несколько часов до выезда, а не перед самой дорогой.</p>
-
+<figure class="scn-wrap vs vs-tx_pitomec" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Салон автомобиля: сначала без предупреждения о питомце; после просьбы при заказе на сиденье стоит переноска с питомцем"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> не знаем про питомца</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> место и условия согласованы</text></g><path class="sb" d="M60 164 L60 90 Q60 80 70 80 L86 80 Q96 80 96 90 L96 150 L290 150 Q302 150 302 160 L302 164 Z"/><g class="va"><text class="v-t q" x="200" y="132" text-anchor="middle">?</text></g><g class="vb"><g class="pet"><rect class="cr" x="130" y="96" width="100" height="62" rx="10"/><line class="v-ln" x1="146" y1="102" x2="146" y2="152"/><line class="v-ln" x1="162" y1="102" x2="162" y2="152"/><path class="ear" d="M168 124 L174 108 L184 118 Z"/><path class="ear" d="M200 118 L210 108 L216 124 Z"/><circle class="hd" cx="192" cy="132" r="17"/><circle class="ey" cx="186" cy="130" r="2"/><circle class="ey" cx="198" cy="130" r="2"/></g><text class="v-ts" x="180" y="186" text-anchor="middle">остановка — по просьбе</text></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Не предупредили</button><button type="button" class="chip" data-s="b" aria-pressed="false">Сказали при заказе</button></div><figcaption><b>С питомцем — скажите при заказе</b><br>Кошка к ветеринару или собака на новую квартиру: договоримся о машине и условиях, остановку на трассе сделаем по просьбе.</figcaption></figure>
 <h2>Что положить в салон на долгую дорогу</h2>
 <p>Документы и телефон с зарядкой держите при себе, а не в багажнике. Пригодятся вода, перекус, тёплая кофта даже летом — ночью на севере прохладно. Лекарства, которые принимаете по часам, тоже лучше положить в сумку рядом. Если вас укачивает, сядьте вперёд и скажите водителю заранее. Плед или подушка под шею помогут поспать, если выезжаете ночью.</p>
+
+<h2>Пять-шесть часов дороги: как их распределить</h2>
+<p>Петропавловск — самое дальнее направление на север: около 430–450 км, в пути 5–6 часов. Дорога проходит через район Кокшетау и курортную зону Бурабай, поэтому остановку можно согласовать в удобном месте.</p><p>Выезжая в шесть утра, к обеду вы уже на месте, а при ночном выезде можно поспать в салоне. Назовите час, к которому нужно быть в Петропавловске, — выезд посчитаем от него.</p>
+
+<h2>Что уточнить при заказе дальней поездки</h2>
+<p>На длинной дороге важны мелочи: сколько с вами людей, какой багаж, нужна ли остановка и обратная дорога. Если везёте подарки или коробки, скажите об этом — подберём машину по объёму.</p><p>Зимой в метель дорога на север занимает больше времени, и время выезда лучше обсудить заранее. Стоимость называем до начала поездки.</p>
 
 <div class="avx-links"><b>Смотрите также:</b> <a href="/taksi-astana-kokshetau">Такси Астана — Кокшетау</a> · <a href="/taksi-astana-borovoe">Боровое по пути</a> · <a href="/taksi-astana-almaty">Такси Астана — Алматы</a> · <a href="/">Такси в Караганду</a> · <a href="/uslugi">Все направления</a></div>
 <script>(function(){if(window.__vs)return;window.__vs=1;[].forEach.call(document.querySelectorAll('.vs[data-ab]'),function(f){var g=f.querySelector('.vs-ab');if(!g)return;g.hidden=false;
@@ -1168,6 +1203,6 @@ lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelecto
   </div>
 </div>
 
-<script src="/assets/app.js?v=eca76272" defer></script>
+<script src="/assets/app.js?v=b8145df6" defer></script>
 </body>
 </html>

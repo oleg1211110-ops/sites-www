@@ -43,6 +43,8 @@ header.bar{position:sticky;top:0;z-index:50;background:var(--barbg);backdrop-fil
 nav.menu{display:flex;gap:18px;margin-left:auto;font-size:14.5px;font-weight:600}
 nav.menu a{color:var(--mut)}nav.menu a:hover{color:var(--tx)}
 .bar .call{display:inline-flex;align-items:center;gap:7px;background:var(--acc);color:var(--onacc);font-weight:800;padding:9px 15px;border-radius:10px;white-space:nowrap}
+/* шапка 821–1040 px (17.12, пункт «Курсы» — Олег 16.12 «Да ставь в меню»): пункты в одну строку, телефон не уезжает за край */
+@media(min-width:821px) and (max-width:1040px){.bar .row{gap:10px}.logo{font-size:16px;gap:7px}.logo .spark{width:26px;height:26px;font-size:16px}nav.menu{gap:10px;font-size:13.5px}nav.menu a{white-space:nowrap}.bar .call{padding:8px 11px;font-size:14px;gap:5px}}
 .burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--ln);border-radius:10px;background:var(--panel);cursor:pointer;align-items:center;justify-content:center}
 .burger span,.burger span::before,.burger span::after{content:"";display:block;width:20px;height:2px;background:var(--tx);position:relative}
 .burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
@@ -188,6 +190,9 @@ details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
    показываем (Олег 09.12.2026: «Да убирай» — как на главной в «Подробно»). Звонок и WhatsApp остаются на первом экране,
    в «Контактах», в подвале и в плавающей панели. Разметку виджета не трогаем: его скрипт сам ставит ссылку в .wa. */
 .ao-w .card .btns,.ao-w .aoe .btns,.ao-w .btns:has(a[href^="tel:"]){display:none!important}
+/* 17.12: заголовок карточки виджета help на 821 px не влезал («Грузовик: бортсеть 24 В…» — 121 px в 112 px):
+   шрифт тянется от ширины экрана, длинное слово переносится, а не вылезает. Правило гейта «поплывший текст». */
+.ao-w .aox .card h3{font-size:clamp(17px,calc(1.4vw + 8px),22px);overflow-wrap:break-word;hyphens:auto}
 .faqx .fg{font-size:17px;font-weight:700;color:var(--acct);margin:24px 0 10px;padding-top:12px;border-top:1px solid var(--ln);display:flex;align-items:center;gap:8px;letter-spacing:.2px}
 .faqx .fg:first-of-type{border-top:0;padding-top:0;margin-top:4px}
 .faqx details.q summary{font-weight:600}
@@ -790,6 +795,54 @@ details[open]::details-content{block-size:auto}
 .rt-r.rt-i0:checked~.rt-ans .rt-a.rt-i0,.rt-r.rt-i1:checked~.rt-ans .rt-a.rt-i1,.rt-r.rt-i2:checked~.rt-ans .rt-a.rt-i2,.rt-r.rt-i3:checked~.rt-ans .rt-a.rt-i3,.rt-r.rt-i4:checked~.rt-ans .rt-a.rt-i4,.rt-r.rt-i5:checked~.rt-ans .rt-a.rt-i5,.rt-r.rt-i6:checked~.rt-ans .rt-a.rt-i6,.rt-r.rt-i7:checked~.rt-ans .rt-a.rt-i7,.rt-r.rt-i8:checked~.rt-ans .rt-a.rt-i8,.rt-r.rt-i9:checked~.rt-ans .rt-a.rt-i9,.rt-r.rt-i10:checked~.rt-ans .rt-a.rt-i10,.rt-r.rt-i11:checked~.rt-ans .rt-a.rt-i11{display:block}
 @media (prefers-reduced-motion: reduce){.rt-mark{animation:none!important}}
 
+.vs{--v-dirt:color-mix(in srgb,color-mix(in srgb,var(--acc2) 67%,var(--acc)) 45%,var(--bg));--v-dirt2:color-mix(in srgb,color-mix(in srgb,var(--acc2) 67%,var(--acc)) 62%,var(--bg))}
+.vs .scn{max-width:560px;margin:0 auto}
+.vs-ab{margin:6px 0 0}.vs .vs-ab[hidden]{display:none}.vs-ab .chip{cursor:pointer;font-family:inherit}
+.vs .v-st{fill:var(--tx);font:700 12px Arial,Helvetica,sans-serif}
+.vs .v-t{fill:var(--tx);font:700 11px Arial,Helvetica,sans-serif}
+.vs .v-ts{fill:var(--mut);font:600 10px Arial,Helvetica,sans-serif}
+.vs .v-dot-bad{fill:var(--acc2)}.vs .v-dot-ok{fill:var(--ok)}.vs tspan.v-dot-bad,.vs tspan.v-dot-ok{font-size:15px}
+.vs .v-body{fill:var(--panel2);stroke:var(--tx);stroke-width:2.2}
+.vs .v-win{fill:var(--mut);opacity:.35}.vs .v-wh{fill:var(--tx)}.vs .v-hub{fill:var(--panel2)}
+.vs .v-ln{fill:none;stroke:var(--mut);stroke-width:1.4}
+.vs .v-link{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:5 5}
+.vs .v-acc{fill:var(--acc)}.vs .v-bad{fill:var(--acc2)}.vs .v-ok{fill:var(--ok)}
+@keyframes vs-a{0%,40%{opacity:1}55%,100%{opacity:0}}
+@keyframes vs-b{0%,45%{opacity:0}60%,100%{opacity:1}}
+@keyframes vs-dash{to{stroke-dashoffset:-40}}
+.vs .va{animation:vs-a 7s ease-in-out infinite alternate}
+.vs .vb{opacity:0;animation:vs-b 7s ease-in-out infinite alternate}
+.vs.st-a .va,.vs.st-b .vb{animation:none;opacity:1}
+.vs.st-a .vb,.vs.st-b .va{animation:none;opacity:0}
+@media (prefers-reduced-motion:no-preference){.vs .v-link{animation:vs-dash 2s linear infinite}}
+@media (prefers-reduced-motion:reduce){.vs *{animation:none!important}.vs .va{opacity:0}.vs .vb{opacity:1}.vs.st-a .va{opacity:1}.vs.st-a .vb{opacity:0}}
+
+.vs-tx_zapas tspan.v-dot-bad{fill:var(--mut)}
+.vs-tx_zapas .ax{stroke:var(--tx);stroke-width:2}
+.vs-tx_zapas .fl{stroke:var(--tx);stroke-width:2}.vs-tx_zapas .flg{fill:var(--acc)}
+.vs-tx_zapas .rbad{fill:color-mix(in srgb,var(--mut) 70%,var(--panel))}
+.vs-tx_zapas .rok{fill:color-mix(in srgb,var(--ok) 70%,var(--panel))}
+.vs-tx_zapas .res{fill:color-mix(in srgb,var(--acc) 60%,var(--panel))}
+.vs-tx_zapas .late{fill:var(--mut)}.vs-tx_zapas .ok{fill:var(--ok)}
+@keyframes vs-tx_zapas-run{0%{transform:translate(0,0)}85%,100%{transform:translate(190px,0)}}
+@keyframes vs-tx_zapas-run2{0%{transform:translate(0,0)}70%,100%{transform:translate(200px,0)}}
+@media (prefers-reduced-motion:no-preference){
+.vs-tx_zapas .run{animation:vs-tx_zapas-run 4s linear infinite}
+.vs-tx_zapas .run2{animation:vs-tx_zapas-run2 4s ease-out infinite}
+}
+
+.vs-tx_ostanovka tspan.v-dot-bad{fill:var(--mut)}
+.vs-tx_ostanovka .rd{stroke:var(--tx);stroke-width:2.4}
+.vs-tx_ostanovka .pt{fill:var(--panel2);stroke:var(--tx);stroke-width:2}
+.vs-tx_ostanovka .late{fill:var(--mut)}.vs-tx_ostanovka .ok{fill:var(--ok)}
+.vs-tx_ostanovka .cup{fill:var(--panel2);stroke:var(--tx);stroke-width:1.8;stroke-linejoin:round}
+@keyframes vs-tx_ostanovka-run{0%{transform:translate(0,0)}100%{transform:translate(228px,0)}}
+@keyframes vs-tx_ostanovka-run2{0%{transform:translate(0,0)}35%,60%{transform:translate(114px,0)}100%{transform:translate(228px,0)}}
+@media (prefers-reduced-motion:no-preference){
+.vs-tx_ostanovka .run{animation:vs-tx_ostanovka-run 5s linear infinite}
+.vs-tx_ostanovka .run2{animation:vs-tx_ostanovka-run2 5s ease-in-out infinite}
+}
+
 /* дизайн taksi-astana:A2 «Трасса» (tools/site_design.py) */
 @font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}body,.form input,.form textarea,button,input,textarea{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2,h3,.logo,.btn,.bar .call,.sec-head .tag,.mbar a,.mbar button,.pbot-fab,.hero .badge{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2{letter-spacing:-.015em}.task b,.task span,.svc-card b{overflow-wrap:anywhere;hyphens:auto}.task>div{min-width:0}.task{flex-direction:column;gap:6px}nav.menu{gap:clamp(10px,1.3vw,18px)}nav.menu a,.logo{white-space:nowrap}@media(max-width:480px){.cta-eq:has(>.btn:nth-child(3)) .btn{font-size:13px;padding:12px 6px;gap:5px}}
 .band-y .muted,.band-y .step>div{color:var(--onacc)}
@@ -898,6 +951,8 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 <p>Многие водители недооценивают весенние условия. Однако именно в межсезонье происходит большое количество аварий из-за резкой смены температуры и ухудшения видимости.</p><h4>⚠️ С какими условиями сталкиваются водители весной:</h4>
 <p>
 <ul><li>мокрый асфальт после дождя;</li><li>ночной гололёд;</li><li>туман на открытых участках трассы;</li><li>сильный боковой ветер;</li><li>снежная каша в северных регионах;</li><li>глубокие лужи и аквапланирование.</li></ul></p>
+<figure class="scn-wrap vs vs-tx_zapas" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Шкала времени: при выезде впритык дорога заканчивается позже нужного часа; с запасом машина приезжает заранее"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> выехали поздно — опоздали</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> выехали раньше — успели</text></g><line class="ax" x1="14" y1="128" x2="346" y2="128"/><line class="fl" x1="272" y1="58" x2="272" y2="128"/><path class="flg" d="M272 58 L300 66 L272 74 Z"/><text class="v-ts" x="272" y="50" text-anchor="middle">нужно быть</text><g class="va"><rect class="rbad" x="118" y="110" width="206" height="14" rx="4"/><text class="v-ts" x="118" y="104">выезд</text><text class="v-t late" x="322" y="180" text-anchor="end">после срока</text><g class="run"><g transform="translate(118,132) scale(0.18)"><path class="v-body" d="M24 150 L24 124 Q26 106 48 102 L104 96 L144 64 Q154 56 170 56 L262 56 Q278 56 290 66 L330 98 L368 104 Q386 108 388 126 L388 150 Z"/><path class="v-win" d="M128 94 L156 68 L206 68 L206 94 Z"/><path class="v-win" d="M214 94 L214 68 L266 68 L302 94 Z"/><circle class="v-wh" cx="94" cy="152" r="22"/><circle class="v-hub" cx="94" cy="152" r="8"/><circle class="v-wh" cx="320" cy="152" r="22"/><circle class="v-hub" cx="320" cy="152" r="8"/></g></g></g><g class="vb"><rect class="rok" x="40" y="110" width="194" height="14" rx="4"/><rect class="res" x="234" y="110" width="38" height="14" rx="4"/><text class="v-ts" x="40" y="104">выезд</text><text class="v-t ok" x="253" y="180" text-anchor="middle">запас</text><g class="run2"><g transform="translate(40,132) scale(0.18)"><path class="v-body" d="M24 150 L24 124 Q26 106 48 102 L104 96 L144 64 Q154 56 170 56 L262 56 Q278 56 290 66 L330 98 L368 104 Q386 108 388 126 L388 150 Z"/><path class="v-win" d="M128 94 L156 68 L206 68 L206 94 Z"/><path class="v-win" d="M214 94 L214 68 L266 68 L302 94 Z"/><circle class="v-wh" cx="94" cy="152" r="22"/><circle class="v-hub" cx="94" cy="152" r="8"/><circle class="v-wh" cx="320" cy="152" r="22"/><circle class="v-hub" cx="320" cy="152" r="8"/></g></g></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Впритык</button><button type="button" class="chip" data-s="b" aria-pressed="false">С запасом</button></div><figcaption><b>Считайте выезд от конца: сначала когда нужно быть, потом дорога и запас</b><br>Дорога, погода и утренние пробки на въезде съедают время — полчаса-час запаса спокойнее, чем бежать.</figcaption></figure>
+
 <p>Наши водители заранее получают информацию о погоде и дорожной ситуации на маршрутах. При ухудшении условий скорость движения корректируется, чтобы обеспечить максимальную безопасность пассажиров.</p><h3>👨‍✈️ Опыт водителей — не менее важен, чем состояние автомобиля</h3>
 <p>Даже самый современный автомобиль не заменит опытного водителя. <a href="/uslugi">Междугородние поездки</a> требуют концентрации, знания трасс и умения быстро реагировать на изменение дорожной обстановки.</p>
 <p>Водители «Такси Астана» хорошо знают маршруты между Астаной, Карагандой, Павлодаром и другими городами Казахстана. Они понимают, где чаще появляются туманы, на каких участках бывают сильные порывы ветра и где необходимо снижать скорость.</p><h4>🚘 Что важно для безопасной поездки:</h4>
@@ -906,7 +961,9 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 <p>Безопасность напрямую связана и с комфортом. Когда пассажир чувствует себя спокойно, поездка проходит легче и приятнее.</p>
 <p>Поэтому в автомобилях поддерживается чистота салона, исправно работает климат-контроль, а сиденья обеспечивают комфорт даже при длительных переездах.</p><h4>☕ Для удобства пассажиров:</h4>
 <p>
-<ul><li>чистый и ухоженный салон;</li><li>кондиционер или печка в зависимости от погоды;</li><li>зарядка для телефона;</li><li>вместительный багажник;</li><li>помощь с багажом;</li><li>комфортная скорость движения без спешки.</li></ul></p><h3>🛣️ Почему важно выбирать проверенное междугороднее такси</h3>
+<ul><li>чистый и ухоженный салон;</li><li>кондиционер или печка в зависимости от погоды;</li><li>зарядка для телефона;</li><li>вместительный багажник;</li><li>помощь с багажом;</li><li>комфортная скорость движения без спешки.</li></ul></p>
+<figure class="scn-wrap vs vs-tx_ostanovka" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Схема маршрута: без остановок пассажир устал; с остановкой по пути — размялся, перекусил и поехал дальше"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> спина и ноги затекли</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> размялись — и дальше</text></g><line class="rd" x1="30" y1="128" x2="330" y2="128"/><circle class="pt" cx="30" cy="128" r="6"/><text class="v-ts" x="30" y="148" text-anchor="middle">Астана</text><circle class="pt" cx="130" cy="128" r="6"/><text class="v-ts" x="130" y="162" text-anchor="middle">Щучинск</text><circle class="pt" cx="230" cy="128" r="6"/><text class="v-ts" x="230" y="148" text-anchor="middle">Кокшетау</text><circle class="pt" cx="330" cy="128" r="6"/><text class="v-ts" x="330" y="162" text-anchor="middle">Петропавловск</text><g class="va"><g class="run"><g transform="translate(30,96) scale(0.18)"><path class="v-body" d="M24 150 L24 124 Q26 106 48 102 L104 96 L144 64 Q154 56 170 56 L262 56 Q278 56 290 66 L330 98 L368 104 Q386 108 388 126 L388 150 Z"/><path class="v-win" d="M128 94 L156 68 L206 68 L206 94 Z"/><path class="v-win" d="M214 94 L214 68 L266 68 L302 94 Z"/><circle class="v-wh" cx="94" cy="152" r="22"/><circle class="v-hub" cx="94" cy="152" r="8"/><circle class="v-wh" cx="320" cy="152" r="22"/><circle class="v-hub" cx="320" cy="152" r="8"/></g></g><text class="v-t late" x="180" y="84" text-anchor="middle">уф… ещё далеко</text></g><g class="vb"><g class="run2"><g transform="translate(30,96) scale(0.18)"><path class="v-body" d="M24 150 L24 124 Q26 106 48 102 L104 96 L144 64 Q154 56 170 56 L262 56 Q278 56 290 66 L330 98 L368 104 Q386 108 388 126 L388 150 Z"/><path class="v-win" d="M128 94 L156 68 L206 68 L206 94 Z"/><path class="v-win" d="M214 94 L214 68 L266 68 L302 94 Z"/><circle class="v-wh" cx="94" cy="152" r="22"/><circle class="v-hub" cx="94" cy="152" r="8"/><circle class="v-wh" cx="320" cy="152" r="22"/><circle class="v-hub" cx="320" cy="152" r="8"/></g></g><path class="cup" d="M221 62 h18 l-3 20 h-12 Z M238 66 h6 a4 4 0 0 1 0 8 h-7"/><text class="v-t ok" x="230" y="52" text-anchor="middle">перерыв</text></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Без остановок</button><button type="button" class="chip" data-s="b" aria-pressed="false">С остановкой</button></div><figcaption><b>Долгую дорогу легче ехать с остановками</b><br>Где и сколько раз остановиться — скажите при заказе или прямо в пути.</figcaption></figure>
+<h3>🛣️ Почему важно выбирать проверенное междугороднее такси</h3>
 <p>Некоторые пассажиры ориентируются только на низкую цену поездки. Но на трассе экономия на <a href="/news/chto-proverit-v-avtomobile-pered-dalney-poezdkoy-chek-list-voditelya">техническом состоянии автомобиля</a> может обернуться серьёзными проблемами.</p>
 <p><a href="/news/kak-vybrat-mezhdugorodnee-taksi-sovety-passazhiram">Надёжная служба</a> междугороднего такси — это:</p>
 <p>
@@ -914,7 +971,19 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 <p>Весна — отличное время для поездок между городами Казахстана. Но именно в этот период важно особенно внимательно относиться к безопасности на трассе.</p>
 <p>В «Такси Астана» мы уверены: комфорт начинается с технически исправного автомобиля, профессионального водителя и внимательного отношения к каждой детали поездки.</p>
 <p>Если вам нужна надёжная поездка между Астаной, Карагандой, Павлодаром или другими городами Казахстана — выбирайте сервис, где безопасность пассажиров действительно стоит на первом месте.</p>
-<p><strong>🌐 Сайт: <a href="/">taksi-astana.kz</a></strong></p></div>
+<p><strong>🌐 Сайт: <a href="/">taksi-astana.kz</a></strong></p>
+<script>(function(){if(window.__vs)return;window.__vs=1;[].forEach.call(document.querySelectorAll('.vs[data-ab]'),function(f){var g=f.querySelector('.vs-ab');if(!g)return;g.hidden=false;
+var bs=g.querySelectorAll('button');[].forEach.call(bs,function(b){b.addEventListener('click',function(){var s=b.getAttribute('data-s'),on=!f.classList.contains('st-'+s);
+f.classList.remove('st-a','st-b');[].forEach.call(bs,function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false');});
+if(on){f.classList.add('st-'+s);b.classList.add('on');b.setAttribute('aria-pressed','true');}});});});var lb,im,cp,last;function close(){if(!lb||lb.hidden)return;lb.hidden=true;document.documentElement.style.overflow='';if(last)last.focus();}
+function open(a){if(!lb){lb=document.createElement('div');lb.className='vs-lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Фото');
+lb.innerHTML='<button type="button" class="vs-lb-x" aria-label="Закрыть">×</button><img alt=""><p></p>';document.body.appendChild(lb);
+im=lb.querySelector('img');cp=lb.querySelector('p');lb.addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});}
+var i=a.querySelector('img'),w=a.querySelector('source[type="image/webp"]'),ss=w&&(w.getAttribute('srcset')||'').split(',').pop().trim().split(' ')[0];
+last=a;im.src=ss||(i&&i.currentSrc)||a.getAttribute('href');im.alt=i?i.alt:'';cp.textContent=a.getAttribute('data-cap')||'';
+lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelector('.vs-lb-x').focus();}
+[].forEach.call(document.querySelectorAll('.vs-ph-a'),function(a){a.addEventListener('click',function(e){e.preventDefault();open(a);});});})();</script></div>
       <div class="cta" style="margin-top:18px"><button type="button" class="btn primary ao-share" data-sh-t="Безопасность на трассе весной" data-sh-u="https://taksi-astana.kz/news/bezopasnost-na-trasse-vesnoy">Поделиться</button></div>
     </article>
     <aside>
@@ -1000,6 +1069,6 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
   </div>
 </div>
 
-<script src="/assets/app.js?v=eca76272" defer></script>
+<script src="/assets/app.js?v=b8145df6" defer></script>
 </body>
 </html>

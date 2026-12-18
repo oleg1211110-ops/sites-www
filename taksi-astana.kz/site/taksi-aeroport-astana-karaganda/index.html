@@ -43,6 +43,8 @@ header.bar{position:sticky;top:0;z-index:50;background:var(--barbg);backdrop-fil
 nav.menu{display:flex;gap:18px;margin-left:auto;font-size:14.5px;font-weight:600}
 nav.menu a{color:var(--mut)}nav.menu a:hover{color:var(--tx)}
 .bar .call{display:inline-flex;align-items:center;gap:7px;background:var(--acc);color:var(--onacc);font-weight:800;padding:9px 15px;border-radius:10px;white-space:nowrap}
+/* шапка 821–1040 px (17.12, пункт «Курсы» — Олег 16.12 «Да ставь в меню»): пункты в одну строку, телефон не уезжает за край */
+@media(min-width:821px) and (max-width:1040px){.bar .row{gap:10px}.logo{font-size:16px;gap:7px}.logo .spark{width:26px;height:26px;font-size:16px}nav.menu{gap:10px;font-size:13.5px}nav.menu a{white-space:nowrap}.bar .call{padding:8px 11px;font-size:14px;gap:5px}}
 .burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--ln);border-radius:10px;background:var(--panel);cursor:pointer;align-items:center;justify-content:center}
 .burger span,.burger span::before,.burger span::after{content:"";display:block;width:20px;height:2px;background:var(--tx);position:relative}
 .burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
@@ -188,6 +190,9 @@ details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
    показываем (Олег 09.12.2026: «Да убирай» — как на главной в «Подробно»). Звонок и WhatsApp остаются на первом экране,
    в «Контактах», в подвале и в плавающей панели. Разметку виджета не трогаем: его скрипт сам ставит ссылку в .wa. */
 .ao-w .card .btns,.ao-w .aoe .btns,.ao-w .btns:has(a[href^="tel:"]){display:none!important}
+/* 17.12: заголовок карточки виджета help на 821 px не влезал («Грузовик: бортсеть 24 В…» — 121 px в 112 px):
+   шрифт тянется от ширины экрана, длинное слово переносится, а не вылезает. Правило гейта «поплывший текст». */
+.ao-w .aox .card h3{font-size:clamp(17px,calc(1.4vw + 8px),22px);overflow-wrap:break-word;hyphens:auto}
 .faqx .fg{font-size:17px;font-weight:700;color:var(--acct);margin:24px 0 10px;padding-top:12px;border-top:1px solid var(--ln);display:flex;align-items:center;gap:8px;letter-spacing:.2px}
 .faqx .fg:first-of-type{border-top:0;padding-top:0;margin-top:4px}
 .faqx details.q summary{font-weight:600}
@@ -854,6 +859,37 @@ details[open]::details-content{block-size:auto}
 .vs-tx_zapas .run2{animation:vs-tx_zapas-run2 4s ease-out infinite}
 }
 
+.vs-tx_noch tspan.v-dot-bad{fill:var(--mut)}
+.vs-tx_noch .gr{stroke:var(--tx);stroke-width:2}
+.vs-tx_noch .sun{fill:var(--acc)}
+.vs-tx_noch .moon{fill:var(--acc)}
+.vs-tx_noch .st{fill:var(--acc)}
+.vs-tx_noch .beam{fill:color-mix(in srgb,var(--acc) 45%,transparent)}
+@keyframes vs-tx_noch-mv{0%{transform:translate(0,0)}100%{transform:translate(110px,0)}}
+@keyframes vs-tx_noch-tw{0%,100%{opacity:1}50%{opacity:.25}}
+@media (prefers-reduced-motion:no-preference){
+.vs-tx_noch .mv{animation:vs-tx_noch-mv 5s ease-in-out infinite alternate}
+.vs-tx_noch .st{animation:vs-tx_noch-tw 2.4s ease-in-out infinite}
+}
+
+.vs-tx_kreslo tspan.v-dot-bad{fill:var(--mut)}
+.vs-tx_kreslo .sb{fill:var(--panel2);stroke:var(--tx);stroke-width:2.2;stroke-linejoin:round}
+.vs-tx_kreslo .ks{fill:color-mix(in srgb,var(--acc) 60%,var(--panel));stroke:var(--tx);stroke-width:1.8}
+.vs-tx_kreslo .hd{fill:var(--panel);stroke:var(--tx);stroke-width:1.8}
+.vs-tx_kreslo .bd{fill:var(--ok);stroke:var(--tx);stroke-width:1.4}
+.vs-tx_kreslo .q{fill:var(--mut);font-size:30px}
+@keyframes vs-tx_kreslo-pop{0%{transform:translateY(-14px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
+@media (prefers-reduced-motion:no-preference){.vs-tx_kreslo .kid{animation:vs-tx_kreslo-pop 3.6s ease-out infinite}}
+
+.vs-tx_cena tspan.v-dot-bad{fill:var(--mut)}
+.vs-tx_cena .tg{fill:color-mix(in srgb,var(--acc) 55%,var(--panel));stroke:var(--tx);stroke-width:2.2;stroke-linejoin:round}
+.vs-tx_cena .hl{fill:var(--panel);stroke:var(--tx);stroke-width:1.8}
+.vs-tx_cena .q{fill:var(--tx);font-size:34px}
+.vs-tx_cena .ck{fill:none;stroke:var(--ok);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:90;stroke-dashoffset:90}
+@keyframes vs-tx_cena-ck{0%{stroke-dashoffset:90}40%,100%{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:no-preference){.vs-tx_cena .ck{animation:vs-tx_cena-ck 3.2s ease-out infinite}}
+@media (prefers-reduced-motion:reduce){.vs-tx_cena .ck{stroke-dashoffset:0}}
+
 /* дизайн taksi-astana:A2 «Трасса» (tools/site_design.py) */
 @font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}body,.form input,.form textarea,button,input,textarea{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2,h3,.logo,.btn,.bar .call,.sec-head .tag,.mbar a,.mbar button,.pbot-fab,.hero .badge{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2{letter-spacing:-.015em}.task b,.task span,.svc-card b{overflow-wrap:anywhere;hyphens:auto}.task>div{min-width:0}.task{flex-direction:column;gap:6px}nav.menu{gap:clamp(10px,1.3vw,18px)}nav.menu a,.logo{white-space:nowrap}@media(max-width:480px){.cta-eq:has(>.btn:nth-child(3)) .btn{font-size:13px;padding:12px 6px;gap:5px}}
 .band-y .muted,.band-y .step>div{color:var(--onacc)}
@@ -1029,10 +1065,10 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 <p>Пока ждёте багаж, удобно сразу написать домашним примерное время приезда: от аэропорта до Караганды ещё несколько часов дороги.</p>
 <h2>Аэропорт Астаны — Караганда: если прилетели ночью</h2>
 <p>Ночные прилёты в Астану — не редкость, а рейсовые автобусы в это время уже не ходят. Машина встретит в любое время: заказы принимаем круглосуточно. Отправьте номер рейса заранее, а после посадки напишите в WhatsApp, что вы на земле, — так водитель поймёт, когда подъезжать к выходу.</p><p>Если устали после перелёта, скажите об этом: в дороге можно отдохнуть, а остановку на трассе сделаем, когда попросите.</p>
-
+<figure class="scn-wrap vs vs-tx_noch" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Дорога днём с солнцем и та же дорога ночью с луной, звёздами и светом фар: машина подаётся в любое время суток"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> подача днём</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> подача в четыре-пять утра</text></g><line class="gr" x1="0" y1="170" x2="360" y2="170"/><g class="va"><circle class="sun" cx="300" cy="62" r="20"/><g class="mv"><g transform="translate(40,118) scale(0.22)"><path class="v-body" d="M24 150 L24 124 Q26 106 48 102 L104 96 L144 64 Q154 56 170 56 L262 56 Q278 56 290 66 L330 98 L368 104 Q386 108 388 126 L388 150 Z"/><path class="v-win" d="M128 94 L156 68 L206 68 L206 94 Z"/><path class="v-win" d="M214 94 L214 68 L266 68 L302 94 Z"/><circle class="v-wh" cx="94" cy="152" r="22"/><circle class="v-hub" cx="94" cy="152" r="8"/><circle class="v-wh" cx="320" cy="152" r="22"/><circle class="v-hub" cx="320" cy="152" r="8"/></g></g></g><g class="vb"><path class="moon" d="M300 44 a20 20 0 1 0 14 34 a16 16 0 1 1 -14 -34 Z"/><circle class="st" cx="40" cy="52" r="1.8"/><circle class="st" cx="92" cy="40" r="1.8"/><circle class="st" cx="150" cy="58" r="1.8"/><circle class="st" cx="214" cy="44" r="1.8"/><circle class="st" cx="268" cy="62" r="1.8"/><circle class="st" cx="320" cy="46" r="1.8"/><g class="mv"><g transform="translate(40,118) scale(0.22)"><path class="v-body" d="M24 150 L24 124 Q26 106 48 102 L104 96 L144 64 Q154 56 170 56 L262 56 Q278 56 290 66 L330 98 L368 104 Q386 108 388 126 L388 150 Z"/><path class="v-win" d="M128 94 L156 68 L206 68 L206 94 Z"/><path class="v-win" d="M214 94 L214 68 L266 68 L302 94 Z"/><circle class="v-wh" cx="94" cy="152" r="22"/><circle class="v-hub" cx="94" cy="152" r="8"/><circle class="v-wh" cx="320" cy="152" r="22"/><circle class="v-hub" cx="320" cy="152" r="8"/></g><path class="beam" d="M126 140 L206 120 L206 162 Z"/></g><text class="v-ts" x="180" y="192" text-anchor="middle">водитель напишет, когда подъедет к дому</text></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Днём</button><button type="button" class="chip" data-s="b" aria-pressed="false">Затемно</button></div><figcaption><b>Заказы принимаем круглосуточно: время выезда выбираете вы</b><br>Ранний рейс, ночной поезд, приём в клинике к утру — напишите или позвоните, назовите время и адрес.</figcaption></figure>
 <h2>Семья, группа и большой багаж из аэропорта</h2>
 <p>Когда прилетает семья с детьми или компания с чемоданами, сразу назовите число людей и мест багажа. Для такой встречи удобнее <a href="/taksi-miniven-astana">такси-минивэн</a>: все едут вместе, вещи не приходится раскладывать по двум машинам. Делегацию или команду встретит Sprinter — о нём подробнее в статье про <a href="/news/avtobus-sprinter-astana-karaganda-zakazat-transfer-dlya-gruppy">трансфер для группы на Спринтере</a>.</p><p>Детское кресло — по запросу, о нём лучше сказать ещё при заказе, указав возраст ребёнка.</p>
-
+<figure class="scn-wrap vs vs-tx_kreslo" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Заднее сиденье автомобиля: сначала пустое, после просьбы при заказе на нём стоит детское кресло"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> кресла в машине нет</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> кресло подготовили к подаче</text></g><path class="sb" d="M70 150 L70 70 Q70 60 80 60 L96 60 Q106 60 106 70 L106 120 L250 120 Q262 120 262 132 L262 150 Z"/><line class="v-ln" x1="70" y1="150" x2="262" y2="150"/><g class="va"><text class="v-t q" x="180" y="100" text-anchor="middle">?</text></g><g class="vb"><g class="kid"><rect class="ks" x="116" y="86" width="64" height="34" rx="8"/><rect class="ks" x="112" y="52" width="24" height="60" rx="8"/><circle class="hd" cx="150" cy="70" r="12"/><rect class="bd" x="138" y="82" width="26" height="24" rx="6"/></g><text class="v-ts" x="180" y="182" text-anchor="middle">по запросу</text></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Не сказали</button><button type="button" class="chip" data-s="b" aria-pressed="false">Сказали при заказе</button></div><figcaption><b>Детское кресло — по запросу: скажите о ребёнке при заказе</b><br>Едете с ребёнком — напишите об этом в заявке заранее, чтобы к подаче всё было готово.</figcaption></figure>
 <h2>Из аэропорта не только в Караганду</h2>
 <p>Эта страница — про дорогу из аэропорта Астаны в Караганду и обратно. Но встречаем рейсы и для других поездок: можно сразу из терминала уехать на отдых в <a href="/taksi-astana-borovoe">Боровое</a>, к родным в <a href="/taksi-astana-pavlodar">Павлодар</a> или в <a href="/taksi-astana-kokshetau">Кокшетау</a>. Порядок тот же: номер рейса, адрес назначения, сколько вас и какой багаж.</p><p>А если вы приезжаете не самолётом, а поездом, смотрите страницу <a href="/taksi-vokzal-astana-karaganda">встречи с вокзала Астаны</a>.</p>
 
@@ -1043,9 +1079,15 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 <p>Первым делом не уходите далеко от выхода из зоны прилёта и напишите в WhatsApp, где стоите. Если телефон сел, попросите позвонить с другого номера — наш номер лучше заранее записать на бумажке. Водитель подойдёт или объяснит, где машина. Главное — не садиться к случайным таксистам у терминала, если вас уже ждут.</p>
 <h2>Из аэропорта Астаны сразу в Темиртау</h2>
 <p>Если вам не в саму Караганду, а в Темиртау, говорите об этом сразу при заказе. Город лежит примерно в 30–35 км за Карагандой, и машина довезёт до вашего адреса без пересадки в областном центре. Время в пути считаем до двери, а не до въезда в Караганду, поэтому к ожиданию родных прибавьте ещё полчаса-час. Обратно из Темиртау к вылету — так же, только выезжайте немного раньше, чем из Караганды.</p>
-
+<figure class="scn-wrap vs vs-tx_cena" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Ценник: сначала со знаком вопроса, после согласования — с отметкой, что стоимость названа до выезда"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> не знаете, сколько выйдет</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> знаете до того, как сели</text></g><path class="tg" d="M120 70 L220 70 L252 100 L220 130 L120 130 Q108 130 108 118 L108 82 Q108 70 120 70 Z"/><circle class="hl" cx="226" cy="100" r="5"/><g class="va"><text class="v-t q" x="168" y="112" text-anchor="middle">?</text></g><g class="vb"><path class="ck" d="M150 100 L164 114 L190 86"/><text class="v-ts" x="180" y="162" text-anchor="middle">согласовано заранее</text></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Неизвестно</button><button type="button" class="chip" data-s="b" aria-pressed="false">Названа до выезда</button></div><figcaption><b>Стоимость называем и фиксируем до начала поездки</b><br>Она зависит от класса машины, адресов, числа пассажиров и багажа — всё это уточняем в одном сообщении, цифра согласуется до выезда.</figcaption></figure>
 <h2>Гостя из другой страны встретит машина</h2>
 <p>Иногда встречать приходится не себя, а делового партнёра или родственника из-за границы, который плохо знает город и язык. Пришлите его имя, номер рейса и телефон, по которому он будет на связи после посадки, — водитель созвонится с ним у выхода. Адрес в Караганде и всё, что нужно передать гостю, лучше продублировать сообщением, чтобы ничего не потерялось в переводе. Если гость не говорит по-русски, напишите это — водитель будет общаться с ним сообщениями или через переводчик в телефоне.</p><p>Если у гостя международный рейс, закладывайте больше времени на паспортный контроль и багаж: об этом мы писали выше.</p>
+
+<h2>Что учесть, если из аэропорта едете не один</h2>
+<p>Если из аэропорта едут несколько человек, сразу назовите их число и количество чемоданов. Двоим с ручной кладью хватит обычной легковой, а семье с большим багажом удобнее <a href="/taksi-miniven-astana">минивэн</a>. От аэропорта Астаны до Караганды около 215–220 км, дорога занимает 2,5–3 часа.</p><p>После перелёта хочется скорее оказаться дома, поэтому адрес в Караганде сообщите заранее: водитель будет знать, куда ехать, как только вы выйдете с багажом.</p>
+
+<h2>Номер рейса и контакты: что приготовить для встречи</h2>
+<p>Для встречи нужны три вещи: номер рейса, время прилёта по расписанию и телефон, на который можно написать. Если рейс сдвинули, пришлите новое время — машина подстроится.</p><p>Если вы заказываете поездку для другого человека — гостя или родителей, — сообщите его имя и номер телефона: водитель сможет связаться с ним после посадки. Когда адрес в Караганде известен заранее, путь от зала прилёта до двери проходит без лишних уточнений.</p>
 
 <div class="avx-links"><b>Смотрите также:</b> <a href="/">Такси Астана — Караганда</a> · <a href="/taksi-karaganda-astana">Караганда — Астана</a> · <a href="/taksi-vokzal-astana-karaganda">Вокзал Астаны — Караганда</a> · <a href="/uslugi">Все направления</a></div>
 <ul><li>📞 Телефон: <strong><u><a href="tel:+7 701 323 9999">+7(701)323-99-99</a></u></strong></li><li>🟢 WhatsApp: <strong><u><a href="https://wa.me/77013239999" target="_blank" rel="noopener">+7(701)323-99-99</a></u></strong></li><li>🌐 Сайт<strong>:</strong> <a href="/">taksi-astana.kz</a></li></ul>
@@ -1182,6 +1224,6 @@ lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelecto
   </div>
 </div>
 
-<script src="/assets/app.js?v=eca76272" defer></script>
+<script src="/assets/app.js?v=b8145df6" defer></script>
 </body>
 </html>

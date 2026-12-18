@@ -43,6 +43,8 @@ header.bar{position:sticky;top:0;z-index:50;background:var(--barbg);backdrop-fil
 nav.menu{display:flex;gap:18px;margin-left:auto;font-size:14.5px;font-weight:600}
 nav.menu a{color:var(--mut)}nav.menu a:hover{color:var(--tx)}
 .bar .call{display:inline-flex;align-items:center;gap:7px;background:var(--acc);color:var(--onacc);font-weight:800;padding:9px 15px;border-radius:10px;white-space:nowrap}
+/* шапка 821–1040 px (17.12, пункт «Курсы» — Олег 16.12 «Да ставь в меню»): пункты в одну строку, телефон не уезжает за край */
+@media(min-width:821px) and (max-width:1040px){.bar .row{gap:10px}.logo{font-size:16px;gap:7px}.logo .spark{width:26px;height:26px;font-size:16px}nav.menu{gap:10px;font-size:13.5px}nav.menu a{white-space:nowrap}.bar .call{padding:8px 11px;font-size:14px;gap:5px}}
 .burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--ln);border-radius:10px;background:var(--panel);cursor:pointer;align-items:center;justify-content:center}
 .burger span,.burger span::before,.burger span::after{content:"";display:block;width:20px;height:2px;background:var(--tx);position:relative}
 .burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
@@ -188,6 +190,9 @@ details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
    показываем (Олег 09.12.2026: «Да убирай» — как на главной в «Подробно»). Звонок и WhatsApp остаются на первом экране,
    в «Контактах», в подвале и в плавающей панели. Разметку виджета не трогаем: его скрипт сам ставит ссылку в .wa. */
 .ao-w .card .btns,.ao-w .aoe .btns,.ao-w .btns:has(a[href^="tel:"]){display:none!important}
+/* 17.12: заголовок карточки виджета help на 821 px не влезал («Грузовик: бортсеть 24 В…» — 121 px в 112 px):
+   шрифт тянется от ширины экрана, длинное слово переносится, а не вылезает. Правило гейта «поплывший текст». */
+.ao-w .aox .card h3{font-size:clamp(17px,calc(1.4vw + 8px),22px);overflow-wrap:break-word;hyphens:auto}
 .faqx .fg{font-size:17px;font-weight:700;color:var(--acct);margin:24px 0 10px;padding-top:12px;border-top:1px solid var(--ln);display:flex;align-items:center;gap:8px;letter-spacing:.2px}
 .faqx .fg:first-of-type{border-top:0;padding-top:0;margin-top:4px}
 .faqx details.q summary{font-weight:600}
@@ -790,6 +795,42 @@ details[open]::details-content{block-size:auto}
 .rt-r.rt-i0:checked~.rt-ans .rt-a.rt-i0,.rt-r.rt-i1:checked~.rt-ans .rt-a.rt-i1,.rt-r.rt-i2:checked~.rt-ans .rt-a.rt-i2,.rt-r.rt-i3:checked~.rt-ans .rt-a.rt-i3,.rt-r.rt-i4:checked~.rt-ans .rt-a.rt-i4,.rt-r.rt-i5:checked~.rt-ans .rt-a.rt-i5,.rt-r.rt-i6:checked~.rt-ans .rt-a.rt-i6,.rt-r.rt-i7:checked~.rt-ans .rt-a.rt-i7,.rt-r.rt-i8:checked~.rt-ans .rt-a.rt-i8,.rt-r.rt-i9:checked~.rt-ans .rt-a.rt-i9,.rt-r.rt-i10:checked~.rt-ans .rt-a.rt-i10,.rt-r.rt-i11:checked~.rt-ans .rt-a.rt-i11{display:block}
 @media (prefers-reduced-motion: reduce){.rt-mark{animation:none!important}}
 
+.vs{--v-dirt:color-mix(in srgb,color-mix(in srgb,var(--acc2) 67%,var(--acc)) 45%,var(--bg));--v-dirt2:color-mix(in srgb,color-mix(in srgb,var(--acc2) 67%,var(--acc)) 62%,var(--bg))}
+.vs .scn{max-width:560px;margin:0 auto}
+.vs-ab{margin:6px 0 0}.vs .vs-ab[hidden]{display:none}.vs-ab .chip{cursor:pointer;font-family:inherit}
+.vs .v-st{fill:var(--tx);font:700 12px Arial,Helvetica,sans-serif}
+.vs .v-t{fill:var(--tx);font:700 11px Arial,Helvetica,sans-serif}
+.vs .v-ts{fill:var(--mut);font:600 10px Arial,Helvetica,sans-serif}
+.vs .v-dot-bad{fill:var(--acc2)}.vs .v-dot-ok{fill:var(--ok)}.vs tspan.v-dot-bad,.vs tspan.v-dot-ok{font-size:15px}
+.vs .v-body{fill:var(--panel2);stroke:var(--tx);stroke-width:2.2}
+.vs .v-win{fill:var(--mut);opacity:.35}.vs .v-wh{fill:var(--tx)}.vs .v-hub{fill:var(--panel2)}
+.vs .v-ln{fill:none;stroke:var(--mut);stroke-width:1.4}
+.vs .v-link{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:5 5}
+.vs .v-acc{fill:var(--acc)}.vs .v-bad{fill:var(--acc2)}.vs .v-ok{fill:var(--ok)}
+@keyframes vs-a{0%,40%{opacity:1}55%,100%{opacity:0}}
+@keyframes vs-b{0%,45%{opacity:0}60%,100%{opacity:1}}
+@keyframes vs-dash{to{stroke-dashoffset:-40}}
+.vs .va{animation:vs-a 7s ease-in-out infinite alternate}
+.vs .vb{opacity:0;animation:vs-b 7s ease-in-out infinite alternate}
+.vs.st-a .va,.vs.st-b .vb{animation:none;opacity:1}
+.vs.st-a .vb,.vs.st-b .va{animation:none;opacity:0}
+@media (prefers-reduced-motion:no-preference){.vs .v-link{animation:vs-dash 2s linear infinite}}
+@media (prefers-reduced-motion:reduce){.vs *{animation:none!important}.vs .va{opacity:0}.vs .vb{opacity:1}.vs.st-a .va{opacity:1}.vs.st-a .vb{opacity:0}}
+
+.vs-tx_reis tspan.v-dot-bad{fill:var(--mut)}
+.vs-tx_reis .rb{fill:var(--panel2);stroke:var(--tx);stroke-width:1.6}
+.vs-tx_reis .pl{fill:var(--panel2);stroke:var(--tx);stroke-width:1.6;stroke-linejoin:round}
+.vs-tx_reis .late{fill:var(--mut)}.vs-tx_reis .ok{fill:var(--ok)}
+.vs-tx_reis .gr{stroke:var(--tx);stroke-width:2}
+.vs-tx_reis .clk{fill:var(--panel);stroke:var(--mut);stroke-width:2}
+.vs-tx_reis .hand{fill:none;stroke:var(--mut);stroke-width:2;stroke-linecap:round}
+@keyframes vs-tx_reis-fly{0%,100%{transform:translate(0,0)}50%{transform:translate(-14px,4px)}}
+@keyframes vs-tx_reis-come{0%{transform:translate(-120px,0)}55%,100%{transform:translate(0,0)}}
+@media (prefers-reduced-motion:no-preference){
+.vs-tx_reis .fly{animation:vs-tx_reis-fly 4s ease-in-out infinite}
+.vs-tx_reis .come{animation:vs-tx_reis-come 4s ease-out infinite}
+}
+
 /* дизайн taksi-astana:A2 «Трасса» (tools/site_design.py) */
 @font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}body,.form input,.form textarea,button,input,textarea{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2,h3,.logo,.btn,.bar .call,.sec-head .tag,.mbar a,.mbar button,.pbot-fab,.hero .badge{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2{letter-spacing:-.015em}.task b,.task span,.svc-card b{overflow-wrap:anywhere;hyphens:auto}.task>div{min-width:0}.task{flex-direction:column;gap:6px}nav.menu{gap:clamp(10px,1.3vw,18px)}nav.menu a,.logo{white-space:nowrap}@media(max-width:480px){.cta-eq:has(>.btn:nth-child(3)) .btn{font-size:13px;padding:12px 6px;gap:5px}}
 .band-y .muted,.band-y .step>div{color:var(--onacc)}
@@ -892,12 +933,26 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 <p>Водитель заранее отслеживает время прибытия рейса и встречает пассажира после посадки самолёта. Даже при задержке рейса трансфер остаётся актуальным, а клиенту не приходится переживать о поиске автомобиля.</p>
 <p>Преимущества услуги:</p>
 <ul><li>✅ Встреча в аэропорту;</li><li>✅ Помощь с багажом;</li><li>✅ Поездка без пересадок;</li><li>✅ Комфортные автомобили;</li><li>✅ Фиксированная стоимость;</li><li>✅ Круглосуточное обслуживание.</li></ul><h3>🧳 Удобно с большим багажом</h3>
-<p>После перелёта особенно важно комфортно разместиться в автомобиле и не беспокоиться о чемоданах. Трансфер отлично подходит как для одного пассажира, так и для семьи или небольшой группы.</p><h3>🚗 Комфортная междугородняя поездка</h3>
+<p>После перелёта особенно важно комфортно разместиться в автомобиле и не беспокоиться о чемоданах. Трансфер отлично подходит как для одного пассажира, так и для семьи или небольшой группы.</p>
+<figure class="scn-wrap vs vs-tx_reis" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Табло прилёта: сначала рейс задержан, а машина ждёт впустую; после сообщения о новом времени машина подъезжает к прилёту"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> машина ждёт по старому времени</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> машина — к прилёту</text></g><rect class="rb" x="14" y="32" width="164" height="94" rx="8"/><text class="v-t" x="26" y="52">ПРИЛЁТ · АСТАНА</text><line class="v-ln" x1="22" y1="60" x2="170" y2="60"/><text class="v-ts" x="26" y="78">по расписанию 14:20</text><g class="va"><text class="v-t late" x="26" y="100">задержан → 16:05</text><text class="v-ts" x="26" y="116">водитель не знает</text></g><g class="vb"><text class="v-t ok" x="26" y="100">новое время 16:05</text><text class="v-ts" x="26" y="116">подачу перенесли</text></g><line class="gr" x1="0" y1="178" x2="360" y2="178"/><g class="va"><g class="fly"><g transform="translate(262,58) rotate(-8)"><path class="pl" d="M-30 0 Q-28 -6 -18 -6 L22 -6 Q32 -5 34 0 Q32 5 22 6 L-18 6 Q-28 6 -30 0 Z"/><path class="pl" d="M-4 -6 L-16 -24 L-8 -24 L10 -6 Z"/><path class="pl" d="M-4 6 L-16 24 L-8 24 L10 6 Z"/><path class="pl" d="M-24 -6 L-32 -16 L-27 -16 L-16 -6 Z"/></g></g><g transform="translate(214,144) scale(0.22)"><path class="v-body" d="M24 150 L24 124 Q26 106 48 102 L104 96 L144 64 Q154 56 170 56 L262 56 Q278 56 290 66 L330 98 L368 104 Q386 108 388 126 L388 150 Z"/><path class="v-win" d="M128 94 L156 68 L206 68 L206 94 Z"/><path class="v-win" d="M214 94 L214 68 L266 68 L302 94 Z"/><circle class="v-wh" cx="94" cy="152" r="22"/><circle class="v-hub" cx="94" cy="152" r="8"/><circle class="v-wh" cx="320" cy="152" r="22"/><circle class="v-hub" cx="320" cy="152" r="8"/></g><circle class="clk" cx="326" cy="132" r="14"/><path class="hand" d="M326 132 V123 M326 132 H333"/><text class="v-ts" x="214" y="196">простой на стоянке</text></g><g class="vb"><g transform="translate(268,112) rotate(6)"><path class="pl" d="M-30 0 Q-28 -6 -18 -6 L22 -6 Q32 -5 34 0 Q32 5 22 6 L-18 6 Q-28 6 -30 0 Z"/><path class="pl" d="M-4 -6 L-16 -24 L-8 -24 L10 -6 Z"/><path class="pl" d="M-4 6 L-16 24 L-8 24 L10 6 Z"/><path class="pl" d="M-24 -6 L-32 -16 L-27 -16 L-16 -6 Z"/></g><g class="come"><g transform="translate(196,144) scale(0.22)"><path class="v-body" d="M24 150 L24 124 Q26 106 48 102 L104 96 L144 64 Q154 56 170 56 L262 56 Q278 56 290 66 L330 98 L368 104 Q386 108 388 126 L388 150 Z"/><path class="v-win" d="M128 94 L156 68 L206 68 L206 94 Z"/><path class="v-win" d="M214 94 L214 68 L266 68 L302 94 Z"/><circle class="v-wh" cx="94" cy="152" r="22"/><circle class="v-hub" cx="94" cy="152" r="8"/><circle class="v-wh" cx="320" cy="152" r="22"/><circle class="v-hub" cx="320" cy="152" r="8"/></g></g><text class="v-ts" x="196" y="196">встречаем после багажа</text></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Не предупредили</button><button type="button" class="chip" data-s="b" aria-pressed="false">Написали</button></div><figcaption><b>Рейс сдвинулся — перешлите новое время, и машина подъедет к прилёту</b><br>Задержки из-за тумана и снега случаются; одно сообщение в WhatsApp экономит часы ожидания обеим сторонам.</figcaption></figure>
+<h3>🚗 Комфортная междугородняя поездка</h3>
 <p>В отличие от общественного транспорта, индивидуальный трансфер позволяет отправиться в путь сразу после прилёта. Нет необходимости ждать <a href="/news/sravnenie-taksi-avtobusa-i-poezda-dlya-dalnih-poezdok">автобус или поезд</a> и подстраиваться под расписание.</p><h3>👨‍👩‍👧‍👦 Для туристов, семей и командировочных</h3>
 <p>Услуга пользуется популярностью среди:</p>
 <ul><li>🔹 Туристов;</li><li>🔹 Семей с детьми;</li><li>🔹 Деловых путешественников;</li><li>🔹 Иностранных гостей;</li><li>🔹 Пассажиров с большим количеством багажа.</li></ul><h3>⭐ Безопасность и экономия времени</h3>
 <p>Опытные водители хорошо знают маршрут и дорожную обстановку. Поездка проходит максимально комфортно и безопасно, а пассажир может отдохнуть после перелёта.</p>
-<ul><li>🚖 Трансфер из аэропорта Астаны в Караганду — это удобный способ быстро добраться до места назначения без ожидания, пересадок и лишних хлопот.</li><li><strong>🌐 Сайт: <a href="/">taksi-astana.kz</a></strong></li></ul></div>
+<ul><li>🚖 Трансфер из аэропорта Астаны в Караганду — это удобный способ быстро добраться до места назначения без ожидания, пересадок и лишних хлопот.</li><li><strong>🌐 Сайт: <a href="/">taksi-astana.kz</a></strong></li></ul>
+<script>(function(){if(window.__vs)return;window.__vs=1;[].forEach.call(document.querySelectorAll('.vs[data-ab]'),function(f){var g=f.querySelector('.vs-ab');if(!g)return;g.hidden=false;
+var bs=g.querySelectorAll('button');[].forEach.call(bs,function(b){b.addEventListener('click',function(){var s=b.getAttribute('data-s'),on=!f.classList.contains('st-'+s);
+f.classList.remove('st-a','st-b');[].forEach.call(bs,function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false');});
+if(on){f.classList.add('st-'+s);b.classList.add('on');b.setAttribute('aria-pressed','true');}});});});var lb,im,cp,last;function close(){if(!lb||lb.hidden)return;lb.hidden=true;document.documentElement.style.overflow='';if(last)last.focus();}
+function open(a){if(!lb){lb=document.createElement('div');lb.className='vs-lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Фото');
+lb.innerHTML='<button type="button" class="vs-lb-x" aria-label="Закрыть">×</button><img alt=""><p></p>';document.body.appendChild(lb);
+im=lb.querySelector('img');cp=lb.querySelector('p');lb.addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});}
+var i=a.querySelector('img'),w=a.querySelector('source[type="image/webp"]'),ss=w&&(w.getAttribute('srcset')||'').split(',').pop().trim().split(' ')[0];
+last=a;im.src=ss||(i&&i.currentSrc)||a.getAttribute('href');im.alt=i?i.alt:'';cp.textContent=a.getAttribute('data-cap')||'';
+lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelector('.vs-lb-x').focus();}
+[].forEach.call(document.querySelectorAll('.vs-ph-a'),function(a){a.addEventListener('click',function(e){e.preventDefault();open(a);});});})();</script></div>
       <div class="cta" style="margin-top:18px"><button type="button" class="btn primary ao-share" data-sh-t="Трансфер из аэропорта Астаны в Караганду — комфортная поездка без ожидания" data-sh-u="https://taksi-astana.kz/news/transfer-iz-aeroporta-astany-v-karagandu-komfortnaya-poezdka-bez-ozhid">Поделиться</button></div>
     </article>
     <aside>
@@ -983,6 +1038,6 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
   </div>
 </div>
 
-<script src="/assets/app.js?v=eca76272" defer></script>
+<script src="/assets/app.js?v=b8145df6" defer></script>
 </body>
 </html>

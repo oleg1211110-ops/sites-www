@@ -43,6 +43,8 @@ header.bar{position:sticky;top:0;z-index:50;background:var(--barbg);backdrop-fil
 nav.menu{display:flex;gap:18px;margin-left:auto;font-size:14.5px;font-weight:600}
 nav.menu a{color:var(--mut)}nav.menu a:hover{color:var(--tx)}
 .bar .call{display:inline-flex;align-items:center;gap:7px;background:var(--acc);color:var(--onacc);font-weight:800;padding:9px 15px;border-radius:10px;white-space:nowrap}
+/* шапка 821–1040 px (17.12, пункт «Курсы» — Олег 16.12 «Да ставь в меню»): пункты в одну строку, телефон не уезжает за край */
+@media(min-width:821px) and (max-width:1040px){.bar .row{gap:10px}.logo{font-size:16px;gap:7px}.logo .spark{width:26px;height:26px;font-size:16px}nav.menu{gap:10px;font-size:13.5px}nav.menu a{white-space:nowrap}.bar .call{padding:8px 11px;font-size:14px;gap:5px}}
 .burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--ln);border-radius:10px;background:var(--panel);cursor:pointer;align-items:center;justify-content:center}
 .burger span,.burger span::before,.burger span::after{content:"";display:block;width:20px;height:2px;background:var(--tx);position:relative}
 .burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
@@ -188,6 +190,9 @@ details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
    показываем (Олег 09.12.2026: «Да убирай» — как на главной в «Подробно»). Звонок и WhatsApp остаются на первом экране,
    в «Контактах», в подвале и в плавающей панели. Разметку виджета не трогаем: его скрипт сам ставит ссылку в .wa. */
 .ao-w .card .btns,.ao-w .aoe .btns,.ao-w .btns:has(a[href^="tel:"]){display:none!important}
+/* 17.12: заголовок карточки виджета help на 821 px не влезал («Грузовик: бортсеть 24 В…» — 121 px в 112 px):
+   шрифт тянется от ширины экрана, длинное слово переносится, а не вылезает. Правило гейта «поплывший текст». */
+.ao-w .aox .card h3{font-size:clamp(17px,calc(1.4vw + 8px),22px);overflow-wrap:break-word;hyphens:auto}
 .faqx .fg{font-size:17px;font-weight:700;color:var(--acct);margin:24px 0 10px;padding-top:12px;border-top:1px solid var(--ln);display:flex;align-items:center;gap:8px;letter-spacing:.2px}
 .faqx .fg:first-of-type{border-top:0;padding-top:0;margin-top:4px}
 .faqx details.q summary{font-weight:600}
@@ -855,6 +860,37 @@ details[open]::details-content{block-size:auto}
 .vs-tx_bagazh .in{animation:vs-tx_bagazh-in 3.6s ease-out infinite}
 }
 
+.vs-tx_noch tspan.v-dot-bad{fill:var(--mut)}
+.vs-tx_noch .gr{stroke:var(--tx);stroke-width:2}
+.vs-tx_noch .sun{fill:var(--acc)}
+.vs-tx_noch .moon{fill:var(--acc)}
+.vs-tx_noch .st{fill:var(--acc)}
+.vs-tx_noch .beam{fill:color-mix(in srgb,var(--acc) 45%,transparent)}
+@keyframes vs-tx_noch-mv{0%{transform:translate(0,0)}100%{transform:translate(110px,0)}}
+@keyframes vs-tx_noch-tw{0%,100%{opacity:1}50%{opacity:.25}}
+@media (prefers-reduced-motion:no-preference){
+.vs-tx_noch .mv{animation:vs-tx_noch-mv 5s ease-in-out infinite alternate}
+.vs-tx_noch .st{animation:vs-tx_noch-tw 2.4s ease-in-out infinite}
+}
+
+.vs-tx_kreslo tspan.v-dot-bad{fill:var(--mut)}
+.vs-tx_kreslo .sb{fill:var(--panel2);stroke:var(--tx);stroke-width:2.2;stroke-linejoin:round}
+.vs-tx_kreslo .ks{fill:color-mix(in srgb,var(--acc) 60%,var(--panel));stroke:var(--tx);stroke-width:1.8}
+.vs-tx_kreslo .hd{fill:var(--panel);stroke:var(--tx);stroke-width:1.8}
+.vs-tx_kreslo .bd{fill:var(--ok);stroke:var(--tx);stroke-width:1.4}
+.vs-tx_kreslo .q{fill:var(--mut);font-size:30px}
+@keyframes vs-tx_kreslo-pop{0%{transform:translateY(-14px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
+@media (prefers-reduced-motion:no-preference){.vs-tx_kreslo .kid{animation:vs-tx_kreslo-pop 3.6s ease-out infinite}}
+
+.vs-tx_cena tspan.v-dot-bad{fill:var(--mut)}
+.vs-tx_cena .tg{fill:color-mix(in srgb,var(--acc) 55%,var(--panel));stroke:var(--tx);stroke-width:2.2;stroke-linejoin:round}
+.vs-tx_cena .hl{fill:var(--panel);stroke:var(--tx);stroke-width:1.8}
+.vs-tx_cena .q{fill:var(--tx);font-size:34px}
+.vs-tx_cena .ck{fill:none;stroke:var(--ok);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:90;stroke-dashoffset:90}
+@keyframes vs-tx_cena-ck{0%{stroke-dashoffset:90}40%,100%{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:no-preference){.vs-tx_cena .ck{animation:vs-tx_cena-ck 3.2s ease-out infinite}}
+@media (prefers-reduced-motion:reduce){.vs-tx_cena .ck{stroke-dashoffset:0}}
+
 /* дизайн taksi-astana:A2 «Трасса» (tools/site_design.py) */
 @font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}body,.form input,.form textarea,button,input,textarea{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2,h3,.logo,.btn,.bar .call,.sec-head .tag,.mbar a,.mbar button,.pbot-fab,.hero .badge{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2{letter-spacing:-.015em}.task b,.task span,.svc-card b{overflow-wrap:anywhere;hyphens:auto}.task>div{min-width:0}.task{flex-direction:column;gap:6px}nav.menu{gap:clamp(10px,1.3vw,18px)}nav.menu a,.logo{white-space:nowrap}@media(max-width:480px){.cta-eq:has(>.btn:nth-child(3)) .btn{font-size:13px;padding:12px 6px;gap:5px}}
 .band-y .muted,.band-y .step>div{color:var(--onacc)}
@@ -1024,13 +1060,13 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 <p>Бывает, что рейс поезда переносят, вагон меняют или вы берёте билет на другой день. Напишите нам новые дату, время и вокзал — заказ перенесём. Если решили вообще не ехать, просто отмените: не оставляйте машину ждать у вокзала. А когда вместо поезда вы летите самолётом, скажите об этом — встретим в аэропорту и так же довезём до Караганды.</p>
 <h2>Вокзал Астаны — Караганда: встреча ночного поезда</h2>
 <p>Многие поезда приходят в столицу ночью или рано утром. В это время ждать автобус до Караганды неудобно, а с сумками на морозе — тем более. Машина приедет к прибытию состава: пришлите номер поезда и вагона, а когда выйдете на перрон, напишите в WhatsApp. Заказы принимаем круглосуточно.</p>
-
+<figure class="scn-wrap vs vs-tx_noch" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Дорога днём с солнцем и та же дорога ночью с луной, звёздами и светом фар: машина подаётся в любое время суток"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> подача днём</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> подача в четыре-пять утра</text></g><line class="gr" x1="0" y1="170" x2="360" y2="170"/><g class="va"><circle class="sun" cx="300" cy="62" r="20"/><g class="mv"><g transform="translate(40,118) scale(0.22)"><path class="v-body" d="M24 150 L24 124 Q26 106 48 102 L104 96 L144 64 Q154 56 170 56 L262 56 Q278 56 290 66 L330 98 L368 104 Q386 108 388 126 L388 150 Z"/><path class="v-win" d="M128 94 L156 68 L206 68 L206 94 Z"/><path class="v-win" d="M214 94 L214 68 L266 68 L302 94 Z"/><circle class="v-wh" cx="94" cy="152" r="22"/><circle class="v-hub" cx="94" cy="152" r="8"/><circle class="v-wh" cx="320" cy="152" r="22"/><circle class="v-hub" cx="320" cy="152" r="8"/></g></g></g><g class="vb"><path class="moon" d="M300 44 a20 20 0 1 0 14 34 a16 16 0 1 1 -14 -34 Z"/><circle class="st" cx="40" cy="52" r="1.8"/><circle class="st" cx="92" cy="40" r="1.8"/><circle class="st" cx="150" cy="58" r="1.8"/><circle class="st" cx="214" cy="44" r="1.8"/><circle class="st" cx="268" cy="62" r="1.8"/><circle class="st" cx="320" cy="46" r="1.8"/><g class="mv"><g transform="translate(40,118) scale(0.22)"><path class="v-body" d="M24 150 L24 124 Q26 106 48 102 L104 96 L144 64 Q154 56 170 56 L262 56 Q278 56 290 66 L330 98 L368 104 Q386 108 388 126 L388 150 Z"/><path class="v-win" d="M128 94 L156 68 L206 68 L206 94 Z"/><path class="v-win" d="M214 94 L214 68 L266 68 L302 94 Z"/><circle class="v-wh" cx="94" cy="152" r="22"/><circle class="v-hub" cx="94" cy="152" r="8"/><circle class="v-wh" cx="320" cy="152" r="22"/><circle class="v-hub" cx="320" cy="152" r="8"/></g><path class="beam" d="M126 140 L206 120 L206 162 Z"/></g><text class="v-ts" x="180" y="192" text-anchor="middle">водитель напишет, когда подъедет к дому</text></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Днём</button><button type="button" class="chip" data-s="b" aria-pressed="false">Затемно</button></div><figcaption><b>Заказы принимаем круглосуточно: время выезда выбираете вы</b><br>Ранний рейс, ночной поезд, приём в клинике к утру — напишите или позвоните, назовите время и адрес.</figcaption></figure>
 <h2>Если поезд пришёл на вокзал Караганды</h2>
 <p>Бывает и наоборот: вы приехали поездом в Караганду, а дальше нужно в столицу. Тогда это уже поездка <a href="/taksi-karaganda-astana">из Караганды в Астану</a> — заберём у вокзала или по любому адресу в городе. Назовите время прибытия и куда ехать в Астане.</p><p>А когда до Караганды вы летите самолётом, а не едете поездом, удобнее <a href="/taksi-aeroport-astana-karaganda">трансфер из аэропорта Астаны</a>: порядок тот же, только вместо номера поезда — номер рейса.</p>
 
 <h2>Семья с детьми и много вещей после поезда</h2>
 <p>После долгой дороги в вагоне вещей обычно больше, чем помещается в багажник легковой: чемоданы, коробки, сумки с гостинцами. Назовите их число заранее — подберём машину. Семье или компании с багажом удобнее <a href="/taksi-miniven-astana">минивэн из Астаны</a>, группе с инвентарём — Sprinter.</p><p>Детское кресло — по запросу. Если с вами пожилой человек, скажите, нужно ли помочь с сумками до машины.</p>
-
+<figure class="scn-wrap vs vs-tx_kreslo" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Заднее сиденье автомобиля: сначала пустое, после просьбы при заказе на нём стоит детское кресло"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> кресла в машине нет</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> кресло подготовили к подаче</text></g><path class="sb" d="M70 150 L70 70 Q70 60 80 60 L96 60 Q106 60 106 70 L106 120 L250 120 Q262 120 262 132 L262 150 Z"/><line class="v-ln" x1="70" y1="150" x2="262" y2="150"/><g class="va"><text class="v-t q" x="180" y="100" text-anchor="middle">?</text></g><g class="vb"><g class="kid"><rect class="ks" x="116" y="86" width="64" height="34" rx="8"/><rect class="ks" x="112" y="52" width="24" height="60" rx="8"/><circle class="hd" cx="150" cy="70" r="12"/><rect class="bd" x="138" y="82" width="26" height="24" rx="6"/></g><text class="v-ts" x="180" y="182" text-anchor="middle">по запросу</text></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Не сказали</button><button type="button" class="chip" data-s="b" aria-pressed="false">Сказали при заказе</button></div><figcaption><b>Детское кресло — по запросу: скажите о ребёнке при заказе</b><br>Едете с ребёнком — напишите об этом в заявке заранее, чтобы к подаче всё было готово.</figcaption></figure>
 <h2>Встречаете родных с поезда</h2>
 <p>Машину можно заказать не себе, а тому, кто приезжает. Назовите имя пассажира, номер поезда и вагона, телефон и адрес в Караганде. Предупредите родного человека, что его встретят, и дайте ему наш номер: если поезд задержится или он выйдет на другой перрон, он сам напишет. Стоимость назовём вам до выезда.</p>
 
@@ -1041,9 +1077,15 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 
 <h2>Опоздали на поезд в Караганду</h2>
 <p>Бывает: пробка на въезде, долгая очередь в кассу — и поезд ушёл. Следующий может быть только вечером или утром. В такой ситуации можно позвонить прямо с перрона: если машина свободна, подъедем к вокзалу и довезём до Караганды. Звоните сразу, не дожидаясь, пока от вокзала разъедутся все свободные машины. Что делать с билетом, уточните в кассе: правила возврата у перевозчика свои.</p><p>Чтобы не попадать в такое, к вечерним поездам из Астаны выезжайте с запасом: в часы пик дорога до вокзала занимает дольше обычного.</p>
-
+<figure class="scn-wrap vs vs-tx_cena" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Ценник: сначала со знаком вопроса, после согласования — с отметкой, что стоимость названа до выезда"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> не знаете, сколько выйдет</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> знаете до того, как сели</text></g><path class="tg" d="M120 70 L220 70 L252 100 L220 130 L120 130 Q108 130 108 118 L108 82 Q108 70 120 70 Z"/><circle class="hl" cx="226" cy="100" r="5"/><g class="va"><text class="v-t q" x="168" y="112" text-anchor="middle">?</text></g><g class="vb"><path class="ck" d="M150 100 L164 114 L190 86"/><text class="v-ts" x="180" y="162" text-anchor="middle">согласовано заранее</text></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Неизвестно</button><button type="button" class="chip" data-s="b" aria-pressed="false">Названа до выезда</button></div><figcaption><b>Стоимость называем и фиксируем до начала поездки</b><br>Она зависит от класса машины, адресов, числа пассажиров и багажа — всё это уточняем в одном сообщении, цифра согласуется до выезда.</figcaption></figure>
 <h2>Студенты: домой на каникулы</h2>
 <p>В конце семестра студенты из Караганды едут домой поездом и выходят в Астане с сумками, ноутбуком и пакетами. Если вас несколько и вы с одного потока, можно заказать одну машину на всех: скажите, сколько человек и вещей, и адреса в Караганде, куда развезти. Если поезд приходит рано утром, договоритесь с родными, кто встретит у подъезда, пока дома все спят.</p>
+
+<h2>Что приготовить для встречи с поезда</h2>
+<p>Для встречи с поезда нужны номер поезда, время прибытия по расписанию и телефон, на который можно написать. Вокзалов в столице два, поэтому проверьте в билете, на какой именно приходит ваш поезд, и укажите это в заказе.</p><p>До Караганды отсюда около 215–220 км, дорога занимает 2,5–3 часа; если вам дальше, в Темиртау, прибавьте ещё 30–35 км. С багажом поможем — об этом лучше предупредить при заказе.</p>
+
+<h2>Почему после поезда удобнее сразу сесть в машину</h2>
+<p>После нескольких часов в вагоне хочется скорее добраться до дома. Машина ждёт у вокзала, и вам не нужно искать автовокзал, сверяться с расписанием автобусов и носить сумки между зданиями.</p><p>Назовите адрес в Караганде, а если по дороге нужна остановка — скажите об этом при заказе, согласуем её заранее. Накануне поездки удобно ещё раз написать, что планы в силе.</p>
 
 <div class="avx-links"><b>Смотрите также:</b> <a href="/">Такси Астана — Караганда</a> · <a href="/taksi-karaganda-astana">Караганда — Астана</a> · <a href="/taksi-aeroport-astana-karaganda">Аэропорт Астаны — Караганда</a> · <a href="/uslugi">Все направления</a></div>
 <ul><li>📞 Телефон: <strong><u><a href="tel:+7 701 323 9999">+7(701)323-99-99</a></u></strong></li><li>🟢 WhatsApp: <strong><u><a href="https://wa.me/77013239999" target="_blank" rel="noopener">+7(701)323-99-99</a></u></strong></li><li>🌐 Сайт<strong>:</strong> <a href="/">taksi-astana.kz</a></li></ul>
@@ -1180,6 +1222,6 @@ lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelecto
   </div>
 </div>
 
-<script src="/assets/app.js?v=eca76272" defer></script>
+<script src="/assets/app.js?v=b8145df6" defer></script>
 </body>
 </html>

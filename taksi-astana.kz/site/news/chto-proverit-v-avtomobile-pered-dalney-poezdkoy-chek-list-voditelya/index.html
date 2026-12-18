@@ -43,6 +43,8 @@ header.bar{position:sticky;top:0;z-index:50;background:var(--barbg);backdrop-fil
 nav.menu{display:flex;gap:18px;margin-left:auto;font-size:14.5px;font-weight:600}
 nav.menu a{color:var(--mut)}nav.menu a:hover{color:var(--tx)}
 .bar .call{display:inline-flex;align-items:center;gap:7px;background:var(--acc);color:var(--onacc);font-weight:800;padding:9px 15px;border-radius:10px;white-space:nowrap}
+/* шапка 821–1040 px (17.12, пункт «Курсы» — Олег 16.12 «Да ставь в меню»): пункты в одну строку, телефон не уезжает за край */
+@media(min-width:821px) and (max-width:1040px){.bar .row{gap:10px}.logo{font-size:16px;gap:7px}.logo .spark{width:26px;height:26px;font-size:16px}nav.menu{gap:10px;font-size:13.5px}nav.menu a{white-space:nowrap}.bar .call{padding:8px 11px;font-size:14px;gap:5px}}
 .burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--ln);border-radius:10px;background:var(--panel);cursor:pointer;align-items:center;justify-content:center}
 .burger span,.burger span::before,.burger span::after{content:"";display:block;width:20px;height:2px;background:var(--tx);position:relative}
 .burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
@@ -188,6 +190,9 @@ details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
    показываем (Олег 09.12.2026: «Да убирай» — как на главной в «Подробно»). Звонок и WhatsApp остаются на первом экране,
    в «Контактах», в подвале и в плавающей панели. Разметку виджета не трогаем: его скрипт сам ставит ссылку в .wa. */
 .ao-w .card .btns,.ao-w .aoe .btns,.ao-w .btns:has(a[href^="tel:"]){display:none!important}
+/* 17.12: заголовок карточки виджета help на 821 px не влезал («Грузовик: бортсеть 24 В…» — 121 px в 112 px):
+   шрифт тянется от ширины экрана, длинное слово переносится, а не вылезает. Правило гейта «поплывший текст». */
+.ao-w .aox .card h3{font-size:clamp(17px,calc(1.4vw + 8px),22px);overflow-wrap:break-word;hyphens:auto}
 .faqx .fg{font-size:17px;font-weight:700;color:var(--acct);margin:24px 0 10px;padding-top:12px;border-top:1px solid var(--ln);display:flex;align-items:center;gap:8px;letter-spacing:.2px}
 .faqx .fg:first-of-type{border-top:0;padding-top:0;margin-top:4px}
 .faqx details.q summary{font-weight:600}
@@ -790,6 +795,82 @@ details[open]::details-content{block-size:auto}
 .rt-r.rt-i0:checked~.rt-ans .rt-a.rt-i0,.rt-r.rt-i1:checked~.rt-ans .rt-a.rt-i1,.rt-r.rt-i2:checked~.rt-ans .rt-a.rt-i2,.rt-r.rt-i3:checked~.rt-ans .rt-a.rt-i3,.rt-r.rt-i4:checked~.rt-ans .rt-a.rt-i4,.rt-r.rt-i5:checked~.rt-ans .rt-a.rt-i5,.rt-r.rt-i6:checked~.rt-ans .rt-a.rt-i6,.rt-r.rt-i7:checked~.rt-ans .rt-a.rt-i7,.rt-r.rt-i8:checked~.rt-ans .rt-a.rt-i8,.rt-r.rt-i9:checked~.rt-ans .rt-a.rt-i9,.rt-r.rt-i10:checked~.rt-ans .rt-a.rt-i10,.rt-r.rt-i11:checked~.rt-ans .rt-a.rt-i11{display:block}
 @media (prefers-reduced-motion: reduce){.rt-mark{animation:none!important}}
 
+.vs{--v-dirt:color-mix(in srgb,color-mix(in srgb,var(--acc2) 67%,var(--acc)) 45%,var(--bg));--v-dirt2:color-mix(in srgb,color-mix(in srgb,var(--acc2) 67%,var(--acc)) 62%,var(--bg))}
+.vs .scn{max-width:560px;margin:0 auto}
+.vs-ab{margin:6px 0 0}.vs .vs-ab[hidden]{display:none}.vs-ab .chip{cursor:pointer;font-family:inherit}
+.vs .v-st{fill:var(--tx);font:700 12px Arial,Helvetica,sans-serif}
+.vs .v-t{fill:var(--tx);font:700 11px Arial,Helvetica,sans-serif}
+.vs .v-ts{fill:var(--mut);font:600 10px Arial,Helvetica,sans-serif}
+.vs .v-dot-bad{fill:var(--acc2)}.vs .v-dot-ok{fill:var(--ok)}.vs tspan.v-dot-bad,.vs tspan.v-dot-ok{font-size:15px}
+.vs .v-body{fill:var(--panel2);stroke:var(--tx);stroke-width:2.2}
+.vs .v-win{fill:var(--mut);opacity:.35}.vs .v-wh{fill:var(--tx)}.vs .v-hub{fill:var(--panel2)}
+.vs .v-ln{fill:none;stroke:var(--mut);stroke-width:1.4}
+.vs .v-link{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:5 5}
+.vs .v-acc{fill:var(--acc)}.vs .v-bad{fill:var(--acc2)}.vs .v-ok{fill:var(--ok)}
+@keyframes vs-a{0%,40%{opacity:1}55%,100%{opacity:0}}
+@keyframes vs-b{0%,45%{opacity:0}60%,100%{opacity:1}}
+@keyframes vs-dash{to{stroke-dashoffset:-40}}
+.vs .va{animation:vs-a 7s ease-in-out infinite alternate}
+.vs .vb{opacity:0;animation:vs-b 7s ease-in-out infinite alternate}
+.vs.st-a .va,.vs.st-b .vb{animation:none;opacity:1}
+.vs.st-a .vb,.vs.st-b .va{animation:none;opacity:0}
+@media (prefers-reduced-motion:no-preference){.vs .v-link{animation:vs-dash 2s linear infinite}}
+@media (prefers-reduced-motion:reduce){.vs *{animation:none!important}.vs .va{opacity:0}.vs .vb{opacity:1}.vs.st-a .va{opacity:1}.vs.st-a .vb{opacity:0}}
+
+.vs-tx_doroga_zimoi tspan.v-dot-bad{fill:var(--mut)}
+.vs-tx_doroga_zimoi .road{fill:color-mix(in srgb,var(--mut) 25%,var(--panel))}
+.vs-tx_doroga_zimoi .mid{fill:none;stroke:var(--mut);stroke-width:2;stroke-dasharray:8 8}
+.vs-tx_doroga_zimoi .gr{stroke:var(--tx);stroke-width:2}
+.vs-tx_doroga_zimoi .sn{fill:var(--mut)}
+.vs-tx_doroga_zimoi .post{fill:var(--tx)}
+.vs-tx_doroga_zimoi .bar{fill:var(--mut)}
+.vs-tx_doroga_zimoi .stp{stroke:var(--panel);stroke-width:3}
+@keyframes vs-tx_doroga_zimoi-fall{0%{transform:translate(0,-16px)}100%{transform:translate(-10px,16px)}}
+@keyframes vs-tx_doroga_zimoi-go{0%{transform:translate(0,0)}100%{transform:translate(250px,0)}}
+@media (prefers-reduced-motion:no-preference){
+.vs-tx_doroga_zimoi .fall{animation:vs-tx_doroga_zimoi-fall 1.6s linear infinite}
+.vs-tx_doroga_zimoi .go{animation:vs-tx_doroga_zimoi-go 3.5s ease-in infinite}
+}
+
+.vs-tx_noch tspan.v-dot-bad{fill:var(--mut)}
+.vs-tx_noch .gr{stroke:var(--tx);stroke-width:2}
+.vs-tx_noch .sun{fill:var(--acc)}
+.vs-tx_noch .moon{fill:var(--acc)}
+.vs-tx_noch .st{fill:var(--acc)}
+.vs-tx_noch .beam{fill:color-mix(in srgb,var(--acc) 45%,transparent)}
+@keyframes vs-tx_noch-mv{0%{transform:translate(0,0)}100%{transform:translate(110px,0)}}
+@keyframes vs-tx_noch-tw{0%,100%{opacity:1}50%{opacity:.25}}
+@media (prefers-reduced-motion:no-preference){
+.vs-tx_noch .mv{animation:vs-tx_noch-mv 5s ease-in-out infinite alternate}
+.vs-tx_noch .st{animation:vs-tx_noch-tw 2.4s ease-in-out infinite}
+}
+
+.vs-tx_zapas tspan.v-dot-bad{fill:var(--mut)}
+.vs-tx_zapas .ax{stroke:var(--tx);stroke-width:2}
+.vs-tx_zapas .fl{stroke:var(--tx);stroke-width:2}.vs-tx_zapas .flg{fill:var(--acc)}
+.vs-tx_zapas .rbad{fill:color-mix(in srgb,var(--mut) 70%,var(--panel))}
+.vs-tx_zapas .rok{fill:color-mix(in srgb,var(--ok) 70%,var(--panel))}
+.vs-tx_zapas .res{fill:color-mix(in srgb,var(--acc) 60%,var(--panel))}
+.vs-tx_zapas .late{fill:var(--mut)}.vs-tx_zapas .ok{fill:var(--ok)}
+@keyframes vs-tx_zapas-run{0%{transform:translate(0,0)}85%,100%{transform:translate(190px,0)}}
+@keyframes vs-tx_zapas-run2{0%{transform:translate(0,0)}70%,100%{transform:translate(200px,0)}}
+@media (prefers-reduced-motion:no-preference){
+.vs-tx_zapas .run{animation:vs-tx_zapas-run 4s linear infinite}
+.vs-tx_zapas .run2{animation:vs-tx_zapas-run2 4s ease-out infinite}
+}
+
+.vs-tx_ostanovka tspan.v-dot-bad{fill:var(--mut)}
+.vs-tx_ostanovka .rd{stroke:var(--tx);stroke-width:2.4}
+.vs-tx_ostanovka .pt{fill:var(--panel2);stroke:var(--tx);stroke-width:2}
+.vs-tx_ostanovka .late{fill:var(--mut)}.vs-tx_ostanovka .ok{fill:var(--ok)}
+.vs-tx_ostanovka .cup{fill:var(--panel2);stroke:var(--tx);stroke-width:1.8;stroke-linejoin:round}
+@keyframes vs-tx_ostanovka-run{0%{transform:translate(0,0)}100%{transform:translate(228px,0)}}
+@keyframes vs-tx_ostanovka-run2{0%{transform:translate(0,0)}35%,60%{transform:translate(114px,0)}100%{transform:translate(228px,0)}}
+@media (prefers-reduced-motion:no-preference){
+.vs-tx_ostanovka .run{animation:vs-tx_ostanovka-run 5s linear infinite}
+.vs-tx_ostanovka .run2{animation:vs-tx_ostanovka-run2 5s ease-in-out infinite}
+}
+
 /* дизайн taksi-astana:A2 «Трасса» (tools/site_design.py) */
 @font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}body,.form input,.form textarea,button,input,textarea{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2,h3,.logo,.btn,.bar .call,.sec-head .tag,.mbar a,.mbar button,.pbot-fab,.hero .badge{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2{letter-spacing:-.015em}.task b,.task span,.svc-card b{overflow-wrap:anywhere;hyphens:auto}.task>div{min-width:0}.task{flex-direction:column;gap:6px}nav.menu{gap:clamp(10px,1.3vw,18px)}nav.menu a,.logo{white-space:nowrap}@media(max-width:480px){.cta-eq:has(>.btn:nth-child(3)) .btn{font-size:13px;padding:12px 6px;gap:5px}}
 .band-y .muted,.band-y .step>div{color:var(--onacc)}
@@ -914,6 +995,7 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 <p>Не стоит забывать и про запасное колесо.</p>
 <p>Бывает, что водитель годами его не использует, а когда оно действительно требуется, оказывается, что давление в нём практически отсутствует.</p>
 <p>Если вместо запаски используется ремкомплект, проверьте его наличие и состояние.</p>
+<figure class="scn-wrap vs vs-tx_doroga_zimoi" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Зимняя дорога: шлагбаум закрыт, идёт снег; после открытия машина едет дальше"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> трасса закрыта — ждём</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> открыли — едем</text></g><path class="road" d="M0 176 L120 112 H240 L360 176 Z"/><path class="mid" d="M180 176 V118"/><line class="gr" x1="0" y1="177" x2="360" y2="177"/><g class="fall"><circle class="sn" cx="13" cy="56" r="2.2"/><circle class="sn" cx="60" cy="87" r="2.2"/><circle class="sn" cx="107" cy="118" r="2.2"/><circle class="sn" cx="154" cy="39" r="2.2"/><circle class="sn" cx="201" cy="70" r="2.2"/><circle class="sn" cx="248" cy="101" r="2.2"/><circle class="sn" cx="295" cy="132" r="2.2"/><circle class="sn" cx="342" cy="53" r="2.2"/><circle class="sn" cx="37" cy="84" r="2.2"/><circle class="sn" cx="84" cy="115" r="2.2"/><circle class="sn" cx="131" cy="36" r="2.2"/><circle class="sn" cx="178" cy="67" r="2.2"/><circle class="sn" cx="225" cy="98" r="2.2"/><circle class="sn" cx="272" cy="129" r="2.2"/><circle class="sn" cx="319" cy="50" r="2.2"/><circle class="sn" cx="14" cy="81" r="2.2"/><circle class="sn" cx="61" cy="112" r="2.2"/><circle class="sn" cx="108" cy="33" r="2.2"/><circle class="sn" cx="155" cy="64" r="2.2"/><circle class="sn" cx="202" cy="95" r="2.2"/><circle class="sn" cx="249" cy="126" r="2.2"/><circle class="sn" cx="296" cy="47" r="2.2"/><circle class="sn" cx="343" cy="78" r="2.2"/><circle class="sn" cx="38" cy="109" r="2.2"/><circle class="sn" cx="85" cy="30" r="2.2"/><circle class="sn" cx="132" cy="61" r="2.2"/><circle class="sn" cx="179" cy="92" r="2.2"/><circle class="sn" cx="226" cy="123" r="2.2"/></g><rect class="post" x="236" y="112" width="8" height="52"/><g class="va"><rect class="bar" x="124" y="118" width="118" height="9" rx="3"/><path class="stp" d="M140 118 l10 9 M166 118 l10 9 M192 118 l10 9 M218 118 l10 9"/><g transform="translate(20,130) scale(0.22)"><path class="v-body" d="M24 150 L24 124 Q26 106 48 102 L104 96 L144 64 Q154 56 170 56 L262 56 Q278 56 290 66 L330 98 L368 104 Q386 108 388 126 L388 150 Z"/><path class="v-win" d="M128 94 L156 68 L206 68 L206 94 Z"/><path class="v-win" d="M214 94 L214 68 L266 68 L302 94 Z"/><circle class="v-wh" cx="94" cy="152" r="22"/><circle class="v-hub" cx="94" cy="152" r="8"/><circle class="v-wh" cx="320" cy="152" r="22"/><circle class="v-hub" cx="320" cy="152" r="8"/></g><text class="v-ts" x="262" y="104">шлагбаум</text></g><g class="vb"><rect class="bar" x="236" y="52" width="9" height="70" rx="3"/><g class="go"><g transform="translate(20,130) scale(0.22)"><path class="v-body" d="M24 150 L24 124 Q26 106 48 102 L104 96 L144 64 Q154 56 170 56 L262 56 Q278 56 290 66 L330 98 L368 104 Q386 108 388 126 L388 150 Z"/><path class="v-win" d="M128 94 L156 68 L206 68 L206 94 Z"/><path class="v-win" d="M214 94 L214 68 L266 68 L302 94 Z"/><circle class="v-wh" cx="94" cy="152" r="22"/><circle class="v-hub" cx="94" cy="152" r="8"/><circle class="v-wh" cx="320" cy="152" r="22"/><circle class="v-hub" cx="320" cy="152" r="8"/></g></g></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Закрыто</button><button type="button" class="chip" data-s="b" aria-pressed="false">Открыли</button></div><figcaption><b>Метель и закрытая трасса — ждём открытия, по степи не объезжаем</b><br>Проверьте прогноз накануне и не ставьте важные дела впритык ко времени прибытия.</figcaption></figure>
 <h2>🔩 4. Проверяем крепление колёс</h2>
 <p>После недавней сезонной замены шин или других работ с колёсами полезно убедиться в правильности их крепления.</p>
 <p>Особенно если сразу после шиномонтажа появилась:</p>
@@ -945,6 +1027,7 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 <p>↔️ указатели поворота;</p>
 <ul><li>🔴 стоп-сигналы;</li><li>🚨 аварийную сигнализацию;</li><li>🔢 подсветку государственного номера.</li></ul>
 <p>На трассе исправное освещение — это прежде всего вопрос <a href="/news/bezopasnost-v-taksi-kak-sdelat-poezdku-spokoynoy-i-nadezhnoy">безопасности</a>.</p>
+<figure class="scn-wrap vs vs-tx_noch" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Дорога днём с солнцем и та же дорога ночью с луной, звёздами и светом фар: машина подаётся в любое время суток"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> подача днём</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> подача в четыре-пять утра</text></g><line class="gr" x1="0" y1="170" x2="360" y2="170"/><g class="va"><circle class="sun" cx="300" cy="62" r="20"/><g class="mv"><g transform="translate(40,118) scale(0.22)"><path class="v-body" d="M24 150 L24 124 Q26 106 48 102 L104 96 L144 64 Q154 56 170 56 L262 56 Q278 56 290 66 L330 98 L368 104 Q386 108 388 126 L388 150 Z"/><path class="v-win" d="M128 94 L156 68 L206 68 L206 94 Z"/><path class="v-win" d="M214 94 L214 68 L266 68 L302 94 Z"/><circle class="v-wh" cx="94" cy="152" r="22"/><circle class="v-hub" cx="94" cy="152" r="8"/><circle class="v-wh" cx="320" cy="152" r="22"/><circle class="v-hub" cx="320" cy="152" r="8"/></g></g></g><g class="vb"><path class="moon" d="M300 44 a20 20 0 1 0 14 34 a16 16 0 1 1 -14 -34 Z"/><circle class="st" cx="40" cy="52" r="1.8"/><circle class="st" cx="92" cy="40" r="1.8"/><circle class="st" cx="150" cy="58" r="1.8"/><circle class="st" cx="214" cy="44" r="1.8"/><circle class="st" cx="268" cy="62" r="1.8"/><circle class="st" cx="320" cy="46" r="1.8"/><g class="mv"><g transform="translate(40,118) scale(0.22)"><path class="v-body" d="M24 150 L24 124 Q26 106 48 102 L104 96 L144 64 Q154 56 170 56 L262 56 Q278 56 290 66 L330 98 L368 104 Q386 108 388 126 L388 150 Z"/><path class="v-win" d="M128 94 L156 68 L206 68 L206 94 Z"/><path class="v-win" d="M214 94 L214 68 L266 68 L302 94 Z"/><circle class="v-wh" cx="94" cy="152" r="22"/><circle class="v-hub" cx="94" cy="152" r="8"/><circle class="v-wh" cx="320" cy="152" r="22"/><circle class="v-hub" cx="320" cy="152" r="8"/></g><path class="beam" d="M126 140 L206 120 L206 162 Z"/></g><text class="v-ts" x="180" y="192" text-anchor="middle">водитель напишет, когда подъедет к дому</text></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Днём</button><button type="button" class="chip" data-s="b" aria-pressed="false">Затемно</button></div><figcaption><b>Заказы принимаем круглосуточно: время выезда выбираете вы</b><br>Ранний рейс, ночной поезд, приём в клинике к утру — напишите или позвоните, назовите время и адрес.</figcaption></figure>
 <h2>🧠 9. Обращаем внимание на ошибки электроники</h2>
 <p>Современный автомобиль способен заранее сообщить о многих проблемах.</p>
 <p>Перед дальней поездкой не стоит игнорировать:</p>
@@ -963,6 +1046,7 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 <ul><li>🧠 ЭБУ двигателя;</li><li>⚙️ автоматическую коробку;</li><li>🛞 ABS/ESP;</li><li>🛡️ SRS/Airbag;</li><li>🔋 систему электропитания;</li><li>🌡️ температуры;</li><li>🎯 показания датчиков;</li><li>📊 текущие параметры;</li><li>⚠️ сохранённые коды неисправностей.</li></ul>
 <p>Причём важны не только активные ошибки.</p>
 <p>Иногда в памяти остаётся история периодической неисправности, которая пока никак не проявляется на приборной панели.</p>
+<figure class="scn-wrap vs vs-tx_zapas" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Шкала времени: при выезде впритык дорога заканчивается позже нужного часа; с запасом машина приезжает заранее"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> выехали поздно — опоздали</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> выехали раньше — успели</text></g><line class="ax" x1="14" y1="128" x2="346" y2="128"/><line class="fl" x1="272" y1="58" x2="272" y2="128"/><path class="flg" d="M272 58 L300 66 L272 74 Z"/><text class="v-ts" x="272" y="50" text-anchor="middle">нужно быть</text><g class="va"><rect class="rbad" x="118" y="110" width="206" height="14" rx="4"/><text class="v-ts" x="118" y="104">выезд</text><text class="v-t late" x="322" y="180" text-anchor="end">после срока</text><g class="run"><g transform="translate(118,132) scale(0.18)"><path class="v-body" d="M24 150 L24 124 Q26 106 48 102 L104 96 L144 64 Q154 56 170 56 L262 56 Q278 56 290 66 L330 98 L368 104 Q386 108 388 126 L388 150 Z"/><path class="v-win" d="M128 94 L156 68 L206 68 L206 94 Z"/><path class="v-win" d="M214 94 L214 68 L266 68 L302 94 Z"/><circle class="v-wh" cx="94" cy="152" r="22"/><circle class="v-hub" cx="94" cy="152" r="8"/><circle class="v-wh" cx="320" cy="152" r="22"/><circle class="v-hub" cx="320" cy="152" r="8"/></g></g></g><g class="vb"><rect class="rok" x="40" y="110" width="194" height="14" rx="4"/><rect class="res" x="234" y="110" width="38" height="14" rx="4"/><text class="v-ts" x="40" y="104">выезд</text><text class="v-t ok" x="253" y="180" text-anchor="middle">запас</text><g class="run2"><g transform="translate(40,132) scale(0.18)"><path class="v-body" d="M24 150 L24 124 Q26 106 48 102 L104 96 L144 64 Q154 56 170 56 L262 56 Q278 56 290 66 L330 98 L368 104 Q386 108 388 126 L388 150 Z"/><path class="v-win" d="M128 94 L156 68 L206 68 L206 94 Z"/><path class="v-win" d="M214 94 L214 68 L266 68 L302 94 Z"/><circle class="v-wh" cx="94" cy="152" r="22"/><circle class="v-hub" cx="94" cy="152" r="8"/><circle class="v-wh" cx="320" cy="152" r="22"/><circle class="v-hub" cx="320" cy="152" r="8"/></g></g></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Впритык</button><button type="button" class="chip" data-s="b" aria-pressed="false">С запасом</button></div><figcaption><b>Считайте выезд от конца: сначала когда нужно быть, потом дорога и запас</b><br>Дорога, погода и утренние пробки на въезде съедают время — полчаса-час запаса спокойнее, чем бежать.</figcaption></figure>
 <h2>🔧 10. Осматриваем автомобиль снизу</h2>
 <p>Если есть возможность, перед дальней поездкой полезно обратить внимание на наличие свежих подтёков.</p>
 <p>Это могут быть:</p>
@@ -988,6 +1072,7 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 <p>Перед поездкой можно пройтись по простому списку:</p>
 <ul><li>✅ аккумулятор;</li><li>✅ генератор;</li><li>✅ давление в шинах;</li><li>✅ состояние резины;</li><li>✅ запасное колесо;</li><li>✅ тормоза;</li><li>✅ моторное масло;</li><li>✅ охлаждающая жидкость;</li><li>✅ отсутствие серьёзных утечек;</li><li>✅ фары и фонари;</li><li>✅ отсутствие критических ошибок;</li><li>✅ необходимые инструменты;</li><li>✅ документы;</li><li>✅ топливо.</li></ul>
 <p>Несколько минут проверки перед выездом могут <a href="/news/kak-sekonomit-na-poezdke-astana-karaganda-poleznye-sovety">сэкономить</a> несколько часов на трассе.</p>
+<figure class="scn-wrap vs vs-tx_ostanovka" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Схема маршрута: без остановок пассажир устал; с остановкой по пути — размялся, перекусил и поехал дальше"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> спина и ноги затекли</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> размялись — и дальше</text></g><line class="rd" x1="30" y1="128" x2="330" y2="128"/><circle class="pt" cx="30" cy="128" r="6"/><text class="v-ts" x="30" y="148" text-anchor="middle">Астана</text><circle class="pt" cx="130" cy="128" r="6"/><text class="v-ts" x="130" y="162" text-anchor="middle">Щучинск</text><circle class="pt" cx="230" cy="128" r="6"/><text class="v-ts" x="230" y="148" text-anchor="middle">Кокшетау</text><circle class="pt" cx="330" cy="128" r="6"/><text class="v-ts" x="330" y="162" text-anchor="middle">Петропавловск</text><g class="va"><g class="run"><g transform="translate(30,96) scale(0.18)"><path class="v-body" d="M24 150 L24 124 Q26 106 48 102 L104 96 L144 64 Q154 56 170 56 L262 56 Q278 56 290 66 L330 98 L368 104 Q386 108 388 126 L388 150 Z"/><path class="v-win" d="M128 94 L156 68 L206 68 L206 94 Z"/><path class="v-win" d="M214 94 L214 68 L266 68 L302 94 Z"/><circle class="v-wh" cx="94" cy="152" r="22"/><circle class="v-hub" cx="94" cy="152" r="8"/><circle class="v-wh" cx="320" cy="152" r="22"/><circle class="v-hub" cx="320" cy="152" r="8"/></g></g><text class="v-t late" x="180" y="84" text-anchor="middle">уф… ещё далеко</text></g><g class="vb"><g class="run2"><g transform="translate(30,96) scale(0.18)"><path class="v-body" d="M24 150 L24 124 Q26 106 48 102 L104 96 L144 64 Q154 56 170 56 L262 56 Q278 56 290 66 L330 98 L368 104 Q386 108 388 126 L388 150 Z"/><path class="v-win" d="M128 94 L156 68 L206 68 L206 94 Z"/><path class="v-win" d="M214 94 L214 68 L266 68 L302 94 Z"/><circle class="v-wh" cx="94" cy="152" r="22"/><circle class="v-hub" cx="94" cy="152" r="8"/><circle class="v-wh" cx="320" cy="152" r="22"/><circle class="v-hub" cx="320" cy="152" r="8"/></g></g><path class="cup" d="M221 62 h18 l-3 20 h-12 Z M238 66 h6 a4 4 0 0 1 0 8 h-7"/><text class="v-t ok" x="230" y="52" text-anchor="middle">перерыв</text></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Без остановок</button><button type="button" class="chip" data-s="b" aria-pressed="false">С остановкой</button></div><figcaption><b>Долгую дорогу легче ехать с остановками</b><br>Где и сколько раз остановиться — скажите при заказе или прямо в пути.</figcaption></figure>
 <h2>❓ Часто задаваемые вопросы</h2><h4>🚗 Нужно ли делать диагностику перед каждой дальней поездкой?</h4>
 <p>Нет. Если автомобиль исправен и никаких симптомов нет, это необязательно. Диагностика особенно полезна при наличии ошибок, нестабильной работы или неизвестном техническом состоянии машины.</p><h4>🔋 Нужно ли проверять аккумулятор летом?</h4>
 <p>Да. Аккумуляторы выходят из строя не только зимой.</p><h4>⚡ Как понять, что есть проблема с генератором?</h4>
@@ -1004,7 +1089,19 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 <p>Достаточно обратить внимание на основные системы:</p>
 <ul><li>🔋 аккумулятор;</li><li>⚡ зарядку;</li><li>🛞 колёса;</li><li>🛑 тормоза;</li><li>🛢️ масло;</li><li>🌡️ охлаждение;</li><li>💡 освещение;</li><li>🧠 электронные системы.</li></ul>
 <p>А если автомобиль уже показывает ошибки или периодически ведёт себя необычно, лучше определить причину <strong>до выезда на трассу</strong>, а не после остановки в нескольких сотнях километров от дома.</p>
-<p><strong>🚕 Исправный автомобиль + 🛣️ подготовка к маршруту = значительно меньше неприятных сюрпризов в дороге.</strong></p></div>
+<p><strong>🚕 Исправный автомобиль + 🛣️ подготовка к маршруту = значительно меньше неприятных сюрпризов в дороге.</strong></p>
+<script>(function(){if(window.__vs)return;window.__vs=1;[].forEach.call(document.querySelectorAll('.vs[data-ab]'),function(f){var g=f.querySelector('.vs-ab');if(!g)return;g.hidden=false;
+var bs=g.querySelectorAll('button');[].forEach.call(bs,function(b){b.addEventListener('click',function(){var s=b.getAttribute('data-s'),on=!f.classList.contains('st-'+s);
+f.classList.remove('st-a','st-b');[].forEach.call(bs,function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false');});
+if(on){f.classList.add('st-'+s);b.classList.add('on');b.setAttribute('aria-pressed','true');}});});});var lb,im,cp,last;function close(){if(!lb||lb.hidden)return;lb.hidden=true;document.documentElement.style.overflow='';if(last)last.focus();}
+function open(a){if(!lb){lb=document.createElement('div');lb.className='vs-lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Фото');
+lb.innerHTML='<button type="button" class="vs-lb-x" aria-label="Закрыть">×</button><img alt=""><p></p>';document.body.appendChild(lb);
+im=lb.querySelector('img');cp=lb.querySelector('p');lb.addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});}
+var i=a.querySelector('img'),w=a.querySelector('source[type="image/webp"]'),ss=w&&(w.getAttribute('srcset')||'').split(',').pop().trim().split(' ')[0];
+last=a;im.src=ss||(i&&i.currentSrc)||a.getAttribute('href');im.alt=i?i.alt:'';cp.textContent=a.getAttribute('data-cap')||'';
+lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelector('.vs-lb-x').focus();}
+[].forEach.call(document.querySelectorAll('.vs-ph-a'),function(a){a.addEventListener('click',function(e){e.preventDefault();open(a);});});})();</script></div>
       <div class="cta" style="margin-top:18px"><button type="button" class="btn primary ao-share" data-sh-t="Что проверить в автомобиле перед дальней поездкой — чек-лист водителя" data-sh-u="https://taksi-astana.kz/news/chto-proverit-v-avtomobile-pered-dalney-poezdkoy-chek-list-voditelya">Поделиться</button></div>
     </article>
     <aside>
@@ -1090,6 +1187,6 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
   </div>
 </div>
 
-<script src="/assets/app.js?v=eca76272" defer></script>
+<script src="/assets/app.js?v=b8145df6" defer></script>
 </body>
 </html>
