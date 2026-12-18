@@ -4,8 +4,8 @@
  "start_url": "/",
  "scope": "/",
  "display": "standalone",
- "background_color": "#F4FAF9",
- "theme_color": "#F4FAF9",
+ "background_color": "#DDE6DB",
+ "theme_color": "#10372B",
  "lang": "ru",
  "description": "Профессиональный ремонт АКПП и замена коробки автомат в Астане. Мастер Дмитрий — диагностика, ремонт, гарантия. Звоните сейчас!",
  "icons": [
