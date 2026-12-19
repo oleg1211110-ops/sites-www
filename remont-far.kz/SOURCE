@@ -31,3 +31,5 @@ remont-far.kz — БОЕВАЯ версия (08.12.2026): https://remont-far.kz/
 redirects-nginx.conf — 16 штук 301 со старых /tpost/… на /news/… (нужны при переключении домена).
 
 15.12 ветка pozicii-remont-far-1512 (НЕ боевая): новая страница /remont-zadnih-fonarey-ptf-almaty (задние фонари и ПТФ). Из avtoelektrik-src ветка pozicii-1512.
+
+20.12 — главная: ролик-заставка «мутная фара → полировка → свет» (assets/video), заголовок первым; текст прежний слово в слово. Источник: avtoelektrik-src sites/remont-far/kino, tools/kino/remont_far.py, tools/site_kino.py. Остальные страницы не трогали.
