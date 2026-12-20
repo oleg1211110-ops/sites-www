@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="preload" as="script" href="/assets/app.js?v=6431e6a0">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('aepSplash'))document.documentElement.classList.add('splash-seen');}catch(e){}</script>
 <title>Контакты — Ремонт фар Алматы</title>
 <meta name="description" content="Контакты мастера по ремонту фар Дамира: +7 747 965 69 80, Алматы, ул. Помяловского, 17 / Жансугурова, 478. С 9:00 до 20:00, без выходных.">
@@ -37,7 +37,7 @@ h2{font-size:clamp(21px,3.4vw,28px);font-weight:800;margin-top:0}
 .sec-head .tag{color:var(--acct);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 .muted{color:var(--mut)}
 header.bar{position:sticky;top:0;z-index:50;background:var(--barbg);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
-.bar .row{display:flex;align-items:center;gap:16px;padding:12px 0}
+.bar .row{display:flex;align-items:center;gap:16px;padding-block:12px}
 .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:18px;color:var(--tx)}
 .logo .spark{width:30px;height:30px;border-radius:8px;background:var(--acc);display:grid;place-items:center;color:var(--onacc);font-size:18px}
 nav.menu{display:flex;gap:18px;margin-left:auto;font-size:14.5px;font-weight:600}
@@ -45,6 +45,7 @@ nav.menu a{color:var(--mut)}nav.menu a:hover{color:var(--tx)}
 .bar .call{display:inline-flex;align-items:center;gap:7px;background:var(--acc);color:var(--onacc);font-weight:800;padding:9px 15px;border-radius:10px;white-space:nowrap}
 /* шапка 821–1040 px (17.12, пункт «Курсы» — Олег 16.12 «Да ставь в меню»): пункты в одну строку, телефон не уезжает за край */
 @media(min-width:821px) and (max-width:1040px){.bar .row{gap:10px}.logo{font-size:16px;gap:7px}.logo .spark{width:26px;height:26px;font-size:16px}nav.menu{gap:10px;font-size:13.5px}nav.menu a{white-space:nowrap}.bar .call{padding:8px 11px;font-size:14px;gap:5px}}
+@media(min-width:821px) and (max-width:860px){.bar .row,nav.menu{gap:7px}nav.menu{font-size:13px}}
 .burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--ln);border-radius:10px;background:var(--panel);cursor:pointer;align-items:center;justify-content:center}
 .burger span,.burger span::before,.burger span::after{content:"";display:block;width:20px;height:2px;background:var(--tx);position:relative}
 .burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
@@ -282,7 +283,7 @@ details.mapx[open] .mcard{border-color:var(--acc)}
 .form .err{color:#ff6b6b;font-size:13px;display:none}
 .form input.bad,.form textarea.bad{border-color:#ff6b6b}
 /* breadcrumbs + prose */
-.crumbs{font-size:13px;color:var(--mut);padding:14px 0 0}
+.crumbs{font-size:13px;color:var(--mut);padding-block:14px 0}
 .crumbs a{color:var(--mut)}.crumbs a:hover{color:var(--acct)}
 .prose{font-size:16px;line-height:1.7;color:var(--prose)}
 .prose h2{margin:30px 0 12px}.prose h3{margin:22px 0 8px;font-size:18.5px;padding-left:15px;position:relative}.prose h3::before{content:"";position:absolute;left:0;top:.2em;bottom:.2em;width:4px;border-radius:3px;background:linear-gradient(180deg,var(--acc),var(--acc2))}
@@ -1024,6 +1025,6 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
   </div>
 </div>
 
-<script src="/assets/app.js?v=b8145df6" defer></script>
+<script src="/assets/app.js?v=6431e6a0" defer></script>
 </body>
 </html>
