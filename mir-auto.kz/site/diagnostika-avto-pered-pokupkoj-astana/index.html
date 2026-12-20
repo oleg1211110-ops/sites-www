@@ -1109,7 +1109,44 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
 .sh-mini .mini .muted{font-size:13px;line-height:1.35;min-width:0}
 .kursy-b{margin-top:26px}.kursy-b h2{margin-bottom:6px}.kursy-b .sh-mini{margin-top:4px}
 .kursy-b .kc-pr{margin:12px 0 0;font-size:15px}
-footer .share{margin-top:14px}a.tel-in{cursor:pointer}h1 a.tel-in,h2 a.tel-in,h3 a.tel-in,h4 a.tel-in{color:inherit;text-decoration:none}a.tel-in:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:3px}</style>
+footer .share{margin-top:14px}a.tel-in{cursor:pointer}h1 a.tel-in,h2 a.tel-in,h3 a.tel-in,h4 a.tel-in{color:inherit;text-decoration:none}a.tel-in:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:3px}
+.vs-ma_diag_kod .q-pn{fill:var(--panel2);stroke:var(--ln);stroke-width:1.4}
+.vs-ma_diag_kod .q-ob{fill:var(--panel);stroke:var(--tx);stroke-width:1.6}
+.vs-ma_diag_kod .q-ac{fill:var(--acc)}
+.vs-ma_diag_kod .q-bd{fill:var(--acc2)}
+.vs-ma_diag_kod .q-ok{fill:var(--ok)}
+.vs-ma_diag_kod .q-mt{fill:var(--mut)}
+.vs-ma_diag_kod .q-ln{fill:var(--ln)}
+.vs-ma_diag_kod .q-dt{fill:var(--v-dirt)}
+.vs-ma_diag_kod .q-sb{fill:none;stroke:var(--acc2);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.vs-ma_diag_kod .q-sg{fill:none;stroke:var(--ok);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.vs-ma_diag_kod .q-sa{fill:none;stroke:var(--acc);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.vs-ma_diag_kod .q-sm{fill:none;stroke:var(--mut);stroke-width:1.6;stroke-linecap:round}
+.vs-ma_diag_kod .q-scr{fill:var(--bg);stroke:var(--ln);stroke-width:1.2}
+.vs-ma_diag_kod .q-fx{transform-box:fill-box;transform-origin:center}
+@keyframes vs-ma_diag_kod-pulse{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes vs-ma_diag_kod-draw{0%{stroke-dashoffset:1}60%,100%{stroke-dashoffset:0}}
+@keyframes vs-ma_diag_kod-grow{0%{transform:scaleX(.04)}70%,100%{transform:scaleX(1)}}
+@keyframes vs-ma_diag_kod-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@keyframes vs-ma_diag_kod-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes vs-ma_diag_kod-wave{0%{opacity:0;transform:scale(.6)}30%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+@keyframes vs-ma_diag_kod-fall{0%{transform:translateY(-26px);opacity:0}30%,100%{transform:translateY(0);opacity:1}}
+@keyframes vs-ma_diag_kod-pitch{0%,100%{transform:rotate(0)}20%{transform:rotate(-3deg)}40%{transform:rotate(2deg)}}
+@keyframes vs-ma_diag_kod-slide{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:no-preference){
+.vs-ma_diag_kod .q-pulse{animation:vs-ma_diag_kod-pulse 1.4s ease-in-out infinite}
+.vs-ma_diag_kod .q-draw{stroke-dasharray:1;animation:vs-ma_diag_kod-draw 3.4s ease-out infinite}
+.vs-ma_diag_kod .q-grow{transform-box:fill-box;transform-origin:left center;animation:vs-ma_diag_kod-grow 3.4s ease-in-out infinite}
+.vs-ma_diag_kod .q-shake{animation:vs-ma_diag_kod-shake .5s linear infinite}
+.vs-ma_diag_kod .q-bob{animation:vs-ma_diag_kod-bob 2s ease-in-out infinite}
+.vs-ma_diag_kod .q-wave{transform-box:fill-box;transform-origin:center;animation:vs-ma_diag_kod-wave 2.2s ease-out infinite}
+.vs-ma_diag_kod .q-w2{animation-delay:.7s}.vs-ma_diag_kod .q-w3{animation-delay:1.4s}
+.vs-ma_diag_kod .q-fall{animation:vs-ma_diag_kod-fall 2.6s ease-out infinite}
+.vs-ma_diag_kod .q-pitch{transform-box:fill-box;transform-origin:center bottom;animation:vs-ma_diag_kod-pitch 1.8s ease-in-out infinite}
+.vs-ma_diag_kod .q-slide{animation:vs-ma_diag_kod-slide 2.4s ease-in-out infinite}
+}
+.vs-ma_diag_kod .q-tk{fill:none;stroke:var(--panel);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
 <link rel="preconnect" href="https://www.googletagmanager.com">
 <link rel="preconnect" href="https://mc.yandex.ru">
 <!-- Аналитика владельца сайта (project.json → counters) -->
@@ -1270,6 +1307,7 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 <p>Влага находит слабые места проводки. Если есть возможность, посмотрите машину после дождя или мойки: запотевают ли фары, нет ли капель под приборной панелью и в багажнике, не появились ли новые значки. Вода, оставшаяся в разъёмах, со временем даёт окислы и плавающие неисправности, которые продавец при сухой погоде не покажет.</p><p>Скрытые следы затопления — песок в нишах, ржавчина на креплениях сидений, запах сырости — сами по себе серьёзный довод отказаться или пригласить мастера.</p>
 </div><div class="tb tb-n"><h2>Что вы получите по итогам</h2>
 <p>Список замечаний простым языком: что серьёзно, что мелочь, что можно учесть в цене при торге, и что стоит проверить у другого мастера. Решение о покупке всегда остаётся за вами: проверка снижает риск, но не гарантирует, что машина не сломается.</p>
+<figure class="scn-wrap vs vs-ma_diag_kod" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Датчик, провод и блок управления: до — провод оборван, лампа горит, хотя датчик новый; после — провод цел, лампа погасла"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> было: код есть, лампа горит</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> стало: причина найдена</text></g><rect class="q-ob" x="14" y="34" width="92" height="60" rx="8"/><rect class="q-scr" x="22" y="42" width="76" height="32" rx="3"/><text class="v-t" x="60" y="62" text-anchor="middle">код ····</text><text class="v-ts" x="60" y="108" text-anchor="middle">сканер показал код</text><rect class="q-ac" x="34" y="132" width="52" height="34" rx="8"/><text class="v-t" x="60" y="153" text-anchor="middle">датчик</text><rect class="q-ob" x="272" y="126" width="64" height="44" rx="6"/><text class="v-t" x="304" y="152" text-anchor="middle">ЭБУ</text><path class="q-sg" d="M86 149 H150"/><path class="q-sg" d="M214 149 H272"/><rect class="q-ob" x="280" y="36" width="56" height="34" rx="6"/><path class="q-pn" d="M290 60 l6 -12 h10 l8 -6 l8 6 v18 Z"/><g class="va"><path class="q-sb" d="M150 149 l16 -6"/><path class="q-sb" d="M214 149 l-16 6"/><g class="q-pulse"><path class="q-sa" d="M172 140 l8 8 l-6 4 l8 8"/></g><text class="v-ts" x="182" y="182" text-anchor="middle">новый датчик, а провод оборван</text><g class="q-pulse"><circle class="q-bd" cx="336" cy="44" r="4"/></g><text class="v-ts" x="308" y="86" text-anchor="middle">лампа горит</text></g><g class="vb"><path class="q-sg" d="M150 149 H214"/><text class="v-ts" x="182" y="182" text-anchor="middle">провод цел — датчик ни при чём</text><circle class="q-ok" cx="336" cy="44" r="4"/><text class="v-ts" x="308" y="86" text-anchor="middle">лампа погасла</text><path class="v-link" d="M150 149 H214"/></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Меняли датчик</button><button type="button" class="chip" data-s="b" aria-pressed="false">Нашли причину</button></div><figcaption><b>Код ошибки — подсказка, а не приговор: часто виноват провод, не датчик</b><br>Перед заменой датчика проверяем проводку и разъём. Сменить деталь, которая исправна, — деньги на ветер.</figcaption></figure>
 </div><div class="tb tb-n"><h2>Как использовать результат при торге</h2>
 <ul><li>Покажите продавцу список находок спокойно и без обвинений — факты действуют лучше споров.</li><li>Узнайте, сколько стоит устранить серьёзные замечания, и учтите это в цене.</li><li>Если продавец обещает «всё починить», попросите сделать это до сделки и повторить проверку.</li><li>Не соглашайтесь на скидку вместо ответа там, где под вопросом безопасность: подушки, тормоза, рулевое.</li></ul><p>Иногда самое выгодное решение — не торговаться, а отказаться. Проверка стоит дешевле, чем покупка с сюрпризом.</p>
 </div><div class="tb tb-n"><h2>Проверка перед покупкой или обычная диагностика?</h2>

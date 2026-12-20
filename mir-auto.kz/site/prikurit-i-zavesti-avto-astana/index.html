@@ -1251,7 +1251,25 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
 .sh-mini .mini .muted{font-size:13px;line-height:1.35;min-width:0}
 .kursy-b{margin-top:26px}.kursy-b h2{margin-bottom:6px}.kursy-b .sh-mini{margin-top:4px}
 .kursy-b .kc-pr{margin:12px 0 0;font-size:15px}
-footer .share{margin-top:14px}a.tel-in{cursor:pointer}h1 a.tel-in,h2 a.tel-in,h3 a.tel-in,h4 a.tel-in{color:inherit;text-decoration:none}a.tel-in:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:3px}</style>
+footer .share{margin-top:14px}a.tel-in{cursor:pointer}h1 a.tel-in,h2 a.tel-in,h3 a.tel-in,h4 a.tel-in{color:inherit;text-decoration:none}a.tel-in:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:3px}
+.vs-ma_start_peregrev .st_pg-b{fill:var(--panel2);stroke:var(--tx);stroke-width:2}
+.vs-ma_start_peregrev .st_pg-r{fill:var(--mut);stroke:var(--tx);stroke-width:1.6}
+.vs-ma_start_peregrev .st_pg-hot{fill:color-mix(in srgb,var(--acc2) 70%,var(--panel2));stroke:var(--acc2);stroke-width:3}
+.vs-ma_start_peregrev .st_pg-cool{fill:color-mix(in srgb,var(--ok) 25%,var(--panel2));stroke:var(--ok);stroke-width:3}
+.vs-ma_start_peregrev .st_pg-sm{fill:none;stroke:var(--mut);stroke-width:3;stroke-linecap:round}
+.vs-ma_start_peregrev .st_pg-long{fill:var(--acc2)}
+.vs-ma_start_peregrev .st_pg-p{fill:var(--acc)}
+.vs-ma_start_peregrev .st_pg-pause{stroke:var(--ok);stroke-width:2;stroke-dasharray:3 4}
+.vs-ma_start_peregrev .st_pg-ax{stroke:var(--ln);stroke-width:1.5}
+@keyframes vs-ma_start_peregrev-hot{0%,100%{opacity:.7}50%{opacity:1}}
+@keyframes vs-ma_start_peregrev-smoke{0%{transform:translateY(8px);opacity:0}40%{opacity:1}100%{transform:translateY(-8px);opacity:0}}
+@keyframes vs-ma_start_peregrev-p{0%,100%{opacity:1}50%{opacity:.45}}
+@media (prefers-reduced-motion:no-preference){
+.vs-ma_start_peregrev .st_pg-hot{animation:vs-ma_start_peregrev-hot 1.2s ease-in-out infinite}
+.vs-ma_start_peregrev .st_pg-smoke{animation:vs-ma_start_peregrev-smoke 2s ease-out infinite}
+.vs-ma_start_peregrev .st_pg-p{animation:vs-ma_start_peregrev-p 1.6s ease-in-out infinite}
+}
+</style>
 <link rel="preconnect" href="https://www.googletagmanager.com">
 <link rel="preconnect" href="https://mc.yandex.ru">
 <!-- Аналитика владельца сайта (project.json → counters) -->
@@ -1538,6 +1556,7 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 <p>Сел аккумулятор — как правильно прикурить, что проверить, если после прикуривания не заводится, и что значит значок аккумулятора.</p>
 <p>«Вот для вас онлайн-помощник. Если скачаете, он будет работать и без интернета. Вся его работа основана на моём 26-летнем опыте ремонта авто». — автоэлектрик Олег</p><p><a href="https://help.avtoelektrik-pro.kz/?utm_source=mir-auto.kz&amp;utm_medium=referral&amp;utm_campaign=sites&amp;utm_content=mir-auto.kz-prikurit" target="_blank" rel="noopener">Открыть помощник</a> · <a href="https://help.avtoelektrik-pro.kz/?utm_source=mir-auto.kz&amp;utm_medium=referral&amp;utm_campaign=sites&amp;utm_content=mir-auto.kz-prikurit#znachok=batt" target="_blank" rel="noopener">Значок «Аккумулятор»</a></p>
 <!--RELINK-CASES-->
+<figure class="scn-wrap vs vs-ma_start_peregrev" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Стартер и шкала времени: при долгой прокрутке подряд стартер краснеет от перегрева и дымит; при коротких попытках с паузами стартер остаётся холодным"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> крутят подряд — стартер перегревается</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> короткие попытки с паузами — остывает</text></g><g transform="translate(70,100)"><rect class="st_pg-b" x="-46" y="-30" width="92" height="60" rx="14"/><rect class="st_pg-r" x="46" y="-12" width="22" height="24" rx="4"/><g class="va"><rect class="st_pg-hot" x="-46" y="-30" width="92" height="60" rx="14"/><g class="st_pg-smoke"><path class="st_pg-sm" d="M-20 -34 q-6 -10 0 -18 q6 -8 0 -16 M6 -34 q-6 -10 0 -18 q6 -8 0 -16 M28 -34 q-6 -10 0 -18 q6 -8 0 -16"/></g></g><g class="vb"><rect class="st_pg-cool" x="-46" y="-30" width="92" height="60" rx="14"/></g><text class="v-ts" y="52" text-anchor="middle">стартер</text></g><g class="va"><rect class="st_pg-long" x="150" y="96" width="190" height="16" rx="3"/><text class="v-ts" x="245" y="132" text-anchor="middle">долгая прокрутка без пауз</text></g><g class="vb"><rect class="st_pg-p" x="150" y="96" width="34" height="16" rx="3"/><rect class="st_pg-p" x="208" y="96" width="34" height="16" rx="3"/><rect class="st_pg-p" x="266" y="96" width="34" height="16" rx="3"/><path class="st_pg-pause" d="M186 104 L206 104 M244 104 L264 104"/><text class="v-ts" x="245" y="132" text-anchor="middle">попытка — пауза — попытка</text></g><line class="st_pg-ax" x1="150" y1="116" x2="340" y2="116"/><text class="v-ts" x="340" y="146" text-anchor="end">время →</text></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Крутят подряд</button><button type="button" class="chip" data-s="b" aria-pressed="false">Попытка — пауза</button></div><figcaption><b>Не заводится — не крутим стартер подряд: он греется быстрее, чем кажется</b><br>Долгая прокрутка садит батарею и перегревает обмотки. Лучше короткая попытка, пауза и звонок мастеру — так стартер остаётся целым.</figcaption></figure>
 </div><div class="tb tb-n"><h2>🔧 Случаи из практики по этой услуге</h2>
 <p>Как это бывает на реальных выездах мастера по Астане:</p>
 <ul><li><a href="/news/prikurit-volkswagen-touareg-vyezdnaya-pomosch-na-agybay-batyra-i-valih">Прикурить Volkswagen Touareg — выездная помощь на Агыбай батыра и Валиханова</a></li><li><a href="/news/prikurili-toyota-camry-akkumulyator-razryadilsya-iz-za-potrebitelya">Прикурили Toyota Camry — аккумулятор разрядился из-за потребителя</a></li><li><a href="/news/razryadilsya-akkumulyator-kak-otkryt-avtomobil-kogda-mashina-ne-reagir">Разрядился аккумулятор? Как открыть автомобиль, когда машина не реагирует на ключ</a></li><li><a href="/news/lexus-nx-200-dolgo-ne-ekspluatirovalsya-akkumulyator-razryadilsya">Lexus NX 200 долго не эксплуатировался — аккумулятор разрядился</a></li></ul>

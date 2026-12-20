@@ -1231,7 +1231,29 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
 .sh-mini .mini .muted{font-size:13px;line-height:1.35;min-width:0}
 .kursy-b{margin-top:26px}.kursy-b h2{margin-bottom:6px}.kursy-b .sh-mini{margin-top:4px}
 .kursy-b .kc-pr{margin:12px 0 0;font-size:15px}
-footer .share{margin-top:14px}a.tel-in{cursor:pointer}h1 a.tel-in,h2 a.tel-in,h3 a.tel-in,h4 a.tel-in{color:inherit;text-decoration:none}a.tel-in:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:3px}</style>
+footer .share{margin-top:14px}a.tel-in{cursor:pointer}h1 a.tel-in,h2 a.tel-in,h3 a.tel-in,h4 a.tel-in{color:inherit;text-decoration:none}a.tel-in:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:3px}
+.vs-ma_pechka_elektrika .pe-res{fill:var(--panel2);stroke:var(--tx);stroke-width:2}
+.vs-ma_pechka_elektrika .pe-zig{fill:none;stroke:var(--mut);stroke-width:2.4;stroke-linejoin:round}
+.vs-ma_pechka_elektrika .pe-burn{fill:var(--v-dirt);opacity:.9}
+.vs-ma_pechka_elektrika .pe-wire{fill:none;stroke:var(--mut);stroke-width:3;stroke-linecap:round}
+.vs-ma_pechka_elektrika .pe-gap{fill:none;stroke:var(--mut);stroke-width:3;stroke-linecap:round;stroke-dasharray:3 6}
+.vs-ma_pechka_elektrika .pe-x{stroke:var(--acc2);stroke-width:3;stroke-linecap:round}
+.vs-ma_pechka_elektrika .pe-wire-ok{fill:none;stroke:var(--mut);stroke-width:3;stroke-linecap:round}
+.vs-ma_pechka_elektrika .pe-flow{stroke:var(--ok);stroke-dasharray:6 8}
+.vs-ma_pechka_elektrika .pe-hous{fill:var(--panel2);stroke:var(--tx);stroke-width:2.4}
+.vs-ma_pechka_elektrika .pe-blade{fill:var(--mut);stroke:var(--tx);stroke-width:1.2}
+.vs-ma_pechka_elektrika .pe-hub{fill:var(--acc)}
+.vs-ma_pechka_elektrika .pe-air{stroke:var(--acc2);stroke-width:4;stroke-linecap:round;stroke-dasharray:12 8}
+.vs-ma_pechka_elektrika .pe-noair{stroke:var(--mut);stroke-width:3;stroke-linecap:round;stroke-dasharray:2 8;opacity:.6}
+.vs-ma_pechka_elektrika .pe-spin{transform-box:fill-box;transform-origin:center}
+@keyframes vs-ma_pechka_elektrika-spin{to{transform:rotate(360deg)}}
+@keyframes vs-ma_pechka_elektrika-go{to{stroke-dashoffset:-40}}
+@media (prefers-reduced-motion:no-preference){
+.vs-ma_pechka_elektrika .pe-spin{animation:vs-ma_pechka_elektrika-spin .7s linear infinite}
+.vs-ma_pechka_elektrika .pe-air{animation:vs-ma_pechka_elektrika-go 1s linear infinite}
+.vs-ma_pechka_elektrika .pe-flow{animation:vs-ma_pechka_elektrika-go 1s linear infinite}
+}
+</style>
 <link rel="preconnect" href="https://www.googletagmanager.com">
 <link rel="preconnect" href="https://mc.yandex.ru">
 <!-- Аналитика владельца сайта (project.json → counters) -->
@@ -1397,6 +1419,8 @@ s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,2
 </div><div class="tb tb-n"><h2>Что мы делаем при ремонте и как не дожить до дорогого</h2>
 <p>Работу начинаем с чтения ошибок и проверки питания, потом смотрим насос, датчики пламени и перегрева, проводку и разъёмы. Камеру сгорания и выхлоп чистим от нагара, штифт или свечу накала меняем, если она потеряла ток или рассыпается. Блок управления ремонтируем или меняем, если дело в нём. Перед любой заменой дорогой детали смотрим проводку и разъём: перетёртый провод и окисленный контакт бывают на любом отопителе и любой машине. Ремонт с гарантией, входит в стоимость; цену называем после проверки, до начала работ.</p><p>Чтобы зима не застала врасплох, отопитель полезно включать раз в месяц и летом — минут на десять-пятнадцать, чтобы насос и топливная линия не застаивались. Перед сезоном стоит проверить аккумулятор, топливный фильтр, заборник и выхлоп. Если автономка стоит на грузовике, посмотрите и на его <a href="/avtoelektrik-po-gruzovym">бортовую сеть</a>: слабые батареи и плохая масса бьют по отопителю первыми. А когда нужно подогреть саму машину в сильный мороз, пригодится <a href="/otogrev-gruzovyh-avto-astana">отогрев</a>.</p>
 <p><a href="https://help.avtoelektrik-pro.kz/?utm_source=mir-auto.kz&amp;utm_medium=referral&amp;utm_campaign=sites&amp;utm_content=mir-auto.kz-avtonomka#codes" target="_blank" rel="noopener">Открыть коды автономки</a> · <a href="https://help.avtoelektrik-pro.kz/?utm_source=mir-auto.kz&amp;utm_medium=referral&amp;utm_campaign=sites&amp;utm_content=mir-auto.kz-avtonomka" target="_blank" rel="noopener">Открыть помощник</a></p>
+<figure class="scn-wrap vs vs-ma_pechka_elektrika" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Моторчик вентилятора печки и резистор скоростей: до ремонта резистор обгорел, цепь разорвана и вентилятор стоит, после — цепь цела, вентилятор крутится и гонит воздух"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> резистор обгорел: вентилятор стоит</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> цепь цела: вентилятор гонит воздух</text></g><rect class="pe-res" x="22" y="78" width="74" height="40" rx="6"/><g transform="translate(32,98)"><path class="pe-zig" d="M0 0 l7 -10 l8 20 l8 -20 l8 20 l8 -20 l7 10"/></g><g class="va"><ellipse class="pe-burn" cx="58" cy="98" rx="14" ry="9"/><path class="pe-gap" d="M96 98 H112"/><path class="pe-x" d="M104 88 L116 108 M116 88 L104 108"/></g><g class="vb"><path class="pe-wire-ok" d="M96 98 H122"/><path class="pe-wire-ok pe-flow" d="M96 98 H122"/></g><text class="v-ts" x="59" y="136" text-anchor="middle">резистор</text><path class="pe-wire" d="M8 98 H22"/><circle class="pe-hous" cx="170" cy="98" r="48"/><g class="va"><g transform="translate(170,98)"><path class="pe-blade" d="M0 0 C6 -10 22 -14 34 -8 C26 -2 12 2 0 0" transform="rotate(0)"/><path class="pe-blade" d="M0 0 C6 -10 22 -14 34 -8 C26 -2 12 2 0 0" transform="rotate(90)"/><path class="pe-blade" d="M0 0 C6 -10 22 -14 34 -8 C26 -2 12 2 0 0" transform="rotate(180)"/><path class="pe-blade" d="M0 0 C6 -10 22 -14 34 -8 C26 -2 12 2 0 0" transform="rotate(270)"/><circle class="pe-hub" r="6"/></g></g><g class="vb"><g transform="translate(170,98)"><g class="pe-spin"><path class="pe-blade" d="M0 0 C6 -10 22 -14 34 -8 C26 -2 12 2 0 0" transform="rotate(0)"/><path class="pe-blade" d="M0 0 C6 -10 22 -14 34 -8 C26 -2 12 2 0 0" transform="rotate(90)"/><path class="pe-blade" d="M0 0 C6 -10 22 -14 34 -8 C26 -2 12 2 0 0" transform="rotate(180)"/><path class="pe-blade" d="M0 0 C6 -10 22 -14 34 -8 C26 -2 12 2 0 0" transform="rotate(270)"/></g><circle class="pe-hub" r="6"/></g></g><text class="v-ts" x="170" y="168" text-anchor="middle">моторчик печки</text><g class="vb"><line class="pe-air" x1="228" y1="78" x2="330" y2="78"/><line class="pe-air" x1="228" y1="98" x2="340" y2="98"/><line class="pe-air" x1="228" y1="118" x2="330" y2="118"/></g><g class="va"><line class="pe-noair" x1="228" y1="98" x2="262" y2="98"/></g><text class="v-ts" x="288" y="168" text-anchor="middle">в салон</text></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Вентилятор стоит</button><button type="button" class="chip" data-s="b" aria-pressed="false">Работает</button></div><figcaption><b>Электрика печки: вентилятор не крутится — ищем, где пропало питание</b><br>Резистор скоростей, разъём, сам моторчик. Находим слабое звено, восстанавливаем питание — и воздух снова идёт в салон.</figcaption></figure>
+
 <script>(function(){if(window.__vs)return;window.__vs=1;[].forEach.call(document.querySelectorAll('.vs[data-ab]'),function(f){var g=f.querySelector('.vs-ab');if(!g)return;g.hidden=false;
 var bs=g.querySelectorAll('button');[].forEach.call(bs,function(b){b.addEventListener('click',function(){var s=b.getAttribute('data-s'),on=!f.classList.contains('st-'+s);
 f.classList.remove('st-a','st-b');[].forEach.call(bs,function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false');});
