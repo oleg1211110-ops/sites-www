@@ -34,3 +34,4 @@ remont-rulevoj-rejki.kz — БОЕВАЯ версия (08.12.2026): https://remo
 redirects-nginx.conf — 28 штук 301 со старых /tpost/… на /news/… (нужны при переключении домена).
 
 15.12 ветка pozicii-remont-rulevoj-rejki-1512 (НЕ боевая): новые /diagnostika-rulevoj-rejki-almaty и /remont-rulevoj-kolonki-kardanchika-reduktora-almaty; 3 статьи (колонка, карданчик, редуктор) склеены в страницу, 301. Из avtoelektrik-src ветка pozicii-1512.
+20.12 БОЕВАЯ (главная): ролик-заставка на первом экране (assets/video/zastavka.mp4 + .webp), заголовок первым, текст слово в слово; слово Олега 20.12 «Да ставь всё». Источник — avtoelektrik-src sites/remont-rulevoj-rejki/kino, tools/kino.

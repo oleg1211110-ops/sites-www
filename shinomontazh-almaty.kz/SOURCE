@@ -35,3 +35,4 @@ shinomontazh-almaty.kz — БОЕВАЯ версия (08.12.2026): https://shino
 (до 08.12) ВНИМАНИЕ (Сергею): это была НЕ боевая сборка — robots.txt «Disallow: /» и meta noindex. Домен shinomontazh-almaty.kz
 сюда НЕ переключать, пока Олег не скажет «да» и не будет собрана боевая версия (AEP_PROD=1).
 redirects-nginx.conf — 26 штук 301 со старых /tpost/… на /news/… (нужны при переключении домена).
+20.12 БОЕВАЯ (главная): ролик-заставка на первом экране (assets/video/zastavka.mp4 + .webp), заголовок первым, текст слово в слово; слово Олега 20.12 «Да ставь всё». Источник — avtoelektrik-src sites/shinomontazh-almaty/kino, tools/kino.

@@ -20,3 +20,4 @@ avtovyshki-astana.kz — БОЕВАЯ версия (08.12.2026): https://avtovys
 сюда НЕ переключать, пока Олег не скажет «да» и не будет собрана боевая версия (AEP_PROD=1).
 Прежняя 1:1-копия Тильды (tilda_freeze) — в истории этого репозитория, коммит 8bd3bcc (откат: git revert).
 redirects-nginx.conf — 15 штук 301 со старых /tpost/… на /news/… (нужны при переключении домена).
+20.12 БОЕВАЯ (главная): ролик-заставка на первом экране (assets/video/zastavka.mp4 + .webp), заголовок первым, текст слово в слово; слово Олега 20.12 «Да ставь всё». Источник — avtoelektrik-src sites/avtovyshki-astana/kino, tools/kino.
