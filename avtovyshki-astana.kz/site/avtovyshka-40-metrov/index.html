@@ -871,29 +871,55 @@ html.ms-seen #ms{display:none}
 @keyframes ms-out{to{opacity:0;visibility:hidden}}
 @keyframes ms-up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes ms-in{to{opacity:1}}
-#ms{background:radial-gradient(75% 45% at 50% 48%,color-mix(in srgb,var(--z-acc) 11%,transparent),transparent 72%),var(--z-bg)}
-#ms .ms-name{font-weight:800;font-size:25px;max-width:17em;opacity:0;animation:ms-up .3s ease .05s forwards}
-#ms .ms-tag{margin-top:8px;font-weight:600;font-size:14px;color:var(--z-mut);max-width:24em;opacity:0;animation:ms-up .3s ease .15s forwards}
-#ms .ms-scene{width:min(84vw,330px);flex:none;display:flex;justify-content:center;margin:20px 0 18px}
-#ms .ms-scene svg{width:100%;height:auto;max-height:44vh;overflow:visible}
-#ms .ms-st{font-weight:800;font-size:16px;color:var(--z-acct);max-width:22em;opacity:0;animation:ms-up .25s ease 1.15s forwards}
-#ms .p{fill:var(--z-pn)}
-#ms .a{fill:var(--z-acc);stroke:none}
-#ms .as{stroke:var(--z-acc)}
-#ms .m{stroke:var(--z-mut);stroke-width:2}
-#ms .mf{fill:var(--z-mut);stroke:none}
-#ms .o{opacity:0;animation:ms-in .25s ease var(--d,0s) forwards}
-#ms .dr{stroke-dasharray:100;stroke-dashoffset:100;animation:ms-draw .4s ease var(--d,0s) forwards}
-@keyframes ms-draw{to{stroke-dashoffset:0}}
-@media (max-height:520px){#ms .ms-scene{margin:8px 0 6px;width:min(84vw,230px)}#ms .ms-name{font-size:19px}#ms .ms-tag{display:none}#ms .ms-st{font-size:14px}}
-@media (min-width:821px) and (min-height:720px){#ms .ms-scene{width:420px;margin:30px 0 26px}#ms .ms-name{font-size:32px}#ms .ms-tag{font-size:16px}#ms .ms-st{font-size:19px}}
-#ms .v-boom{animation:ms-boom .95s cubic-bezier(.4,0,.3,1) .2s forwards}#ms .v-ext{transform:translateX(-52px);animation:ms-ext .75s ease .45s forwards}#ms .v-bkt{animation:ms-bkt .95s cubic-bezier(.4,0,.3,1) .2s forwards}#ms .v-win{opacity:0;animation:ms-in .2s ease 1.2s forwards}@keyframes ms-boom{to{transform:rotate(-50deg)}}@keyframes ms-ext{to{transform:none}}@keyframes ms-bkt{to{transform:rotate(50deg)}}</style>
-<div id="ms" data-scene="vyshka" role="status" aria-label="Автовышка Астана — от 16 до 55 метров"><div class="ms-name" data-t="Автовышка Астана" aria-hidden="true"></div><div class="ms-tag" data-t="от 16 до 55 метров" aria-hidden="true"></div><div class="ms-scene" aria-hidden="true"><svg viewBox="0 20 300 192"><line class="m" x1="4" y1="208" x2="296" y2="208"/><rect class="p" x="206" y="28" width="76" height="180" rx="4"/><rect class="m" x="218" y="42" width="20" height="20" rx="3"/><rect class="m" x="250" y="42" width="20" height="20" rx="3"/><rect class="m" x="218" y="73" width="20" height="20" rx="3"/><rect class="m" x="250" y="73" width="20" height="20" rx="3"/><rect class="m" x="218" y="104" width="20" height="20" rx="3"/><rect class="m" x="250" y="104" width="20" height="20" rx="3"/><rect class="m" x="218" y="135" width="20" height="20" rx="3"/><rect class="m" x="250" y="135" width="20" height="20" rx="3"/><rect class="m" x="218" y="166" width="20" height="20" rx="3"/><rect class="m" x="250" y="166" width="20" height="20" rx="3"/><rect class="a v-win" x="218" y="42" width="20" height="20" rx="3"/><path class="p" d="M16 180a6 6 0 0 1 6-6h24l12 15v11H16Z"/><rect class="p" x="56" y="187" width="110" height="12" rx="3"/><circle class="p" cx="36" cy="200" r="8"/><circle class="p" cx="92" cy="200" r="8"/><circle class="p" cx="140" cy="200" r="8"/><path class="m dr" style="--d:.1s" pathLength="100" d="M68 199v9M64 208h8M162 199v9M158 208h8"/><rect class="a" x="96" y="176" width="26" height="11" rx="3"/><g transform="translate(108 176)"><g class="v-boom"><path class="as" style="stroke-width:9" d="M0 0H88"/><g class="v-ext"><path class="as" style="stroke-width:5" d="M64 0H148"/><g transform="translate(148 0)"><g class="v-bkt"><path class="p" d="M-5-20h24v22H-5z"/><path d="M-5-10h24"/></g></g></g></g></g></svg></div><div class="ms-st" data-t="✓ вышка с оператором" aria-hidden="true"></div><button class="ms-skip" type="button" aria-label="Пропустить заставку" data-t="пропустить ›"></button></div>
+#ms.ms-vs{gap:min(16px,2.1vh);padding:62px 22px 60px;background:radial-gradient(80% 58% at 50% 48%,color-mix(in srgb,var(--z-acc) 6%,#08090c),transparent 72%),#040506;color:#e9edf0;animation:ms-out .5s ease 4.7s forwards}
+#ms.ms-vs .ms-top{position:absolute;top:calc(18px + env(safe-area-inset-top));left:12px;right:12px;opacity:0;animation:ms-up .35s ease .05s forwards}
+#ms.ms-vs .ms-name{font-weight:800;font-size:19px;letter-spacing:.2px}
+#ms.ms-vs .ms-tag{margin-top:5px;font-weight:600;font-size:13px;color:#8b949c}
+#ms.ms-vs .ms-st{font-weight:800;font-size:17px;letter-spacing:1px;color:color-mix(in srgb,var(--z-acc) 52%,#fff);text-shadow:0 0 14px color-mix(in srgb,var(--z-acc) 45%,transparent);opacity:0;transform:translateY(6px);transition:opacity .35s ease,transform .35s ease}
+#ms.ms-vs .ms-st.on{opacity:1;transform:none}
+#ms.ms-vs .ms-skip{color:#8b949c;background:#141b23;border-color:#232b34}
+#ms .vs-sc{position:relative;flex:none;width:min(114vw,820px,122vh);aspect-ratio:12/5;container-type:inline-size;margin:0 -30px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(transparent 1%,#000 12%,#000 86%,transparent 99%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(transparent 1%,#000 12%,#000 86%,transparent 99%);mask-composite:intersect}
+#ms .vs-sc i{position:absolute;display:block}
+#ms .vs-im{inset:0;background-size:100% 100%;opacity:0;transition:opacity .35s ease}
+#ms .vs-im.on,#ms .vs-im:first-child{opacity:1}
+.ms-fl{position:fixed;left:0;top:0;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;pointer-events:none;opacity:0;z-index:10000;background:radial-gradient(closest-side,transparent 78%,transparent 80%,color-mix(in srgb,var(--acc,#ffb400) 70%,#fff) 93%,transparent)}
+@media(max-height:620px){#ms.ms-vs{gap:8px;padding:54px 18px 50px}#ms.ms-vs .ms-tag{display:none}}
+#ms .vs-im+.vs-im{transition:opacity .45s ease}#ms .y-b,#ms .y-lu{will-change:transform;background-repeat:no-repeat}#ms .y-b1{background-size:100% 167.857%;background-position:0 0}#ms .y-b2{background-size:102.893% 247.368%;background-position:0 100%}#ms .y-lu{background-size:100% 100%}#ms .y-gl{width:10.417cqw;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;opacity:0;mix-blend-mode:screen;background:radial-gradient(closest-side,#fff,rgba(255,226,170,.75) 16%,rgba(255,190,110,.28) 42%,transparent)}</style>
+<div id="ms" class="ms-vs" data-scene="vs-vyshka" role="status" aria-label="Автовышка Астана — от 16 до 55 метров"><div class="ms-top" aria-hidden="true"><div class="ms-name" data-t="Автовышка Астана"></div><div class="ms-tag" data-t="от 16 до 55 метров"></div></div><div class="vs-sc" aria-hidden="true"><i class="vs-im"></i><i class="vs-im"></i><i class="y-gl" style="left:63.281%;top:17.525%"></i><i class="y-b y-b1" style="left:34.288%;top:67.917%;width:21.615%;height:5.833%;transform-origin:5.221% 43.357%"></i><i class="y-b y-b2" style="left:34.635%;top:49.792%;width:21.007%;height:3.958%;transform-origin:3.719% 48.737%"></i><i class="y-lu" style="left:34.635%;top:21.667%;width:4.340%;height:12.083%"></i></div><div class="ms-st" data-t="✓ вышка с оператором" aria-hidden="true"></div><button class="ms-skip" type="button" aria-label="Пропустить заставку" data-t="пропустить ›"></button></div>
 <script>(function(){var s=document.getElementById('ms');if(!s)return;var no=false;
 try{no=matchMedia('(prefers-reduced-motion:reduce)').matches||!!sessionStorage.getItem('msSplash-avtovyshki-astana');sessionStorage.setItem('msSplash-avtovyshki-astana','1')}catch(e){}
 function rm(){if(s.parentNode)s.parentNode.removeChild(s)}
 if(no){rm();return}
-s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,220)});setTimeout(rm,2050)})();</script>
+var U='/assets/img/',q=function(c){return [].slice.call(s.querySelectorAll(c))},sc=q('.vs-sc')[0],im=q('.vs-im'),st=q('.ms-st')[0],T=[],R=[],done=false,run=false;
+function at(ms,f){T.push(setTimeout(f,ms))}
+function ease(k){k=Math.min(1,Math.max(0,k));return k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2}
+function out(k){k=Math.min(1,Math.max(0,k));return 1-Math.pow(1-k,3)}
+function loop(f){var t0=performance.now();(function g(t){if(done||f(t-t0))return;R.push(requestAnimationFrame(g))})(t0)}
+function bg(el,n){el.style.backgroundImage='url('+U+n+')'}
+function end(){if(done)return;done=true;T.forEach(clearTimeout);R.forEach(cancelAnimationFrame);s.classList.add('ms-gone');setTimeout(rm,450)}
+function reveal(px,py){if(done)return;done=true;T.forEach(clearTimeout);R.forEach(cancelAnimationFrame);
+ var r=sc.getBoundingClientRect(),x=r.left+r.width*px,y=r.top+r.height*py,W=innerWidth,H=innerHeight,M=Math.hypot(Math.max(x,W-x),Math.max(y,H-y))*1.12,f=document.createElement('i'),t0=performance.now(),D=820;
+ f.className='ms-fl';f.style.left=x+'px';f.style.top=y+'px';document.body.appendChild(f);s.style.animation='none';s.style.pointerEvents='none';
+ (function g(t){var k=Math.min(1,Math.max(0,(t-t0)/D)),e=k*k*(1.6-.6*k),p=e*M,m='radial-gradient(circle at '+x+'px '+y+'px,transparent '+Math.max(0,p-46)+'px,#000 '+(p+2)+'px)';
+  s.style.webkitMaskImage=m;s.style.maskImage=m;f.style.transform='scale('+(p*2.16/100+.01)+')';f.style.opacity=k<.1?k*10:1-Math.pow(k,3);
+  if(k<1)requestAnimationFrame(g);else{rm();if(f.parentNode)f.parentNode.removeChild(f)}})(t0)}
+function start(){if(run||done)return;run=true;s.style.animation='none';play()}
+s.addEventListener('click',end);
+var F=["vstup-ulica-fonar-temno.webp", "vstup-ulica-fonar-gorit.webp", "vstup-strela.webp", "vstup-lyulka.webp"],y1=q('.y-b1')[0],y2=q('.y-b2')[0],lu=q('.y-lu')[0],gl=q('.y-gl')[0],P=[408.0, 338.14],R2=[408.0, 248.26],A3=[403.5, 150.9],L=225.0,K=100/1152,A1S=178,A1F=77.824,A2F=-3.220,DF=-176,a1=A1S,a2=A1S+DF;
+function setup(){bg(im[0],F[0]);bg(im[1],F[1]);bg(y1,F[2]);bg(y2,F[2]);bg(lu,F[3]);pose()}
+function pose(){var r=Math.PI/180,ex=P[0]+L*Math.cos(a1*r),ey=P[1]-L*Math.sin(a1*r),tx=ex+L*Math.cos(a2*r),ty=ey-L*Math.sin(a2*r);
+ y1.style.transform='rotate('+(-a1).toFixed(2)+'deg)';
+ y2.style.transform='translate('+((ex-R2[0])*K).toFixed(3)+'cqw,'+((ey-R2[1])*K).toFixed(3)+'cqw) rotate('+(-a2).toFixed(2)+'deg)';
+ lu.style.transform='translate('+((tx-A3[0])*K).toFixed(3)+'cqw,'+((ty-A3[1])*K).toFixed(3)+'cqw)'}
+function play(){
+ at(250,function(){loop(function(e){var o=e<90?.45:e<170?0:e<230?.25:0;gl.style.opacity=o;return e>260})});
+ at(600,function(){loop(function(e){a1=A1S+(A1F-A1S)*ease(e/1300);a2=a1+DF;pose();return e>1300})});
+ at(1750,function(){var b=A1F+DF;loop(function(e){a2=b+(A2F-b)*out(e/1100);pose();return e>1100})});
+ at(2900,function(){im[1].classList.add('on');loop(function(e){gl.style.opacity=Math.min(1,e/160)*(1+.25*Math.max(0,1-e/500));return e>500})});
+ at(3050,function(){st.classList.add('on')});
+ at(3650,function(){reveal(0.6328,0.1711)})}
+var left=F.length,ok=function(){if(--left<1)start()};F.forEach(function(n){var p=new Image();p.onload=p.onerror=ok;p.src=U+n});
+setup();at(900,start)})();</script>
 <!--/zastavka-->
 <header class="bar">
   <div class="wrap row">
