@@ -12,8 +12,9 @@ function fireLead(){}
 document.addEventListener('click',function(e){
   var b=e.target&&e.target.closest?e.target.closest('.ao-share'):null; if(!b)return;
   e.preventDefault();
-  var t=b.getAttribute('data-sh-t')||document.title, u=b.getAttribute('data-sh-u')||location.href, full=t+' '+u;
-  if(navigator.share){ navigator.share({title:t,text:t,url:u}).catch(function(){}); return; }
+  /* только ссылка (21.12.2026): заголовок и описание мессенджер берёт из og-карточки страницы; раньше title+text+url склеивались — заголовок шёл два раза */
+  var u=b.getAttribute('data-sh-u')||location.href, full=u;
+  if(navigator.share){ navigator.share({url:u}).catch(function(){}); return; }
   if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(full).then(function(){ var o=b.textContent; b.textContent='Ссылка скопирована ✓'; setTimeout(function(){b.textContent=o;},2500); },function(){ window.open('https://wa.me/?text='+encodeURIComponent(full),'_blank','noopener'); }); }
   else { window.open('https://wa.me/?text='+encodeURIComponent(full),'_blank','noopener'); }
 });
