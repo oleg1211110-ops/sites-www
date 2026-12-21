@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="preload" as="script" href="/assets/app.js?v=a6dbd200">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="preload" as="script" href="/assets/app.js?v=8ce1f014">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('aepSplash'))document.documentElement.classList.add('splash-seen');}catch(e){}</script>
 <title>Ремонт генератора Астана +7 702 166 24 32 Данил</title>
 <meta name="description" content="Ремонт генератора в Астане с выездом: горит лампа аккумулятора, батарея садится, свет пульсирует. Проверка зарядки, щётки, регулятор, диодный мост. 12 и 24 В.">
@@ -940,6 +940,14 @@ nav.menu .mad-l a+a{border-top:1px solid var(--ln)}
 @media (prefers-reduced-motion:no-preference){.vs .v-link{animation:vs-dash 2s linear infinite}}
 @media (prefers-reduced-motion:reduce){.vs *{animation:none!important}.vs .va{opacity:0}.vs .vb{opacity:1}.vs.st-a .va{opacity:1}.vs.st-a .vb{opacity:0}}
 
+.vs-kv .kv{position:relative;width:100%;max-width:560px;margin:0 auto;aspect-ratio:12/5;border-radius:12px;overflow:hidden;background:var(--panel2);isolation:isolate}
+.vs-kv .kv img,.vs-kv .kv video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;margin:0;padding:0;border:0;border-radius:0;max-width:none}
+.vs-kv .kv video{opacity:0;transition:opacity .5s}.vs-kv.on .kv video{opacity:1}
+.vs-kv .kv-l{max-width:560px;margin:6px auto 0;text-align:center;font-size:13px;line-height:1.45;color:var(--mut);overflow-wrap:anywhere}
+.vs-kv .kv-a,.vs-kv .kv-b{color:var(--tx);transition:opacity .35s}.vs-kv .kv-l b{font-weight:700}
+.vs-kv .kv-a::before,.vs-kv .kv-b::before{content:"● ";font-size:14px}.vs-kv .kv-a::before{color:var(--acc2)}.vs-kv .kv-b::before{color:var(--ok)}
+.vs-kv.kv-sa .kv-b,.vs-kv.kv-sb .kv-a{opacity:.42}
+
 .vs-ma_gen_remen .gn_rm-belt{fill:none;stroke:var(--mut);stroke-width:5;stroke-linejoin:round;stroke-dasharray:10 5}
 .vs-ma_gen_remen .gn_rm-slack{stroke:var(--acc2)}
 .vs-ma_gen_remen .gn_rm-tight{stroke:var(--acc)}
@@ -981,25 +989,6 @@ nav.menu .mad-l a+a{border-top:1px solid var(--ln)}
 .vs-ma_gen_perezar .gn_pz-w2{animation:vs-ma_gen_perezar-w2 3s ease-in-out infinite}
 .vs-ma_gen_perezar .gn_pz-bb{animation:vs-ma_gen_perezar-bub 1.3s ease-in infinite}
 .vs-ma_gen_perezar .gn_pz-b1{animation-delay:-.4s}.vs-ma_gen_perezar .gn_pz-b2{animation-delay:-.9s}
-}
-
-.vs-ma_gen_shetki .gn_sh-hold{fill:var(--panel2);stroke:var(--mut);stroke-width:2}
-.vs-ma_gen_shetki .gn_sh-ring{fill:var(--panel);stroke:var(--tx);stroke-width:3}
-.vs-ma_gen_shetki .gn_sh-ring2{fill:var(--panel2);stroke:var(--mut);stroke-width:2}
-.vs-ma_gen_shetki .gn_sh-mark{stroke:var(--mut);stroke-width:3;stroke-linecap:round}
-.vs-ma_gen_shetki .gn_sh-br{fill:var(--tx)}
-.vs-ma_gen_shetki .gn_sh-worn{fill:var(--v-dirt)}
-.vs-ma_gen_shetki .gn_sh-sp{fill:none;stroke:var(--mut);stroke-width:1.6}
-.vs-ma_gen_shetki .gn_sh-sk{fill:none;stroke:var(--acc2);stroke-width:2;stroke-linecap:round}
-.vs-ma_gen_shetki .gn_sh-flow{fill:none;stroke:var(--acc);stroke-width:3;stroke-dasharray:5 7}
-.vs-ma_gen_shetki .gn_sh-okm{fill:none;stroke:var(--ok);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-@keyframes vs-ma_gen_shetki-spin{to{transform:rotate(360deg)}}
-@keyframes vs-ma_gen_shetki-flow{to{stroke-dashoffset:-24}}
-@keyframes vs-ma_gen_shetki-sk{0%,100%{opacity:0}50%{opacity:1}}
-@media (prefers-reduced-motion:no-preference){
-.vs-ma_gen_shetki .gn_sh-spin{animation:vs-ma_gen_shetki-spin 1.5s linear infinite}
-.vs-ma_gen_shetki .gn_sh-flow{animation:vs-ma_gen_shetki-flow 1s linear infinite}
-.vs-ma_gen_shetki .gn_sh-spark{animation:vs-ma_gen_shetki-sk .5s steps(2) infinite}
 }
 
 .vs-ma_prikur_zaryad .pk_zr-dash{fill:var(--panel);stroke:var(--mut);stroke-width:2}
@@ -1236,7 +1225,7 @@ function d(){setTimeout(go,900)}document.readyState=='complete'?d():addEventList
 <p>Недостаточно измерить напряжение на холостых. Мы замеряем зарядку при разных оборотах и с включённой нагрузкой, смотрим пульсации (по ним видно состояние диодного моста), проверяем ток на выходе и температуру корпуса. Параллельно проверяем толстый провод от генератора к аккумулятору и массу двигателя: окисленный или перетёртый провод не пропустит ток, и кажется, что виноват генератор.</p><p>Перед снятием узла осматриваем проводку и разъём управления: перетёртая жила, выдавленный контакт или сухой окислившийся разъём бывают на любой машине и дают тот же результат, что и неисправный регулятор. Это экономит деньги: не нужно разбирать то, что исправно.</p>
 </div><div class="tb tb-n"><h2>Что ремонтируем в генераторе</h2>
 <p>Щётки, регулятор напряжения, диодный мост, подшипники, обгонную муфту шкива. Если ремонт выходит дороже разумного или повреждён корпус, предложим замену узла — скажем об этом до начала работ.</p>
-<figure class="scn-wrap vs vs-ma_gen_shetki" data-ab="1"><svg class="scn" viewBox="0 0 360 200" role="img" aria-label="Контактное кольцо ротора генератора и щётка: стёртая щётка не доходит до кольца, искрит, ток в обмотку не идёт; новая щётка прижата пружиной, ток идёт и ротор получает возбуждение"><g class="va"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-bad">●</tspan> щётка стёрта — искра, тока нет</text></g><g class="vb"><text class="v-st" x="180" y="17" text-anchor="middle"><tspan class="v-dot-ok">●</tspan> щётка прижата — ток идёт в обмотку</text></g><rect class="gn_sh-hold" x="126" y="42" width="48" height="26" rx="4"/><g transform="translate(150,134)"><circle class="gn_sh-ring" r="44"/><circle class="gn_sh-ring2" r="30"/><g class="gn_sh-spin"><line class="gn_sh-mark" x1="0" y1="-38" x2="0" y2="-30"/><line class="gn_sh-mark" x1="0" y1="30" x2="0" y2="38"/></g></g><text class="v-ts" x="150" y="196" text-anchor="middle">контактное кольцо ротора</text><g class="va"><rect class="gn_sh-br gn_sh-worn" x="140" y="68" width="20" height="8" rx="2"/><path class="gn_sh-sp" d="M150 52 l-7 5 l14 5 l-14 5 l14 5 l-7 5"/><g class="gn_sh-spark"><path class="gn_sh-sk" d="M132 86 l-8 -6 M150 84 l0 -10 M168 86 l8 -6"/></g><text class="v-ts" x="240" y="84" text-anchor="start">зазор, искра</text></g><g class="vb"><rect class="gn_sh-br" x="140" y="68" width="20" height="22" rx="2"/><path class="gn_sh-sp" d="M150 52 l-7 5 l14 5 l-14 5 l14 5 l-7 5"/><path class="gn_sh-flow" d="M174 55 L240 55 L240 134 L196 134"/><text class="v-ts" x="248" y="84" text-anchor="start">контакт</text><path class="gn_sh-okm" d="M300 74 L308 82 L322 66"/></g></svg><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Щётка стёрта</button><button type="button" class="chip" data-s="b" aria-pressed="false">Щётка новая</button></div><figcaption><b>Что ремонтируем в генераторе: щётки, кольца, регулятор, диодный мост</b><br>Стёртая щётка или грязное кольцо — искра и нет возбуждения, заряд пропадает. Меняем щёточный узел, чистим кольца, проверяем диоды.</figcaption></figure>
+<figure class="scn-wrap vs vs-kv" data-vs="ma_gen_shetki" data-t="1,4,2.4"><div class="kv" role="img" aria-label="Контактное кольцо ротора генератора и щётка: стёртая щётка не доходит до кольца, искрит, ток в обмотку не идёт; новая щётка прижата пружиной, ток идёт и ротор получает возбуждение"><img src="/assets/video/vs-gen_shetki.webp?v=b3416d" alt="" width="960" height="400" loading="lazy" decoding="async"><video muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" data-src="/assets/video/vs-gen_shetki.mp4?v=5038c3"></video></div><div class="kv-l kv-a"><b>щётка стёрта — искра, тока нет</b> · зазор, искра</div><div class="kv-l kv-b"><b>щётка прижата — ток идёт в обмотку</b> · контакт</div><div class="kv-l kv-0">контактное кольцо ротора</div><div class="chips scn-chips vs-ab" role="group" aria-label="Показать на картинке" hidden><button type="button" class="chip" data-s="a" aria-pressed="false">Щётка стёрта</button><button type="button" class="chip" data-s="b" aria-pressed="false">Щётка новая</button></div><figcaption><b>Что ремонтируем в генераторе: щётки, кольца, регулятор, диодный мост</b><br>Стёртая щётка или грязное кольцо — искра и нет возбуждения, заряд пропадает. Меняем щёточный узел, чистим кольца, проверяем диоды.</figcaption></figure><script>(function(){if(window.__kv)return;window.__kv=1;var c=navigator.connection||{},off=c.saveData||/2g/.test(c.effectiveType||'')||!window.matchMedia||matchMedia('(prefers-reduced-motion:reduce)').matches;function go(){[].forEach.call(document.querySelectorAll('.vs-kv'),function(f){if(f.__kv)return;f.__kv=1;var v=f.querySelector('video'),t=(f.getAttribute('data-t')||'1,4.2,3').split(',').map(Number),g=f.querySelector('.vs-ab'),bs=g?g.querySelectorAll('button'):[],hold=0,vis=0;function st(s){f.classList.remove('kv-sa','kv-sb');if(s)f.classList.add('kv-s'+s)}if(off||!v||!v.canPlayType||!v.canPlayType('video/mp4')){st('b');return}function ld(){if(!v.getAttribute('src'))v.src=v.getAttribute('data-src')}function pl(){if(!vis||hold||document.hidden||v.error)return;ld();v.muted=true;var p=v.play();p&&p.catch&&p.catch(function(){})}v.addEventListener('playing',function(){f.classList.add('on')});v.addEventListener('seeked',function(){if(hold)f.classList.add('on')});v.addEventListener('timeupdate',function(){if(!hold&&!v.paused)st(v.currentTime<t[2]?'a':'b')});if(window.IntersectionObserver)new IntersectionObserver(function(x){vis=x[x.length-1].isIntersecting;vis?pl():v.pause()},{threshold:.25}).observe(f);else{vis=1;pl()}document.addEventListener('visibilitychange',pl);if(g){g.hidden=false;[].forEach.call(bs,function(b){b.addEventListener('click',function(){var s=b.getAttribute('data-s'),on=b.getAttribute('aria-pressed')!='true';[].forEach.call(bs,function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false')});if(on){hold=1;b.classList.add('on');b.setAttribute('aria-pressed','true');st(s);v.preload='auto';ld();v.pause();var q=t[s=='a'?0:1],sk=function(){try{v.currentTime=q}catch(e){}};v.readyState>0?sk():v.addEventListener('loadedmetadata',sk,{once:true})}else{hold=0;pl()}})})}})}function d(){setTimeout(go,600)}document.readyState=='complete'?d():addEventListener('load',d);setTimeout(go,3000)})();</script>
 </div><div class="tb tb-n"><h2>Ремонт или замена генератора</h2>
 <p>Щётки, регулятор, диодный мост, подшипники и муфта шкива меняются отдельно, и если корпус, обмотки целы, ремонт обычно выгоднее. Замена целого узла разумна, когда обмотка сгорела, корпус треснул или нужной запчасти нет, а узел стоит ненамного дороже ремонта. Это мы обсуждаем до начала работ. Ремонт с гарантией, гарантия входит в стоимость.</p><p>После установки проверяем зарядку на тёплом и холодном моторе, натяжение и состояние ремня. Если вместе с генератором меняли аккумулятор или у машины умная зарядка, не забываем про регистрацию. Устаревший или повреждённый ремень лучше заменить сразу: он поработает недолго и снова станет причиной тех же жалоб. Ремень ГРМ — другой: он спрятан под кожухом и меняется по регламенту мотора, это отдельная работа — <a href="/zamena-grm-astana">замена ремня ГРМ</a>, у неё свой мастер. Если от повторных поломок уже устали и подозреваете «что-то в проводке», можно сначала показать машину <a href="/avtoelektrik-astana">автоэлектрику</a> для общей проверки.</p>
 </div><div class="tb tb-n"><h2>12 и 24 В</h2>
@@ -1396,7 +1385,7 @@ lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelecto
   </div>
 </div>
 
-<script src="/assets/app.js?v=a6dbd200" defer></script>
+<script src="/assets/app.js?v=8ce1f014" defer></script>
 <script src="/assets/share.js?v=6c5e9f9e" defer></script>
 <script src="/assets/music.js" defer></script>
 </body>
