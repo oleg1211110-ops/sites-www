@@ -1050,35 +1050,55 @@ html.ms-seen #ms{display:none}
 @keyframes ms-out{to{opacity:0;visibility:hidden}}
 @keyframes ms-up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes ms-in{to{opacity:1}}
-#ms::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--z-ln) 1px,transparent 1px),linear-gradient(90deg,var(--z-ln) 1px,transparent 1px);background-size:44px 44px;opacity:.35;-webkit-mask-image:radial-gradient(70% 55% at 50% 45%,#000,transparent);mask-image:radial-gradient(70% 55% at 50% 45%,#000,transparent)}
-#ms svg{stroke-width:1.8}
-#ms .ms-stage{position:relative;width:310px;flex:none}
-#ms .ms-ring{position:absolute;box-sizing:border-box;border-radius:50%;border:1.5px dashed var(--z-acc);opacity:0;animation:ms-ring 1.3s ease .05s forwards}
-#ms .ms-i{position:absolute;left:50%;top:50%;width:86px;margin:-26px 0 0 -43px;display:flex;flex-direction:column;align-items:center;gap:5px;opacity:0;animation:ms-pop .26s cubic-bezier(.2,.9,.3,1.3) var(--d) forwards,ms-fly .36s cubic-bezier(.55,0,.8,.35) var(--f) forwards}
-#ms .ms-i i{width:50px;height:50px;box-sizing:border-box;border-radius:50%;display:grid;place-items:center;background:var(--z-pn);border:1.5px solid var(--z-acc);color:var(--z-acc)}
-#ms .ms-i svg{width:25px;height:25px}
-#ms .ms-i b{font-weight:700;font-size:11px;white-space:nowrap;text-shadow:0 1px 4px var(--z-bg)}
-#ms .ms-logo{position:absolute;left:50%;top:50%;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:28px;display:grid;place-items:center;background:var(--z-acc);color:var(--z-onacc);opacity:0;animation:ms-logo .38s cubic-bezier(.2,.9,.3,1.35) .98s forwards}
-#ms .ms-logo::after{content:"";position:absolute;inset:0;border-radius:28px;border:2px solid var(--z-acc);opacity:0;animation:ms-wave .6s ease-out 1.12s forwards}
-#ms .ms-logo svg{width:66px;height:66px;stroke-width:1.9;overflow:visible}
-#ms .ms-logo .ms-sh{transform-origin:8px 11px;animation:ms-open .24s ease 1.34s forwards}
-#ms .ms-name{position:relative;margin-top:12px;font-weight:800;font-size:32px;opacity:0;animation:ms-up .3s ease .15s forwards}
-#ms .ms-tag{position:relative;margin-top:8px;font-weight:600;font-size:14.5px;color:var(--z-mut);opacity:0;animation:ms-up .3s ease .3s forwards}
-@keyframes ms-ring{0%{opacity:0;transform:scale(.8)}30%{opacity:.35;transform:none}65%{opacity:.35;transform:none}100%{opacity:0;transform:scale(.45)}}
-@keyframes ms-pop{from{opacity:0;transform:translate(var(--x),var(--y)) scale(.4)}to{opacity:1;transform:translate(var(--x),var(--y)) scale(1)}}
-@keyframes ms-fly{from{opacity:1;transform:translate(var(--x),var(--y)) scale(1)}to{opacity:0;transform:translate(0,0) scale(.3)}}
-@keyframes ms-logo{from{opacity:0;transform:scale(.45)}to{opacity:1;transform:none}}
-@keyframes ms-wave{from{opacity:.8;transform:none}to{opacity:0;transform:scale(1.9)}}
-@keyframes ms-open{to{transform:rotate(-28deg)}}
-@media (max-height:520px){#ms .ms-stage{transform:scale(.68);margin:-46px 0}#ms .ms-name{font-size:24px;margin-top:4px}}
-@media (min-width:821px) and (min-height:720px){#ms .ms-stage{transform:scale(1.2);margin:30px 0}}
-</style>
-<div id="ms" data-scene="napravleniya" role="status" aria-label="Мир Авто — проверенные мастера Астаны"><div class="ms-stage" style="height:340px" aria-hidden="true"><span class="ms-ring" style="left:22px;top:37px;width:266px;height:266px"></span><span class="ms-i" style="--x:0px;--y:-133px;--d:0.05s;--f:0.72s"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path class="ms-sh" d="M8 11V7.5a4 4 0 0 1 8 0V11"/><circle cx="12" cy="16" r="1.3"/></svg></i></span><span class="ms-i" style="--x:94px;--y:-94px;--d:0.10s;--f:0.74s"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z"/></svg></i></span><span class="ms-i" style="--x:133px;--y:0px;--d:0.15s;--f:0.76s"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9.5 6V3M14.5 6V3M9.5 21v-3M14.5 21v-3M6 9.5H3M6 14.5H3M21 9.5h-3M21 14.5h-3"/></svg></i></span><span class="ms-i" style="--x:94px;--y:94px;--d:0.20s;--f:0.78s"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M11 12 20 3M16 7l3 3M13.5 9.5l2 2"/></svg></i></span><span class="ms-i" style="--x:0px;--y:133px;--d:0.25s;--f:0.80s"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M5.5 11H9l1.5-3 3 6 1.5-3h3.5M9 21h6M12 17v4"/></svg></i></span><span class="ms-i" style="--x:-94px;--y:94px;--d:0.30s;--f:0.82s"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.3"/><circle cx="12" cy="12" r="2.3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></i></span><span class="ms-i" style="--x:-133px;--y:0px;--d:0.35s;--f:0.84s"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="12.5" rx="2"/><path d="M6.5 7V4.8h3V7M14.5 7V4.8h3V7M6.5 13h4M13.5 13h4M15.5 11v4"/></svg></i></span><span class="ms-i" style="--x:-94px;--y:-94px;--d:0.40s;--f:0.86s"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9.5 12 4.5l10 5-10 5zM6 11.7V16c0 1.5 2.7 2.8 6 2.8s6-1.3 6-2.8v-4.3M22 9.5V15"/></svg></i></span><span class="ms-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path class="ms-sh" d="M8 11V7.5a4 4 0 0 1 8 0V11"/><circle cx="12" cy="16" r="1.3"/></svg></span></div><div class="ms-name" data-t="Мир Авто"></div><div class="ms-tag" data-t="проверенные мастера Астаны"></div><button class="ms-skip" type="button" aria-label="Пропустить заставку" data-t="пропустить ›"></button></div>
+#ms.ms-vs{gap:min(16px,2.1vh);padding:62px 22px 60px;background:radial-gradient(80% 58% at 50% 48%,color-mix(in srgb,var(--z-acc) 6%,#08090c),transparent 72%),#040506;color:#e9edf0;animation:ms-out .5s ease 4.7s forwards}
+#ms.ms-vs .ms-top{position:absolute;top:calc(18px + env(safe-area-inset-top));left:12px;right:12px;opacity:0;animation:ms-up .35s ease .05s forwards}
+#ms.ms-vs .ms-name{font-weight:800;font-size:19px;letter-spacing:.2px}
+#ms.ms-vs .ms-tag{margin-top:5px;font-weight:600;font-size:13px;color:#8b949c}
+#ms.ms-vs .ms-st{font-weight:800;font-size:17px;letter-spacing:1px;color:color-mix(in srgb,var(--z-acc) 52%,#fff);text-shadow:0 0 14px color-mix(in srgb,var(--z-acc) 45%,transparent);opacity:0;transform:translateY(6px);transition:opacity .35s ease,transform .35s ease}
+#ms.ms-vs .ms-st.on{opacity:1;transform:none}
+#ms.ms-vs .ms-skip{color:#8b949c;background:#141b23;border-color:#232b34}
+#ms .vs-sc{position:relative;flex:none;width:min(114vw,820px,122vh);aspect-ratio:12/5;container-type:inline-size;margin:0 -30px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(transparent 1%,#000 12%,#000 86%,transparent 99%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(transparent 1%,#000 12%,#000 86%,transparent 99%);mask-composite:intersect}
+#ms .vs-sc i{position:absolute;display:block}
+#ms .vs-im{inset:0;background-size:100% 100%;opacity:0;transition:opacity .35s ease}
+#ms .vs-im.on,#ms .vs-im:first-child{opacity:1}
+.ms-fl{position:fixed;left:0;top:0;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;pointer-events:none;opacity:0;z-index:10000;background:radial-gradient(closest-side,transparent 78%,transparent 80%,color-mix(in srgb,var(--acc,#ffb400) 70%,#fff) 93%,transparent)}
+@media(max-height:620px){#ms.ms-vs{gap:8px;padding:54px 18px 50px}#ms.ms-vs .ms-tag{display:none}}
+#ms .b-g{opacity:1;clip-path:polygon(0 0,0 0,0 0)}#ms .b-s,#ms .b-l{opacity:0}#ms .b-e{height:.7cqw;opacity:0;transform-origin:0 0;background:linear-gradient(#17181b,#7d8085 40%,#3a3c40 70%,#0d0e10);box-shadow:0 .3cqw .5cqw rgba(0,0,0,.55)}</style>
+<div id="ms" class="ms-vs" data-scene="vs-boksy" role="status" aria-label="Мир Авто — проверенные мастера Астаны"><div class="ms-top" aria-hidden="true"><div class="ms-name" data-t="Мир Авто"></div><div class="ms-tag" data-t="проверенные мастера Астаны"></div></div><div class="vs-sc" aria-hidden="true"><i class="vs-im"></i><i class="vs-im b-g"></i><i class="b-e"></i><i class="b-s" style="left:9.106%;top:83.958%;width:28.038%;height:16.042%;background-size:356.656% 623.377%;background-position:12.654% 100.000%;-webkit-mask-image:radial-gradient(62% 100% at 50% 0,#000 35%,transparent 100%);mask-image:radial-gradient(62% 100% at 50% 0,#000 35%,transparent 100%)"></i><i class="b-l" style="left:13.498%;top:42.062%;width:19.288%;height:8.854%;background-size:518.452% 1129.412%;background-position:16.724% 46.149%;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent);mask-image:radial-gradient(closest-side,#000 55%,transparent)"></i><i class="vs-im b-g"></i><i class="b-e"></i><i class="b-s" style="left:24.878%;top:83.021%;width:34.932%;height:16.979%;background-size:286.268% 588.957%;background-position:38.233% 100.000%;-webkit-mask-image:radial-gradient(62% 100% at 50% 0,#000 35%,transparent 100%);mask-image:radial-gradient(62% 100% at 50% 0,#000 35%,transparent 100%)"></i><i class="b-l" style="left:30.868%;top:29.125%;width:23.038%;height:8.729%;background-size:434.062% 1145.585%;background-position:40.108% 31.911%;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent);mask-image:radial-gradient(closest-side,#000 55%,transparent)"></i><i class="vs-im b-g"></i><i class="b-e"></i><i class="b-s" style="left:48.434%;top:81.917%;width:23.107%;height:18.083%;background-size:432.774% 552.995%;background-position:62.988% 100.000%;-webkit-mask-image:radial-gradient(62% 100% at 50% 0,#000 35%,transparent 100%);mask-image:radial-gradient(62% 100% at 50% 0,#000 35%,transparent 100%)"></i><i class="b-l" style="left:51.571%;top:43.354%;width:16.927%;height:8.583%;background-size:590.769% 1165.049%;background-position:62.079% 47.425%;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent);mask-image:radial-gradient(closest-side,#000 55%,transparent)"></i><i class="vs-im b-g"></i><i class="b-e"></i><i class="b-s" style="left:63.193%;top:81.146%;width:21.375%;height:18.854%;background-size:467.836% 530.387%;background-position:80.372% 100.000%;-webkit-mask-image:radial-gradient(62% 100% at 50% 0,#000 35%,transparent 100%);mask-image:radial-gradient(62% 100% at 50% 0,#000 35%,transparent 100%)"></i><i class="b-l" style="left:65.885%;top:43.833%;width:16.102%;height:8.500%;background-size:621.024% 1176.471%;background-position:78.531% 47.905%;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent);mask-image:radial-gradient(closest-side,#000 55%,transparent)"></i></div><div class="ms-st" data-t="✓ свой мастер на каждое дело" aria-hidden="true"></div><button class="ms-skip" type="button" aria-label="Пропустить заставку" data-t="пропустить ›"></button></div>
 <script>(function(){var s=document.getElementById('ms');if(!s)return;var no=false;
 try{no=matchMedia('(prefers-reduced-motion:reduce)').matches||!!sessionStorage.getItem('msSplash-mir-auto');sessionStorage.setItem('msSplash-mir-auto','1')}catch(e){}
 function rm(){if(s.parentNode)s.parentNode.removeChild(s)}
 if(no){rm();return}
-s.addEventListener('click',function(){s.classList.add('ms-gone');setTimeout(rm,220)});setTimeout(rm,2050)})();</script>
+var U='/assets/img/',q=function(c){return [].slice.call(s.querySelectorAll(c))},sc=q('.vs-sc')[0],im=q('.vs-im'),st=q('.ms-st')[0],T=[],R=[],done=false,run=false;
+function at(ms,f){T.push(setTimeout(f,ms))}
+function ease(k){k=Math.min(1,Math.max(0,k));return k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2}
+function out(k){k=Math.min(1,Math.max(0,k));return 1-Math.pow(1-k,3)}
+function loop(f){var t0=performance.now();(function g(t){if(done||f(t-t0))return;R.push(requestAnimationFrame(g))})(t0)}
+function bg(el,n){el.style.backgroundImage='url('+U+n+')'}
+function end(){if(done)return;done=true;T.forEach(clearTimeout);R.forEach(cancelAnimationFrame);s.classList.add('ms-gone');setTimeout(rm,450)}
+function reveal(px,py){if(done)return;done=true;T.forEach(clearTimeout);R.forEach(cancelAnimationFrame);
+ var r=sc.getBoundingClientRect(),x=r.left+r.width*px,y=r.top+r.height*py,W=innerWidth,H=innerHeight,M=Math.hypot(Math.max(x,W-x),Math.max(y,H-y))*1.12,f=document.createElement('i'),t0=performance.now(),D=820;
+ f.className='ms-fl';f.style.left=x+'px';f.style.top=y+'px';document.body.appendChild(f);s.style.animation='none';s.style.pointerEvents='none';
+ (function g(t){var k=Math.min(1,Math.max(0,(t-t0)/D)),e=k*k*(1.6-.6*k),p=e*M,m='radial-gradient(circle at '+x+'px '+y+'px,transparent '+Math.max(0,p-46)+'px,#000 '+(p+2)+'px)';
+  s.style.webkitMaskImage=m;s.style.maskImage=m;f.style.transform='scale('+(p*2.16/100+.01)+')';f.style.opacity=k<.1?k*10:1-Math.pow(k,3);
+  if(k<1)requestAnimationFrame(g);else{rm();if(f.parentNode)f.parentNode.removeChild(f)}})(t0)}
+function start(){if(run||done)return;run=true;s.style.animation='none';play()}
+s.addEventListener('click',end);
+var F=["vstup-boksy-zakryty.webp", "vstup-boksy-rabota.webp"],G=[[[15.747, 83.75], [30.503, 82.958], [30.503, 51.521], [15.747, 51.125]], [[33.151, 82.812], [51.536, 81.833], [51.536, 39.188], [33.151, 38.062]], [[53.906, 81.708], [66.068, 81.042], [66.068, 52.479], [53.906, 52.146]], [[68.255, 80.938], [79.505, 80.333], [79.505, 52.833], [68.255, 52.542]]],S=[[[16.45, 49.188], [29.835, 49.604], [29.835, 48.771], [16.45, 48.312]], [[33.819, 36.208], [50.955, 37.354], [50.955, 36.562], [33.819, 35.375]], [[54.523, 50.396], [65.547, 50.729], [65.547, 49.979], [54.523, 49.604]], [[68.837, 50.833], [79.036, 51.167], [79.036, 50.417], [68.837, 50.083]]],gl=q('.b-g'),ed=q('.b-e'),sp=q('.b-s'),lt=q('.b-l'),T0=[300,850,1400,1950];
+function yy(a,b,p){return a[1]+(b[1]-a[1])*p}
+function gate(i,p){var Q=G[i],l=yy(Q[0],Q[3],p),r=yy(Q[1],Q[2],p),e=ed[i];
+ gl[i].style.clipPath='polygon('+Q[0][0]+'% '+Q[0][1]+'%,'+Q[1][0]+'% '+Q[1][1]+'%,'+Q[1][0]+'% '+r+'%,'+Q[0][0]+'% '+l+'%)';
+ e.style.top=(l-1.68).toFixed(3)+'%';e.style.opacity=p>0&&p<1?1:0;sp[i].style.opacity=Math.min(1,p*1.6).toFixed(3)}
+function setup(){bg(im[0],F[0]);gl.concat(sp,lt).forEach(function(e){bg(e,F[1])});
+ ed.forEach(function(e,i){var Q=G[i],w=(Q[1][0]-Q[0][0])*11.52,d=(Q[2][1]-Q[3][1]+Q[1][1]-Q[0][1])*2.4;e.style.left=Q[0][0]+'%';e.style.width=(Q[1][0]-Q[0][0])+'%';
+  e.style.transform='skewY('+(Math.atan2(d,w)*180/Math.PI).toFixed(2)+'deg)'});G.forEach(function(_,i){gate(i,0)})}
+function play(){T0.forEach(function(t,i){
+ at(t,function(){lt[i].style.opacity=1});at(t+80,function(){lt[i].style.opacity=.15});at(t+150,function(){lt[i].style.opacity=1});
+ at(t+180,function(){loop(function(e){gate(i,ease(e/800));return e>800})})});
+ at(2950,function(){st.classList.add('on')});
+ at(3650,function(){reveal(0.4234,0.6100)})}
+var left=F.length,ok=function(){if(--left<1)start()};F.forEach(function(n){var p=new Image();p.onload=p.onerror=ok;p.src=U+n});
+setup();at(900,start)})();</script>
 <!--/zastavka-->
 <header class="bar">
   <div class="wrap row">
