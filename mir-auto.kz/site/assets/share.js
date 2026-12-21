@@ -5,9 +5,11 @@
   var c=document.querySelector('link[rel="canonical"]'), url=(c&&c.href)||location.href.split('#')[0];
   var og=document.querySelector('meta[property="og:title"]'), ttl=((og&&og.content)||document.title||'').trim();
   var E=encodeURIComponent, u=E(url), t=E(ttl);
-  var L={whatsapp:'https://wa.me/?text='+E(ttl+' '+url), telegram:'https://t.me/share/url?url='+u+'&text='+t,
-    facebook:'https://www.facebook.com/sharer/sharer.php?u='+u, vk:'https://vk.com/share.php?url='+u+'&title='+t,
-    x:'https://x.com/intent/tweet?url='+u+'&text='+t, email:'mailto:?subject='+t+'&body='+E(ttl+'\n'+url)};
+  /* в сообщении только ссылка (21.12.2026): заголовок и описание мессенджер строит сам по og-тегам — раньше заголовок шёл текстом и ещё раз в карточке.
+     Заголовок остаётся только в теме письма (у почты карточки нет). */
+  var L={whatsapp:'https://wa.me/?text='+u, telegram:'https://t.me/share/url?url='+u,
+    facebook:'https://www.facebook.com/sharer/sharer.php?u='+u, vk:'https://vk.com/share.php?url='+u,
+    x:'https://x.com/intent/tweet?url='+u, email:'mailto:?subject='+t+'&body='+u};
   var as=box.querySelectorAll('a[data-m]');
   for(var i=0;i<as.length;i++){ var h=L[as[i].getAttribute('data-m')]; if(h)as[i].href=h; }
   if(navigator.share){ var mo=box.querySelector('[data-m="more"]'); if(mo)mo.hidden=false; }
@@ -31,7 +33,7 @@
     var a=e.target.closest?e.target.closest('a[data-m]'):null; if(!a)return;
     var m=a.getAttribute('data-m');
     if(m==='copy'){ e.preventDefault(); copy(a); ga('copy_link'); }
-    else if(m==='more'){ e.preventDefault(); if(navigator.share)navigator.share({title:ttl,url:url}).then(function(){ ga('system'); },function(){}); }
+    else if(m==='more'){ e.preventDefault(); if(navigator.share)navigator.share({url:url}).then(function(){ ga('system'); },function(){}); }
     else ga(m);
   });
 })();
