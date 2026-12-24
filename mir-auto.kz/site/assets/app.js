@@ -209,6 +209,7 @@ function col(fr){var S=[[0,[200,40,40]],[.6,[150,60,25]],[1,[95,45,20]],[1.3,[40
     if(R){var P=D.plugins.route,f=P.f,b=P.blank,nt=[X.typed?X.what:'',R.extra||''].filter(Boolean).join('; ');
       L.push(f.from+': '+(R.from||b));L.push(f.to+': '+(R.to||b));L.push(f.when+': '+(R.when||b));L.push(f.people+': '+(R.people||b));
       if(nt)L.push(f.note+': '+nt);return L.join('\n');}
+    if(X.it&&X.it.type==='price'){L.push('Вопрос: '+X.what);L.push('Услуга: '+X.it.title);return L.join('\n');}
     if(X.what)L.push(D.ui.wa_what+': '+X.what);if(X.after&&X.after!==X.what)L.push(D.ui.wa_after+': '+X.after);if(X.it&&X.it.type!=='faq')L.push(D.ui.wa_like+': '+X.it.title);return L.join('\n');}
   function mLine(it){return it.m?'📞 Мастер — '+it.m.n+': '+it.m.p:'';}
   function waBtn(){var w=(X.it&&X.it.m&&X.it.m.w)||WA,a=document.createElement('a');a.className='pbot-wa';a.href='https://wa.me/'+w+'?text='+encodeURIComponent(waText());
@@ -223,11 +224,11 @@ function col(fr){var S=[[0,[200,40,40]],[.6,[150,60,25]],[1,[95,45,20]],[1.3,[40
   function answer(it){var R=X.r,P=D.plugins.route,hd='';
     if(R){if(X.after&&!R.af){R.af=1;var w=routeWhen(P,norm(X.after)),pp=routePeople(P,norm(X.after));if(w&&!R.when)R.when=w;if(pp&&!R.people)R.people=pp;if(!w&&!pp)R.extra=X.after;}
       if(R.from||R.to)hd=P.title+': '+(R.from||P.blank)+' → '+(R.to||P.blank)+'.';}
-    if(it.type==='faq'){addBot((hd?hd+'\n\n':'')+it.a+(it.m?'\n\n'+mLine(it):''));if(it.l)linkBtn(it.l[1]+' →',it.l[0]);waBtn();return;}
+    if(it.type==='faq'){addBot((hd?hd+'\n\n':'')+it.a+(X.pl?'\n\n'+X.pl:'')+(it.m?'\n\n'+mLine(it):''));if(it.l)linkBtn(it.l[1]+' →',it.l[0]);waBtn();return;}
     var t=[];if(hd)t.push(hd);if(!hd||P.ids.indexOf(it.id)<0)t.push(D.ui.like+': '+it.title+'.');if(it.why)t.push(it.why);
     var ex=X.after&&it.after?(it.after[norm(X.after)]||''):'';if(ex)t.push(ex);
     t.push(D.ui.self+':\n'+it.self.map(function(s){return '• '+s;}).join('\n'));
-    if(it.do)t.push('🛠 '+it.do);if(it.stop)t.push('🛑 '+it.stop);if(it.m)t.push(mLine(it));if(R&&P.note)t.push(P.note);
+    if(it.do)t.push('🛠 '+it.do);if(it.stop)t.push('🛑 '+it.stop);if(X.pl)t.push(X.pl);if(it.m)t.push(mLine(it));if(R&&P.note)t.push(P.note);
     addBot(t.join('\n\n'));if(it.svc)linkBtn('→ '+it.svc[1],it.svc[0]);waBtn();
   }
   function start(text,it,typed,R){var P=D.plugins.route;if(!R&&P&&it.type==='sym')R=routeParse(text)||{from:'',to:'',when:'',people:''};
@@ -272,14 +273,104 @@ function col(fr){var S=[[0,[200,40,40]],[.6,[150,60,25]],[1,[95,45,20]],[1.3,[40
     return {from:fr!==null?L[fr].name:'',to:to!==null?L[to].name:'',when:routeWhen(P,n),people:routePeople(P,n),it:it};}
   function routeReply(t){var R=routeParse(t);if(!R)return false;start(t,R.it,1,R);return true;}
   function brand(t){var w=norm(t).match(/[a-zа-я0-9]+/g)||[];for(var i=0;i<w.length;i++)if(D.brands.indexOf(w[i])>=0)return true;return false;}
+  /* цена услуги из прайса её страницы (tools/pomoshnik_ceny.py, find) */
+  var CF=(function(){
+    function has(a,x){return a.indexOf(x)>=0;}
+    function sw(t,a){for(var i=0;i<a.length;i++)if(t.lastIndexOf(a[i],0)===0)return true;return false;}
+    function avto(t){return t.lastIndexOf('стеклопод',0)===0?t.slice(6):t.length>=9&&t.slice(0,4)==='авто'&&!/^(маш|моб|м[ао]т|н[оа]м|бус)/.test(t.slice(4))?t.slice(4):t;}
+    function odin(x,y){if(x===y)return true;var a=x.length,b=y.length,i,d=[];
+      if(a===b){for(i=0;i<a;i++)if(x[i]!==y[i])d.push(i);return d.length===1||(d.length===2&&d[1]===d[0]+1&&x[d[0]]===y[d[1]]&&x[d[1]]===y[d[0]]);}
+      if(a>b){var s=x;x=y;y=s;i=a;a=b;b=i;}if(b-a!==1)return false;i=0;while(i<a&&x[i]===y[i])i++;return x.slice(i)===y.slice(i+1);}
+    function bez(w){return w.length>=6?w.replace(/(ами|ями|ого|его|ому|ему|ых|их|ов|ев|ом|ем|ой|ей|ах|ях|[аеиоуыьэюяй]{1,2})$/,''):w;}
+    function perv(w){return w[0]==='о'?'а':w[0]==='е'||w[0]==='э'?'и':w[0];}
+    function pravka(t,W){if(t.length<5||!/^[а-я]+$/.test(t))return t;var c=bez(t);
+      for(var i=0;i<W.length;i++){var f=W[i];if(perv(f)===perv(t)){var g=bez(f);if((c.length>=5&&g.length>=5&&odin(c,g))||odin(t,f))return f;}}return t;}
+    function slovo(t,a,z){if(a[0]==='=')return t===a.slice(1);var n=a.length;if(/^\d+$/.test(a))return t===a;
+      if(n<=4)return t.lastIndexOf(a,0)===0&&t.length<=n+(n>2?3:2);var i=t.indexOf(a);return i===0||(!z&&i>3);}
+    function est(s,T,Z){var A=s.split('|'),o=[];T.forEach(function(t,i){if(t&&A.some(function(a){return slovo(t,a,Z[i]);}))o.push(i);});return o;}
+    function skolko(t){return has(["скок","скока","скоко","сколка","скольк"],t)||(t.length>=5&&t[0]==='с'&&odin(t,'сколько'));}
+    function stoit(t){return ["стоит","стоят","стоить","стоило"].some(function(s){return t===s||(t.length>=4&&t.slice(0,2)==='ст'&&odin(t,s));});}
+    function cena(t){return /^(цен(а|ы|у|е|ой|ам|ами|ах|ник|ника|ники|нику)|стоимост[а-я]*|почем|почом|пачем|прайс[а-я]*|расценк[а-я]*|тариф[а-я]*|деньгам)$/.test(t)||(t[0]==='ц'&&t.length>=3&&t.length<=5&&!has(["цела","цели","целы","цель","ценз","цент","центр","цепа","цепи","цепь"],t)&&['цена','цену','цены'].some(function(c){return odin(t,c);}))||(t.length>=7&&t[0]==='с'&&odin(t,'стоимость'));}
+    function pro(T){var us={},da=false,q=[],st=[],i,vr=T.some(function(t){return sw(t,["врем","дн","день","час","минут","длит","заним","ждат","ехат","долго","км","килом","литр","градус","вольт","атмос","пробег","лет","меся","процен","раз","служ","хват","этаж","держ"]);});
+      T.forEach(function(t,i){if(cena(t)){us[i]=1;da=true;}if(t==='по'&&T[i+1]==='чем'){us[i]=us[i+1]=1;da=true;}if(skolko(t))q.push(i);});
+      if(q.length){T.forEach(function(t,i){if(!has(q,i)&&stoit(t))st.push(i);});
+        if(st.some(function(s){return q.some(function(k){return s-k>0&&s-k<=3;});})||(st.length&&!vr))da=true;
+        else if(!vr&&(T.some(function(t){return has(["берет","берете","берут","возьмет","возьмете","встанет","выйдет","денег","заплатить","обойдется","отдать","платить","просите","тг","тенге"],t);})||q.some(function(k){return has(["будет","за"],T[k+1]);})||q[q.length-1]===T.length-1))da=true;
+        if(da){q.concat(st).forEach(function(i){us[i]=1;});T.forEach(function(t,i){if(has(["берет","берете","берут","возьмет","возьмете","встанет","выйдет","денег","заплатить","обойдется","отдать","платить","просите","тг","тенге"],t)||t==='будет')us[i]=1;});}}
+      return da?us:null;}
+    function beda(T,S){return T.some(function(t,i){if(has(S,i)&&!/(л|л[аои]|лся|л[аои]сь|[еиуюя]т|[еиуюя]тся)$/.test(t))return false;return (t==='не'&&T[i+1]&&!sw(T[i+1],["дорог","подска","скаж","знает","знаю","могли","може","много","только","очень","сложно","трудно"]))||["горит","горят","загор","мига","морга","стучит","стук","скрип","гудит","гудят","=гул","шумит","=шум","течет","течь","потек","пинает","пинок","дымит","=дым","глохн","заглох","троит","слепит","слепят","потеет","потеют","запотел","сломал","сломан","пропал","перестал","буксу","дергает","дергается","рывк","толчк","греется","перегрев","замерз","=сел","=села","сдох","треснул","трещин","=скол","=скола","разбит","разбил","спуска","спустил","пробил","забил","забит","=запах","=запаха","воня","булька","люфт","вибрац","вибрир","бьет","тяжел","туго","тугой","завис","глюч","щелка","плава","плохо","тускл","мутн","пожелтел","шатает","заклин","застрял","захлоп","потерял","остал","забыл","протек","протеч","затоп","переполн","крутит","искрит","пищит","жужж","молчит","молчат","свист","хруст","визж","трясет","пахнет","чихает","тупит","рычит"].some(function(b){return b[0]==='='?t===b.slice(1):t.lastIndexOf(b,0)===0;});});}
+    function vart(k,T,Z){var o={s:{},i:[],m:0},n=0,w=k[2]||0;
+      k[0].forEach(function(s){var h=est(s,T,Z);if(h.length){o.s[s]=h;o.i=o.i.concat(h);}else o.m++;});
+      k[1].forEach(function(s){var h=est(s,T,Z);if(h.length)o.i=o.i.concat(h);else n++;});
+      o.ok=k[0].length>0&&!o.m&&!(w===2&&n);o.c=6*(k[1].length-n)-n+(n?0:2)+(w===1?(n?4:3):w===-1?-3:w===2?-12:0);return o;}
+    function ves(A,B,t){var n=0,I={};[A,B].forEach(function(H,q){Object.keys(H).forEach(function(s){if(has(t,s)||(q&&A[s]))return;n++;H[s].forEach(function(i){I[i]=1;});});});return Math.min(n,Object.keys(I).length);}
+    function drug(T,I){return I.some(function(i){var n=T[i+1];return /([ыио]й|ая|яя|ое|ее|ые|ие|[ыи]х|[ое]го|[ое]му|ую|юю|[ыи]ми)$/.test(T[i])&&!!n&&!has(I,i+1)&&n.length>=4&&!sw(n,["ремонт","почин","отремон","замен","помен","смени","устан","постав","сняти","снять","провер","услуг","работ","выезд","срочн","компью","компле","магази","полн","новы","новое","новую","старый","старая","старую","старое","старой","старых","сделат","систем","цен","автом","машин","мастер","отдел","поиск","подбор","осмотр","восста","обслуж","чистк","промыв","промыт","сезон","перево","класс","такси","трансф","встреч","поезд","метр","час","друг","под ключ","професс","перед","после","только"]);});}
+    function usl(C,T,only,need){var best=null,bs=0,O={},Z={};
+      C.p.forEach(function(p){p.k.concat(Array.prototype.concat.apply([],p.r.map(function(r){return r[1];}))).forEach(function(k){k[0].concat(k[1]).forEach(function(s){s.split('|').forEach(function(a){O[a]=1;});});});});
+      O=Object.keys(O);function izv(t){return O.some(function(a){return slovo(t,a,true);});}
+      T=T.map(function(t){return !t||izv(t)?t:pravka(t,C.w);});T.forEach(function(t,i){if(t&&izv(t))Z[i]=1;});
+      var ch=chuzh(T);
+      C.p.forEach(function(p){if((only&&p.u!==only)||ch.some(function(w){return !p.v.concat.apply(p.v,p.r.map(function(r){return Array.prototype.concat.apply([],r[1].map(function(k){return k[0];}));})).some(function(s){return s.split('|').some(function(a){return w.lastIndexOf(a,0)===0;});});}))return;
+        var voc={},vi=[],c=[];p.v.forEach(function(s){var h=est(s,T,Z);if(h.length){voc[s]=h;vi=vi.concat(h);}});
+        var full=p.k.map(function(k){return vart(k,T,Z);}).filter(function(x){return x.ok;});
+        if(full.length||only){var g=full.length?Math.max.apply(null,full.map(function(x){return x.c;})):0,ii=vi;full.forEach(function(x){ii=ii.concat(x.i);});c.push([null,30*ves(voc,{},C.t)+g+1,ii]);}
+        else if(Object.keys(voc).some(function(s){return has(p.o,s);})&&!drug(T,vi))c.push([null,31,vi]);
+        p.r.forEach(function(r,j){if(r[2]&&!full.length&&!only)return;r[1].forEach(function(k){var x=vart(k,T,Z),two=ves(x.s,{},C.t)>=2;
+          if(x.ok)c.push([j,30*ves(voc,x.s,C.t)+x.c+Object.keys(voc).length,x.i.concat(vi)]);
+          else if(two||(Object.keys(x.s).some(function(s){return has(r[4],s);})&&!drug(T,x.i.concat(vi))))c.push([j,30*ves(voc,x.s,C.t)-10-x.m+(k[3]&&k[0].every(function(s){return x.s[s]||has(k[3],s);})?8:0),x.i.concat(vi)]);});});
+        c.forEach(function(x){if(x[1]>bs&&need.every(function(pl){return x[2].some(function(i){return pl.some(function(k){return T[i].indexOf(k)>=0;});});})){best={p:p,j:x[0],i:x[2]};bs=x[1];}});});
+      return best;}
+    function chuzh(T){return ["зажиган","курс","обучен","обучит","научит","урок","мойк","помыть","мытье","подогрев","вида","провод","шумоиз","чехл","тюнинг"].filter(function(w){return T.some(function(t){return t.indexOf(w)>=0;});});}
+    function find(C,text,match,link,route){if(!C)return null;
+      var R=(text||'').toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim().split(' '),T=[],W=[];
+      R.forEach(function(raw,w){(raw.match(/[a-zа-я0-9]+/g)||[]).forEach(function(t){T.push(avto(t));W.push(w);});});
+      var us=T.length?pro(T):null;if(!us)return null;
+      var bez={};T=T.map(function(t,i){if(us[i]){bez[W[i]]=1;return '';}return t;});
+      var rest=R.filter(function(r,w){return !bez[w];}).join(' '),only=null,need=[],it;
+      function byu(u){for(var i=0;i<C.p.length;i++)if(C.p[i].u===u)return C.p[i];return null;}
+      if(route){var r0=rest;route.places.forEach(function(p){if(p.keys.some(function(k){return rest.indexOf(k)>=0;}))need.push(p.keys);});
+        [route.home].concat(route.places).forEach(function(p){p.keys.forEach(function(k){r0=r0.split(k).join(' ');});});
+        it=match(r0);if(it&&!has(route.ids,it.id)&&!has(route.weak,it.id)&&byu(link(it))){only=link(it);need=[];}}
+      var f=usl(C,T,only,need);if(route)return f?{k:'p',p:f.p,j:f.j}:!need.length&&!match(R.join(' '))?{k:'o'}:null;
+      it=rest?match(rest):null;
+      if(it&&beda(T,f?f.i:[]))return {k:'s',it:it,p:f?f.p:byu(link(it)),j:f?f.j:null};
+      if(f)return {k:'p',p:f.p,j:f.j};var p=it&&!chuzh(T).length?byu(link(it)):null;return p?{k:'p',p:p,j:null}:match(R.join(' '))?null:{k:'o'};}
+    function fraza(p,j,z){var r=j===null?null:p.r[j],s=(r?r[0]:p.t)+((r?r[3]:p.q)?', '+p.z:'')+'.';return s+(p.y&&!r?' '+p.y:'')+(z&&p.x?' '+p.x:'');}
+    function mast(p){var m=p.m||{};return m.p?(/мастер/.test(p.z)?'📞 Мастер'+(m.n?' — '+m.n:'')+': ':'📞 Телефон: ')+m.p:'';}
+    return {find:find,fraza:fraza,mast:mast,line:function(C,r){var a=r.it&&r.it.m,m=r.p&&r.p.m;return '💰 '+(r.p?fraza(r.p,r.j,false):C.z)+(a&&m&&m.p&&m.p!==a.p?' Этим занимается '+m.n+': '+m.p+'.':'');}};
+  })();
+  function topicUrl(it){var l=it&&(it.svc||it.l);return l?l[0].split('#')[0]:'';}
+  function priceReply(t,r){
+    if(r.k==='o'){var it=byId('price');if(it)start(t,it,1);return !!it;}
+    if(r.k==='s'){X={what:t,after:afterIn(t),it:r.it,ask:false,typed:true,pl:CF.line(D.ceny,r)};answer(r.it);return true;}
+    var p=r.p,P=D.plugins.route,R=P?routeParse(t):null,hd=R&&(R.from||R.to)?P.title+': '+(R.from||P.blank)+' → '+(R.to||P.blank)+'.\n\n':'',m=CF.mast(p);
+    X={what:t,after:'',it:{type:'price',title:p.n,m:p.m},ask:false,r:R,typed:true};
+    addBot(hd+CF.fraza(p,r.j,true)+(m?'\n\n'+m:''));linkBtn('→ '+p.n,p.u);waBtn();return true;}
   function respond(t){
-    if(X.ask){var m2=match(t);if(!m2||m2===X.it||/^после\s/.test(norm(t))){setAfter(t);return;}}
-    if(codeReply(t)||heightReply(t)||routeReply(t))return;
+    var pr=CF.find(D.ceny,t,match,topicUrl,D.plugins.route);
+    if(X.ask&&!pr){var m2=match(t);if(!m2||m2===X.it||/^после\s/.test(norm(t))){setAfter(t);return;}}
+    if(codeReply(t)||heightReply(t)||(pr&&priceReply(t,pr))||routeReply(t))return;
     var it=match(t);if(it){start(t,it,1);return;}
     X={what:t,after:afterIn(t),it:null,ask:false};
     if(brand(t)){addBot(D.brand_ask);chips(D.chips);return;}
     addBot(D.fallback);waBtn();
   }
+
+  /* опасное — раньше всего остального (tools/pomoshnik_opasno.py) */
+  var OPD={"r": [["lock", ["(?:ребен|дет[ие](?:[^а-я]|$)|детей|малыш|младен|собак|кошк|животн|бабушк)[а-я]*.*(?:закры|запер|захлопн|заблокир)|(?:закры|запер|захлопн|заблокир)[а-я]*.*(?:ребен|дет[ие](?:[^а-я]|$)|детей|малыш|младен|собак|кошк|животн|бабушк)"], ["замок от детей|детск[а-я]* (?:замок|кресл|блокир)|кресл"]], ["co", ["(?:выхлоп|угарн|отработан)[а-я]*.*(?:салон|кабин|внутр|в машине)|(?:салон|кабин)[а-я]*.*(?:выхлоп|угарн)|угарн[а-я]* газ"], []], ["gaz", ["(?:запах|запахл|пахн[а-я]*|пахл[а-я]*|вон[яи][а-я]*|утечк[а-я]*|травит|шипит)\\s(?:[^\\s]+\\s){0,3}газ(?:ом|а)?(?![а-я])|газ(?:ом)?\\s(?:[^\\s]+\\s){0,2}(?:пахн|воня|травит|шипит|несет)|(?:несет|тянет)\\s(?:[^\\s]+\\s){0,1}газом(?![а-я])"], ["выхлоп|угарн|канализ|фреон|кондиц"]], ["benz", ["(?:запах|пахн[а-я]*|пахл[а-я]*|вон[яи][а-я]*|несет|утечк[а-я]*|теч[а-я]*|капает|льется|подтек[а-я]*)\\s(?:[^\\s]+\\s){0,3}бензин(?:ом|а|а?)?(?![а-я])|бензин(?:ом)?\\s(?:[^\\s]+\\s){0,2}(?:пахн|воня|теч|капает|льется|несет)"], []], ["fire", ["(?:машина|авто|автомобиль|мотор|двигатель|под капотом)\\s(?:горит|загорел[а-я]*|полыха[а-я]*)(?:\\s*[!.]*$|\\s(?:огнем|что делать|помогите|срочно))|(?:горит|загорел[а-я]*|полыхает)\\s(?:моя\\s)?(?:машина|авто|автомобиль|двигатель|мотор)(?![а-я])|пожар|пламя|горим(?![а-я])"], ["чек|check|ламп|значок|индикат|ошибк|подсвет|фар[аыу]|airbag|аирбаг|подушк|abs|абс|масл|сцеплен|колодк|тормоз|коробк|акпп|вариатор|свеч|экран|диод|резин|автономк|вебасто|кондиц|печк|после пожара|пожарн|от пожара|сигнализац"]], ["gar", ["дым[а-я]*\\s(?:[^\\s]+\\s){0,2}(?:капот|проводк|панел|торпед|щитк|приборк|магнитол)", "(?:капот|проводк|панел|торпед|магнитол)[а-я]*\\s(?:[^\\s]+\\s){0,2}(?:дым|задымил|искрит|плав)", "(?:запах|пахн[а-я]*|пахл[а-я]*|вон[яи][а-я]*|несет)\\s(?:[^\\s]+\\s){0,3}(?:проводк|провод|пластик|изоляц|гарь?ю|гари(?![а-я]))", "(?:горит|загорел[а-я]*|дымит|дымится|плавится|искрит|коротит)\\s(?:[^\\s]+\\s){0,1}проводк", "искрит"], ["чек|check|ламп|значок|индикат|ошибк|подсвет|фар[аыу]|airbag|аирбаг|подушк|abs|абс|масл|сцеплен|колодк|тормоз|коробк|акпп|вариатор|свеч|экран|диод|резин|автономк|вебасто|кондиц|печк|после пожара|пожарн|от пожара|сигнализац"]], ["steer", ["рул[ья][а-я]*\\s(?:[^\\s]+\\s){0,3}(?:заклин|заблокир|не крутит|не поворач|не слуша|тяжел)[а-я]*.*(?:на ходу|в движении|во время движ|ехал|едем|еду(?![а-я]))", "(?:на ходу|в движении|во время движ)[а-я]*.*рул[ья][а-я]*.*(?:заклин|заблокир|не крутит|не поворач|не слуша|тяжел)"], ["закрыл|угнал"]], ["brake", ["(?:отказал[а-я]*|пропал[а-я]*|исчез[а-я]*|нету?|не работа[а-я]*|не держ[а-я]*|не тормозит|провалил[а-я]*|проваливается)\\s(?:[^\\s]+\\s){0,2}(?:тормоз(?:а|ов)?(?![а-я])|педаль тормоза)|тормоз(?:а|ов)?(?![а-я])\\s(?:[^\\s]+\\s){0,2}(?:отказал|пропал|исчез|не работают|провал|не держ|нет(?![а-я])|мягк)|машина не тормозит"], ["ручн|стояноч|стоп.?сигнал|горн|моторн|прицеп|скрип|свист|абс|abs|ламп|пневмо"]]], "t": {"lock": "🛑 Внутри ребёнок или животное — не ждите: сразу звоните 112.\n\n• Пока едут, подёргайте все двери и багажник: часто закрыто не всё.\n• Есть запасной ключ, сигнализация или приложение машины на телефоне — откройте оттуда.", "co": "🛑 Выхлоп в салоне — выходите на воздух.\n\nЗаглушите мотор и сразу выйдите на воздух: в выхлопе угарный газ, им можно отравиться насмерть. Ехать так нельзя.\n\n• Болит голова, тошнит, тянет в сон — звоните 103 или 112 и не оставайтесь один.\n• В закрытом гараже мотор не заводите даже на минуту.\n• Причину ищут на улице: прогар выпуска, прокладка у коллектора, дырка в полу, не закрыт багажник, течь автономной печки.\n• Доехать до мастера можно, только если запаха в салоне нет. Пахнет — эвакуатор.", "gaz": "🛑 Пахнет газом — не заводите.\n\nЗаглушите мотор и не заводите ни на газу, ни на бензине: газ вспыхивает от любой искры.\n\n• Перекройте вентиль на баллоне, если до него легко добраться.\n• Откройте двери и багажник, отойдите. Не курите, свет и зажигание не трогайте.\n• Шипит и не перекрывается — звоните 112 или 104.\n• Утечку ищет и устраняет мастер по ГБО. До этого не заводить.", "benz": "🛑 Пахнет бензином или течёт топливо — не заводите.\n\nЗаглушите мотор и не заводите: топливо вспыхивает от искры. Ехать нельзя, пока не нашли, откуда пахнет.\n\n• Откройте двери и дайте проветриться. Не курите, свет и зажигание не трогайте, машину в закрытом гараже не оставляйте.\n• С фонариком, без огня, посмотрите под машину и под капот: капли, лужа, мокрые трубки и форсунки.\n• Есть мокрые следы или пахнет сильно — не заводите, вызывайте мастера или эвакуатор. На дизеле мокрую трубку рукой не трогайте: струя под давлением пробивает кожу.\n• Всё сухо, а пахнет слабо сразу после заправки — закрутите крышку бака до щелчков и проветрите. Запах ушёл — ехать можно.\n• Сухо, но запах возвращается — не откладывайте: мастер ищет утечку паров, на бензиновой машине это система EVAP.\n\n❗ Дым или пламя — выйдите, выведите людей, отойдите и звоните 112 или 101.", "fire": "🛑 Машина горит — выходите.\n\nВыйдите сами, выведите людей, отойдите подальше и звоните 112 или 101.\n\n• Успеваете — заглушите мотор и выключите зажигание.\n• Капот не открывайте: от воздуха пламя вспыхнет сильнее.\n• Огнетушитель — только если пламя маленькое и можно стоять в стороне.\n• За вещами не возвращайтесь. Газовое оборудование, гибрид или электромобиль — скажите об этом диспетчеру.\n• Потушили — не заводите и аккумулятор не подключайте, пока мастер не найдёт причину.", "gar": "🛑 Запах гари, дым или искра — не заводите.\n\nВыключите зажигание. Огонь или густой дым — капот не открывайте, выйдите, отойдите и звоните 101 или 112.\n\n• Дыма и огня нет — снимите минусовую клемму аккумулятора, но только если до неё легко и безопасно добраться.\n• Найдите, где пахнет: провода у аккумулятора, стартера, генератора, блок предохранителей. Оплавленный или горячий провод — то самое место.\n• Из-под капота белый пар и стрелка температуры в красном — перегрев: дайте мотору остыть, крышку бачка на горячем не открывайте.\n• Пока причину не нашли, не заводите и аккумулятор обратно не подключайте.", "steer": "🛑 Руль заклинил или стал тяжёлым на ходу.\n\nБросьте газ, включите аварийку, плавно тормозите и съезжайте к обочине. Ключ из зажигания не вынимайте. Дальше ехать нельзя.\n\n• Руль тяжёлый, но поворачивается — пропал усилитель: крутите сильнее, двумя руками.\n• Остановились — посмотрите ремень усилителя, уровень жидкости ГУР, лампу EPS и напряжение аккумулятора.\n• Машина стоит, ключ вынут — это штатная блокировка руля: покачивайте руль и одновременно поворачивайте ключ.\n• Руль не поворачивается совсем — не дёргайте: рейка, вал или блокировка. Своим ходом ехать нельзя: эвакуатор или мастер на выезд.", "brake": "🛑 Тормоза не держат или горит красная лампа тормозов.\n\nЕхать нельзя. Уже едете — бросьте газ, включите аварийку, часто нажимайте на педаль, переходите на низкие передачи и плавно тяните ручник.\n\n• Остановились — под колёса упоры, ручник. Своим ходом ехать нельзя: эвакуатор или мастер на выезд.\n• Горит только лампа, а педаль твёрдая — проверьте, отпущен ли ручник.\n• Посмотрите бачок тормозной жидкости: ниже MIN — течь или изношены колодки. Осмотрите колёса изнутри и под машиной: мокрые следы.\n• Долить жидкость и поехать — не выход: пока не нашли течь, педаль снова провалится."}, "k": {"lock": "/vskrytie-avto-astana", "gaz": "/evakuator-astana", "benz": "/evakuator-astana", "brake": "/evakuator-astana", "gar": "/avtoelektrik-astana", "co": "/remont-glushitelya-i-katalizatora-astana"}};
+  function opasnoTema(t){var n=norm(t),i,has=function(a){return a.some(function(s){return new RegExp(s).test(n);});};
+    if(OPD)for(i=0;i<OPD.r.length;i++)if(has(OPD.r[i][1])&&!has(OPD.r[i][2]))return OPD.r[i][0];return '';}
+  function opasno(t){var k=opasnoTema(t);if(!k)return false;var u=OPD.k[k],e=null,i,L=((D.ceny||{}).p||[]);
+    if(u){for(i=0;i<L.length&&!e;i++)if(L[i].u===u&&L[i].m)e={m:L[i].m,n:L[i].n};
+      for(i=0;i<D.items.length&&!e;i++){var q=D.items[i],l=q.svc||q.l||[];if(q.m&&l[0]===u)e={m:q.m,n:l[1]};}}
+    X={what:t,after:'',it:e?{type:'faq',title:'',m:e.m}:null,ask:false};
+    addBot(OPD.t[k]+(e?'\n\n'+mLine(e):''));if(e){linkBtn('→ '+e.n,u);waBtn();}return true;}
+  function opasnoMyagko(t){var L=D.op||[],i,n=norm(t);if(X.ask||!L.length||/сколько|стоит|стоимост|цен[аыу]|поч[её]м|прайс/.test(n)||match(t))return false;
+    for(i=0;i<L.length;i++)if(new RegExp(L[i][0]).test(n)){X={what:t,after:'',it:null,ask:false};addBot(L[i][1]);waBtn();return true;}return false;}
+  var respond0=respond;respond=function(t){if(!opasno(t)&&!opasnoMyagko(t))respond0(t);};
+  var respondS=respond;respond=function(t){
+    if(/^(большое |огромное |ок |ладно |хорошо |понял |понятно |все )?(спасибо|спс|благодарю|рахмет)( большое| огромное| вам| тебе| за помощь| за ответ| за совет)?[ !.]*$/.test(norm(t))){addBot('Пожалуйста! Появится ещё вопрос — пишите.');return;}
+    respondS(/^(адреса?|контакты)[ ?!.]*$/.test(norm(t))?'какой адрес, где вы находитесь':t);};
   function act(label,ref){
     if(ref==='@after'){setAfter(label);return;}
     if(ref==='after'){X={what:'',after:'',it:null,ask:false};askAfter();return;}
