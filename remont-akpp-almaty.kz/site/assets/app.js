@@ -188,7 +188,8 @@ var C={"kb": [{"k": ["цен", "стоим", "сколько стоит", "по�
   function norm(s){return (s||'').toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim();}
   function match(t){var n=norm(t),best=null,bs=0;for(var i=0;i<C.kb.length;i++){var sc=0,ks=C.kb[i].k;for(var j=0;j<ks.length;j++){if(n.indexOf(ks[j])>=0)sc++;}if(sc>bs){bs=sc;best=C.kb[i];}}return bs>0?best:null;}
   function el(cls,txt){var d=document.createElement('div');d.className=cls;if(txt!=null)d.textContent=txt;return d;}
-  function toBottom(){log.scrollTop=log.scrollHeight;}
+  function toBottom(){var u=log.querySelectorAll('.pbot-u'),e=u[u.length-1],m=log.scrollHeight-log.clientHeight;   /* длинный ответ — с начала, от вопроса человека (24.12) */
+    log.scrollTop=e?Math.min(m,e.getBoundingClientRect().top-log.getBoundingClientRect().top+log.scrollTop-8):m;}
   function addUser(t){log.appendChild(el('pbot-msg pbot-u',t));toBottom();}
   function addBot(t){log.appendChild(el('pbot-msg pbot-b',t));toBottom();}
   function waBtn(userText,title){
@@ -256,7 +257,7 @@ var C={"kb": [{"k": ["цен", "стоим", "сколько стоит", "по�
       return best;}
     function chuzh(T){return ["зажиган","курс","обучен","обучит","научит","урок","мойк","помыть","мытье","подогрев","вида","провод","шумоиз","чехл","тюнинг"].filter(function(w){return T.some(function(t){return t.indexOf(w)>=0;});});}
     function find(C,text,match,link,route){if(!C)return null;
-      var R=(text||'').toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim().split(' '),T=[],W=[];
+      var R=(text||'').toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').replace(/(^|[^a-zа-я])(?:bi|би)[ -]?(?:led|лед|лэд)(?![a-zа-я])/g,'$1линз').trim().split(' '),T=[],W=[];
       R.forEach(function(raw,w){(raw.match(/[a-zа-я0-9]+/g)||[]).forEach(function(t){T.push(avto(t));W.push(w);});});
       var us=T.length?pro(T):null;if(!us)return null;
       var bez={};T=T.map(function(t,i){if(us[i]){bez[W[i]]=1;return '';}return t;});
