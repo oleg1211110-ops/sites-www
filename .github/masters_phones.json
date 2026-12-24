@@ -1,6 +1,6 @@
 {
  "_": "Реестр наших номеров для гейта 1.22 «чужой номер на странице». Собирается из avtoelektrik-src: src/assistant-routing.json + sites/*/project.json (python tools/text_loss_gate.py --phones-build tools/masters_phones.json --new <avtoelektrik-src>@origin/main или text_loss_gate_sync.py --phones-refresh). Руками не править.",
- "built": "2026-12-19",
+ "built": "2026-12-24",
  "masters": [
   {
    "who": "Олег",
@@ -158,6 +158,96 @@
   {
    "who": "Олег",
    "phones": [
+    "77761808818"
+   ],
+   "sites": [
+    "mir-auto.kz"
+   ]
+  },
+  {
+   "who": "Андрей",
+   "phones": [
+    "77075587540"
+   ],
+   "sites": [
+    "mir-auto.kz"
+   ]
+  },
+  {
+   "who": "Илья",
+   "phones": [
+    "77017289281"
+   ],
+   "sites": [
+    "mir-auto.kz"
+   ]
+  },
+  {
+   "who": "Павел",
+   "phones": [
+    "77019590300"
+   ],
+   "sites": [
+    "mir-auto.kz"
+   ]
+  },
+  {
+   "who": "Артём",
+   "phones": [
+    "77051427291"
+   ],
+   "sites": [
+    "mir-auto.kz"
+   ]
+  },
+  {
+   "who": "Алмаз",
+   "phones": [
+    "77055789545"
+   ],
+   "sites": [
+    "mir-auto.kz"
+   ]
+  },
+  {
+   "who": "Никита",
+   "phones": [
+    "77010709640"
+   ],
+   "sites": [
+    "mir-auto.kz"
+   ]
+  },
+  {
+   "who": "Еламан",
+   "phones": [
+    "77475444678"
+   ],
+   "sites": [
+    "mir-auto.kz"
+   ]
+  },
+  {
+   "who": "Константин",
+   "phones": [
+    "77027779311"
+   ],
+   "sites": [
+    "mir-auto.kz"
+   ]
+  },
+  {
+   "who": "Руслан",
+   "phones": [
+    "77025087850"
+   ],
+   "sites": [
+    "mir-auto.kz"
+   ]
+  },
+  {
+   "who": "Олег",
+   "phones": [
     "77011211110"
    ],
    "sites": [
@@ -225,6 +315,7 @@
     "77479656980"
    ],
    "sites": [
+    "avtoelektrik-pro.kz",
     "remont-far.kz"
    ]
   },
@@ -291,6 +382,15 @@
    "sites": [
     "avtoelektrik-pro.kz"
    ]
+  },
+  {
+   "who": "Сергей",
+   "phones": [
+    "77774183324"
+   ],
+   "sites": [
+    "avtoelektrik-pro.kz"
+   ]
   }
  ],
  "sites": {
@@ -311,13 +411,36 @@
    "pages": {
     "/vskrytie-avto-astana": "77019116911",
     "/otogrev-gruzovyh-avto-astana": "77011311163",
+    "/news/kia-sportage-vskrytie-avtomobilya-posle-sboya-elektronnogo-bloka": "77019116911",
+    "/news/bmw-x7-otkryli-bez-povrezhdeniy": "77019116911",
+    "/news/slomalsya-dvernoy-zamok-samostoyatelno-otkryt-dver-ne-poluchilos": "77019116911",
+    "/news/zaklinilo-zamok-v-spalne-zamena-dvernogo-zamka": "77019116911",
+    "/news/vskrytie-avtomobilya-range-rover-osobennosti-otkrytiya-premialnyh-vned": "77019116911",
+    "/news/vskrytie-avtomobilya-saryarkinskom-rayone": "77019116911",
+    "/news/kak-otkryt-avtomobil-bez-klyuchey-bez-povrezhdeniy-tehnologii-i-instru": "77019116911",
+    "/news/vskrytie-avto-v-almatinskom-rayone": "77019116911",
+    "/news/vskrytie-avtomashiny-na-levom-beregu": "77019116911",
+    "/news/medvezhatnik-astana": "77019116911",
+    "/news/vskrytie-avtomobiley-lada-bez-povrezhdeniy-bystro-i-akkuratno": "77019116911",
+    "/news/otkryt-avto-v-esilskom-rayone": "77019116911",
+    "/news/vskrytie-avto-bmw": "77019116911",
+    "/news/vskrytie-avtomobiley-mazda-bez-povrezhdeniy-kak-sohranit-avto-v-idealn": "77019116911",
+    "/news/vskrytie-avtomobiley-toyota": "77019116911",
+    "/news/vskrytie-bagazhnika-avtomobilya-bez-povrezhdeniy": "77019116911",
+    "/news/otkryt-avto-v-baykonyrskom-rayone": "77019116911",
+    "/news/razryadilsya-akkumulyator-kak-otkryt-avtomobil-kogda-mashina-ne-reagir": "77019116911",
+    "/news/toyota-camry-vskrytie-avtomobilya-pri-razryazhennom-akkumulyatore": "77019116911",
+    "/news/vskrytie-premialnyh-avtomobiley-osobennosti-raboty-s-bmw-mercedes-i-le": "77019116911",
+    "/news/renault-duster-vskrytie-avtomobilya-bez-povrezhdeniy": "77019116911",
+    "/news/zaklinilo-ruchku-dveri-pri-popytke-otkryt-samostoyatelno-ona-slomalas": "77019116911",
+    "/news/vskrytie-toyota-rav4-2020-bez-povrezhdeniy-vyezd-za-20-minut": "77019116911",
+    "/news/kak-otkryt-avto-samostoyatelno-bez-klyucha": "77019116911",
     "/zamena-zamka": "77019116911",
-    "/prikurit-i-zavesti-avto-astana": "77011311163",
+    "/prikurit-i-zavesti-avto-astana": "77019116911",
     "/news": "77011311163",
     "/kursy-avtoelektrika-astana": "77021662432",
     "/kursy-avtodiagnostiki-astana": "77021662432",
     "/kursy-remonta-ebu-astana": "77021662432",
-    "/news/gde-vyuchitsya-na-avtoelektrika-v-astane": "77021662432",
     "/avtoelektrik-astana": "77021662432",
     "/ogranichitel-skorosti-astana": "77021662432",
     "/remont-startera-astana": "77021662432",
@@ -342,7 +465,17 @@
     "/zamena-grm-astana": "77783034731",
     "/remont-hodovoj-astana": "77011104455",
     "/remont-scepleniya-mkpp-astana": "77019800617",
-    "/remont-rulevoj-rejki-astana": "77021113003"
+    "/remont-rulevoj-rejki-astana": "77021113003",
+    "/zamena-lobovogo-stekla-astana": "77761808818",
+    "/remont-akpp-astana": "77075587540",
+    "/remont-dizelnyh-forsunok-i-tnvd-astana": "77017289281",
+    "/promyvka-forsunok-astana": "77019590300",
+    "/remont-glushitelya-i-katalizatora-astana": "77051427291",
+    "/remont-avtopechek-astana": "77055789545",
+    "/khimchistka-salona-astana": "77010709640",
+    "/pokraska-avto-astana": "77475444678",
+    "/polirovka-avto-astana": "77027779311",
+    "/remont-sistemy-adblue-astana": "77025087850"
    }
   },
   "oneservice.kz": {
