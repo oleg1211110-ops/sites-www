@@ -44,6 +44,12 @@ document.addEventListener('click',function(e){
   });
 })();
 
+/* 25.12: блок справа бывает выше окна (статьи эталона, 640–790 точек) — тогда едет так, чтобы был виден его низ */
+(function(){
+  function f(){if(innerWidth>820)$all('.two-col>aside>.lipko').forEach(function(l){var t=innerHeight-l.offsetHeight-76;l.style.top=t<78?t+'px':'';});}
+  addEventListener('scroll',f,{once:true,passive:true});addEventListener('resize',f,{passive:true});
+})();
+
 /* Появление по скроллу: .shown при входе во вьюпорт. При любом сбое анимации/JS текст остаётся видимым
    (базовый .reveal{opacity:1}; прячем только html.js .reveal при разрешённом движении). Элементы уже в/над
    вьюпортом и внутри горизонтального скролла (.hscroll) показываем сразу, чтобы текст не пропадал. */

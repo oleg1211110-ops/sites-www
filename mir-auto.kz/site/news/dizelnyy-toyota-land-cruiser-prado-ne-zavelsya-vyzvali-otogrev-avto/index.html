@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="preload" as="script" href="/assets/app.js?v=40e756d7">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="preload" as="script" href="/assets/app.js?v=4465ad8d">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('aepSplash'))document.documentElement.classList.add('splash-seen');}catch(e){}</script>
 <title>Отогрев Toyota Land Cruiser Prado — дизель не завёлся после простоя</title>
 <meta name="description" content="Дизельный Toyota Land Cruiser Prado не завёлся после нескольких часов простоя в ЖК Millennium. Владелец вызвал отогрев авто с выездом, после проведения работ двигатель удалось запустить.">
@@ -182,9 +182,9 @@ a.svc{color:var(--tx)}
 .vid{aspect-ratio:9/16;background:linear-gradient(135deg,var(--grad1),var(--heroA));border:1px solid var(--ln);border-radius:14px;display:grid;place-items:center;text-align:center;color:var(--mut);padding:14px}
 .vid .play{width:52px;height:52px;border-radius:50%;background:var(--acc);color:var(--onacc);display:grid;place-items:center;font-size:22px;margin:0 auto 8px}
 details.q{background:var(--panel);border:1px solid var(--ln);border-radius:12px;padding:0;margin:0 0 10px;overflow:hidden}
-details.q summary{cursor:pointer;font-weight:700;padding:15px 18px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details.q summary{cursor:pointer;font-weight:700;padding:15px 18px;list-style:none;display:flex;justify-content:flex-start;gap:12px}
 details.q summary::-webkit-details-marker{display:none}
-details.q summary::after{content:"+";color:var(--acct);font-weight:800;font-size:20px}
+details.q summary::after{content:"+";color:var(--acct);font-weight:800;font-size:20px;margin-left:auto}
 details.q[open] summary::after{content:"–"}
 details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
 /* Пара «Позвонить мастеру + Написать в WhatsApp» внутри виджетов help (ao-site.js: ctas(); w-car, w-engine — своя) не
@@ -194,6 +194,10 @@ details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
 /* 17.12: заголовок карточки виджета help на 821 px не влезал («Грузовик: бортсеть 24 В…» — 121 px в 112 px):
    шрифт тянется от ширины экрана, длинное слово переносится, а не вылезает. Правило гейта «поплывший текст». */
 .ao-w .aox .card h3{font-size:clamp(17px,calc(1.4vw + 8px),22px);overflow-wrap:break-word;hyphens:auto}
+/* 25.12: заголовок сцены в колонке статьи не помещался и уходил под карточку; на планшете сцена — в одну колонку. */
+.ao-w .aox h2{font-size:clamp(24px,calc(1.1vw + 15px),32px);overflow-wrap:break-word;hyphens:auto}
+@media(min-width:821px) and (max-width:1100px){.ao-w .aox{grid-template-columns:minmax(0,1fr)!important}}
+@media(min-width:1101px){.ao-w .w-dpf .rd .v{font-size:16px}}
 .faqx .fg{font-size:17px;font-weight:700;color:var(--acct);margin:24px 0 10px;padding-top:12px;border-top:1px solid var(--ln);display:flex;align-items:center;gap:8px;letter-spacing:.2px}
 .faqx .fg:first-of-type{border-top:0;padding-top:0;margin-top:4px}
 .faqx details.q summary{font-weight:600}
@@ -310,6 +314,7 @@ main p a:not([class]),main li a:not([class]),main .muted a:not([class]),main det
 .prose table{width:100%;border-collapse:collapse;margin:14px 0}
 .prose th,.prose td{border:1px solid var(--ln);padding:8px 10px;text-align:left}
 .cover{width:100%;max-height:420px;object-fit:cover;border-radius:16px;border:1px solid var(--ln);margin:0 0 10px}
+.two-col .cover{height:auto;max-height:640px;object-fit:contain;background:var(--panel2)}   /* 25.12: обложка статьи целиком */
 picture{display:contents}
 .abyline{font-size:13px;color:var(--mut);margin:6px 0 2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .abyline a{color:var(--acct);text-decoration:none}
@@ -451,6 +456,8 @@ footer .foot-official .fo-txt b{color:var(--tx);font-weight:700}
 }
 label.burger{user-select:none}
 .two-col{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:26px;align-items:start}
+@media(min-width:821px){body:has(.two-col .lipko){overflow-x:clip}   /* 25.12: иначе position:sticky не работает — ни заявка справа, ни шапка; главные без этого блока не меняются */
+.two-col>aside{align-self:stretch}.two-col>aside>.lipko{position:sticky;top:78px}}
 /* заметный блок помощника (оранжевый) */
 .helper-band{background:linear-gradient(135deg,var(--acc),var(--accb));color:var(--onacc)}
 .helper-band .wrap{padding-block:26px}
@@ -580,6 +587,9 @@ a{color:var(--link)}a:hover{color:var(--acc2)}
 .hero .badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .hero .badges .badge{margin:0}
 .card,.svc,.price-box,.aside,.rev,.post-card,.news-card{box-shadow:0 1px 2px rgba(20,20,20,.04)}
+/* 25.12 — как на эталоне: фото стоит в колонке текста целиком, не обрезанной полосой */
+.two-col .cover,.two-col .hero-ph{height:auto;max-height:640px;object-fit:contain;background:var(--panel2)}
+.two-col .hero-ph{margin:0 0 18px}
 /* подбор вышки */
 .vpick{background:var(--panel);border:1px solid var(--ln);border-radius:18px;padding:18px;box-shadow:0 6px 24px rgba(30,20,0,.06)}
 .vpick h3{font-size:16px;margin:0 0 10px}
@@ -613,6 +623,7 @@ a{color:var(--link)}a:hover{color:var(--acc2)}
 .fl{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--ln);border-radius:16px;overflow:hidden;color:var(--tx)}
 .fl-ph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--panel2)}
 .fl-noph{display:grid;place-items:center;color:var(--mut);font-size:14px}
+.fl-ris{position:relative;display:block}.fl-ris small{position:absolute;left:10px;bottom:10px;padding:3px 9px;border-radius:8px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;line-height:1.4}
 .fl-b{display:flex;flex-direction:column;gap:6px;padding:14px 16px 16px;flex:1}
 .fl-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .fl-p{font-weight:900;font-size:18px;color:var(--tx)}.fl-p small{font-size:13px;font-weight:700;color:var(--mut)}
@@ -626,7 +637,8 @@ a{color:var(--link)}a:hover{color:var(--acc2)}
 .ptab tr.on{background:color-mix(in srgb,var(--acc) 14%,transparent)}.ptab tbody th a{color:var(--link);font-weight:800}
 .avx-hbtns{flex-wrap:wrap}
 .hx{border:1px solid var(--ln);border-radius:16px;overflow:hidden;background:var(--panel);margin:0 0 18px}
-.hx-ph{display:block;width:100%;max-height:420px;object-fit:cover}
+.hx-ph{display:block;width:100%;height:auto}
+@media(min-width:821px){.hx:has(.hx-ph){display:grid;grid-template-columns:1fr 1fr;background:var(--panel2)}.hx source{display:none}.hx-ph{align-self:center}.hx:has(.hx-ph) .hx-f{grid-template-columns:1fr}.hx:has(.hx-ph) .hx-f span{display:flex;flex-direction:column;justify-content:center;padding:10px 20px;font-size:14px}.hx:has(.hx-ph) .hx-f b{font-size:19px}}
 .hx-f{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--ln)}
 .hx-f span{background:var(--panel);padding:10px 12px;font-size:13px;color:var(--mut)}
 .hx-f b{display:block;font-size:16px;color:var(--tx)}
@@ -1089,7 +1101,7 @@ setup();at(900,start)})();</script>
       <div class="kursy-b"><div class="prose"><div class="tb tb-self"><h2>Разобраться самому — курс по теме</h2><p>Онлайн-уроки АвтоЭлектрик PRO: как это устроено и что проверить самому — на сайте и в приложении.</p></div></div><div class="sh-mini"><a class="mini" href="https://help.avtoelektrik-pro.kz/kursy/podogrev-dizelya-i-dvigatelya/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🎓</span><b>Подогрев дизеля и двигателя</b><span class="muted">10 уроков · почему дизель в мороз не заводится</span></a><a class="mini" href="https://help.avtoelektrik-pro.kz/kursy/dlya-voditeley/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🎓</span><b>Для водителей</b><span class="muted">47 уроков · электрика машины простыми словами</span></a></div><p class="kc-pr">Хотите практику вживую — один на один с мастером в Астане, после онлайн-курса: <a href="/kursy-avtoelektrika-astana">курсы автоэлектрика в Астане</a></p></div>
       <div class="cta" style="margin-top:18px"><button type="button" class="btn primary ao-share" data-sh-t="Дизельный Toyota Land Cruiser Prado не завёлся — вызвали отогрев авто" data-sh-u="https://mir-auto.kz/news/dizelnyy-toyota-land-cruiser-prado-ne-zavelsya-vyzvali-otogrev-avto">Поделиться</button></div>
     </article>
-    <aside>
+    <aside><div class="lipko">
       <div class="aside reveal">
         <b>Нужна помощь с авто?</b>
         <p class="muted" style="margin:8px 0 12px">Опишите, что случилось, и адрес — приедем, обычно от 30 минут, зависит от пробок. Работаем круглосуточно.</p>
@@ -1099,7 +1111,7 @@ setup();at(900,start)})();</script>
           <a class="btn ghost" href="/#simptomy">Подобрать по симптому</a>
         </div>
       </div>
-    </aside>
+    </div></aside>
   </div>
 </section>
 <section class="sec ask-sec" style="padding:18px 0 0"><div class="wrap"><div class="askblock"><div class="askblock-txt"><b><span aria-hidden="true">🧭</span> Что случилось с машиной?</b><span>Выберите симптом или опишите своими словами — помощник подскажет, что проверить самому, и передаст мастеру.</span></div><button type="button" class="pbot-open askblock-btn" data-page="">💬 Разобрать с помощником</button></div><div class="sh-mini"><a class="mini" href="https://help.avtoelektrik-pro.kz/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">📱</span><b>Напарник автоэлектрика</b><span class="muted">Опишите неисправность — разберём по шагам</span></a><a class="mini" href="https://help.avtoelektrik-pro.kz/kody/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🔢</span><b>Коды ошибок OBD-II</b><span class="muted">Что значит ваш код и что делать</span></a><a class="mini" href="https://help.avtoelektrik-pro.kz/kursy/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🎓</span><b>Курсы автоэлектрика</b><span class="muted">Уроки без регистрации</span></a></div></div></section><section class="sec band-s" id="po-teme">
@@ -1177,7 +1189,7 @@ setup();at(900,start)})();</script>
   </div>
 </div>
 
-<script src="/assets/app.js?v=40e756d7" defer></script>
+<script src="/assets/app.js?v=4465ad8d" defer></script>
 <script src="/assets/share.js?v=6c5e9f9e" defer></script>
 <script src="/assets/music.js" defer></script>
 </body>

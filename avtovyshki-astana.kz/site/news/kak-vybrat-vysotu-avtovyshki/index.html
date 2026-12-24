@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="preload" as="script" href="/assets/app.js?v=d464c075">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="preload" as="script" href="/assets/app.js?v=bf502602">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('aepSplash'))document.documentElement.classList.add('splash-seen');}catch(e){}</script>
 <title>Как выбрать высоту автовышки для разных задач</title>
 <meta name="description" content="Как правильно выбрать высоту автовышки для различных видов работ: фасад, освещение, реклама, промышленный монтаж. Полезные советы и рекомендации.">
@@ -182,9 +182,9 @@ a.svc{color:var(--tx)}
 .vid{aspect-ratio:9/16;background:linear-gradient(135deg,var(--grad1),var(--heroA));border:1px solid var(--ln);border-radius:14px;display:grid;place-items:center;text-align:center;color:var(--mut);padding:14px}
 .vid .play{width:52px;height:52px;border-radius:50%;background:var(--acc);color:var(--onacc);display:grid;place-items:center;font-size:22px;margin:0 auto 8px}
 details.q{background:var(--panel);border:1px solid var(--ln);border-radius:12px;padding:0;margin:0 0 10px;overflow:hidden}
-details.q summary{cursor:pointer;font-weight:700;padding:15px 18px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details.q summary{cursor:pointer;font-weight:700;padding:15px 18px;list-style:none;display:flex;justify-content:flex-start;gap:12px}
 details.q summary::-webkit-details-marker{display:none}
-details.q summary::after{content:"+";color:var(--acct);font-weight:800;font-size:20px}
+details.q summary::after{content:"+";color:var(--acct);font-weight:800;font-size:20px;margin-left:auto}
 details.q[open] summary::after{content:"–"}
 details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
 /* Пара «Позвонить мастеру + Написать в WhatsApp» внутри виджетов help (ao-site.js: ctas(); w-car, w-engine — своя) не
@@ -194,6 +194,10 @@ details.q .a{padding:0 18px 16px;color:var(--tx2);font-size:14.5px}
 /* 17.12: заголовок карточки виджета help на 821 px не влезал («Грузовик: бортсеть 24 В…» — 121 px в 112 px):
    шрифт тянется от ширины экрана, длинное слово переносится, а не вылезает. Правило гейта «поплывший текст». */
 .ao-w .aox .card h3{font-size:clamp(17px,calc(1.4vw + 8px),22px);overflow-wrap:break-word;hyphens:auto}
+/* 25.12: заголовок сцены в колонке статьи не помещался и уходил под карточку; на планшете сцена — в одну колонку. */
+.ao-w .aox h2{font-size:clamp(24px,calc(1.1vw + 15px),32px);overflow-wrap:break-word;hyphens:auto}
+@media(min-width:821px) and (max-width:1100px){.ao-w .aox{grid-template-columns:minmax(0,1fr)!important}}
+@media(min-width:1101px){.ao-w .w-dpf .rd .v{font-size:16px}}
 .faqx .fg{font-size:17px;font-weight:700;color:var(--acct);margin:24px 0 10px;padding-top:12px;border-top:1px solid var(--ln);display:flex;align-items:center;gap:8px;letter-spacing:.2px}
 .faqx .fg:first-of-type{border-top:0;padding-top:0;margin-top:4px}
 .faqx details.q summary{font-weight:600}
@@ -310,6 +314,7 @@ main p a:not([class]),main li a:not([class]),main .muted a:not([class]),main det
 .prose table{width:100%;border-collapse:collapse;margin:14px 0}
 .prose th,.prose td{border:1px solid var(--ln);padding:8px 10px;text-align:left}
 .cover{width:100%;max-height:420px;object-fit:cover;border-radius:16px;border:1px solid var(--ln);margin:0 0 10px}
+.two-col .cover{height:auto;max-height:640px;object-fit:contain;background:var(--panel2)}   /* 25.12: обложка статьи целиком */
 picture{display:contents}
 .abyline{font-size:13px;color:var(--mut);margin:6px 0 2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .abyline a{color:var(--acct);text-decoration:none}
@@ -451,6 +456,8 @@ footer .foot-official .fo-txt b{color:var(--tx);font-weight:700}
 }
 label.burger{user-select:none}
 .two-col{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:26px;align-items:start}
+@media(min-width:821px){body:has(.two-col .lipko){overflow-x:clip}   /* 25.12: иначе position:sticky не работает — ни заявка справа, ни шапка; главные без этого блока не меняются */
+.two-col>aside{align-self:stretch}.two-col>aside>.lipko{position:sticky;top:78px}}
 /* заметный блок помощника (оранжевый) */
 .helper-band{background:linear-gradient(135deg,var(--acc),var(--accb));color:var(--onacc)}
 .helper-band .wrap{padding-block:26px}
@@ -525,6 +532,9 @@ a{color:var(--link)}a:hover{color:var(--acc2)}
 .hero .badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .hero .badges .badge{margin:0}
 .card,.svc,.price-box,.aside,.rev,.post-card,.news-card{box-shadow:0 1px 2px rgba(20,20,20,.04)}
+/* 25.12 — как на эталоне: фото стоит в колонке текста целиком, не обрезанной полосой */
+.two-col .cover,.two-col .hero-ph{height:auto;max-height:640px;object-fit:contain;background:var(--panel2)}
+.two-col .hero-ph{margin:0 0 18px}
 /* подбор вышки */
 .vpick{background:var(--panel);border:1px solid var(--ln);border-radius:18px;padding:18px;box-shadow:0 6px 24px rgba(30,20,0,.06)}
 .vpick h3{font-size:16px;margin:0 0 10px}
@@ -572,7 +582,8 @@ a{color:var(--link)}a:hover{color:var(--acc2)}
 .ptab tr.on{background:color-mix(in srgb,var(--acc) 14%,transparent)}.ptab tbody th a{color:var(--link);font-weight:800}
 .avx-hbtns{flex-wrap:wrap}
 .hx{border:1px solid var(--ln);border-radius:16px;overflow:hidden;background:var(--panel);margin:0 0 18px}
-.hx-ph{display:block;width:100%;max-height:420px;object-fit:cover}
+.hx-ph{display:block;width:100%;height:auto}
+@media(min-width:821px){.hx:has(.hx-ph){display:grid;grid-template-columns:1fr 1fr;background:var(--panel2)}.hx source{display:none}.hx-ph{align-self:center}.hx:has(.hx-ph) .hx-f{grid-template-columns:1fr}.hx:has(.hx-ph) .hx-f span{display:flex;flex-direction:column;justify-content:center;padding:10px 20px;font-size:14px}.hx:has(.hx-ph) .hx-f b{font-size:19px}}
 .hx-f{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--ln)}
 .hx-f span{background:var(--panel);padding:10px 12px;font-size:13px;color:var(--mut)}
 .hx-f b{display:block;font-size:16px;color:var(--tx)}
@@ -888,7 +899,7 @@ lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelecto
 [].forEach.call(document.querySelectorAll('.vs-ph-a'),function(a){a.addEventListener('click',function(e){e.preventDefault();open(a);});});})();</script></div></div>
       <div class="cta" style="margin-top:18px"><button type="button" class="btn primary ao-share" data-sh-t="Как выбрать высоту автовышки для разных задач" data-sh-u="https://avtovyshki-astana.kz/news/kak-vybrat-vysotu-avtovyshki">Поделиться</button></div>
     </article>
-    <aside>
+    <aside><div class="lipko">
       <div class="aside reveal">
         <b>Нужна автовышка?</b>
         <p class="muted" style="margin:8px 0 12px">Напишите работу, этаж и адрес — подберём технику и назовём цену до выезда.</p>
@@ -898,7 +909,7 @@ lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelecto
           <a class="btn ghost" href="/#podbor">🏗 Подобрать вышку</a>
         </div>
       </div>
-    </aside>
+    </div></aside>
   </div>
 </section>
 <section class="sec band-s"><div class="wrap"><div class="sec-head"><span class="tag">По теме</span><h2>Техника и работы по теме статьи</h2></div><div class="tasks"><a class="task reveal" href="/arenda-avtovyshki"><span class="i">🏗</span><span><b>Аренда автовышки</b><span>8 машин от 16 до 55 м, цены за час</span></span></a><a class="task reveal" href="/avtovyshka-dlya-fasadnyh-rabot"><span class="i">🏢</span><span><b>Фасад и окна</b><span>ремонт, покраска, швы, мойка окон</span></span></a><a class="task reveal" href="/avtovyshka-16-metrov"><span class="i">🏗</span><span><b>Автовышка 16 м</b><span>примерно до 5–6-го этажа · от 10 000 ₸/час</span></span></a></div></div></section>
@@ -976,6 +987,6 @@ lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelecto
   </div>
 </div>
 
-<script src="/assets/app.js?v=d464c075" defer></script>
+<script src="/assets/app.js?v=bf502602" defer></script>
 </body>
 </html>
