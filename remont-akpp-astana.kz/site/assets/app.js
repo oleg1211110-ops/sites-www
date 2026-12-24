@@ -199,7 +199,7 @@ function col(fr){var S=[[0,[200,40,40]],[.6,[150,60,25]],[1,[95,45,20]],[1.3,[40
   var WA=(window.__SITE_WA||"77012996599"), D=null, wait=null, started=false, shown={}, X={what:'',after:'',it:null,ask:false};
   function norm(s){return (s||'').toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim();}
   function match(t){var n=norm(t),b=n.replace(/(?:^|\s)после\s.+$/,'').trim();return (b&&b!==n?match0(b):null)||match0(n);}
-  function match0(n){var best=null,bs=0,bl=0;for(var i=0;i<D.items.length;i++){var it=D.items[i],sc=0,ln=0;for(var j=0;j<it.keys.length;j++){if(n.indexOf(it.keys[j])>=0){sc++;ln+=it.keys[j].length;}}if(sc>bs||(sc===bs&&sc>0&&ln>bl)){best=it;bs=sc;bl=ln;}}return best;}
+  function match0(n){var best=null,bs=0,bl=0;for(var i=0;i<D.items.length;i++){var it=D.items[i],sc=0,ln=0;if(it.re&&new RegExp(it.re).test(n))return it;for(var j=0;j<it.keys.length;j++){if(n.indexOf(it.keys[j])>=0){sc++;ln+=it.keys[j].length;}}if(sc>bs||(sc===bs&&sc>0&&ln>bl)){best=it;bs=sc;bl=ln;}}return best;}
   function byId(id){for(var i=0;i<D.items.length;i++)if(D.items[i].id===id)return D.items[i];return null;}
   function el(cls,txt){var d=document.createElement('div');d.className=cls;if(txt!=null)d.textContent=txt;return d;}
   function toBottom(){var u=log.querySelectorAll('.pbot-u'),e=u[u.length-1],m=log.scrollHeight-log.clientHeight;   /* длинный ответ — с начала, от вопроса человека (24.12) */
@@ -225,19 +225,19 @@ function col(fr){var S=[[0,[200,40,40]],[.6,[150,60,25]],[1,[95,45,20]],[1.3,[40
   function answer(it){var R=X.r,P=D.plugins.route,hd='';
     if(R){if(X.after&&!R.af){R.af=1;var w=routeWhen(P,norm(X.after)),pp=routePeople(P,norm(X.after));if(w&&!R.when)R.when=w;if(pp&&!R.people)R.people=pp;if(!w&&!pp)R.extra=X.after;}
       if(R.from||R.to)hd=P.title+': '+(R.from||P.blank)+' → '+(R.to||P.blank)+'.';}
-    if(it.type==='faq'){addBot((hd?hd+'\n\n':'')+it.a+(X.pl?'\n\n'+X.pl:'')+(it.m?'\n\n'+mLine(it):''));if(it.l)linkBtn(it.l[1]+' →',it.l[0]);waBtn();return;}
-    var t=[];if(hd)t.push(hd);if(!hd||P.ids.indexOf(it.id)<0)t.push(D.ui.like+': '+it.title+'.');if(it.why)t.push(it.why);
+    if(it.type==='faq'){addBot((hd?hd+'\n\n':'')+it.a+(X.pl?'\n\n'+X.pl:'')+(it.m?'\n\n'+mLine(it):''));if(it.l)linkBtn(it.l[1]+' →',it.l[0]);if(!it.nowa)waBtn();return;}
+    var t=[];if(hd)t.push(hd);if(!hd||P.ids.indexOf(it.id)<0)t.push((it.na?'':D.ui.like+': ')+it.title+'.');if(it.why)t.push(it.why);
     var ex=X.after&&it.after?(it.after[norm(X.after)]||''):'';if(ex)t.push(ex);
     t.push(D.ui.self+':\n'+it.self.map(function(s){return '• '+s;}).join('\n'));
     if(it.do)t.push('🛠 '+it.do);if(it.stop)t.push('🛑 '+it.stop);if(X.pl)t.push(X.pl);if(it.m)t.push(mLine(it));if(R&&P.note)t.push(P.note);
-    addBot(t.join('\n\n'));if(it.svc)linkBtn('→ '+it.svc[1],it.svc[0]);waBtn();
+    addBot(t.join('\n\n'));if(it.svc)linkBtn('→ '+it.svc[1],it.svc[0]);if(it.svc2)linkBtn('→ '+it.svc2[1],it.svc2[0]);waBtn();
   }
   function start(text,it,typed,R){var P=D.plugins.route;if(!R&&P&&it.type==='sym')R=routeParse(text)||{from:'',to:'',when:'',people:''};
-    X={what:text,after:R?'':afterIn(text),it:it,ask:false,r:R||null,typed:!!typed};if(it.type==='sym'&&!(R?R.when:X.after))askAfter();else answer(it);}
+    X={what:text,after:R?'':afterIn(text),it:it,ask:false,r:R||null,typed:!!typed};if(it.q&&!R&&!X.after){X.q=true;addBot(it.q.ask);chips(it.q.chips);}else if(it.type==='sym'&&!it.na&&!(R?R.when:X.after))askAfter();else answer(it);}
   function setAfter(t){X.after=t;X.ask=false;if(X.it)answer(X.it);else{addBot(D.after.next);chips(D.chips);waBtn();}}
   /* плагины ниши: код ошибки (только по индексу help), этаж/метры → вышка */
   function codeReply(t){var P=D.plugins.codes;if(!P)return false;
-    var m=(t||'').toUpperCase().replace(/Р/g,'P').replace(/У/g,'U').match(/(?:^|[^A-Z0-9])([PUBC])\s?-?([0-9][0-9A-F]{3})(?![0-9A-Z])/);if(!m)return false;
+    var m=(t||'').toUpperCase().replace(/Р/g,'P').replace(/У/g,'U').match(/(?:^|[^A-Z0-9](?=\S\S)|[^A-ZА-ЯЁ0-9])([PUBC])\s?-?([0-9][0-9A-F]{3})(?![0-9A-Z])/);if(!m)return false;
     var code=m[1]+m[2],lc=code.toLowerCase();X={what:t,after:'',it:{title:'код '+code},ask:false};
     if(P.index.indexOf(lc)>=0){addBot('Код '+code+'. '+P.txt);linkBtn('🔎 '+code+' — разбор',P.url.replace('{code}',lc));}else addBot('Код '+code+'. '+P.no);
     waBtn();return true;}
@@ -349,6 +349,7 @@ function col(fr){var S=[[0,[200,40,40]],[.6,[150,60,25]],[1,[95,45,20]],[1.3,[40
     addBot(hd+CF.fraza(p,r.j,true)+(m?'\n\n'+m:''));linkBtn('→ '+p.n,p.u);waBtn();return true;}
   function respond(t){
     var pr=CF.find(D.ceny,t,match,topicUrl,D.plugins.route);
+    if(X.q&&!pr){var qc=X.it.q.chips,qn=norm(t),qi,qj;X.q=false;for(qi=0;qi<qc.length;qi++)for(qj=0;qj<qc[qi][2].length;qj++)if(qn.indexOf(qc[qi][2][qj])>=0&&(qn.length<40||!match(t))){act(t,qc[qi][1]);return;}}
     if(X.ask&&!pr){var m2=match(t);if(!m2||m2===X.it||/^после\s/.test(norm(t))){setAfter(t);return;}}
     if(codeReply(t)||heightReply(t)||(pr&&priceReply(t,pr))||routeReply(t))return;
     var it=match(t);if(it){start(t,it,1);return;}
@@ -373,6 +374,7 @@ function col(fr){var S=[[0,[200,40,40]],[.6,[150,60,25]],[1,[95,45,20]],[1.3,[40
     if(/^(большое |огромное |ок |ладно |хорошо |понял |понятно |все )?(спасибо|спс|благодарю|рахмет)( большое| огромное| вам| тебе| за помощь| за ответ| за совет)?[ !.]*$/.test(norm(t))){addBot('Пожалуйста! Появится ещё вопрос — пишите.');return;}
     respondS(/^(адреса?|контакты)[ ?!.]*$/.test(norm(t))?'какой адрес, где вы находитесь':t);};
   function act(label,ref){
+    X.q=false;if(ref==='@ask'){askAfter();return;}
     if(ref==='@after'){setAfter(label);return;}
     if(ref==='after'){X={what:'',after:'',it:null,ask:false};askAfter();return;}
     var m=/^(sym|faq):(.+)$/.exec(ref||'');var it=m&&byId(m[2]);
