@@ -1,6 +1,6 @@
 {
  "_": "Реестр наших номеров для гейта 1.22 «чужой номер на странице». Собирается из avtoelektrik-src: src/assistant-routing.json + sites/*/project.json (python tools/text_loss_gate.py --phones-build tools/masters_phones.json --new <avtoelektrik-src>@origin/main или text_loss_gate_sync.py --phones-refresh). Руками не править.",
- "built": "2026-12-24",
+ "built": "2026-12-25",
  "masters": [
   {
    "who": "Олег",
@@ -93,7 +93,7 @@
    ]
   },
   {
-   "who": "Денис",
+   "who": "Денис / Тимур",
    "phones": [
     "77012505631"
    ],
@@ -186,6 +186,15 @@
    "who": "Павел",
    "phones": [
     "77019590300"
+   ],
+   "sites": [
+    "mir-auto.kz"
+   ]
+  },
+  {
+   "who": "Марат",
+   "phones": [
+    "77783086782"
    ],
    "sites": [
     "mir-auto.kz"
@@ -470,6 +479,8 @@
     "/remont-akpp-astana": "77075587540",
     "/remont-dizelnyh-forsunok-i-tnvd-astana": "77017289281",
     "/promyvka-forsunok-astana": "77019590300",
+    "/gbo-astana": "77783086782",
+    "/remont-radiatorov-astana": "77012505631",
     "/remont-glushitelya-i-katalizatora-astana": "77051427291",
     "/remont-avtopechek-astana": "77055789545",
     "/khimchistka-salona-astana": "77010709640",
