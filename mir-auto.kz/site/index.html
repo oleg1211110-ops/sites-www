@@ -319,6 +319,25 @@ main p a:not([class]),main li a:not([class]),main .muted a:not([class]),main det
 .prose th,.prose td{border:1px solid var(--ln);padding:8px 10px;text-align:left}
 .cover{width:100%;max-height:420px;object-fit:cover;border-radius:16px;border:1px solid var(--ln);margin:0 0 10px}
 .two-col .cover{height:auto;max-height:640px;object-fit:contain;background:var(--panel2)}   /* 25.12: обложка статьи целиком */
+/* вид на компьютере (25.12): только внутренние страницы (есть крошки) — главные не меняются; телефон не меняется */
+@media(min-width:821px){
+/* строка текста не длиннее ~95 знаков: было до 144 на всю ширину 1280 */
+main:has(>.crumbs) :is(.prose,.wrap)>p,main:has(>.crumbs) .prose>:is(ul,ol):not([class]),
+main:has(>.crumbs) :is(details.q>.a,.gx-ans p,figcaption,.price-box>p,.calc-note,.ec-note,.tb>p,.abcard-t,.abcard-body p,.askblock-txt,.kn-t,.kd-ok,.kd-q>p,.kz-cena>p,.helpapp :is(p,q),#kontakty p,.an-note){max-width:46em}
+/* скрин отзыва не тянется по высоте самого длинного */
+main:has(>.crumbs) .shots img{align-self:flex-start}
+/* маленькая обложка статьи показывается своим размером, а не растянутой в мутную; большая — как была */
+main:has(>.crumbs) .cover,main:has(>.crumbs) .two-col .hero-ph{width:auto;max-width:100%;margin-left:auto;margin-right:auto;display:block}
+/* одно фото в блоке показывается целиком, а не полоской 1046 на 220 */
+main:has(>.crumbs) .kv-photos figure:only-child img{height:auto;max-height:520px;object-fit:contain}
+/* три карточки «попробуйте сами» — в один ряд, а не 2 + 1 */
+main:has(>.crumbs) .selfhelp .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* плитки задач: колонок столько, чтобы одна не висела одна в последнем ряду */
+main:has(>.crumbs) .tasks:has(>:nth-child(6):last-child),main:has(>.crumbs) .tasks:has(>:nth-child(9):last-child),main:has(>.crumbs) .tasks:has(>:nth-child(5):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+main:has(>.crumbs) .tasks:has(>:nth-child(7):last-child),main:has(>.crumbs) .tasks:has(>:nth-child(11):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+main:has(>.crumbs) .tasks:has(>:nth-child(13):last-child){grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media(min-width:861px){main:has(>.crumbs) .tasks:has(>:nth-child(5):last-child){grid-template-columns:repeat(5,minmax(0,1fr))}}
 picture{display:contents}
 .abyline{font-size:13px;color:var(--mut);margin:6px 0 2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .abyline a{color:var(--acct);text-decoration:none}
@@ -433,6 +452,8 @@ footer .foot-official .fo-txt b{color:var(--tx);font-weight:700}
 .pbot-chips{display:flex;flex-wrap:wrap;gap:7px}
 .pbot-chip{background:var(--panel2);border:1px solid var(--ln);color:var(--tx2);border-radius:999px;padding:7px 12px;font-size:12.5px;cursor:pointer}
 .pbot-chip:hover{border-color:var(--acc);color:var(--tx)}
+.pbot-ps{align-self:stretch;margin:2px 0 4px}
+.pbot-ps-q{font-size:13px;color:var(--tx2);margin:0 0 6px}
 .pbot-wa{display:inline-flex;align-items:center;gap:7px;background:var(--ok);color:#06351b;font-weight:800;border-radius:11px;padding:10px 14px;font-size:13.5px;text-decoration:none;margin-top:2px}
 .pbot-lnk{display:inline-flex;align-items:center;gap:7px;background:transparent;color:var(--acc);border:1.5px solid var(--acc);font-weight:800;border-radius:11px;padding:9px 13px;font-size:13.5px;text-decoration:none;margin-top:2px}
 .pbot-foot{display:flex;align-items:center;gap:8px;padding:10px;border-top:1px solid var(--ln);background:var(--panel)}
