@@ -619,6 +619,7 @@ a{color:var(--link)}a:hover{color:var(--acc2)}
 .faq .q summary::after,.q summary::after{color:var(--acc2)}
 .prose a,.aside a:not(.btn),.crumbs a{color:var(--link)}
 .prose a:hover{color:var(--acc2)}
+.prose a.task{color:var(--tx);text-decoration:none}
 .hero .badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .hero .badges .badge{margin:0}
 .card,.svc,.price-box,.aside,.rev,.post-card,.news-card{box-shadow:0 1px 2px rgba(20,20,20,.04)}
@@ -685,12 +686,15 @@ a{color:var(--link)}a:hover{color:var(--acc2)}
 .fleet-box .fleet{margin:14px 0}
 /* задачи */
 .tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+@media(min-width:360px) and (max-width:531px){main:has(>.crumbs) .tasks{grid-template-columns:repeat(2,minmax(0,1fr))}main:has(>.crumbs) .tasks>:last-child:nth-child(odd){grid-column:1/-1}}
+.kn-w>.grid{clear:both}
+.scn-wrap>figcaption{margin-left:auto;margin-right:auto}
 .task{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;color:var(--tx)}
 .task .i{font-size:22px;line-height:1}
 .task b{display:block;font-size:15px}
 .task span{font-size:13px;color:var(--mut)}
 /* отзывы-скриншоты */
-.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.shots{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
 .shots img{flex:none;width:230px;height:auto;border-radius:14px;border:1px solid var(--ln);scroll-snap-align:start;background:#fff}
 /* длинный текст главной — виден начало, «Читать полностью» раскрывает (текст весь в HTML — индексируется) */
 .fold-t{position:absolute;opacity:0;pointer-events:none}
@@ -1168,14 +1172,14 @@ function d(){setTimeout(go,900)}document.readyState=='complete'?d():addEventList
     
   </div>
 </section>
-<section class="sec ask-sec" style="padding:18px 0 0"><div class="wrap"><div class="askblock"><div class="askblock-txt"><b><span aria-hidden="true">🧭</span> Стучит или тяжело крутится руль?</b><span>Напишите, что беспокоит и какой усилитель, — подскажу, что проверить самому.</span></div><button type="button" class="pbot-open askblock-btn" data-page="/remont-rulevoj-rejki-astana">💬 Разобрать с помощником</button></div><div class="sh-mini"><a class="mini" href="https://help.avtoelektrik-pro.kz/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">📱</span><b>Напарник автоэлектрика</b><span class="muted">Опишите неисправность — разберём по шагам</span></a><a class="mini" href="https://help.avtoelektrik-pro.kz/kody/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🔢</span><b>Коды ошибок OBD-II</b><span class="muted">Что значит ваш код и что делать</span></a><a class="mini" href="https://help.avtoelektrik-pro.kz/kursy/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🎓</span><b>Курсы автоэлектрика</b><span class="muted">Уроки без регистрации</span></a></div></div></section>
+<section class="sec ask-sec" style="padding:18px 0 20px"><div class="wrap"><div class="askblock"><div class="askblock-txt"><b><span aria-hidden="true">🧭</span> Стучит или тяжело крутится руль?</b><span>Напишите, что беспокоит и какой усилитель, — подскажу, что проверить самому.</span></div><button type="button" class="pbot-open askblock-btn" data-page="/remont-rulevoj-rejki-astana">💬 Разобрать с помощником</button></div><div class="sh-mini"><a class="mini" href="https://help.avtoelektrik-pro.kz/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">📱</span><b>Напарник автоэлектрика</b><span class="muted">Опишите неисправность — разберём по шагам</span></a><a class="mini" href="https://help.avtoelektrik-pro.kz/kody/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🔢</span><b>Коды ошибок OBD-II</b><span class="muted">Что значит ваш код и что делать</span></a><a class="mini" href="https://help.avtoelektrik-pro.kz/kursy/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🎓</span><b>Курсы автоэлектрика</b><span class="muted">Уроки без регистрации</span></a></div></div></section>
 <section class="sec">
   <div class="wrap two-col">
     <div>
       <div class="prose reveal"><div class="tb tb-n"><h2>Что беспокоит в руле</h2>
 <ul><li><b>Стук под ногами</b> на неровностях, на брусчатке, при повороте руля на месте. Стучать может сама рейка, а могут тяги, наконечники или карданчик рулевой колонки — их меняют отдельно, и это дешевле: тяги и наконечники — работа для мастера по <a href="/remont-hodovoj-astana">ремонту ходовой</a>.</li><li><b>Люфт.</b> Руль поворачивается, а колёса ещё стоят. Машина рыскает на трассе, её приходится всё время ловить.</li><li><b>Течь.</b> Под передом пятна, пыльники рейки мокрые, жидкость в бачке гидроусилителя уходит.</li><li><b>Руль тяжёлый.</b> Особенно утром на холодную, на парковке или в одну сторону сильнее, чем в другую.</li><li><b>Руль закусывает.</b> В одном месте поворот идёт рывком или с усилием, потом отпускает.</li><li><b>Руль не возвращается</b> сам после поворота или машина подруливает, хотя вы держите руль ровно.</li><li><b>Гул или вой</b> при повороте руля — часто насос гидроусилителя или его ремень.</li><li><b>Горит значок руля</b> на панели — электроусилитель записал ошибку. Что он значит, разобрано в статье <a href="https://help.avtoelektrik-pro.kz/znachki/usilitel-rulya/" target="_blank" rel="noopener">значок усилителя руля</a>.</li></ul>
 </div><div class="tb tb-price"><h2>Цены на ремонт рулевой рейки</h2>
-<div class="price-box ceny-own" style="padding:12px 14px"><div class="price-row"><span style="hyphens:manual;overflow-wrap:normal">Ремонт рулевой рейки</span><span class="p">от 55 000 ₸</span></div><div class="price-row"><span style="hyphens:manual;overflow-wrap:normal">Ремонт электрической рейки</span><span class="p pt">после дефектовки</span></div><div class="price-row"><span style="hyphens:manual;overflow-wrap:normal">Замена рулевого наконечника</span><span class="p">от 2 000 ₸</span></div><div class="price-row"><span style="hyphens:manual;overflow-wrap:normal">Развал-схождение</span><span class="p">от 8 000 ₸</span></div><div class="price-row"><span style="hyphens:manual;overflow-wrap:normal">Проверка рейки на люфт</span><span class="p pt">после осмотра</span></div><div class="price-row"><span style="hyphens:manual;overflow-wrap:normal">Ремонт насоса и шлангов ГУР</span><span class="p pt">после осмотра</span></div><p class="muted" style="margin:10px 0 0;font-size:13.5px">Цены за работу, запчасти отдельно. Точную стоимость мастер называет до начала работы.</p></div>
+<div class="price-box ceny-own" style="padding:12px 14px"><div class="price-row"><span style="hyphens:manual;overflow-wrap:normal">Ремонт рулевой рейки</span><span class="p">от 55 000 ₸</span></div><div class="price-row"><span style="hyphens:manual;overflow-wrap:normal">Ремонт электрической рейки</span><span class="p pt">после дефектовки</span></div><div class="price-row"><span style="hyphens:manual;overflow-wrap:normal">Замена рулевого наконечника</span><span class="p">от 2 000 ₸</span></div><div class="price-row"><span style="hyphens:manual;overflow-wrap:normal">Развал-схождение</span><span class="p">от 8 000 ₸</span></div><div class="price-row"><span style="hyphens:manual;overflow-wrap:normal">Проверка рейки на люфт</span><span class="p pt">после осмотра</span></div><div class="price-row"><span style="hyphens:manual;overflow-wrap:normal">Ремонт насоса и шлангов ГУР</span><span class="p pt">после осмотра</span></div><p class="muted" style="margin:10px 0 0;font-size:13.5px">Цены за работу, запчасти отдельно. Точную стоимость мастер называет до начала работы.</p></div>
 </div><div class="tb tb-n"><h2>Гидро или электро: какая рейка у вас</h2>
 <p>От типа усилителя зависит, что проверять и как чинить. Узнать просто — откройте капот.</p><ul><li><b>Гидроусилитель (ГУР).</b> Под капотом есть бачок с жидкостью и насос, его крутит ремень от двигателя. Рейка работает на давлении жидкости. Чаще всего у таких реек течь и стук.</li><li><b>Электроусилитель в рейке (ЭУР).</b> Бачка нет, на самой рейке сидит электромотор с блоком. Кроме механики, здесь бывают отказы датчика момента, мотора, блока и ошибки по связи.</li><li><b>Электроусилитель в колонке.</b> Мотор стоит на рулевой колонке в салоне, а рейка чисто механическая. Стук здесь часто идёт из колонки или карданчика, а не из рейки.</li><li><b>Электрогидроусилитель (ЭГУР).</b> Бачок с жидкостью есть, но насос крутит электромотор, а не ремень.</li></ul><p>Если не уверены, скажите мастеру марку, модель и год — он подскажет по телефону.</p>
 </div><div class="tb tb-self"><h2>Что проверить самому</h2>
@@ -1271,7 +1275,7 @@ lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelecto
 <details class="q"><summary><span aria-hidden="true">🧭</span> Сколько прослужит рейка после ремонта?</summary><div class="a">Зависит от дорог, состояния пыльников и качества деталей. Одной цифры для всех машин нет. Целые пыльники и аккуратная езда по ямам продлевают жизнь рейки больше всего.</div></details>
 <details class="q"><summary><span aria-hidden="true">♻️</span> Поставили другую рейку, а стук остался. Почему?</summary><div class="a">Часто стучала не рейка, а то, что рядом: наконечник, тяга, карданчик рулевой колонки. Бывает и слабо затянутое крепление рейки. Начните с того, кто её ставил, и попросите показать люфт на подъёмнике.</div></details>
 <div class="fg"><span aria-hidden="true">💰</span> Цена и гарантия</div>
-<details class="q"><summary><span aria-hidden="true">💰</span> Сколько стоит ремонт рулевой рейки?</summary><div class="a">От 55 000 ₸. Цену мастер называет после проверки на машине и окончательно — после дефектовки, до ремонта.<!--ЖДЁМ:rejka_price--></div></details>
+<details class="q"><summary><span aria-hidden="true">💰</span> Сколько стоит ремонт рулевой рейки?</summary><div class="a">От 55 000 ₸. Цену мастер называет после проверки на машине и окончательно — после дефектовки, до ремонта.<!--ЖДЁМ:rejka_price--></div></details>
 <details class="q"><summary><span aria-hidden="true">➕</span> Может ли цена вырасти после разборки?</summary><div class="a">Внутри рейки не всё видно на машине. Если на дефектовке найдётся больше, мастер скажет, что именно и сколько это стоит, до начала ремонта.</div></details>
 <details class="q"><summary><span aria-hidden="true">🛡</span> Есть гарантия?</summary><div class="a">Да, ремонт с гарантией, она входит в стоимость.</div></details>
 </div>
@@ -1281,7 +1285,7 @@ lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelecto
 
 <section class="sec" id="kontakty">
   <div class="wrap">
-    <div class="sec-head"><span class="tag">Контакты</span><h2>Контакты</h2></div>
+    <div class="sec-head"><h2>Контакты</h2></div>
     <div class="grid g2" style="align-items:start">
       <div>
         <p style="font-size:19px;margin:0 0 6px"><b>📞 <a href="tel:+77021113003">+7 702 111 30 03</a></b></p>

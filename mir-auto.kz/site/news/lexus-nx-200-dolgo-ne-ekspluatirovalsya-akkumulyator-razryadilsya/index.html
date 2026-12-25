@@ -615,6 +615,7 @@ a{color:var(--link)}a:hover{color:var(--acc2)}
 .faq .q summary::after,.q summary::after{color:var(--acc2)}
 .prose a,.aside a:not(.btn),.crumbs a{color:var(--link)}
 .prose a:hover{color:var(--acc2)}
+.prose a.task{color:var(--tx);text-decoration:none}
 .hero .badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .hero .badges .badge{margin:0}
 .card,.svc,.price-box,.aside,.rev,.post-card,.news-card{box-shadow:0 1px 2px rgba(20,20,20,.04)}
@@ -681,12 +682,15 @@ a{color:var(--link)}a:hover{color:var(--acc2)}
 .fleet-box .fleet{margin:14px 0}
 /* задачи */
 .tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+@media(min-width:360px) and (max-width:531px){main:has(>.crumbs) .tasks{grid-template-columns:repeat(2,minmax(0,1fr))}main:has(>.crumbs) .tasks>:last-child:nth-child(odd){grid-column:1/-1}}
+.kn-w>.grid{clear:both}
+.scn-wrap>figcaption{margin-left:auto;margin-right:auto}
 .task{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;color:var(--tx)}
 .task .i{font-size:22px;line-height:1}
 .task b{display:block;font-size:15px}
 .task span{font-size:13px;color:var(--mut)}
 /* отзывы-скриншоты */
-.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.shots{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
 .shots img{flex:none;width:230px;height:auto;border-radius:14px;border:1px solid var(--ln);scroll-snap-align:start;background:#fff}
 /* длинный текст главной — виден начало, «Читать полностью» раскрывает (текст весь в HTML — индексируется) */
 .fold-t{position:absolute;opacity:0;pointer-events:none}
@@ -983,7 +987,7 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
 .sh-mini .mini .muted{font-size:13px;line-height:1.35;min-width:0}
 .kursy-b{margin-top:26px}.kursy-b h2{margin-bottom:6px}.kursy-b .sh-mini{margin-top:4px}
 .kursy-b .kc-pr{margin:12px 0 0;font-size:15px}
-footer .share{margin-top:14px}a.tel-in{cursor:pointer}h1 a.tel-in,h2 a.tel-in,h3 a.tel-in,h4 a.tel-in{color:inherit;text-decoration:none}h1 a.tel-in{white-space:nowrap}a.tel-in:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:3px}</style>
+footer .share{margin-top:14px}a.tel-in{cursor:pointer}h1 a.tel-in,h2 a.tel-in,h3 a.tel-in,h4 a.tel-in{color:inherit;text-decoration:none}h1 a.tel-in{white-space:nowrap}a.tel-in:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:3px}.prose li.zn{list-style:none;margin-left:-20px}</style>
 <link rel="preconnect" href="https://www.googletagmanager.com">
 <link rel="preconnect" href="https://mc.yandex.ru">
 <!-- Аналитика владельца сайта (project.json → counters) -->
@@ -993,7 +997,7 @@ footer .share{margin-top:14px}a.tel-in{cursor:pointer}h1 a.tel-in,h2 a.tel-in,h3
 <script>gtag('js',new Date());gtag('config','G-WLQXLPLET3');</script>
 <script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');ym(35382075,'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://mir-auto.kz/"}, {"@type": "ListItem", "position": 2, "name": "Новости", "item": "https://mir-auto.kz/news"}, {"@type": "ListItem", "position": 3, "name": "Lexus NX 200 долго не эксплуатировался — аккумулятор разрядился", "item": "https://mir-auto.kz/news/lexus-nx-200-dolgo-ne-ekspluatirovalsya-akkumulyator-razryadilsya"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Lexus NX 200 долго не эксплуатировался — аккумулятор разрядился", "datePublished": "2026-09-30", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "Мир Авто", "url": "https://mir-auto.kz"}, "publisher": {"@type": "Organization", "name": "Мир Авто", "logo": {"@type": "ImageObject", "url": "https://mir-auto.kz/assets/icon-512.png"}}, "image": ["https://mir-auto.kz/assets/img/71e4b9dad7a6ce19061d.png"], "mainEntityOfPage": "https://mir-auto.kz/news/lexus-nx-200-dolgo-ne-ekspluatirovalsya-akkumulyator-razryadilsya"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Lexus NX 200 долго не эксплуатировался — аккумулятор разрядился", "datePublished": "2026-09-30", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Мир Авто", "url": "https://mir-auto.kz"}, "publisher": {"@type": "Organization", "name": "Мир Авто", "logo": {"@type": "ImageObject", "url": "https://mir-auto.kz/assets/icon-512.png"}}, "image": ["https://mir-auto.kz/assets/img/71e4b9dad7a6ce19061d.png"], "mainEntityOfPage": "https://mir-auto.kz/news/lexus-nx-200-dolgo-ne-ekspluatirovalsya-akkumulyator-razryadilsya"}</script>
 <link rel="preload" href="/assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var d=document.documentElement;function f(){var r=document.querySelector('header.bar .row');if(!r)return;if(matchMedia('(max-width:820px)').matches){if(d.classList.contains('nav-fold'))d.classList.remove('nav-fold');return}d.classList.remove('nav-fold');var R=r.getBoundingClientRect().right,m=0,k=r.children;for(var i=0;i<k.length;i++){var b=k[i].getBoundingClientRect();if(b.width&&b.right>m)m=b.right}if(m>R+1)d.classList.add('nav-fold')}document.addEventListener('DOMContentLoaded',f);addEventListener('resize',f);addEventListener('load',f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f)})();</script>
 <style>@media(min-width:821px){html:not(.nav-fold) header.bar nav.menu{gap:12px}}</style>
@@ -1094,28 +1098,40 @@ setup();at(900,start)})();</script>
       <!--hero--><style>.mfx{position:absolute;left:0;right:0;top:0;height:540px;max-height:100%;overflow:hidden;pointer-events:none;z-index:-1;opacity:var(--mfx-o,1);background:radial-gradient(30% 36% at 68% 0%,color-mix(in srgb,var(--acc) 9%,transparent),transparent 100%)}:has(>.mfx){position:relative;isolation:isolate}@media (min-width:821px){.x2 .hero-tx:has(>.mfx){position:static;isolation:auto}.x2:has(.mfx){position:relative;isolation:isolate}.x2 .mfx{height:100%}}:has(>.mfx)>:is(p,.meta,nav){text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 9px var(--bg)}:has(>.mfx) :is(.btn,.cta,.cta a){text-shadow:none}html.js .prose.reveal{opacity:1;transform:none;transition:none;animation:none}.mfx>svg{position:absolute;fill:none;stroke:var(--acc);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.mfx .p1{right:0;top:0}.mfx .p2{left:0;top:170px}.mfx .p3{right:0;top:330px}.mfx .l{opacity:.2}.mfx .r{opacity:.55;stroke-width:2.4;stroke-dasharray:9 91;animation:mfx-run 4.2s linear infinite}.mfx .d{fill:var(--acc);stroke:none;opacity:.4;animation:mfx-float 4s ease-in-out infinite alternate}@keyframes mfx-run{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}@keyframes mfx-float{to{transform:translateY(-9px);opacity:.12}}@media (prefers-reduced-motion:reduce){.mfx *{animation:none!important}}</style><div class="mfx mfx-traces" aria-hidden="true"><svg class="p1" width="200" height="230" viewBox="0 0 200 230"><path class="l" d="M200 18H156q-12 0-12 12v32q0 12-12 12H98"/><path class="r" pathLength="100" style="animation-delay:-0.0s" d="M200 18H156q-12 0-12 12v32q0 12-12 12H98"/><path class="l" d="M200 104h-24q-12 0-12 12v56q0 12-12 12h-34"/><path class="r" pathLength="100" style="animation-delay:-1.3s" d="M200 104h-24q-12 0-12 12v56q0 12-12 12h-34"/><path class="l" d="M62 0v14q0 12 12 12h30"/><path class="r" pathLength="100" style="animation-delay:-2.6s" d="M62 0v14q0 12 12 12h30"/><circle class="d" style="animation-delay:-0.0s" cx="98" cy="74" r="3"/><circle class="d" style="animation-delay:-0.7s" cx="118" cy="184" r="3"/><circle class="d" style="animation-delay:-1.4s" cx="104" cy="26" r="2.5"/><circle class="d" style="animation-delay:-2.1s" cx="178" cy="60" r="2"/><circle class="d" style="animation-delay:-2.8s" cx="138" cy="140" r="1.8"/></svg><svg class="p2" width="130" height="250" viewBox="0 0 130 250"><path class="l" d="M0 26h28q12 0 12 12v48q0 12 12 12h30"/><path class="r" pathLength="100" style="animation-delay:-0.0s" d="M0 26h28q12 0 12 12v48q0 12 12 12h30"/><path class="l" d="M0 176h16q12 0 12 12v62"/><path class="r" pathLength="100" style="animation-delay:-1.3s" d="M0 176h16q12 0 12 12v62"/><circle class="d" style="animation-delay:-0.0s" cx="82" cy="98" r="3"/><circle class="d" style="animation-delay:-0.7s" cx="58" cy="44" r="2"/><circle class="d" style="animation-delay:-1.4s" cx="22" cy="132" r="1.6"/></svg><svg class="p3" width="190" height="130" viewBox="0 0 190 130"><path class="l" d="M190 36h-52q-12 0-12 12v26q0 12-12 12H58"/><path class="r" pathLength="100" style="animation-delay:-0.0s" d="M190 36h-52q-12 0-12 12v26q0 12-12 12H58"/><path class="l" d="M190 108h-30q-12 0-12 12v10"/><path class="r" pathLength="100" style="animation-delay:-1.3s" d="M190 108h-30q-12 0-12 12v10"/><circle class="d" style="animation-delay:-0.0s" cx="58" cy="86" r="3"/><circle class="d" style="animation-delay:-0.7s" cx="150" cy="62" r="2"/></svg></div><!--/hero-->
 <h1>Lexus NX 200 долго не эксплуатировался — аккумулятор разрядился</h1>
       <div class="meta"><span>📅 <time datetime="2026-09-30">30 сентября 2026</time></span><span>Мир Авто</span></div>
-      <picture><source type="image/webp" srcset="/assets/img/71e4b9dad7a6ce19061d-c800.webp 800w, /assets/img/71e4b9dad7a6ce19061d.webp 1536w" sizes="(min-width:1000px) 1100px, 100vw"><img width="1536" height="1024" data-sp="1" fetchpriority="high" class="cover" src="/assets/img/71e4b9dad7a6ce19061d.png" alt="прикурить авто после долгого простоя" loading="eager" decoding="async"></picture>
+      <style>.kn{position:relative;width:100%;aspect-ratio:12/5;margin:12px 0 14px;border-radius:18px;overflow:hidden;border:1px solid var(--ln);background:#0b0f16;isolation:isolate}.kn img,.kn video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;margin:0;border-radius:0;max-width:none}.kn video{opacity:0;transition:opacity .6s;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px)}.kn.on video{opacity:1}
+.kn-s{margin:4px 0 16px}@font-face{font-style:normal;font-family:'Unbounded Zapas';font-weight:600 900;src:local('Arial'),local('Arimo'),local('Roboto'),local('Liberation Sans');size-adjust:144%;unicode-range:U+0020-0021,U+002C,U+002E-002F,U+003A-003B,U+00A0,U+00AB,U+00BB,U+0400-045F,U+2013-2014}</style><div class="kn kn-s"><img src="/assets/video/vs-prikur_buster.webp?v=f34d32" alt="Севший аккумулятор подключают к пусковому устройству, по проводам идёт ток" width="960" height="400" fetchpriority="high" decoding="async"><video aria-hidden="true" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" data-src="/assets/video/vs-prikur_buster.mp4?v=5edd70"></video></div><script>(function(){if(window.__kn)return;window.__kn=1;var c=navigator.connection||{},K=[],st=0;if(c.saveData||/2g/.test(c.effectiveType||'')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+function pl(h){var v=h.v;if(!h.vis||document.hidden||v.error||!v.paused)return;v.muted=true;if(!v.getAttribute('src'))v.src=v.dataset.src;var p=v.play();p&&p.catch&&p.catch(function(){})}
+function all(){K.forEach(pl)}
+function go(){if(st)return;if(document.readyState=='loading'){document.addEventListener('DOMContentLoaded',go);return}st=1;
+[].forEach.call(document.querySelectorAll('.kn,.hg,.hs-kv'),function(e){var v=e.querySelector('video'),h={v:v,vis:0};if(!v)return;K.push(h);v.addEventListener('playing',function(){e.classList.add('on')},{once:true});
+if(window.IntersectionObserver)new IntersectionObserver(function(x){h.vis=x[x.length-1].isIntersecting;h.vis?pl(h):v.pause()},{threshold:.2}).observe(e);else{h.vis=1;pl(h)}});
+['visibilitychange','prerenderingchange'].forEach(function(x){document.addEventListener(x,all)});['pageshow','focus','scroll','touchstart','touchend','click'].forEach(function(x){addEventListener(x,all,{passive:true})});
+var n=0,t=setInterval(function(){all();if(++n>12)clearInterval(t)},1500)}
+function d(){setTimeout(go,900)}document.readyState=='complete'?d():addEventListener('load',d);setTimeout(go,2800)})()</script>
       <div class="prose"><p>Владелец <strong>Lexus NX 200</strong> обратился за помощью: автомобиль длительное время находился без движения, а когда понадобилось снова воспользоваться машиной, двигатель уже не запускался. 🔋 Аккумулятор разрядился настолько, что его мощности оказалось недостаточно для нормальной прокрутки стартера.</p>
 <p>Был выполнен <strong>выезд для прикуривания автомобиля</strong>.</p>
 <div class="tb tb-n"><h2>🔋 Почему разрядился аккумулятор</h2>
 <p>Даже когда автомобиль просто стоит на парковке, часть электронных систем продолжает потреблять небольшое количество электроэнергии. В современных автомобилях это могут быть:</p>
-<ul><li>🔹 охранная система и штатная сигнализация;</li><li>🔹 бесключевой доступ;</li><li>🔹 блоки управления;</li><li>🔹 телематическое оборудование;</li><li>🔹 дополнительная сигнализация или другое установленное оборудование.</li></ul>
+<ul><li class="zn">🔹 охранная система и штатная сигнализация;</li><li class="zn">🔹 бесключевой доступ;</li><li class="zn">🔹 блоки управления;</li><li class="zn">🔹 телематическое оборудование;</li><li class="zn">🔹 дополнительная сигнализация или другое установленное оборудование.</li></ul>
 <p>При исправном и полностью заряженном аккумуляторе такое потребление обычно не вызывает проблем. Но если автомобиль <strong>Lexus NX 200 долго находится без движения</strong>, особенно при уже частично разряженной или возрастной АКБ, напряжение постепенно может опуститься до уровня, при котором запустить двигатель уже невозможно.</p>
 </div><div class="tb tb-n"><h2>⚡ Прикурили Lexus NX 200 с выездом</h2>
 <p>После прибытия на место проверили состояние автомобиля и выполнили безопасное подключение оборудования для запуска двигателя.</p>
-<ul><li>⚙️ <strong>Что было сделано:</strong></li><li>🔋 проверено состояние разряженного аккумулятора;</li><li>⚡ подключено пусковое оборудование;</li><li>🚗 выполнен запуск двигателя Lexus NX 200;</li><li>📊 после запуска проверена работа системы зарядки.</li></ul>
+<ul><li class="zn">⚙️ <strong>Что было сделано:</strong></li><li class="zn">🔋 проверено состояние разряженного аккумулятора;</li><li class="zn">⚡ подключено пусковое оборудование;</li><li class="zn">🚗 выполнен запуск двигателя Lexus NX 200;</li><li class="zn">📊 после запуска проверена работа системы зарядки.</li></ul>
+<picture><source type="image/webp" srcset="/assets/img/71e4b9dad7a6ce19061d-c800.webp 800w, /assets/img/71e4b9dad7a6ce19061d.webp 1536w" sizes="(min-width:1000px) 1100px, 100vw"><img width="1536" height="1024" data-sp="1" style="width:min(100%,959px)" class="cover" src="/assets/img/71e4b9dad7a6ce19061d.png" alt="прикурить авто после долгого простоя" loading="lazy" fetchpriority="auto" decoding="async"></picture>
 <p>Автомобиль успешно завелся и снова был готов к эксплуатации.</p>
 </div><div class="tb tb-n"><h2>⚠️ Долгая стоянка автомобиля — частая причина разряда АКБ</h2>
 <p>Если машина несколько недель или дольше практически не используется, аккумулятор продолжает постепенно разряжаться. Особенно часто проблема проявляется после длительной стоянки автомобиля на парковке, во дворе или в паркинге.</p>
 <p>При этом разряженный аккумулятор не всегда означает, что его сразу необходимо менять. Сначала желательно проверить состояние АКБ и напряжение зарядки от генератора.</p>
 <p>Если же аккумулятор снова быстро разряжается после полной зарядки, стоит дополнительно проверить автомобиль на <strong>утечку тока и наличие повышенного потребителя</strong>.</p>
+
+<div class="kn-s kn"><img src="/assets/video/vs-kurs_multimetr.webp?v=338458" alt="Щупы мультиметра на клеммах аккумулятора, прибор показывает заряд" width="960" height="400" loading="lazy" decoding="async"><video aria-hidden="true" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" data-src="/assets/video/vs-kurs_multimetr.mp4?v=008999"></video></div>
 </div><div class="tb tb-n"><h2>🛠 Не заводится автомобиль из-за аккумулятора?</h2>
 <p>Если машина стоит с разряженным аккумулятором и двигатель не запускается, можно вызвать специалиста для запуска автомобиля на месте.</p>
 <p>Оказываем услугу <strong><a href="/prikurit-i-zavesti-avto-astana">прикурить авто</a> с выездом</strong>. Это удобно, когда автомобиль находится:</p>
-<ul><li>📍 во дворе дома;</li><li>🏢 на парковке или в подземном паркинге;</li><li>🏠 возле дома или офиса;</li></ul>
-<p>🅿️ после продолжительной стоянки;</p>
-<p>🚘 в месте, откуда невозможно самостоятельно уехать.</p>
-<p>В случае с <strong>Lexus NX 200</strong> причиной обращения стала именно длительная стоянка автомобиля. После подключения пускового оборудования двигатель был успешно запущен.</p><h3>❓ Частые вопросы</h3>
+<ul><li class="zn">📍 во дворе дома;</li><li class="zn">🏢 на парковке или в подземном паркинге;</li><li class="zn">🏠 возле дома или офиса;</li><li class="zn">🅿️ после продолжительной стоянки;</li><li class="zn">🚘 в месте, откуда невозможно самостоятельно уехать.</li></ul>
+<p>В случае с <strong>Lexus NX 200</strong> причиной обращения стала именно длительная стоянка автомобиля. После подключения пускового оборудования двигатель был успешно запущен.</p>
+<div class="kn-s kn"><img src="/assets/video/vs-prikur_zaryad.webp?v=ce1bc5" alt="Генератор заряжает аккумулятор: стрелка заряда уходит в зелёную зону, красная лампа гаснет" width="960" height="400" loading="lazy" decoding="async"><video aria-hidden="true" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" data-src="/assets/video/vs-prikur_zaryad.mp4?v=d64880"></video></div>
+<h3>❓ Частые вопросы</h3>
 <p><strong>Можно ли прикурить Lexus NX 200 при полностью разряженном аккумуляторе?</strong></p>
 <p>В большинстве случаев — да. Перед запуском желательно оценить состояние аккумулятора и правильно подключить пусковое оборудование.</p>
 <p><strong>Почему аккумулятор сел, если автомобиль просто стоял?</strong></p>
@@ -1144,10 +1160,10 @@ setup();at(900,start)})();</script>
     </div></aside>
   </div>
 </section>
-<section class="sec ask-sec" style="padding:18px 0 0"><div class="wrap"><div class="askblock"><div class="askblock-txt"><b><span aria-hidden="true">🧭</span> Что случилось с машиной?</b><span>Выберите симптом или опишите своими словами — помощник подскажет, что проверить самому, и передаст мастеру.</span></div><button type="button" class="pbot-open askblock-btn" data-page="">💬 Разобрать с помощником</button></div><div class="sh-mini"><a class="mini" href="https://help.avtoelektrik-pro.kz/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">📱</span><b>Напарник автоэлектрика</b><span class="muted">Опишите неисправность — разберём по шагам</span></a><a class="mini" href="https://help.avtoelektrik-pro.kz/kody/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🔢</span><b>Коды ошибок OBD-II</b><span class="muted">Что значит ваш код и что делать</span></a><a class="mini" href="https://help.avtoelektrik-pro.kz/kursy/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🎓</span><b>Курсы автоэлектрика</b><span class="muted">Уроки без регистрации</span></a></div></div></section><section class="sec band-s" id="po-teme">
+<section class="sec ask-sec" style="padding:18px 0 20px"><div class="wrap"><div class="askblock"><div class="askblock-txt"><b><span aria-hidden="true">🧭</span> Что случилось с машиной?</b><span>Выберите симптом или опишите своими словами — помощник подскажет, что проверить самому, и передаст мастеру.</span></div><button type="button" class="pbot-open askblock-btn" data-page="">💬 Разобрать с помощником</button></div><div class="sh-mini"><a class="mini" href="https://help.avtoelektrik-pro.kz/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">📱</span><b>Напарник автоэлектрика</b><span class="muted">Опишите неисправность — разберём по шагам</span></a><a class="mini" href="https://help.avtoelektrik-pro.kz/kody/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🔢</span><b>Коды ошибок OBD-II</b><span class="muted">Что значит ваш код и что делать</span></a><a class="mini" href="https://help.avtoelektrik-pro.kz/kursy/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🎓</span><b>Курсы автоэлектрика</b><span class="muted">Уроки без регистрации</span></a></div></div></section><section class="sec band-s" id="po-teme">
   <div class="wrap">
-    <div class="sec-head"><span class="tag">По теме</span><h2>По теме</h2></div>
-    <div class="tasks"><a class="task reveal" href="/prikurit-i-zavesti-avto-astana"><span class="i">🔋</span><span><b>Прикурить авто</b><span>запустим на месте, 12/24 В</span></span></a><a class="task reveal" href="/avtoelektrik-astana"><span class="i">⚡</span><span><b style="--l:12">Автоэлектрик</b><span>проводка, утечка тока, свет</span></span></a><a class="task reveal" href="/vskrytie-avto-astana"><span class="i">🔓</span><span><b>Вскрытие авто в Астане</b><span>без повреждений, от 8 000 ₸</span></span></a></div>
+    <div class="sec-head"><h2>По теме</h2></div>
+    <div class="tasks"><a class="task reveal" href="/prikurit-i-zavesti-avto-astana"><span class="i">🔋</span><span><b>Прикурить авто</b><span>запустим на месте, 12/24 В</span></span></a><a class="task reveal" href="/avtoelektrik-astana"><span class="i">⚡</span><span><b style="--l:12">Автоэлектрик</b><span>проводка, утечка тока, свет</span></span></a><a class="task reveal" href="/vskrytie-avto-astana"><span class="i">🔓</span><span><b>Вскрытие авто в Астане</b><span>без повреждений, от 8 000 ₸</span></span></a></div>
   </div>
 </section>
 <section class="sec" id="eshche">
@@ -1161,7 +1177,7 @@ setup();at(900,start)})();</script>
 </section>
 <section class="sec" id="kontakty">
   <div class="wrap">
-    <div class="sec-head"><span class="tag">Контакты</span><h2>Контакты</h2></div>
+    <div class="sec-head"><h2>Контакты</h2></div>
     <div class="grid g2" style="align-items:start">
       <div>
         <p style="font-size:19px;margin:0 0 6px"><b>📞 <a href="tel:+77011311163">+7 701 131 11 63</a></b></p>

@@ -619,6 +619,7 @@ a{color:var(--link)}a:hover{color:var(--acc2)}
 .faq .q summary::after,.q summary::after{color:var(--acc2)}
 .prose a,.aside a:not(.btn),.crumbs a{color:var(--link)}
 .prose a:hover{color:var(--acc2)}
+.prose a.task{color:var(--tx);text-decoration:none}
 .hero .badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .hero .badges .badge{margin:0}
 .card,.svc,.price-box,.aside,.rev,.post-card,.news-card{box-shadow:0 1px 2px rgba(20,20,20,.04)}
@@ -685,12 +686,15 @@ a{color:var(--link)}a:hover{color:var(--acc2)}
 .fleet-box .fleet{margin:14px 0}
 /* задачи */
 .tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+@media(min-width:360px) and (max-width:531px){main:has(>.crumbs) .tasks{grid-template-columns:repeat(2,minmax(0,1fr))}main:has(>.crumbs) .tasks>:last-child:nth-child(odd){grid-column:1/-1}}
+.kn-w>.grid{clear:both}
+.scn-wrap>figcaption{margin-left:auto;margin-right:auto}
 .task{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;color:var(--tx)}
 .task .i{font-size:22px;line-height:1}
 .task b{display:block;font-size:15px}
 .task span{font-size:13px;color:var(--mut)}
 /* отзывы-скриншоты */
-.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.shots{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
 .shots img{flex:none;width:230px;height:auto;border-radius:14px;border:1px solid var(--ln);scroll-snap-align:start;background:#fff}
 /* длинный текст главной — виден начало, «Читать полностью» раскрывает (текст весь в HTML — индексируется) */
 .fold-t{position:absolute;opacity:0;pointer-events:none}
@@ -1168,14 +1172,14 @@ function d(){setTimeout(go,900)}document.readyState=='complete'?d():addEventList
     
   </div>
 </section>
-<section class="sec ask-sec" style="padding:18px 0 0"><div class="wrap"><div class="askblock"><div class="askblock-txt"><b><span aria-hidden="true">🧭</span> Нужен новый аккумулятор?</b><span>Напишите марку, модель и год или пришлите фото старой батареи — подскажу, какой нужен и что проверить, прежде чем менять.</span></div><button type="button" class="pbot-open askblock-btn" data-page="/akkumulyatory-s-dostavkoj-astana">💬 Разобрать с помощником</button></div><div class="sh-mini"><a class="mini" href="https://help.avtoelektrik-pro.kz/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">📱</span><b>Напарник автоэлектрика</b><span class="muted">Опишите неисправность — разберём по шагам</span></a><a class="mini" href="https://help.avtoelektrik-pro.kz/kody/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🔢</span><b>Коды ошибок OBD-II</b><span class="muted">Что значит ваш код и что делать</span></a><a class="mini" href="https://help.avtoelektrik-pro.kz/kursy/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🎓</span><b>Курсы автоэлектрика</b><span class="muted">Уроки без регистрации</span></a></div></div></section>
+<section class="sec ask-sec" style="padding:18px 0 20px"><div class="wrap"><div class="askblock"><div class="askblock-txt"><b><span aria-hidden="true">🧭</span> Нужен новый аккумулятор?</b><span>Напишите марку, модель и год или пришлите фото старой батареи — подскажу, какой нужен и что проверить, прежде чем менять.</span></div><button type="button" class="pbot-open askblock-btn" data-page="/akkumulyatory-s-dostavkoj-astana">💬 Разобрать с помощником</button></div><div class="sh-mini"><a class="mini" href="https://help.avtoelektrik-pro.kz/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">📱</span><b>Напарник автоэлектрика</b><span class="muted">Опишите неисправность — разберём по шагам</span></a><a class="mini" href="https://help.avtoelektrik-pro.kz/kody/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🔢</span><b>Коды ошибок OBD-II</b><span class="muted">Что значит ваш код и что делать</span></a><a class="mini" href="https://help.avtoelektrik-pro.kz/kursy/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🎓</span><b>Курсы автоэлектрика</b><span class="muted">Уроки без регистрации</span></a></div></div></section>
 <section class="sec">
   <div class="wrap two-col">
     <div>
       <div class="prose reveal"><div class="tb tb-n"><h2>Когда пора менять аккумулятор</h2>
 <ul><li><b>Стартер крутит всё медленнее</b>, и даже после ночи на зарядке утром машина заводится с трудом.</li><li><b>Батарее несколько зим.</b> Ёмкость падает с возрастом, и первый сильный мороз это показывает.</li><li><b>Корпус вздулся, треснул, на нём потёки.</b> Такой аккумулятор не заряжают и не прикуривают — только замена.</li><li><b>Батарею глубоко посадили</b> — например, машина неделю простояла с включённым светом в мороз. После такого аккумулятор часто так и не набирает прежнюю ёмкость.</li><li><b>Проверка тестером показала, что батарея не держит нагрузку</b>, а утечки тока и проблем с зарядкой нет.</li></ul>
 </div><div class="tb tb-price"><h2>Цены на аккумуляторы</h2>
-<div class="price-box ceny-own" style="padding:12px 14px"><div class="price-row"><span style="hyphens:manual;overflow-wrap:normal">Аккумулятор 60 А·ч</span><span class="p">от 30 000 ₸</span></div><div class="price-row"><span style="hyphens:manual;overflow-wrap:normal">Аккумулятор 75 А·ч</span><span class="p">от 39 000 ₸</span></div><div class="price-row"><span style="hyphens:manual;overflow-wrap:normal">Грузовой аккумулятор 190 А·ч</span><span class="p">от 110 000 ₸</span></div><div class="price-row"><span style="hyphens:manual;overflow-wrap:normal">Доставка и установка</span><span class="p pt">по адресу и машине</span></div><p class="muted" style="margin:10px 0 0;font-size:13.5px">Цена зависит от марки и ёмкости. Точную мастер называет по телефону, до приезда.</p></div>
+<div class="price-box ceny-own" style="padding:12px 14px"><div class="price-row"><span style="hyphens:manual;overflow-wrap:normal">Аккумулятор 60 А·ч</span><span class="p">от 30 000 ₸</span></div><div class="price-row"><span style="hyphens:manual;overflow-wrap:normal">Аккумулятор 75 А·ч</span><span class="p">от 39 000 ₸</span></div><div class="price-row"><span style="hyphens:manual;overflow-wrap:normal">Грузовой аккумулятор 190 А·ч</span><span class="p">от 110 000 ₸</span></div><div class="price-row"><span style="hyphens:manual;overflow-wrap:normal">Доставка и установка</span><span class="p pt">по адресу и машине</span></div><p class="muted" style="margin:10px 0 0;font-size:13.5px">Цена зависит от марки и ёмкости. Точную мастер называет по телефону, до приезда.</p></div>
 </div><div class="tb tb-n"><h2>Сначала убедитесь, что дело в аккумуляторе</h2>
 <p>Новый аккумулятор не поможет, если батарею по ночам высасывает какой-то потребитель или генератор не заряжает её на ходу. Через неделю сядет и новая. Что можно проверить самому:</p><ul><li><b>Клеммы.</b> Пошевелите их рукой. Болтаются или покрыты белым налётом — почистите и подтяните, это бывает вся причина.</li><li><b>Напряжение утром</b>, до пуска, если есть мультиметр. Около 12,6 В и выше — батарея заряжена, около 12,2 В и ниже — заметно разряжена.</li><li><b>Дата на корпусе.</b> На крышке или боку батареи выбита или наклеена дата выпуска — так видно, сколько ей на самом деле.</li><li><b>Что осталось включённым.</b> Свет в багажнике, регистратор, подключённый напрямую, недавно поставленная <a href="/ustanovka-signalizacii-astana">сигнализация</a> или магнитола.</li></ul><p>Проверку аккумулятора нагрузочным тестером, зарядку, поиск утечки тока и проверку генератора делает <a href="/avtoelektrik-astana">автоэлектрик в Астане</a> — с выездом. Если нужно завестись прямо сейчас, сначала <a href="/prikurit-i-zavesti-avto-astana">прикурить и завести</a>, а аккумулятор подобрать спокойно.</p>
 </div><div class="tb tb-n"><h2>Менять батарею, заряжать или искать причину</h2>
@@ -1291,7 +1295,7 @@ lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelecto
 
 <section class="sec" id="kontakty">
   <div class="wrap">
-    <div class="sec-head"><span class="tag">Контакты</span><h2>Контакты</h2></div>
+    <div class="sec-head"><h2>Контакты</h2></div>
     <div class="grid g2" style="align-items:start">
       <div>
         <p style="font-size:19px;margin:0 0 6px"><b>📞 <a href="tel:+77087718050">+7 708 771 80 50</a></b></p>

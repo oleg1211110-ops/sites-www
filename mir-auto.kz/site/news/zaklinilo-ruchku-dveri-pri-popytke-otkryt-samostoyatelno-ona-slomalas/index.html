@@ -615,6 +615,7 @@ a{color:var(--link)}a:hover{color:var(--acc2)}
 .faq .q summary::after,.q summary::after{color:var(--acc2)}
 .prose a,.aside a:not(.btn),.crumbs a{color:var(--link)}
 .prose a:hover{color:var(--acc2)}
+.prose a.task{color:var(--tx);text-decoration:none}
 .hero .badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .hero .badges .badge{margin:0}
 .card,.svc,.price-box,.aside,.rev,.post-card,.news-card{box-shadow:0 1px 2px rgba(20,20,20,.04)}
@@ -681,12 +682,15 @@ a{color:var(--link)}a:hover{color:var(--acc2)}
 .fleet-box .fleet{margin:14px 0}
 /* задачи */
 .tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+@media(min-width:360px) and (max-width:531px){main:has(>.crumbs) .tasks{grid-template-columns:repeat(2,minmax(0,1fr))}main:has(>.crumbs) .tasks>:last-child:nth-child(odd){grid-column:1/-1}}
+.kn-w>.grid{clear:both}
+.scn-wrap>figcaption{margin-left:auto;margin-right:auto}
 .task{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;color:var(--tx)}
 .task .i{font-size:22px;line-height:1}
 .task b{display:block;font-size:15px}
 .task span{font-size:13px;color:var(--mut)}
 /* отзывы-скриншоты */
-.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.shots{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
 .shots img{flex:none;width:230px;height:auto;border-radius:14px;border:1px solid var(--ln);scroll-snap-align:start;background:#fff}
 /* длинный текст главной — виден начало, «Читать полностью» раскрывает (текст весь в HTML — индексируется) */
 .fold-t{position:absolute;opacity:0;pointer-events:none}
@@ -983,7 +987,7 @@ html.nav-fold nav.menu{display:none}html.nav-fold .burger{display:flex}html.nav-
 .sh-mini .mini .muted{font-size:13px;line-height:1.35;min-width:0}
 .kursy-b{margin-top:26px}.kursy-b h2{margin-bottom:6px}.kursy-b .sh-mini{margin-top:4px}
 .kursy-b .kc-pr{margin:12px 0 0;font-size:15px}
-footer .share{margin-top:14px}a.tel-in{cursor:pointer}h1 a.tel-in,h2 a.tel-in,h3 a.tel-in,h4 a.tel-in{color:inherit;text-decoration:none}h1 a.tel-in{white-space:nowrap}a.tel-in:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:3px}</style>
+footer .share{margin-top:14px}a.tel-in{cursor:pointer}h1 a.tel-in,h2 a.tel-in,h3 a.tel-in,h4 a.tel-in{color:inherit;text-decoration:none}h1 a.tel-in{white-space:nowrap}a.tel-in:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:3px}.prose li.zn{list-style:none;margin-left:-20px}</style>
 <link rel="preconnect" href="https://www.googletagmanager.com">
 <link rel="preconnect" href="https://mc.yandex.ru">
 <!-- Аналитика владельца сайта (project.json → counters) -->
@@ -993,7 +997,7 @@ footer .share{margin-top:14px}a.tel-in{cursor:pointer}h1 a.tel-in,h2 a.tel-in,h3
 <script>gtag('js',new Date());gtag('config','G-WLQXLPLET3');</script>
 <script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');ym(35382075,'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://mir-auto.kz/"}, {"@type": "ListItem", "position": 2, "name": "Новости", "item": "https://mir-auto.kz/news"}, {"@type": "ListItem", "position": 3, "name": "Заклинило ручку двери — при попытке открыть самостоятельно она сломалась", "item": "https://mir-auto.kz/news/zaklinilo-ruchku-dveri-pri-popytke-otkryt-samostoyatelno-ona-slomalas"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Заклинило ручку двери — при попытке открыть самостоятельно она сломалась", "datePublished": "2026-09-30", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "Мир Авто", "url": "https://mir-auto.kz"}, "publisher": {"@type": "Organization", "name": "Мир Авто", "logo": {"@type": "ImageObject", "url": "https://mir-auto.kz/assets/icon-512.png"}}, "image": ["https://mir-auto.kz/assets/img/2b7a0170ef2de5d35b1f.png"], "mainEntityOfPage": "https://mir-auto.kz/news/zaklinilo-ruchku-dveri-pri-popytke-otkryt-samostoyatelno-ona-slomalas"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Заклинило ручку двери — при попытке открыть самостоятельно она сломалась", "datePublished": "2026-09-30", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Мир Авто", "url": "https://mir-auto.kz"}, "publisher": {"@type": "Organization", "name": "Мир Авто", "logo": {"@type": "ImageObject", "url": "https://mir-auto.kz/assets/icon-512.png"}}, "image": ["https://mir-auto.kz/assets/img/2b7a0170ef2de5d35b1f.png"], "mainEntityOfPage": "https://mir-auto.kz/news/zaklinilo-ruchku-dveri-pri-popytke-otkryt-samostoyatelno-ona-slomalas"}</script>
 <link rel="preload" href="/assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var d=document.documentElement;function f(){var r=document.querySelector('header.bar .row');if(!r)return;if(matchMedia('(max-width:820px)').matches){if(d.classList.contains('nav-fold'))d.classList.remove('nav-fold');return}d.classList.remove('nav-fold');var R=r.getBoundingClientRect().right,m=0,k=r.children;for(var i=0;i<k.length;i++){var b=k[i].getBoundingClientRect();if(b.width&&b.right>m)m=b.right}if(m>R+1)d.classList.add('nav-fold')}document.addEventListener('DOMContentLoaded',f);addEventListener('resize',f);addEventListener('load',f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f)})();</script>
 <style>@media(min-width:821px){html:not(.nav-fold) header.bar nav.menu{gap:12px}}</style>
@@ -1094,13 +1098,23 @@ setup();at(900,start)})();</script>
       <!--hero--><style>.mfx{position:absolute;left:0;right:0;top:0;height:540px;max-height:100%;overflow:hidden;pointer-events:none;z-index:-1;opacity:var(--mfx-o,1);background:radial-gradient(30% 36% at 68% 0%,color-mix(in srgb,var(--acc) 9%,transparent),transparent 100%)}:has(>.mfx){position:relative;isolation:isolate}@media (min-width:821px){.x2 .hero-tx:has(>.mfx){position:static;isolation:auto}.x2:has(.mfx){position:relative;isolation:isolate}.x2 .mfx{height:100%}}:has(>.mfx)>:is(p,.meta,nav){text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 9px var(--bg)}:has(>.mfx) :is(.btn,.cta,.cta a){text-shadow:none}html.js .prose.reveal{opacity:1;transform:none;transition:none;animation:none}.mfx>svg{position:absolute;fill:none;stroke:var(--acc);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.mfx .p1{right:0;top:0}.mfx .p2{left:0;top:170px}.mfx .p3{right:0;top:330px}.mfx .l{opacity:.2}.mfx .r{opacity:.55;stroke-width:2.4;stroke-dasharray:9 91;animation:mfx-run 4.2s linear infinite}.mfx .d{fill:var(--acc);stroke:none;opacity:.4;animation:mfx-float 4s ease-in-out infinite alternate}@keyframes mfx-run{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}@keyframes mfx-float{to{transform:translateY(-9px);opacity:.12}}@media (prefers-reduced-motion:reduce){.mfx *{animation:none!important}}</style><div class="mfx mfx-traces" aria-hidden="true"><svg class="p1" width="200" height="230" viewBox="0 0 200 230"><path class="l" d="M200 18H156q-12 0-12 12v32q0 12-12 12H98"/><path class="r" pathLength="100" style="animation-delay:-0.0s" d="M200 18H156q-12 0-12 12v32q0 12-12 12H98"/><path class="l" d="M200 104h-24q-12 0-12 12v56q0 12-12 12h-34"/><path class="r" pathLength="100" style="animation-delay:-1.3s" d="M200 104h-24q-12 0-12 12v56q0 12-12 12h-34"/><path class="l" d="M62 0v14q0 12 12 12h30"/><path class="r" pathLength="100" style="animation-delay:-2.6s" d="M62 0v14q0 12 12 12h30"/><circle class="d" style="animation-delay:-0.0s" cx="98" cy="74" r="3"/><circle class="d" style="animation-delay:-0.7s" cx="118" cy="184" r="3"/><circle class="d" style="animation-delay:-1.4s" cx="104" cy="26" r="2.5"/><circle class="d" style="animation-delay:-2.1s" cx="178" cy="60" r="2"/><circle class="d" style="animation-delay:-2.8s" cx="138" cy="140" r="1.8"/></svg><svg class="p2" width="130" height="250" viewBox="0 0 130 250"><path class="l" d="M0 26h28q12 0 12 12v48q0 12 12 12h30"/><path class="r" pathLength="100" style="animation-delay:-0.0s" d="M0 26h28q12 0 12 12v48q0 12 12 12h30"/><path class="l" d="M0 176h16q12 0 12 12v62"/><path class="r" pathLength="100" style="animation-delay:-1.3s" d="M0 176h16q12 0 12 12v62"/><circle class="d" style="animation-delay:-0.0s" cx="82" cy="98" r="3"/><circle class="d" style="animation-delay:-0.7s" cx="58" cy="44" r="2"/><circle class="d" style="animation-delay:-1.4s" cx="22" cy="132" r="1.6"/></svg><svg class="p3" width="190" height="130" viewBox="0 0 190 130"><path class="l" d="M190 36h-52q-12 0-12 12v26q0 12-12 12H58"/><path class="r" pathLength="100" style="animation-delay:-0.0s" d="M190 36h-52q-12 0-12 12v26q0 12-12 12H58"/><path class="l" d="M190 108h-30q-12 0-12 12v10"/><path class="r" pathLength="100" style="animation-delay:-1.3s" d="M190 108h-30q-12 0-12 12v10"/><circle class="d" style="animation-delay:-0.0s" cx="58" cy="86" r="3"/><circle class="d" style="animation-delay:-0.7s" cx="150" cy="62" r="2"/></svg></div><!--/hero-->
 <h1>Заклинило ручку двери — при попытке открыть самостоятельно она сломалась</h1>
       <div class="meta"><span>📅 <time datetime="2026-09-30">30 сентября 2026</time></span><span>Мир Авто</span></div>
-      <picture><source type="image/webp" srcset="/assets/img/2b7a0170ef2de5d35b1f-c800.webp 800w, /assets/img/2b7a0170ef2de5d35b1f.webp 1536w" sizes="(min-width:1000px) 1100px, 100vw"><img width="1536" height="1024" data-sp="1" fetchpriority="high" class="cover" src="/assets/img/2b7a0170ef2de5d35b1f.png" alt="Заклинило и сломалась ручка двери" loading="eager" decoding="async"></picture>
+      <style>.kn{position:relative;width:100%;aspect-ratio:12/5;margin:12px 0 14px;border-radius:18px;overflow:hidden;border:1px solid var(--ln);background:#0b0f16;isolation:isolate}.kn img,.kn video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;margin:0;border-radius:0;max-width:none}.kn video{opacity:0;transition:opacity .6s;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px)}.kn.on video{opacity:1}
+.kn-s{margin:4px 0 16px}@font-face{font-style:normal;font-family:'Unbounded Zapas';font-weight:600 900;src:local('Arial'),local('Arimo'),local('Roboto'),local('Liberation Sans');size-adjust:144%;unicode-range:U+0020-0021,U+002C,U+002E-002F,U+003A-003B,U+00A0,U+00AB,U+00BB,U+0400-045F,U+2013-2014}</style><div class="kn kn-s"><img src="/assets/video/vs-zamok_rigeli.webp?v=8c96c6" alt="Входная дверь: замок с одним ригелем, затем замок с несколькими ригелями закрывает дверь плотно" width="960" height="400" fetchpriority="high" decoding="async"><video aria-hidden="true" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" data-src="/assets/video/vs-zamok_rigeli.mp4?v=5c24f1"></video></div><script>(function(){if(window.__kn)return;window.__kn=1;var c=navigator.connection||{},K=[],st=0;if(c.saveData||/2g/.test(c.effectiveType||'')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+function pl(h){var v=h.v;if(!h.vis||document.hidden||v.error||!v.paused)return;v.muted=true;if(!v.getAttribute('src'))v.src=v.dataset.src;var p=v.play();p&&p.catch&&p.catch(function(){})}
+function all(){K.forEach(pl)}
+function go(){if(st)return;if(document.readyState=='loading'){document.addEventListener('DOMContentLoaded',go);return}st=1;
+[].forEach.call(document.querySelectorAll('.kn,.hg,.hs-kv'),function(e){var v=e.querySelector('video'),h={v:v,vis:0};if(!v)return;K.push(h);v.addEventListener('playing',function(){e.classList.add('on')},{once:true});
+if(window.IntersectionObserver)new IntersectionObserver(function(x){h.vis=x[x.length-1].isIntersecting;h.vis?pl(h):v.pause()},{threshold:.2}).observe(e);else{h.vis=1;pl(h)}});
+['visibilitychange','prerenderingchange'].forEach(function(x){document.addEventListener(x,all)});['pageshow','focus','scroll','touchstart','touchend','click'].forEach(function(x){addEventListener(x,all,{passive:true})});
+var n=0,t=setInterval(function(){all();if(++n>12)clearInterval(t)},1500)}
+function d(){setTimeout(go,900)}document.readyState=='complete'?d():addEventListener('load',d);setTimeout(go,2800)})()</script>
       <div class="prose"><p>Очередной выезд мастера начался с довольно распространённой ситуации: <strong>заклинило ручку входной двери, и дверь перестала нормально открываться</strong>.</p>
 <p>Сначала владельцы попытались решить проблему самостоятельно. Ручку несколько раз пытались нажать и провернуть с усилием, но механизм не срабатывал. В результате <strong>дверная ручка сломалась</strong>, а открыть дверь так и не получилось.</p>
 <p>После этого решили не экспериментировать дальше и <strong>вызвали мастера по замкам</strong>.</p><h3>🔧 Почему заклинило дверную ручку</h3>
 <p>Если ручка перестала нажиматься или нажимается, но не открывает дверь, проблема далеко не всегда находится в самой ручке.</p>
 <p>Причиной может быть:</p>
-<ul><li>🔸 износ внутреннего механизма замка;</li><li>🔸 неисправность защёлки;</li><li>🔸 поломка квадратного стержня ручки;</li><li>🔸 повреждение возвратного механизма;</li><li>🔸 перекос двери;</li><li>🔸 износ крепления самой ручки.</li></ul>
+<ul><li class="zn">🔸 износ внутреннего механизма замка;</li><li class="zn">🔸 неисправность защёлки;</li><li class="zn">🔸 поломка квадратного стержня ручки;</li><li class="zn">🔸 повреждение возвратного механизма;</li><li class="zn">🔸 перекос двери;</li><li class="zn">🔸 износ крепления самой ручки.</li></ul>
+<picture><source type="image/webp" srcset="/assets/img/2b7a0170ef2de5d35b1f-c800.webp 800w, /assets/img/2b7a0170ef2de5d35b1f.webp 1536w" sizes="(min-width:1000px) 1100px, 100vw"><img width="1536" height="1024" data-sp="1" style="width:min(100%,959px)" class="cover" src="/assets/img/2b7a0170ef2de5d35b1f.png" alt="Заклинило и сломалась ручка двери" loading="lazy" fetchpriority="auto" decoding="async"></picture>
 <p>Поэтому прежде чем менять ручку, необходимо определить, <strong>почему она заклинила</strong>.</p><h3>⚠️ Попытались открыть самостоятельно — ручка сломалась</h3>
 <p>Когда дверная ручка заклинивает, первая естественная реакция — попробовать нажать на неё сильнее. Но если внутри замка уже появилась механическая неисправность, <a href="/news/slomalsya-dvernoy-zamok-samostoyatelno-otkryt-dver-ne-poluchilos">дополнительное усилие проблему обычно не решает</a>.</p>
 <p>Именно это произошло в данном случае.</p>
@@ -1110,16 +1124,20 @@ setup();at(900,start)})();</script>
 <p>После диагностики были выполнены необходимые работы с механизмом и повреждённой ручкой.</p>
 <p>Дверь снова стала нормально открываться и закрываться.</p><h3>🔐 Не всегда проблема в замке</h3>
 <p>Если <strong>дверная ручка не открывает дверь</strong>, не стоит сразу покупать новый замок. Сначала необходимо проверить весь механизм.</p>
+<div class="kn-s kn"><img src="/assets/video/vs-zamok_klyuch.webp?v=4061d9" alt="Замок межкомнатной двери: старый механизм заедает, после замены ключ поворачивается и ригель входит в планку" width="960" height="400" loading="lazy" decoding="async"><video aria-hidden="true" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" data-src="/assets/video/vs-zamok_klyuch.mp4?v=1fc313"></video></div>
+
 <p>Иногда достаточно заменить ручку или отдельную повреждённую деталь. В других случаях причиной оказывается неисправность непосредственно внутри замка, и тогда <a href="/news/zaklinilo-zamok-v-spalne-zamena-dvernogo-zamka">может потребоваться его ремонт или замена</a>.</p>
 <p>Правильная диагностика помогает избежать ненужной замены исправных деталей.</p><h3>❗ Что делать, если заклинило ручку двери</h3>
 <p>Если ручка внезапно перестала работать, не рекомендуется многократно нажимать на неё с большим усилием, тянуть или пытаться провернуть инструментом.</p>
 <p>Такие действия могут привести к дополнительным повреждениям:</p>
-<ul><li>⚙️ поломке ручки;</li><li>🔩 повреждению внутреннего механизма;</li><li>🚪 повреждению креплений;</li><li>🔐 окончательному заклиниванию замка.</li></ul>
+<ul><li class="zn">⚙️ поломке ручки;</li><li class="zn">🔩 повреждению внутреннего механизма;</li><li class="zn">🚪 повреждению креплений;</li><li class="zn">🔐 окончательному заклиниванию замка.</li></ul>
 <p>Если обычным способом дверь открыть не получается, лучше вызвать мастера и сначала установить причину неисправности.</p><h3>🔑 Ремонт и замена дверных замков с выездом</h3>
 <p>В зависимости от характера неисправности мастер может выполнить:</p>
-<ul><li>🔧 диагностику механизма двери;</li><li>🚪 замену дверной ручки;</li><li>⚙️ ремонт механизма замка;</li><li>🔑 замену личинки;</li><li>🔐 замену неисправного замка;</li><li>🛠 регулировку работы двери и запирающего механизма.</li></ul>
+<ul><li class="zn">🔧 диагностику механизма двери;</li><li class="zn">🚪 замену дверной ручки;</li><li class="zn">⚙️ ремонт механизма замка;</li><li class="zn">🔑 замену личинки;</li><li class="zn">🔐 замену неисправного замка;</li><li class="zn">🛠 регулировку работы двери и запирающего механизма.</li></ul>
 <p>Этот случай хорошо показывает, почему при <strong>заклинившей дверной ручке</strong> не всегда стоит пытаться решить проблему силой. Первоначальная небольшая неисправность может закончиться поломкой дополнительных деталей.</p>
-<p>Если ручка начала заедать, плохо возвращается в исходное положение или дверь открывается через раз — лучше проверить механизм заранее, не дожидаясь полного заклинивания.</p><h3>❓ Частые вопросы</h3>
+<p>Если ручка начала заедать, плохо возвращается в исходное положение или дверь открывается через раз — лучше проверить механизм заранее, не дожидаясь полного заклинивания.</p>
+<div class="kn-s kn"><img src="/assets/video/usluga-zamok_dveri.webp?v=d39b9f" alt="Замок входной двери в разрезе: сломанный ключ, затем новый цилиндр, и ригели выходят до конца" width="1152" height="480" loading="lazy" decoding="async"><video aria-hidden="true" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" data-src="/assets/video/usluga-zamok_dveri.mp4?v=df819a"></video></div>
+<h3>❓ Частые вопросы</h3>
 <p><strong>Что делать, если заклинило ручку входной двери?</strong></p>
 <p>Не прикладывать чрезмерное усилие. Если ручка не открывает дверь обычным способом, лучше вызвать мастера для диагностики.</p>
 <p><strong>Почему ручка нажимается, но дверь не открывается?</strong></p>
@@ -1146,10 +1164,10 @@ setup();at(900,start)})();</script>
     </div></aside>
   </div>
 </section>
-<section class="sec ask-sec" style="padding:18px 0 0"><div class="wrap"><div class="askblock"><div class="askblock-txt"><b><span aria-hidden="true">🧭</span> Что случилось с машиной?</b><span>Выберите симптом или опишите своими словами — помощник подскажет, что проверить самому, и передаст мастеру.</span></div><button type="button" class="pbot-open askblock-btn" data-page="">💬 Разобрать с помощником</button></div><div class="sh-mini"><a class="mini" href="https://help.avtoelektrik-pro.kz/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">📱</span><b>Напарник автоэлектрика</b><span class="muted">Опишите неисправность — разберём по шагам</span></a><a class="mini" href="https://help.avtoelektrik-pro.kz/kody/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🔢</span><b>Коды ошибок OBD-II</b><span class="muted">Что значит ваш код и что делать</span></a><a class="mini" href="https://help.avtoelektrik-pro.kz/kursy/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🎓</span><b>Курсы автоэлектрика</b><span class="muted">Уроки без регистрации</span></a></div></div></section><section class="sec band-s" id="po-teme">
+<section class="sec ask-sec" style="padding:18px 0 20px"><div class="wrap"><div class="askblock"><div class="askblock-txt"><b><span aria-hidden="true">🧭</span> Что случилось с машиной?</b><span>Выберите симптом или опишите своими словами — помощник подскажет, что проверить самому, и передаст мастеру.</span></div><button type="button" class="pbot-open askblock-btn" data-page="">💬 Разобрать с помощником</button></div><div class="sh-mini"><a class="mini" href="https://help.avtoelektrik-pro.kz/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">📱</span><b>Напарник автоэлектрика</b><span class="muted">Опишите неисправность — разберём по шагам</span></a><a class="mini" href="https://help.avtoelektrik-pro.kz/kody/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🔢</span><b>Коды ошибок OBD-II</b><span class="muted">Что значит ваш код и что делать</span></a><a class="mini" href="https://help.avtoelektrik-pro.kz/kursy/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🎓</span><b>Курсы автоэлектрика</b><span class="muted">Уроки без регистрации</span></a></div></div></section><section class="sec band-s" id="po-teme">
   <div class="wrap">
-    <div class="sec-head"><span class="tag">По теме</span><h2>По теме</h2></div>
-    <div class="tasks"><a class="task reveal" href="/zamena-zamka"><span class="i">🔒</span><span><b>Замена замков</b><span>от 5 000 ₸, срочный выезд</span></span></a><a class="task reveal" href="/kompyuternaya-diagnostika-astana"><span class="i">🔍</span><span><b style="--l:12">Компьютерная диагностика</b><span>ошибки всех блоков, с выездом</span></span></a><a class="task reveal" href="/vskrytie-avto-astana"><span class="i">🔓</span><span><b>Вскрытие авто в Астане</b><span>без повреждений, от 8 000 ₸</span></span></a></div>
+    <div class="sec-head"><h2>По теме</h2></div>
+    <div class="tasks"><a class="task reveal" href="/zamena-zamka"><span class="i">🔒</span><span><b>Замена замков</b><span>от 5 000 ₸, срочный выезд</span></span></a><a class="task reveal" href="/kompyuternaya-diagnostika-astana"><span class="i">🔍</span><span><b style="--l:12">Компьютерная диагностика</b><span>ошибки всех блоков, с выездом</span></span></a><a class="task reveal" href="/vskrytie-avto-astana"><span class="i">🔓</span><span><b>Вскрытие авто в Астане</b><span>без повреждений, от 8 000 ₸</span></span></a></div>
   </div>
 </section>
 <section class="sec" id="eshche">
@@ -1163,7 +1181,7 @@ setup();at(900,start)})();</script>
 </section>
 <section class="sec" id="kontakty">
   <div class="wrap">
-    <div class="sec-head"><span class="tag">Контакты</span><h2>Контакты</h2></div>
+    <div class="sec-head"><h2>Контакты</h2></div>
     <div class="grid g2" style="align-items:start">
       <div>
         <p style="font-size:19px;margin:0 0 6px"><b>📞 <a href="tel:+77019116911">+7 701 911 69 11</a></b></p>

@@ -619,6 +619,7 @@ a{color:var(--link)}a:hover{color:var(--acc2)}
 .faq .q summary::after,.q summary::after{color:var(--acc2)}
 .prose a,.aside a:not(.btn),.crumbs a{color:var(--link)}
 .prose a:hover{color:var(--acc2)}
+.prose a.task{color:var(--tx);text-decoration:none}
 .hero .badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .hero .badges .badge{margin:0}
 .card,.svc,.price-box,.aside,.rev,.post-card,.news-card{box-shadow:0 1px 2px rgba(20,20,20,.04)}
@@ -685,12 +686,15 @@ a{color:var(--link)}a:hover{color:var(--acc2)}
 .fleet-box .fleet{margin:14px 0}
 /* задачи */
 .tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+@media(min-width:360px) and (max-width:531px){main:has(>.crumbs) .tasks{grid-template-columns:repeat(2,minmax(0,1fr))}main:has(>.crumbs) .tasks>:last-child:nth-child(odd){grid-column:1/-1}}
+.kn-w>.grid{clear:both}
+.scn-wrap>figcaption{margin-left:auto;margin-right:auto}
 .task{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;color:var(--tx)}
 .task .i{font-size:22px;line-height:1}
 .task b{display:block;font-size:15px}
 .task span{font-size:13px;color:var(--mut)}
 /* отзывы-скриншоты */
-.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.shots{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
 .shots img{flex:none;width:230px;height:auto;border-radius:14px;border:1px solid var(--ln);scroll-snap-align:start;background:#fff}
 /* длинный текст главной — виден начало, «Читать полностью» раскрывает (текст весь в HTML — индексируется) */
 .fold-t{position:absolute;opacity:0;pointer-events:none}
@@ -1198,10 +1202,10 @@ function d(){setTimeout(go,900)}document.readyState=='complete'?d():addEventList
     </script>
   </div>
 </section>
-<section class="sec ask-sec" style="padding:18px 0 0"><div class="wrap"><div class="askblock"><div class="askblock-txt"><b><span aria-hidden="true">🧭</span> Что случилось с машиной?</b><span>Выберите симптом или опишите своими словами — помощник подскажет, что проверить самому, и передаст мастеру.</span></div><button type="button" class="pbot-open askblock-btn" data-page="">💬 Разобрать с помощником</button></div><div class="sh-mini"><a class="mini" href="https://help.avtoelektrik-pro.kz/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">📱</span><b>Напарник автоэлектрика</b><span class="muted">Опишите неисправность — разберём по шагам</span></a><a class="mini" href="https://help.avtoelektrik-pro.kz/kody/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🔢</span><b>Коды ошибок OBD-II</b><span class="muted">Что значит ваш код и что делать</span></a><a class="mini" href="https://help.avtoelektrik-pro.kz/kursy/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🎓</span><b>Курсы автоэлектрика</b><span class="muted">Уроки без регистрации</span></a></div></div></section>
+<section class="sec ask-sec" style="padding:18px 0 20px"><div class="wrap"><div class="askblock"><div class="askblock-txt"><b><span aria-hidden="true">🧭</span> Что случилось с машиной?</b><span>Выберите симптом или опишите своими словами — помощник подскажет, что проверить самому, и передаст мастеру.</span></div><button type="button" class="pbot-open askblock-btn" data-page="">💬 Разобрать с помощником</button></div><div class="sh-mini"><a class="mini" href="https://help.avtoelektrik-pro.kz/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">📱</span><b>Напарник автоэлектрика</b><span class="muted">Опишите неисправность — разберём по шагам</span></a><a class="mini" href="https://help.avtoelektrik-pro.kz/kody/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🔢</span><b>Коды ошибок OBD-II</b><span class="muted">Что значит ваш код и что делать</span></a><a class="mini" href="https://help.avtoelektrik-pro.kz/kursy/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🎓</span><b>Курсы автоэлектрика</b><span class="muted">Уроки без регистрации</span></a></div></div></section>
 <section class="sec" id="kontakty">
   <div class="wrap">
-    <div class="sec-head"><span class="tag">Контакты</span><h2>Контакты</h2></div>
+    <div class="sec-head"><h2>Контакты</h2></div>
     <div class="grid g2" style="align-items:start">
       <div>
         <p style="font-size:19px;margin:0 0 6px"><b>📞 <a href="tel:+77011311163">+7 701 131 11 63</a></b></p>

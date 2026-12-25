@@ -619,6 +619,7 @@ a{color:var(--link)}a:hover{color:var(--acc2)}
 .faq .q summary::after,.q summary::after{color:var(--acc2)}
 .prose a,.aside a:not(.btn),.crumbs a{color:var(--link)}
 .prose a:hover{color:var(--acc2)}
+.prose a.task{color:var(--tx);text-decoration:none}
 .hero .badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .hero .badges .badge{margin:0}
 .card,.svc,.price-box,.aside,.rev,.post-card,.news-card{box-shadow:0 1px 2px rgba(20,20,20,.04)}
@@ -685,12 +686,15 @@ a{color:var(--link)}a:hover{color:var(--acc2)}
 .fleet-box .fleet{margin:14px 0}
 /* задачи */
 .tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+@media(min-width:360px) and (max-width:531px){main:has(>.crumbs) .tasks{grid-template-columns:repeat(2,minmax(0,1fr))}main:has(>.crumbs) .tasks>:last-child:nth-child(odd){grid-column:1/-1}}
+.kn-w>.grid{clear:both}
+.scn-wrap>figcaption{margin-left:auto;margin-right:auto}
 .task{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;color:var(--tx)}
 .task .i{font-size:22px;line-height:1}
 .task b{display:block;font-size:15px}
 .task span{font-size:13px;color:var(--mut)}
 /* отзывы-скриншоты */
-.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.shots{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
 .shots img{flex:none;width:230px;height:auto;border-radius:14px;border:1px solid var(--ln);scroll-snap-align:start;background:#fff}
 /* длинный текст главной — виден начало, «Читать полностью» раскрывает (текст весь в HTML — индексируется) */
 .fold-t{position:absolute;opacity:0;pointer-events:none}
@@ -1168,14 +1172,14 @@ function d(){setTimeout(go,900)}document.readyState=='complete'?d():addEventList
     
   </div>
 </section>
-<section class="sec ask-sec" style="padding:18px 0 0"><div class="wrap"><div class="askblock"><div class="askblock-txt"><b><span aria-hidden="true">🧭</span> Течёт антифриз или греется мотор?</b><span>Напишите, что происходит, — подскажу, что проверить самому до мастера.</span></div><button type="button" class="pbot-open askblock-btn" data-page="/remont-radiatorov-astana">💬 Разобрать с помощником</button></div><div class="sh-mini"><a class="mini" href="https://help.avtoelektrik-pro.kz/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">📱</span><b>Напарник автоэлектрика</b><span class="muted">Опишите неисправность — разберём по шагам</span></a><a class="mini" href="https://help.avtoelektrik-pro.kz/kody/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🔢</span><b>Коды ошибок OBD-II</b><span class="muted">Что значит ваш код и что делать</span></a><a class="mini" href="https://help.avtoelektrik-pro.kz/kursy/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🎓</span><b>Курсы автоэлектрика</b><span class="muted">Уроки без регистрации</span></a></div></div></section>
+<section class="sec ask-sec" style="padding:18px 0 20px"><div class="wrap"><div class="askblock"><div class="askblock-txt"><b><span aria-hidden="true">🧭</span> Течёт антифриз или греется мотор?</b><span>Напишите, что происходит, — подскажу, что проверить самому до мастера.</span></div><button type="button" class="pbot-open askblock-btn" data-page="/remont-radiatorov-astana">💬 Разобрать с помощником</button></div><div class="sh-mini"><a class="mini" href="https://help.avtoelektrik-pro.kz/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">📱</span><b>Напарник автоэлектрика</b><span class="muted">Опишите неисправность — разберём по шагам</span></a><a class="mini" href="https://help.avtoelektrik-pro.kz/kody/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🔢</span><b>Коды ошибок OBD-II</b><span class="muted">Что значит ваш код и что делать</span></a><a class="mini" href="https://help.avtoelektrik-pro.kz/kursy/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🎓</span><b>Курсы автоэлектрика</b><span class="muted">Уроки без регистрации</span></a></div></div></section>
 <section class="sec">
   <div class="wrap two-col">
     <div>
       <div class="prose reveal"><div class="tb tb-n"><h2>Паять, менять бачок или брать новый: решает опрессовка</h2>
 <p>Пока радиатор не проверили давлением, любой ответ — догадка. А когда видно все места течи, выбор обычно такой:</p><table><thead><tr><th>Что нашли</th><th>Что выгоднее</th></tr></thead><tbody><tr><td style="overflow-wrap:normal;hyphens:manual">Течь в одном месте</td><td style="overflow-wrap:normal;hyphens:manual">Пайка или аргон, потом повторная опрессовка</td></tr><tr><td style="overflow-wrap:normal;hyphens:manual">Треснул бачок у разборного радиатора</td><td style="overflow-wrap:normal;hyphens:manual">Новый бачок с новой прокладкой</td></tr><tr><td style="overflow-wrap:normal;hyphens:manual">Пробита пара трубок</td><td style="overflow-wrap:normal;hyphens:manual">Их глушат, на охлаждение это почти не влияет</td></tr><tr><td style="overflow-wrap:normal;hyphens:manual">Бачки неразборные, а новый аналог не дороже ремонта</td><td style="overflow-wrap:normal;hyphens:manual">Замена</td></tr><tr><td style="overflow-wrap:normal;hyphens:manual">Соты сгнили по всей площади или радиатор смят</td><td style="overflow-wrap:normal;hyphens:manual">Новый радиатор: запаяешь одно место, потечёт рядом</td></tr><tr><td style="overflow-wrap:normal;hyphens:manual">Течи нет, но машина греется в пробке, а вентилятор работает</td><td style="overflow-wrap:normal;hyphens:manual">Промывка снаружи и внутри, проверка термостата</td></tr><tr><td style="overflow-wrap:normal;hyphens:manual">Мокро у патрубка или хомута</td><td style="overflow-wrap:normal;hyphens:manual">Радиатор может быть цел, начинают с хомута</td></tr></tbody></table><p><b>Что прислать мне:</b> фото мокрого места, а если радиатор снят — его целиком с двух сторон. Напишите марку, год, номер кузова и что заливали в систему: воду, другой антифриз, герметик. Герметик забивает каналы, поэтому о нём лучше сказать сразу.</p>
 </div><div class="tb tb-price"><h2>Цены на ремонт радиаторов</h2>
-<div class="price-box ceny-own" style="padding:12px 14px"><div class="price-row"><span style="hyphens:manual;overflow-wrap:normal">Опрессовка радиатора</span><span class="p">от 3 000 ₸</span></div><div class="price-row"><span style="hyphens:manual;overflow-wrap:normal">Пайка или аргонная сварка радиатора</span><span class="p">от 10 000 ₸</span></div><div class="price-row"><span style="hyphens:manual;overflow-wrap:normal">Замена пластикового бачка радиатора</span><span class="p pt">после опрессовки</span></div><div class="price-row"><span style="hyphens:manual;overflow-wrap:normal">Промывка радиатора охлаждения</span><span class="p">от 10 000 ₸</span></div><div class="price-row"><span style="hyphens:manual;overflow-wrap:normal">Ремонт интеркулера</span><span class="p pt">после опрессовки</span></div><div class="price-row"><span style="hyphens:manual;overflow-wrap:normal">Снятие и установка радиатора</span><span class="p pt">по машине</span></div><p class="muted" style="margin:10px 0 0;font-size:13.5px">Диагностика платная. Это цены за работу, бачок и детали считаю отдельно. Итог называю после опрессовки, до начала ремонта.</p></div>
+<div class="price-box ceny-own" style="padding:12px 14px"><div class="price-row"><span style="hyphens:manual;overflow-wrap:normal">Опрессовка радиатора</span><span class="p">от 3 000 ₸</span></div><div class="price-row"><span style="hyphens:manual;overflow-wrap:normal">Пайка или аргонная сварка радиатора</span><span class="p">от 10 000 ₸</span></div><div class="price-row"><span style="hyphens:manual;overflow-wrap:normal">Замена пластикового бачка радиатора</span><span class="p pt">после опрессовки</span></div><div class="price-row"><span style="hyphens:manual;overflow-wrap:normal">Промывка радиатора охлаждения</span><span class="p">от 10 000 ₸</span></div><div class="price-row"><span style="hyphens:manual;overflow-wrap:normal">Ремонт интеркулера</span><span class="p pt">после опрессовки</span></div><div class="price-row"><span style="hyphens:manual;overflow-wrap:normal">Снятие и установка радиатора</span><span class="p pt">по машине</span></div><p class="muted" style="margin:10px 0 0;font-size:13.5px">Диагностика платная. Это цены за работу, бачок и детали считаю отдельно. Итог называю после опрессовки, до начала ремонта.</p></div>
 </div><div class="tb tb-n"><h2>Какие радиаторы бывают в машине</h2>
 <ul><li><b>Радиатор охлаждения двигателя</b> — самый частый. У современных машин он обычно алюминиевый с пластиковыми бачками, у старых машин и многих грузовиков — медно-латунный.</li><li><b>Радиатор кондиционера</b> (конденсатор) — стоит перед радиатором охлаждения и первым принимает камни с дороги.</li><li><b>Интеркулер</b> — радиатор, который охлаждает воздух после турбины. Трескается от вибрации и давления, внутри бывает масло.</li><li><b>Масляные радиаторы</b> — двигателя или коробки, на части машин.</li></ul><p>Не все радиаторы ремонтируют одинаково, а часть проще поменять. Назовите по телефону марку, год и какой радиатор: скажу, возьму ли ваш в ремонт.</p><p>Радиатор печки — другая работа: он под панелью в салоне. Про него — на странице <a href="/remont-avtopechek-astana">ремонт автопечки</a>.</p>
 </div><div class="tb tb-n"><h2>Признаки, что радиатор пора смотреть</h2>
@@ -1275,7 +1279,7 @@ lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelecto
 <details class="q"><summary><span aria-hidden="true">⚖️</span> Отремонтировать или купить новый?</summary><div class="a">Местную течь выгоднее ремонтировать. Если соты сгнили по всей площади, радиатор смят или течёт во многих местах, честнее замена.</div></details>
 <details class="q"><summary><span aria-hidden="true">🧩</span> Треснул пластиковый бачок — меняется отдельно?</summary><div class="a">У разборных радиаторов — да: бачок меняют на новый с новой прокладкой. У неразборных иногда проще поставить новый радиатор.</div></details>
 <div class="fg"><span aria-hidden="true">💰</span> Цена и запись</div>
-<details class="q"><summary><span aria-hidden="true">💰</span> Сколько стоит ремонт радиатора?</summary><div class="a">Опрессовка — от 3 000 ₸, пайка или аргон — от 10 000 ₸. Точную цену называю после опрессовки, до начала ремонта: она зависит от радиатора и от того, сколько мест течёт.</div></details>
+<details class="q"><summary><span aria-hidden="true">💰</span> Сколько стоит ремонт радиатора?</summary><div class="a">Опрессовка — от 3 000 ₸, пайка или аргон — от 10 000 ₸. Точную цену называю после опрессовки, до начала ремонта: она зависит от радиатора и от того, сколько мест течёт.</div></details>
 <details class="q"><summary><span aria-hidden="true">📦</span> Можно привезти снятый радиатор?</summary><div class="a">Да, так даже дешевле — не нужно платить за снятие и установку. Позвоните мне и скажите, когда удобно привезти.</div></details>
 <details class="q"><summary><span aria-hidden="true">⏱</span> Сколько времени занимает ремонт?</summary><div class="a">Зависит от того, сколько мест течёт и нужен ли бачок или деталь под заказ. Скажу после опрессовки.</div></details>
 <details class="q"><summary><span aria-hidden="true">🛡</span> Есть гарантия?</summary><div class="a">Да, ремонт с гарантией, она входит в стоимость.</div></details>
@@ -1286,7 +1290,7 @@ lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelecto
 
 <section class="sec" id="kontakty">
   <div class="wrap">
-    <div class="sec-head"><span class="tag">Контакты</span><h2>Контакты</h2></div>
+    <div class="sec-head"><h2>Контакты</h2></div>
     <div class="grid g2" style="align-items:start">
       <div>
         <p style="font-size:19px;margin:0 0 6px"><b>📞 <a href="tel:+77012505631">+7 701 250 56 31</a></b></p>
