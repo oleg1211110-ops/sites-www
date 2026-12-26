@@ -455,6 +455,36 @@ function out(c,r,n){if(!r.main)return '<p class="calc-over">'+c.over+'</p><a cla
     var m=/^(sym|faq):(.+)$/.exec(ref||'');var it=m&&byId(m[2]);
     if(it){start(label,it);return;}respond(label);
   }
+  /* казахский вопрос → казахский ответ (tools/pomoshnik_kk.py) */
+  var KK=null,KL=false;
+  function kn(s){return (s||'').toLowerCase().replace(/[әғқңөұүһіыё]/g,function(c){return 'агкноуухиие'['әғқңөұүһіыё'.indexOf(c)];}).replace(/\s+/g,' ').trim();}
+  function isKk(t){t=(t||'').toLowerCase();return /[әғқңөұүһі]/.test(t)||/(^|[^а-яё])(канша|кайда|калай|деген|ауыр|алмай|айналмай[а-я]*|отыр(ды|ып)|жанып|жарыл(ды|ып)|кетт[иы]|болып|болды|исте[йп][а-я]*|берини?з[а-я]*|ашып|тарт(ып|ады)|тыкыл[а-я]*|терле[йп][а-я]*|суыкта|аязда|б[иы]тел[иы][а-я]*|токтап|ошип|тес[иы]л[а-я]*|жыртыл[а-я]*|дирилд[а-я]*|жумсак|катты|жылытпай[а-я]*|кашан|кандай|неге|керек|болады|болама|салем|саламат[а-я]*|рахмет|жок|барма|емес|емеспе|шебер|колик[а-я]*|машинам|донгелек[а-я]*|ауыстыр[а-я]*|жонде[а-я]*|кетип|калды|калган|жатыр|агып|тамып|сынып|сынды|тозды|шыгып|шыкты|турады|улкен|арзан|багасы|[а-я]{2,}(майды|мейд[иы]|байды|бейд[иы]|пайды|пейд[иы]|йсыз|йсиз|сыздар|сиздер))(?![а-яё])|\s(ма|ме|ба|бе|па|пе)[ ?!.]*$/.test(t);}
+  function kkIs(t){if(isKk(t))return true;return KL&&t.trim().split(/\s+/).length<5&&!/(^|\s)(не|и|в|на|у|с|что|как|где|когда|сколько|можно|почему|есть|после|нет|да|спасибо)(?=\s|$)/.test(norm(t))&&!match(t);}
+  function kkWa(){waBtn();log.lastChild.textContent=KK.ui.wa;}
+  function kkChips(){var w=el('pbot-chips');KK.c.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='pbot-chip';b.textContent=c[0];
+    b.addEventListener('click',function(){addUser(c[0]);setTimeout(function(){kkSay(c[0],c[1]);},260);});w.appendChild(b);});log.appendChild(w);toBottom();}
+  function kkRoute(t){t=t.toLowerCase().replace(/[әғқңөұүһі]/g,function(c){return 'агкноуухи'['әғқңөұүһі'.indexOf(c)];});var R=D.plugins.route?routeParse(t):null;if(!R)return null;var f='',g='';[D.plugins.route.home].concat(D.plugins.route.places).forEach(function(p){
+      kn(t).split(' ').forEach(function(w){if(!p.keys.some(function(k){return w.indexOf(kn(k))>=0;}))return;if(/[днт][ае]н[,.!?]*$/.test(w))f=p.name;else if(/[гк][ае][,.!?]*$/.test(w))g=p.name;});});
+    if(f||g){R.from=f||(R.from===g?'':R.from);R.to=g||(R.to===f?'':R.to);}return R;}
+  function kkEst(n,k){if(k.length<4)return (' '+n+' ').indexOf(' '+k+' ')>=0;var q=k.split('*'),i,p=0;for(i=0;i<q.length;i++){p=n.indexOf(q[i],p);if(p<0)return false;p+=q[i].length;}return true;}   /* «кілт*ішінде» — части по порядку */
+  function kkSay(t,id){var n=kn(t),b=null,bs=0,i,j,k,s,m,pr=0,R=null,P=D.plugins;KL=true;
+    if(id)b=byId(id);else{
+      if(/^(салем|салеметсиз бе|саламат[а-я]*( бе| па)?|ассалау?ма?[а-я ]*)[ !.,]*$/.test(n)){addBot(KK.ui.salem+' '+KK.ui.no);kkChips();return;}
+      if(/^(коп |улкен )?рахмет[а-я ]*[ !.,]*$/.test(n)){addBot(KK.ui.spas);return;}
+      for(i=0;i<KK.o.length;i++)if(new RegExp(KK.o[i][0]).test(KK.o[i][2]?norm(t):n)){X={what:t,after:'',it:null,ask:false};addBot('🛑 '+KK.o[i][1]);kkWa();return;}
+      if(P.codes&&(m=(t||'').toUpperCase().replace(/Р/g,'P').replace(/У/g,'U').match(/(?:^|[^A-ZА-ЯЁ0-9])([PUBC])\s?-?([0-9][0-9A-F]{3})(?![0-9A-Z])/))){k=m[1]+m[2];X={what:t,after:'',it:{title:'код '+k},ask:false};
+        if(P.codes.index.indexOf(k.toLowerCase())>=0){addBot(k+'. '+KK.ui.code);linkBtn('🔎 '+k,P.codes.url.replace('{code}',k.toLowerCase()));}else addBot(k+'. '+KK.ui.nocode);kkWa();return;}
+      if(P.height&&KK.ui.lift&&(m=n.match(/(\d{1,2})[ -]*(?:[а-я]{2,3}[ -])?(кабат|этаж|метр|м(?![а-я]))/))){var H=P.height,need=m[2].charAt(0)==='м'?+m[1]:H.f?Math.max(0,m[1]*H.f.floor_h+H.f.base+(H.roof&&/шатир|кар(?![а-я])|муз|крыш/.test(n)?H.roof:0)-H.f.reach):m[1]*3-H.margin,
+          pk=H.fleet.filter(function(x){return x.h>=need;})[0];X={what:t,after:'',it:pk?{title:'автовышка '+pk.h+' м'}:null,ask:false};
+        if(pk){addBot(KK.ui.lift.replace('{h}',pk.h));linkBtn(pk.h+' м →',pk.url);}else addBot(KK.ui.over);kkWa();return;}
+      for(i in KK.k){s=0;for(j=0;j<KK.k[i].length;j++)if(kkEst(n,KK.k[i][j]))s+=KK.k[i][j].length;if(i==='price')pr=s;else if(s>bs){bs=s;b=byId(i);}}
+      R=kkRoute(t);if(R&&b&&P.route.weak.concat(['semya','gruppa','grafik','srochno','klass']).indexOf(b.id)>=0)b=null;if(!b)b=(R&&R.it)||match(t);if(!b&&pr)b=byId('price');}
+    if(!b&&X.what&&!isKk(t)){X={what:X.what+'; '+t,after:'',it:X.it,ask:false,r:X.r,typed:true};addBot(KK.ui.more);kkWa();return;}
+    X={what:t,after:'',it:b,ask:false,r:R,typed:!id};var a=b&&KK.t[b.id];
+    if(!a){X.it=null;addBot(KK.ui.no);kkChips();kkWa();return;}
+    addBot(a);var l=b.svc||b.l;if(l)linkBtn(KK.ui.svc+' →',l[0]);if(!b.nowa)kkWa();}
+  var respondKK=respond;respond=function(t){if(!kkIs(t)){KL=false;respondKK(t);return;}if(KK){kkSay(t);return;}
+    fetch('/assets/pomoshnik-kk.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){KK=j;kkSay(t);}).catch(function(){if(!KK)respondKK(t);});};
   function pick(label,ref){addUser(label);setTimeout(function(){act(label,ref);},260);}
   function userSay(t){t=(t||'').trim();if(!t||!D)return;addUser(t);inp.value='';setTimeout(function(){respond(t);},260);}
   function load(cb){if(D)return cb();if(wait){wait.push(cb);return;}wait=[cb];
