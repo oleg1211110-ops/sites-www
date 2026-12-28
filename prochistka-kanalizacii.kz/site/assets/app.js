@@ -7,6 +7,8 @@ function $(s,r){return (r||document).querySelector(s);}
 function $all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
 function wa(text){return 'https://wa.me/'+WA+(text?'?text='+encodeURIComponent(text):'');}
 function fireLead(){}
+/* 28.12, отклик: tiho — дела, которые не нужны сразу: после загрузки, когда браузер свободен */
+function tiho(f){function g(){window.requestIdleCallback?requestIdleCallback(f,{timeout:3000}):setTimeout(f,300);}document.readyState==='complete'?g():window.addEventListener('load',g);}
 /* «Поделиться» — системный шэринг (все приложения телефона); запасной вариант — копирование ссылки или WhatsApp */
 document.addEventListener('click',function(e){
   var b=e.target&&e.target.closest?e.target.closest('.ao-share'):null; if(!b)return;
@@ -21,7 +23,7 @@ document.addEventListener('click',function(e){
 /* кнопка «Наверх» — появляется при прокрутке, плавно поднимает страницу */
 (function(){var b=document.querySelector('.to-top'); if(!b) return;
   var on=function(){ b.classList.toggle('show',(window.scrollY||document.documentElement.scrollTop)>500); };
-  window.addEventListener('scroll',on,{passive:true}); on();
+  window.addEventListener('scroll',on,{passive:true}); tiho(on);
   b.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
 })();
 
@@ -58,8 +60,16 @@ document.addEventListener('click',function(e){
   if(rm || !('IntersectionObserver' in window)){ els.forEach(show); return; }
   // threshold 0: показываем, как только появился край. Высокие блоки (выше вьюпорта) порог по доле
   // не набирают никогда — их показываем сразу, иначе текст остался бы невидимым.
-  var vo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);vo.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -8% 0px'});
-  var vh=window.innerHeight||document.documentElement.clientHeight||0;
+  // Отклик 28.12: размеры берём из самого наблюдателя, а не getBoundingClientRect. Чтение размеров блока, который спит ниже экрана
+  // (content-visibility, стиль sp-cv), заставляло браузер раскладывать всю страницу сразу — 0,4–1,4 с одной задачей на слабом телефоне.
+  // У спящего блока размеры в наблюдателе нулевые — ждём, пока он проснётся; первый ответ наблюдателя приходит в ближайшем кадре.
+  // Высоту экрана тоже читаем здесь: window.innerHeight до первого кадра раскладывает страницу.
+  var vh=0, vo=new IntersectionObserver(function(es){
+    vh=vh||window.innerHeight||document.documentElement.clientHeight||0;
+    es.filter(function(e){ var r=e.boundingClientRect;
+      return e.isIntersecting || ((r.width||r.height) && (r.top<vh || r.height>vh*0.7 || inHScroll(e.target))); })
+      .forEach(function(e){ show(e.target); vo.unobserve(e.target); });
+  },{threshold:0,rootMargin:'0px 0px -8% 0px'});
   // внутри горизонтальной карусели (overflow-x: auto/scroll — .hscroll, .rev-carousel, .news-carousel)
   // элемент, сдвинутый вбок, по вертикальному наблюдателю не появится никогда — показываем сразу.
   function inHScroll(el){
@@ -71,18 +81,8 @@ document.addEventListener('click',function(e){
     }
     return false;
   }
-  // Скорость 24.12: сначала все замеры, потом классы — вперемешку браузер пересчитывал раскладку на каждой карточке;
-  // пока поверх страницы вступление (html.vs-1), меряем после его первого кадра.
-  function init(){
-    if(document.documentElement.classList.contains('vs-1')){ setTimeout(init,30); return; }
-    els.map(function(el){ var r=el.getBoundingClientRect(); return r.top < vh || r.height > vh*0.7 || inHScroll(el); })
-      .forEach(function(on,i){ if(on) show(els[i]); else vo.observe(els[i]); });
-  }
-  init();
-  // Страховка от невидимого текста: показываем по скроллу напрямую (не только через IO), и через 2.5с — всё оставшееся.
-  function sweep(){ var h=window.innerHeight||0; for(var i=0;i<els.length;i++){ var e=els[i]; if(!e.classList.contains('shown') && e.getBoundingClientRect().top < h*0.95) show(e); } }
-  var _t=false; function _onSc(){ if(_t)return; _t=true; requestAnimationFrame(function(){_t=false;sweep();}); }
-  window.addEventListener('scroll',_onSc,{passive:true}); window.addEventListener('resize',_onSc,{passive:true}); window.addEventListener('load',sweep);
+  els.forEach(function(el){vo.observe(el);});
+  // Страховка от невидимого текста: через 2.5с показываем всё оставшееся.
   setTimeout(function(){ for(var i=0;i<els.length;i++) show(els[i]); }, 2500);
 })();
 
@@ -99,7 +99,7 @@ $all('form.form').forEach(function(f){
     var name=(f.querySelector('[name=name]')||{}).value||'', phone=(f.querySelector('[name=phone]')||{}).value||'', msg=(f.querySelector('[name=msg]')||{}).value||'';
     var txt='Заявка с сайта:\nИмя: '+name+'\nТелефон: '+phone+(msg?('\nВопрос: '+msg):'');
     window.open(wa(txt),'_blank','noopener');
-    toast("\u041e\u0442\u043a\u0440\u044b\u0432\u0430\u044e WhatsApp \u2014 \u043e\u043f\u0438\u0448\u0438\u0442\u0435 \u0437\u0430\u0441\u043e\u0440 \u0438 \u0430\u0434\u0440\u0435\u0441, \u043e\u0442\u0432\u0435\u0442\u0438\u043c");
+    toast(window.__SITE_WA?'Открываю WhatsApp — отправьте сообщение мастеру':'Открываю WhatsApp — отправьте сообщение Олегу');
     f.reset();
   });
 });
@@ -107,7 +107,7 @@ function toast(m){var t=$('#toast'); if(!t){t=document.createElement('div');t.id
 
 /* внешние ссылки (другой домен) — открывать в новой вкладке, чтобы не терять сайт (совет Сергея, 24.11); rel дополняем, а не затираем: nofollow из разметки (подвал «OneService», карта, карточка приложения) остаётся (11.12) */
 function extTab(a){try{var u=new URL(a.href,location.href);if((u.protocol==='http:'||u.protocol==='https:')&&u.host!==location.host){a.target='_blank';var r=(a.getAttribute('rel')||'').split(/\s+/).filter(Boolean);['noopener','noreferrer'].forEach(function(x){if(r.indexOf(x)<0)r.push(x);});a.rel=r.join(' ');}}catch(e){}}
-document.querySelectorAll('a[href]').forEach(extTab);
+tiho(function(){document.querySelectorAll('a[href]').forEach(extTab);});
 /* 17.12: и ссылки, которые скрипт нарисовал уже после загрузки (помощник, подбор, калькулятор): перед переходом — тот же target и rel. В разметке они проставлены при сборке (tools/ext_links.py) */
 document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(a)extTab(a);},true);
 
@@ -465,4 +465,4 @@ document.addEventListener('click',function(e){
 })();
 
 /* зима: дек–фев, раз за визит, после загрузки (tools/zima.py) */
-(function(){try{var m=new Date().getMonth(),S=sessionStorage,n=navigator.connection||{};if(m>1&&m<11||S.getItem('zima')||n.saveData||/2g/.test(n.effectiveType||'')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var go=function(){setTimeout(function(){S.setItem('zima','1');var s=document.createElement('script');s.src='/assets/zima.js?v=ec0cccb4';document.body.appendChild(s)},900)};document.readyState==='complete'?go():addEventListener('load',go)}catch(e){}})();
+(function(){try{var m=new Date().getMonth(),S=sessionStorage,n=navigator.connection||{};if(m>1&&m<11||S.getItem('zima')||n.saveData||/2g/.test(n.effectiveType||'')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var go=function(){setTimeout(function(){S.setItem('zima','1');var s=document.createElement('script');s.src='/assets/zima.js?v=0c1059b4';document.body.appendChild(s)},900)};document.readyState==='complete'?go():addEventListener('load',go)}catch(e){}})();

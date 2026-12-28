@@ -9,13 +9,18 @@
      Заголовок остаётся только в теме письма (у почты карточки нет). */
   var L={whatsapp:'https://wa.me/?text='+u, telegram:'https://t.me/share/url?url='+u,
     facebook:'https://www.facebook.com/sharer/sharer.php?u='+u, vk:'https://vk.com/share.php?url='+u,
-    x:'https://x.com/intent/tweet?url='+u, email:'mailto:?subject='+t+'&body='+u};
+    max:'https://max.ru/:share?text='+u, ok:'https://connect.ok.ru/offer?url='+u, email:'mailto:?subject='+t+'&body='+u};
   var as=box.querySelectorAll('a[data-m]');
   for(var i=0;i<as.length;i++){ var h=L[as[i].getAttribute('data-m')]; if(h)as[i].href=h; }
   if(navigator.share){ var mo=box.querySelector('[data-m="more"]'); if(mo)mo.hidden=false; }
   function ga(m){ try{ if(typeof gtag==='function')gtag('event','share',{method:m,content_type:'page',item_id:location.pathname}); }catch(e){} }
   function isOpen(){ return box.classList.contains('open'); }
+  /* набор под страну читателя: в России WhatsApp и Facebook закрыты, вместо них MAX и ОК; смотрим только при первом открытии */
+  var kto=0;
+  function strana(){ if(kto)return; kto=1; var z=''; try{ z=Intl.DateTimeFormat().resolvedOptions().timeZone||''; }catch(e){}
+    if(/^(Europe\/(Moscow|Kaliningrad|Samara|Saratov|Volgograd|Ulyanovsk|Astrakhan|Kirov|Simferopol)|Asia\/(Yekaterinburg|Omsk|Novosibirsk|Barnaul|Tomsk|Novokuznetsk|Krasnoyarsk|Irkutsk|Chita|Yakutsk|Khandyga|Vladivostok|Ust-Nera|Magadan|Sakhalin|Srednekolymsk|Kamchatka|Anadyr))$/.test(z))[['max',0],['ok',0],['whatsapp',1],['facebook',1]].forEach(function(x){ var a=box.querySelector('[data-m="'+x[0]+'"]'); if(a)a.hidden=!!x[1]; }); }
   function set(o){
+    if(o)strana();
     box.classList.toggle('open',o); btn.setAttribute('aria-expanded',o?'true':'false');
     if(o)setTimeout(function(){ var r=pnl.getBoundingClientRect(), d=r.bottom-(innerHeight-(innerWidth<768?128:16)); if(d>0)scrollBy({top:d,behavior:'smooth'}); },320);
   }
