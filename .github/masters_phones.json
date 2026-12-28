@@ -1,6 +1,6 @@
 {
  "_": "Реестр наших номеров для гейта 1.22 «чужой номер на странице». Собирается из avtoelektrik-src: src/assistant-routing.json + sites/*/project.json (python tools/text_loss_gate.py --phones-build tools/masters_phones.json --new <avtoelektrik-src>@origin/main или text_loss_gate_sync.py --phones-refresh). Руками не править.",
- "built": "2026-12-25",
+ "built": "2026-12-28",
  "masters": [
   {
    "who": "Олег",
@@ -357,6 +357,15 @@
    ]
   },
   {
+   "who": "Дима",
+   "phones": [
+    "77773517939"
+   ],
+   "sites": [
+    "remont-rulevoj-rejki.kz"
+   ]
+  },
+  {
    "who": "Евгений / Тимур",
    "phones": [
     "77478386247"
@@ -387,6 +396,15 @@
    "who": "Виталий",
    "phones": [
     "77476624006"
+   ],
+   "sites": [
+    "avtoelektrik-pro.kz"
+   ]
+  },
+  {
+   "who": "Дима",
+   "phones": [
+    "77773262826"
    ],
    "sites": [
     "avtoelektrik-pro.kz"
@@ -461,6 +479,10 @@
     "/remont-airbag-astana": "77021662432",
     "/kompyuternaya-diagnostika-astana": "77021662432",
     "/diagnostika-avto-pered-pokupkoj-astana": "77021662432",
+    "/zastryal-kak-vyehat": "77771010708",
+    "/zastryal-v-snegu": "77771010708",
+    "/cepi-i-braslety-protivoskolzheniya": "77771010708",
+    "/kak-vklyuchit-polnyj-privod": "77771010708",
     "/evakuator-astana": "77771010708",
     "/zamena-masla-astana": "77019987045",
     "/shinomontazh-astana": "77007732464",
@@ -469,6 +491,7 @@
     "/ustanovka-signalizacii-astana": "77712222267",
     "/remont-avtokondicionera-astana": "77012505631",
     "/razval-shozhdenie-astana": "77078502019",
+    "/regulirovka-far-astana": "77470951153",
     "/remont-far-astana": "77470951153",
     "/motorist-astana": "77783034731",
     "/zamena-grm-astana": "77783034731",
@@ -521,7 +544,12 @@
    "main": "77478302815",
    "pages": {
     "/geometriya-avto": "77017268926",
+    "/zamena-grm-almaty": "77076780414",
+    "/zamena-masla-almaty": "77773517939",
+    "/zamena-masla-akpp-almaty": "77773517939",
+    "/zamena-antifriza-almaty": "77076780414",
     "/motorist-almaty": "77076780414",
+    "/remont-hodovoj-almaty": "77478386247",
     "/remont-rulevykh-nakonechnikov": "77478386247",
     "/remont-sharovykh-opor": "77478386247"
    }
