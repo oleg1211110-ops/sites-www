@@ -1586,7 +1586,22 @@ else lay();
 <p>Работаем с:</p>
 <ul><li class="zn">🚙 кроссоверами;</li><li class="zn">🚙 внедорожниками;</li><li class="zn">🚗 седанами;</li><li class="zn">🚘 универсалами;</li><li class="zn">🚐 минивэнами;</li><li class="zn">🚐 коммерческими автомобилями.</li></ul>
 <p>При выборе источника питания учитывается напряжение системы и особенности автомобиля.</p>
-</div><div class="tb tb-n"><h2>🚚 Прикурить грузовой автомобиль — 24 В</h2>
+</div><div class="tb tb-n"><style>.kna{margin:6px 0 16px}.kna-v{position:relative;width:100%;aspect-ratio:12/5;border-radius:18px;overflow:hidden;border:1px solid var(--ln);background:#0b0f16;isolation:isolate}
+.kna-v img,.kna-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;margin:0;border-radius:0;max-width:none}.kna-v video{opacity:0;transition:opacity .5s}.kna.on .kna-v video{opacity:1}
+.kna-b{display:flex;gap:8px;justify-content:center;margin:10px 0 0}.kna-b[hidden]{display:none}.kna-b button{font:inherit;font-size:14px;line-height:1.2;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--ln);background:none;color:inherit;cursor:pointer}
+.kna-b button[aria-pressed=true]{background:#FFA500;border-color:#FFA500;color:#111;font-weight:700}.kna-t{margin:0!important;padding-top:8px!important;font-size:14px!important;line-height:1.5!important;color:var(--mut);text-align:center;overflow-wrap:anywhere}
+.kna-t span{transition:opacity .35s}.kna-sa .kna-2,.kna-sb .kna-1{opacity:.45}</style><div class="kna" data-t="0.4,4,2"><div class="kna-v" role="img" aria-label="Стартер крутит маховик мотора и берёт ток от двух батарей; мотор завёлся, генератор через ремень заряжает обе батареи"><img src="/assets/video/vs-gruz_pusk_zaryad.webp?v=cc0dea" alt="" width="960" height="400" loading="lazy" decoding="async"><video muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" data-src="/assets/video/vs-gruz_pusk_zaryad.mp4?v=a643d7"></video></div><p class="kn-t kna-t">У грузовика две батареи, вместе 24 вольта. Завёлся, и генератор их заряжает</p></div><script>(function(){if(window.__kna)return;window.__kna=1;var c=navigator.connection||{},off=c.saveData||/2g/.test(c.effectiveType||'')||matchMedia('(prefers-reduced-motion:reduce)').matches;
+function go(){[].forEach.call(document.querySelectorAll('.kna'),function(f){if(f.__k)return;f.__k=1;var v=f.querySelector('video'),t=f.getAttribute('data-t').split(',').map(Number),g=f.querySelector('.kna-b'),B=g?g.querySelectorAll('button'):[],hold=0,vis=0;
+function st(s){f.classList.remove('kna-sa','kna-sb');if(s)f.classList.add('kna-s'+s)}
+function ld(){if(!v.getAttribute('src'))v.src=v.getAttribute('data-src')}
+function pl(){if(off||!vis||hold||document.hidden||v.error||!v.paused)return;ld();v.muted=true;var p=v.play();p&&p.catch&&p.catch(function(){})}
+v.addEventListener('playing',function(){f.classList.add('on')});v.addEventListener('seeked',function(){if(hold)f.classList.add('on')});v.addEventListener('timeupdate',function(){if(!hold&&!v.paused)st(v.currentTime<t[2]?'a':'b')});
+if(window.IntersectionObserver)new IntersectionObserver(function(x){vis=x[x.length-1].isIntersecting;vis?pl():v.pause()},{threshold:.2}).observe(f);else{vis=1;pl()}
+['visibilitychange','prerenderingchange'].forEach(function(x){document.addEventListener(x,pl)});['pageshow','focus','scroll','touchend'].forEach(function(x){addEventListener(x,pl,{passive:true})});
+if(g){g.hidden=false;[].forEach.call(B,function(b){b.addEventListener('click',function(){var s=b.getAttribute('data-s'),on=b.getAttribute('aria-pressed')!='true';[].forEach.call(B,function(x){x.setAttribute('aria-pressed','false')});
+if(on){hold=1;b.setAttribute('aria-pressed','true');st(s);v.preload='auto';ld();v.pause();var q=t[s=='a'?0:1],k=function(){try{v.currentTime=q}catch(e){}};v.readyState>0?k():v.addEventListener('loadedmetadata',k,{once:true})}
+else{hold=0;st('');pl()}})})}})}
+function d(){setTimeout(go,900)}document.readyState=='complete'?d():addEventListener('load',d);setTimeout(go,2800)})()</script><h2>🚚 Прикурить грузовой автомобиль — 24 В</h2>
 <p>У части грузовых автомобилей и коммерческого транспорта используется <strong>бортовая сеть 24 В</strong>.</p>
 <p>Такие автомобили требуют соответствующего оборудования и правильной схемы подключения.</p>
 <ul><li class="zn">🚚 Грузовые автомобили</li><li class="zn">🚛 Тягачи</li><li class="zn">🚐 Коммерческий транспорт</li><li class="zn">🚌 Некоторые автобусы</li><li class="zn">🏗️ Спецтехника — по согласованию</li><li class="zn">⚠️ Нельзя подключать оборудование без учёта напряжения бортовой сети.</li></ul>
@@ -1631,7 +1646,7 @@ else lay();
 <p>Особенно опасны:</p>
 <ul><li class="zn">❌ перепутанная полярность;</li><li class="zn">❌ короткое замыкание;</li><li class="zn">❌ неправильное напряжение;</li><li class="zn">❌ плохие контакты;</li><li class="zn">❌ попытка запуска повреждённого аккумулятора;</li><li class="zn">❌ использование неподходящих проводов;</li><li class="zn">❌ многократные продолжительные попытки запуска.</li></ul>
 <p>Современные автомобили имеют большое количество электронного оборудования, поэтому к внешнему запуску следует относиться аккуратно.</p>
-</div><div class="tb tb-n"><h2>💡 Как снизить вероятность разряда АКБ?</h2>
+</div><div class="tb tb-n"><div class="kna" data-t="0.4,4,2"><div class="kna-v" role="img" aria-label="Машина стоит на парковке, от прибора в салоне к аккумулятору бежит ток, столбики заряда гаснут"><img src="/assets/video/vs-prikurit_stoyanka.webp?v=9896c3" alt="" width="960" height="400" loading="lazy" decoding="async"><video muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" data-src="/assets/video/vs-prikurit_stoyanka.mp4?v=e5afa7"></video></div><p class="kn-t kna-t">Оставили прибор включённым, и за стоянку заряд ушёл</p></div><h2>💡 Как снизить вероятность разряда АКБ?</h2>
 <p>Несколько простых рекомендаций:</p>
 <ul><li class="zn">🔋 периодически проверяйте состояние аккумулятора;</li><li class="zn">⚡ контролируйте работу системы зарядки;</li><li class="zn">🔌 следите за состоянием клемм;</li><li class="zn">💡 не оставляйте включённое освещение;</li><li class="zn">📹 контролируйте дополнительное оборудование;</li><li class="zn">🚗 при возможности избегайте исключительно очень коротких поездок;</li><li class="zn">❄️ перед зимним сезоном проверяйте аккумулятор особенно внимательно.</li></ul>
 <p>Если АКБ регулярно разряжается за одну ночь или несколько дней, необходимо искать утечку или другую причину.</p>
