@@ -1307,7 +1307,22 @@ function d(){setTimeout(go,900)}document.readyState=='complete'?d():addEventList
 <li><b>Ломом и киркой.</b> Удары по мёрзлой земле и по трубе вызывают трещины, которые обнаружатся уже весной.</li>
 </ul>
 
-</div><div class="tb tb-n"><h2>Как отогревают канализацию мастера</h2>
+</div><div class="tb tb-n"><style>.kna{margin:6px 0 16px}.kna-v{position:relative;width:100%;aspect-ratio:12/5;border-radius:18px;overflow:hidden;border:1px solid var(--ln);background:#0b0f16;isolation:isolate}
+.kna-v img,.kna-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;margin:0;border-radius:0;max-width:none}.kna-v video{opacity:0;transition:opacity .5s}.kna.on .kna-v video{opacity:1}
+.kna-b{display:flex;gap:8px;justify-content:center;margin:10px 0 0}.kna-b[hidden]{display:none}.kna-b button{font:inherit;font-size:14px;line-height:1.2;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--ln);background:none;color:inherit;cursor:pointer}
+.kna-b button[aria-pressed=true]{background:#FFA500;border-color:#FFA500;color:#111;font-weight:700}.kna-t{margin:0!important;padding-top:8px!important;font-size:14px!important;line-height:1.5!important;color:var(--mut);text-align:center;overflow-wrap:anywhere}
+.kna-t span{transition:opacity .35s}.kna-sa .kna-2,.kna-sb .kna-1{opacity:.45}</style><div class="kna" data-t="0.4,4,2"><div class="kna-v" role="img" aria-label="Ледяная пробка в трубе от дома к колодцу, в трубу заводят шланг с горячей водой, лёд тает изнутри, вода пошла в колодец"><img src="/assets/video/vs-otog_par3d.webp?v=e8c28d" alt="" width="960" height="400" loading="lazy" decoding="async"><video muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" data-src="/assets/video/vs-otog_par3d.mp4?v=219bdf"></video></div><p class="kn-t kna-t">Горячую воду или пар подают по шлангу прямо в трубу: лёд тает изнутри</p></div><script>(function(){if(window.__kna)return;window.__kna=1;var c=navigator.connection||{},off=c.saveData||/2g/.test(c.effectiveType||'')||matchMedia('(prefers-reduced-motion:reduce)').matches;
+function go(){[].forEach.call(document.querySelectorAll('.kna'),function(f){if(f.__k)return;f.__k=1;var v=f.querySelector('video'),t=f.getAttribute('data-t').split(',').map(Number),g=f.querySelector('.kna-b'),B=g?g.querySelectorAll('button'):[],hold=0,vis=0;
+function st(s){f.classList.remove('kna-sa','kna-sb');if(s)f.classList.add('kna-s'+s)}
+function ld(){if(!v.getAttribute('src'))v.src=v.getAttribute('data-src')}
+function pl(){if(off||!vis||hold||document.hidden||v.error||!v.paused)return;ld();v.muted=true;var p=v.play();p&&p.catch&&p.catch(function(){})}
+v.addEventListener('playing',function(){f.classList.add('on')});v.addEventListener('seeked',function(){if(hold)f.classList.add('on')});v.addEventListener('timeupdate',function(){if(!hold&&!v.paused)st(v.currentTime<t[2]?'a':'b')});
+if(window.IntersectionObserver)new IntersectionObserver(function(x){vis=x[x.length-1].isIntersecting;vis?pl():v.pause()},{threshold:.2}).observe(f);else{vis=1;pl()}
+['visibilitychange','prerenderingchange'].forEach(function(x){document.addEventListener(x,pl)});['pageshow','focus','scroll','touchend'].forEach(function(x){addEventListener(x,pl,{passive:true})});
+if(g){g.hidden=false;[].forEach.call(B,function(b){b.addEventListener('click',function(){var s=b.getAttribute('data-s'),on=b.getAttribute('aria-pressed')!='true';[].forEach.call(B,function(x){x.setAttribute('aria-pressed','false')});
+if(on){hold=1;b.setAttribute('aria-pressed','true');st(s);v.preload='auto';ld();v.pause();var q=t[s=='a'?0:1],k=function(){try{v.currentTime=q}catch(e){}};v.readyState>0?k():v.addEventListener('loadedmetadata',k,{once:true})}
+else{hold=0;st('');pl()}})})}})}
+function d(){setTimeout(go,900)}document.readyState=='complete'?d():addEventListener('load',d);setTimeout(go,2800)})()</script><h2>Как отогревают канализацию мастера</h2>
 <p>Сначала определяют границы льда: идут по трубе от прибора и от колодца и смотрят, где вода ещё свободно проходит. Это нужно, чтобы не греть всю линию подряд. Затем подбирают способ. Где лёд неглубокий и труба доступна, подают тепло снаружи — тёплым воздухом или паром. Где ледяная пробка внутри, используют горячую воду или пар подачей по шлангу в трубу: он плавит лёд изнутри и выводит воду наружу. Если труба уходит в землю, мастер работает через ревизию или колодец.</p>
 <p>Для каждой трубы подбирают температуру и скорость так, чтобы не перегреть материал: пластик и чугун нагревают по-разному. После отогрева пропускают воду и проверяют, что она уходит свободно. Если вместе со льдом в трубе была пробка из жира и налёта, тут же прочищаем линию или рекомендуем <a href="/gidrodinamicheskaya-prochistka-astana">гидродинамическую прочистку канализации</a>.</p>
 
@@ -1337,22 +1352,7 @@ function d(){setTimeout(go,900)}document.readyState=='complete'?d():addEventList
 <li>Скажите, чем пытались отогреть, и когда в последний раз вода уходила.</li>
 </ul>
 
-</div><div class="tb tb-n"><style>.kna{margin:6px 0 16px}.kna-v{position:relative;width:100%;aspect-ratio:12/5;border-radius:18px;overflow:hidden;border:1px solid var(--ln);background:#0b0f16;isolation:isolate}
-.kna-v img,.kna-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;margin:0;border-radius:0;max-width:none}.kna-v video{opacity:0;transition:opacity .5s}.kna.on .kna-v video{opacity:1}
-.kna-b{display:flex;gap:8px;justify-content:center;margin:10px 0 0}.kna-b[hidden]{display:none}.kna-b button{font:inherit;font-size:14px;line-height:1.2;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--ln);background:none;color:inherit;cursor:pointer}
-.kna-b button[aria-pressed=true]{background:#FFA500;border-color:#FFA500;color:#111;font-weight:700}.kna-t{margin:0!important;padding-top:8px!important;font-size:14px!important;line-height:1.5!important;color:var(--mut);text-align:center;overflow-wrap:anywhere}
-.kna-t span{transition:opacity .35s}.kna-sa .kna-2,.kna-sb .kna-1{opacity:.45}</style><div class="kna" data-t="0.4,4,2"><div class="kna-v" role="img" aria-label="Звонок мастеру с телефона: вызов принят, синий фургон подъезжает к дому"><img src="/assets/video/vs-pk_zvonok.webp?v=79f2f8" alt="" width="960" height="400" loading="lazy" decoding="async"><video muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" data-src="/assets/video/vs-pk_zvonok.mp4?v=c1c243"></video></div><p class="kn-t kna-t">В звонке назовите адрес, тип дома, какие приборы не работают и где наледь</p></div><script>(function(){if(window.__kna)return;window.__kna=1;var c=navigator.connection||{},off=c.saveData||/2g/.test(c.effectiveType||'')||matchMedia('(prefers-reduced-motion:reduce)').matches;
-function go(){[].forEach.call(document.querySelectorAll('.kna'),function(f){if(f.__k)return;f.__k=1;var v=f.querySelector('video'),t=f.getAttribute('data-t').split(',').map(Number),g=f.querySelector('.kna-b'),B=g?g.querySelectorAll('button'):[],hold=0,vis=0;
-function st(s){f.classList.remove('kna-sa','kna-sb');if(s)f.classList.add('kna-s'+s)}
-function ld(){if(!v.getAttribute('src'))v.src=v.getAttribute('data-src')}
-function pl(){if(off||!vis||hold||document.hidden||v.error||!v.paused)return;ld();v.muted=true;var p=v.play();p&&p.catch&&p.catch(function(){})}
-v.addEventListener('playing',function(){f.classList.add('on')});v.addEventListener('seeked',function(){if(hold)f.classList.add('on')});v.addEventListener('timeupdate',function(){if(!hold&&!v.paused)st(v.currentTime<t[2]?'a':'b')});
-if(window.IntersectionObserver)new IntersectionObserver(function(x){vis=x[x.length-1].isIntersecting;vis?pl():v.pause()},{threshold:.2}).observe(f);else{vis=1;pl()}
-['visibilitychange','prerenderingchange'].forEach(function(x){document.addEventListener(x,pl)});['pageshow','focus','scroll','touchend'].forEach(function(x){addEventListener(x,pl,{passive:true})});
-if(g){g.hidden=false;[].forEach.call(B,function(b){b.addEventListener('click',function(){var s=b.getAttribute('data-s'),on=b.getAttribute('aria-pressed')!='true';[].forEach.call(B,function(x){x.setAttribute('aria-pressed','false')});
-if(on){hold=1;b.setAttribute('aria-pressed','true');st(s);v.preload='auto';ld();v.pause();var q=t[s=='a'?0:1],k=function(){try{v.currentTime=q}catch(e){}};v.readyState>0?k():v.addEventListener('loadedmetadata',k,{once:true})}
-else{hold=0;st('');pl()}})})}})}
-function d(){setTimeout(go,900)}document.readyState=='complete'?d():addEventListener('load',d);setTimeout(go,2800)})()</script><h2>Что назвать по телефону или в WhatsApp</h2>
+</div><div class="tb tb-n"><div class="kna" data-t="0.4,4,2"><div class="kna-v" role="img" aria-label="Звонок мастеру с телефона: вызов принят, синий фургон подъезжает к дому"><img src="/assets/video/vs-pk_zvonok.webp?v=79f2f8" alt="" width="960" height="400" loading="lazy" decoding="async"><video muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" data-src="/assets/video/vs-pk_zvonok.mp4?v=c1c243"></video></div><p class="kn-t kna-t">В звонке назовите адрес, тип дома, какие приборы не работают и где наледь</p></div><h2>Что назвать по телефону или в WhatsApp</h2>
 <ul>
 <li>адрес в Астане и тип дома: частный дом, дача, квартира;</li>
 <li>какие приборы не работают, есть ли запах;</li>
