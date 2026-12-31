@@ -1,6 +1,6 @@
 {
  "_": "Реестр наших номеров для гейта 1.22 «чужой номер на странице». Собирается из avtoelektrik-src: src/assistant-routing.json + sites/*/project.json (python tools/text_loss_gate.py --phones-build tools/masters_phones.json --new <avtoelektrik-src>@origin/main или text_loss_gate_sync.py --phones-refresh). Руками не править.",
- "built": "2026-12-29",
+ "built": "2026-12-31",
  "masters": [
   {
    "who": "Олег",
@@ -69,15 +69,6 @@
    "who": "Арсен",
    "phones": [
     "77076667071"
-   ],
-   "sites": [
-    "mir-auto.kz"
-   ]
-  },
-  {
-   "who": "Антон",
-   "phones": [
-    "77712222267"
    ],
    "sites": [
     "mir-auto.kz"
@@ -455,7 +446,14 @@
     "/news/kak-otkryt-avto-samostoyatelno-bez-klyucha": "77019116911",
     "/zamena-zamka": "77019116911",
     "/prikurit-i-zavesti-avto-astana": "77019116911",
-    "/news": "77011311163",
+    "/news/otogrev-renault-duster-posle-treh-dney-prostoya-na-moroze": "77011311163",
+    "/news/lexus-nx-200-dolgo-ne-ekspluatirovalsya-akkumulyator-razryadilsya": "77011311163",
+    "/news/mini-cooper-countryman-ne-zavelsya-utrom-v-zhk-severnoe-siyanie": "77011311163",
+    "/news/dizelnyy-toyota-land-cruiser-prado-ne-zavelsya-vyzvali-otogrev-avto": "77011311163",
+    "/news/mashina-ne-zavelas-utrom-v-moroz-15-c-vyzvali-mastera": "77011311163",
+    "/news/prikurili-toyota-camry-akkumulyator-razryadilsya-iz-za-potrebitelya": "77011311163",
+    "/news/prikurit-volkswagen-touareg-vyezdnaya-pomosch-na-agybay-batyra-i-valih": "77011311163",
+    "/news/srochnoe-vskrytie-avto-nochyu-kak-spetsialisty-mir-auto-spasli-voditel": "77019116911",
     "/avtoelektrik-astana": "77011311163",
     "/ogranichitel-skorosti-astana": "77011311163",
     "/remont-startera-astana": "77011311163",
@@ -497,7 +495,10 @@
     "/khimchistka-salona-astana": "77010709640",
     "/pokraska-avto-astana": "77475444678",
     "/polirovka-avto-astana": "77027779311",
-    "/remont-sistemy-adblue-astana": "77025087850"
+    "/remont-sistemy-adblue-astana": "77025087850",
+    "/avtozvuk-astana": "77011311163",
+    "/rusifikaciya-avto-astana": "77011311163",
+    "/podgotovka-k-tehosmotru-astana": "77011311163"
    }
   },
   "oneservice.kz": {
