@@ -21,6 +21,17 @@
    ]
   },
   {
+   "who": "Олег",
+   "phones": [
+    "77011211110"
+   ],
+   "sites": [
+    "avtoelektrik-pro.kz",
+    "mir-auto.kz",
+    "oneservice.kz"
+   ]
+  },
+  {
    "who": "Альмахан",
    "phones": [
     "77019116911"
@@ -237,16 +248,6 @@
    ]
   },
   {
-   "who": "Олег",
-   "phones": [
-    "77011211110"
-   ],
-   "sites": [
-    "avtoelektrik-pro.kz",
-    "oneservice.kz"
-   ]
-  },
-  {
    "who": "Мейрамбек",
    "phones": [
     "77775631078"
@@ -418,6 +419,7 @@
   "mir-auto.kz": {
    "main": "77011311163",
    "pages": {
+    "/kontakty": "77011211110",
     "/vskrytie-avto-astana": "77019116911",
     "/otogrev-gruzovyh-avto-astana": "77011311163",
     "/news/kia-sportage-vskrytie-avtomobilya-posle-sboya-elektronnogo-bloka": "77019116911",
