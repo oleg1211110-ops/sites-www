@@ -29,7 +29,7 @@ function codeReply(){} function udsCode(){return Promise.resolve(null);} functio
   function znGo(z,t){if(YZ&&YZ.zhdi('R_z_'+z.id,function(){znGo(z,t);}))return;if(z.g&&AKV&&!z.partner){akLoad().then(function(){if(AK&&AK.n[z.g]&&AK.n[z.g].q!==z.a[0])znReply(z,t);else akGo(z.g,t,function(){znReply(z,t);});});}else znReply(z,t);}
   function znReply(z,t){if(RSI){if(RSI.vhod('R_z_'+z.id,t))return;z=RSI.fil(z,'R_z_'+z.id);}znOut(z,t);psRow(z.i,t);pohAlt('R_z_'+z.id,t);}   /* строка «после чего» сама встаёт над кнопкой WhatsApp */
   function znOut(z,t){for(var i=0;i<z.a.length;i++)addBot(z.a[i]);if(EAP){if(z.pro)addBot(z.pro);if(z.tel)telBtn(z.tel[0],z.tel[1]);if(z.l)linkBtn(z.l[0],z.l[1]);if(z.sl)linkBtn('📰 '+z.sl[0],z.sl[1]);}if(z.les){addBot('📚 Есть урок по этой теме:');linkBtn('«'+z.les[0]+'»',z.les[1]);}else lesBtn(z.u);if(z.o&&z.o.length){addBot(z.oh);akChips(z.o,t);}marsh(t,z.t,'R_z_'+z.id);}
-  var AKV='9148741f', AK=null, AKP=null, AKC={};
+  var AKV='04dcde44', AK=null, AKP=null, AKC={};
   function akLoad(){
     if(!AKV)return Promise.resolve(null);
     if(AKP)return AKP;
@@ -42,7 +42,7 @@ function codeReply(){} function udsCode(){return Promise.resolve(null);} functio
     return AKP;
   }
   for(var ao=0;ao<openers.length;ao++)openers[ao].addEventListener('click',function(){akLoad().then(function(){pohLoad('');});});
-  var POHV='9148741f',PQ=null,PJ={},PALT=null,LASTID='',LANGS={},PQT='',PQN='';
+  var POHV='04dcde44',PQ=null,PJ={},PALT=null,LASTID='',LANGS={},PQT='',PQN='';
   function pohJson(l){
     return PJ[l]=PJ[l]||fetch('/assets/znaniya/poh_'+l+'.json?v='+POHV).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){PBOT_POH.load(d,l);PBOT_POH.warm(l);return 1;}).catch(function(){PJ[l]=null;return 0;});
   }
@@ -83,7 +83,7 @@ function codeReply(){} function udsCode(){return Promise.resolve(null);} functio
     if(p&&p.go)id=p.go;if(!id||id===LASTID)return false;
     PQT=q;akAny(id,t);return true;
   }
-  var NAB=0,YZV='9148741f',YZ=null,YZP=null,YZE=/(^|[^a-z])(the|my|an?|is|are|was|its?|i|you|not?|won.?t|doesn.?t|don.?t|can.?t|isn.?t|keeps?|when|after|while|how|why|what|where|with|and|but|to|on|in|at|of|for|from|does|has|have|need|car|truck|battery|dead|lights?|starts?|stalls?|noise|smell|smoke|leak|broken|working|change|fix|rough|idle|limp|theft|protection|dying|drain|jump|heater|windows?|doors?|coolant|transmission|alternator|brakes?|overheat[a-z]*|misfir[a-z]*|shak[a-z]*|vibrat[a-z]*|steering|heavy|warranty|prices?|blows?|voltage|volts|hours|mechanic|assistance|inspection|gearbox|clutch|slip[a-z]*|warm|hot|cold|weak)(?![a-z])/;
+  var NAB=0,YZV='04dcde44',YZ=null,YZP=null,YZE=/(^|[^a-z])(the|my|an?|is|are|was|its?|i|you|not?|won.?t|doesn.?t|don.?t|can.?t|isn.?t|keeps?|when|after|while|how|why|what|where|with|and|but|to|on|in|at|of|for|from|does|has|have|need|car|truck|battery|dead|lights?|starts?|stalls?|noise|smell|smoke|leak|broken|working|change|fix|rough|idle|limp|theft|protection|dying|drain|jump|heater|windows?|doors?|coolant|transmission|alternator|brakes?|overheat[a-z]*|misfir[a-z]*|shak[a-z]*|vibrat[a-z]*|steering|heavy|warranty|prices?|blows?|voltage|volts|hours|mechanic|assistance|inspection|gearbox|clutch|slip[a-z]*|warm|hot|cold|weak)(?![a-z])/;
   function yz(t){
     var n=norm(t),l=window.PBOT_POH&&PBOT_POH.lang(t)||(/[әғқңөұүһі]/.test(n)?'kk':!/[а-я]/.test(n)&&YZE.test(n)?'en':'');
     if(l==='en'&&!(/[a-z]{2,}[^a-z]+[a-z]{2,}/.test(n)&&YZE.test(n))&&!/^en/i.test(navigator.language||''))l='';
@@ -192,7 +192,7 @@ function codeReply(){} function udsCode(){return Promise.resolve(null);} functio
   var PRICE=/(сколько\s*(стоит|будет|возьм|берет|берете)|(^|[^а-я])цен[аыуе]?(?![а-я])|стоимост|почем(?!у)|прайс|выезд|приед|вызвать)/;
   
   var HEXQ=false;
-  var RZV='9148741f',RZP=null,RZI=null,RSI=null,RZD=0,pohAlt0=pohAlt;   /* RSI — «помощник спрашивает, как Олег» (26.12.2026): tools/pomoshnik_ras.js, вопросы и выводы — RAS в tools/znanie_dialog.py */
+  var RZV='04dcde44',RZP=null,RZI=null,RSI=null,RZD=0,pohAlt0=pohAlt;   /* RSI — «помощник спрашивает, как Олег» (26.12.2026): tools/pomoshnik_ras.js, вопросы и выводы — RAS в tools/znanie_dialog.py */
   function rzLoad(){
     if(!RZV)return Promise.resolve(null);
     if(!RZP)RZP=new Promise(function(ok){var s=document.createElement('script');s.src='/assets/znaniya/rz.js?v='+RZV;s.onload=function(){try{RZI=PBOT_RZ({norm:norm,safe:safeMatch,zn:znMatch,y:akIntl,e:akMatch,rx:rxMatch,
@@ -257,5 +257,7 @@ akLoad().then(function(){return pohLoad('');});rzLoad();
 return {otvet:function(t){NAB=1;respond(t);},
   /* разговор уже идёт здесь: «да», «после мойки», «греется нормально» — ответ на наш вопрос, а не новая беда */
   prod:function(t){NAB=1;var a=akAns(t);if(a){akGo(a,t);return true;}if(RSI){RSI.mem(t);if(RSI.say(t))return true;}return psSaid(t);},
+  /* это новая беда из общей базы, а не ответ на «после чего началось?» */
+  beda:function(t){try{return !!(akMatch(t)||znMatch(t)||dop(t));}catch(e){return false;}},
   stop:function(){PS=null;psOff();if(RSI)RSI.stop();},zhdet:function(){return !!(PSB||PS||AKQ||LASTID);}};
 };

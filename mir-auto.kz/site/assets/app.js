@@ -377,7 +377,7 @@ function col(fr){var S=[[0,[200,40,40]],[.6,[150,60,25]],[1,[95,45,20]],[1.3,[40
   function respond(t){
     var pr=/тахогр/.test(norm(t))?null:CF.find(D.ceny,t,match,topicUrl,D.plugins.route);   /* «калибровка» у тахографа и у камеры на стекле — разные работы */
     if(X.q&&!pr){var qc=X.it.q.chips,qn=norm(t),qi,qj;X.q=false;for(qi=0;qi<qc.length;qi++)for(qj=0;qj<qc[qi][2].length;qj++)if(qn.indexOf(qc[qi][2][qj])>=0&&(qn.length<40||!match(t))){act(t,qc[qi][1]);return;}}
-    if(X.ask&&!pr){var m2=match(t);if(!m2||m2===X.it||/^после\s/.test(norm(t))){setAfter(t);return;}}
+    if(X.ask&&!pr){var m2=match(t);if((!m2&&!obNov(t))||m2===X.it||/^после\s/.test(norm(t))){setAfter(t);return;}}
     if(X.ob&&OB&&!pr&&OB.prod(t))return;
     if(codeReply(t)||heightReply(t)||(pr&&priceReply(t,pr))||routeReply(t))return;
     if(/тахогр/.test(norm(t))){var tg=D.items.filter(function(i){return i.id==='tahograf';})[0];if(tg){start(t,tg,1);return;}}
@@ -399,6 +399,8 @@ function col(fr){var S=[[0,[200,40,40]],[.6,[150,60,25]],[1,[95,45,20]],[1.3,[40
     if(it.type==='sym')return P.svoi!=='*'&&P.svoi.indexOf(it.id)<0;r=P.faq[it.id];return r!=null&&!(r&&new RegExp(r).test(n));}
   /* тема сайта поймала чужое слово («ДОЛГО крутит», «ТОПЛИВНАЯ рейка», «турбокомпРЕССОР») — её ответ не годится даже запасным */
   function obNe(it,t){var P=D.plugins.obshee,r=P&&P.delo&&P.delo[it.id];return !!r&&!new RegExp(r).test(norm(t));}
+  /* спросили «после чего началось?», а человек пишет про другую беду («машина дёргается») — это новый вопрос. «Помыл», «поменял лампу», «ударился» — ответ на наш */
+  function obNov(t){return !!(OB&&OB.beda&&!/^(после|само|сам |ничего|нет|да( |$)|не знаю|когда|утром|вчера|сегодня|со вчера|зимой)|менял|замен|ставил|мыл|мойк|удар|бордюр|(^| )ям[аеуы]|снимал|снял|чинил|ремонт|прикури|заправ|купил|мороз|дожд|луж|дтп|авари/.test(norm(t))&&OB.beda(t));}
   function obZagr(){var P=D&&D.plugins.obshee;if(!P)return Promise.resolve(null);
     if(!OBP)OBP=new Promise(function(ok){var s=document.createElement('script');s.src='/assets/znaniya/ob.js?v='+P.v;s.onerror=function(){OBP=null;ok(null);};
       s.onload=function(){try{OB=window.PBOT_OB({log:log,user:addUser,bot:addBot,down:toBottom,zap:neponZap,net:function(t){if(OBN){var f=OBN;OBN=null;f();}else netTemy(t);},wa:obWa,marsh:obMarsh});}catch(e){OB=null;}ok(OB);};
