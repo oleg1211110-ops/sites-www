@@ -202,6 +202,25 @@ function col(fr){var S=[[0,[200,40,40]],[.6,[150,60,25]],[1,[95,45,20]],[1.3,[40
       sendBtn=document.getElementById('pbotSend'), mic=document.getElementById('pbotMic'),
       closeBtn=document.getElementById('pbotClose');
   if(!openers.length||!panel) return;
+  /* не понял вопрос → текст без имени, телефона и адреса уходит на разбор (tools/nepon_js.py) */
+  var NEPB={};
+  function nepon(t){
+    if(navigator.webdriver||!/^(avtovyshki-astana\.kz|mir-auto\.kz|prochistka-kanalizacii\.kz|remont-akpp-almaty\.kz|remont-akpp-astana\.kz|remont-far\.kz|remont-rulevoj-rejki\.kz|shinomontazh-almaty\.kz|taksi-astana\.kz|oneservice\.kz)$/.test(location.hostname))return '';
+    var q=String(t||'').replace(/(^|[^a-z0-9])[a-hj-npr-z0-9]{17}(?![a-z0-9])/gi,'$1[VIN]').replace(/(^|[^a-z0-9])\d{3}\s?[a-z]{2,3}\s?\d{2}(?![a-z0-9])/gi,'$1[госномер]')
+      .replace(/\+?\d[\d\s\-()]{8,}\d/g,'[номер]').replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g,'[почта]')
+      .replace(/(меня зовут|мое имя|моё имя|менің атым|my name is)\s+[^\s,.!?]+/gi,'$1 [имя]')
+      .replace(/(^|[^а-яё])(ул\.|улиц[а-я]*|пр\.|пр-т|просп\.|проспект[а-я]*|мкр\.?|микрорайон[а-я]*|көшесі|даңғылы)(?![а-яё])[^,;.!?]{0,40}?\d+[а-яё]?([\/-]\d+)?/gi,'$1[адрес]')
+      .replace(/(^|[^а-яё])(кв\.?|квартира|квартире|дом|доме|д\.|подъезд|подъезде|домофон|код домофона|пәтер|үй)\s*№?\s*\d+[а-яё]?([\/-]\d+)?/gi,'$1[адрес]')
+      .replace(/\s+/g,' ').trim().slice(0,300);
+    if(!/[a-zа-яёәғқңөұүһі]{3}/i.test(q.replace(/\[[^\]]*\]/g,'')))return '';
+    var k=q.toLowerCase();if(NEPB[k])return '';NEPB[k]=1;
+    var l=/[әғқңөұүһі]/i.test(q)?'kk':/[а-яё]/i.test(q)?'ru':'en';
+    try{fetch('https://mastera.avtoelektrikpro-apps.workers.dev/api/log',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:[{kind:'unclear',why:'not_understood',text:q,lang:l,
+      ctx:{why:'not_understood',platform:'site',site:location.hostname,page:location.pathname.slice(0,100)}}]}),keepalive:true}).catch(function(){});}catch(e){return '';}
+    return l;
+  }
+  function neponZap(t){var l=nepon(t);if(!l)return;var d=el('pbot-zap');d.style.cssText='font-size:12.5px;line-height:1.35;color:var(--mut,#8b949e);margin:-2px 6px 2px';
+    d.textContent={ru:'Вопрос записал без имени и телефона, чтобы научиться на него отвечать.',kk:'Сұрағыңызды аты-жөніңізсіз және телефоныңызсыз жазып алдым: оған жауап беруді үйренемін.',en:'I saved this question without your name or phone number, so I can learn to answer it.'}[l];log.appendChild(d);}
   var WA=(window.__SITE_WA||"77775631078"), D=null, wait=null, started=false, shown={}, X={what:'',after:'',it:null,ask:false};
   function norm(s){return (s||'').toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim();}
   function match(t){var n=norm(t),b=n.replace(/(?:^|\s)после\s.+$/,'').trim();return (b&&b!==n?match0(b):null)||match0(n);}
@@ -361,7 +380,7 @@ function col(fr){var S=[[0,[200,40,40]],[.6,[150,60,25]],[1,[95,45,20]],[1.3,[40
     var it=match(t);if(it){start(t,it,1);return;}
     X={what:t,after:afterIn(t),it:null,ask:false};
     if(brand(t)){addBot(D.brand_ask);chips(D.chips);return;}
-    addBot(D.fallback);waBtn();
+    addBot(D.fallback);waBtn();neponZap(t);
   }
 
   /* опасное — раньше всего остального (tools/pomoshnik_opasno.py) */
@@ -412,7 +431,7 @@ function col(fr){var S=[[0,[200,40,40]],[.6,[150,60,25]],[1,[95,45,20]],[1.3,[40
       R=kkRoute(t);if(R&&b&&P.route.weak.concat(['semya','gruppa','grafik','srochno','klass']).indexOf(b.id)>=0)b=null;if(!b)b=(R&&R.it)||match(t);if(!b&&pr)b=byId('price');}
     if(!b&&X.what&&!isKk(t)){X={what:X.what+'; '+t,after:'',it:X.it,ask:false,r:X.r,typed:true};addBot(KK.ui.more);kkWa();return;}
     X={what:t,after:'',it:b,ask:false,r:R,typed:!id};var a=b&&KK.t[b.id];
-    if(!a){X.it=null;addBot(KK.ui.no);kkChips();kkWa();return;}
+    if(!a){X.it=null;addBot(KK.ui.no);kkChips();kkWa();if(!id)neponZap(t);return;}
     addBot(a);var l=b.svc||b.l;if(l)linkBtn(KK.ui.svc+' →',l[0]);if(!b.nowa)kkWa();}
   var respondKK=respond;respond=function(t){if(!kkIs(t)){KL=false;respondKK(t);return;}if(KK){kkSay(t);return;}
     fetch('/assets/pomoshnik-kk.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){KK=j;kkSay(t);}).catch(function(){if(!KK)respondKK(t);});};
