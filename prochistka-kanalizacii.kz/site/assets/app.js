@@ -231,7 +231,7 @@ function col(fr){var S=[[0,[200,40,40]],[.6,[150,60,25]],[1,[95,45,20]],[1.3,[40
     log.scrollTop=e?Math.min(m,e.getBoundingClientRect().top-log.getBoundingClientRect().top+log.scrollTop-8):m;}
   function addUser(t){log.appendChild(el('pbot-msg pbot-u',t));toBottom();}
   function addBot(t){if(t){var d=el('pbot-msg pbot-b',t);d.style.whiteSpace='pre-line';log.appendChild(d);toBottom();}}
-  function waText(){var L=[D.wa.hello+(location.pathname!=='/'?' (стр. '+location.pathname+')':'')],R=X.r;
+  function waText(){if(X.itog)return X.itog;var L=[D.wa.hello+(location.pathname!=='/'?' (стр. '+location.pathname+')':'')],R=X.r;
     if(R){var P=D.plugins.route,f=P.f,b=P.blank,nt=[X.typed?X.what:'',R.extra||''].filter(Boolean).join('; ');
       L.push(f.from+': '+(R.from||b));L.push(f.to+': '+(R.to||b));L.push(f.when+': '+(R.when||b));L.push(f.people+': '+(R.people||b));
       if(nt)L.push(f.note+': '+nt);return L.join('\n');}
@@ -262,6 +262,8 @@ function col(fr){var S=[[0,[200,40,40]],[.6,[150,60,25]],[1,[95,45,20]],[1.3,[40
   function setAfter(t){X.after=t;X.ask=false;if(X.it)answer(X.it);else{addBot(D.after.next);chips(D.chips);waBtn();}}
   /* плагины ниши: код ошибки (только по индексу help), этаж/метры → вышка */
   function codeReply(t){var P=D.plugins.codes;if(!P)return false;
+    var q=/(?:^|[^a-zа-яё])(?:spn|спн)\s*[:№#-]?\s*(\d{2,6})(?!\d)/i.exec(t||'');   /* грузовой код J1939 */
+    if(q){X={what:t,after:'',it:{title:'SPN '+q[1]},ask:false};if(P.index.indexOf('spn-'+q[1])>=0){addBot('SPN '+q[1]+' — код грузовой машины. '+P.txt);linkBtn('🔎 SPN '+q[1]+' — разбор',P.url.replace('{code}','spn-'+q[1]));}else addBot('SPN '+q[1]+' — код грузовой машины. '+P.no);waBtn();return true;}
     var m=(t||'').toUpperCase().replace(/Р/g,'P').replace(/У/g,'U').match(/(?:^|[^A-Z0-9](?=\S\S)|[^A-ZА-ЯЁ0-9])([PUBC])\s?-?([0-9][0-9A-F]{3})(?![0-9A-Z])/);if(!m)return false;
     var code=m[1]+m[2],lc=code.toLowerCase();X={what:t,after:'',it:{title:'код '+code},ask:false};
     if(P.index.indexOf(lc)>=0){addBot('Код '+code+'. '+P.txt);linkBtn('🔎 '+code+' — разбор',P.url.replace('{code}',lc));}else addBot('Код '+code+'. '+P.no);
@@ -373,15 +375,50 @@ function col(fr){var S=[[0,[200,40,40]],[.6,[150,60,25]],[1,[95,45,20]],[1.3,[40
     X={what:t,after:'',it:{type:'price',title:p.n,m:p.m},ask:false,r:R,typed:true};
     addBot(hd+CF.fraza(p,r.j,true)+(m?'\n\n'+m:''));linkBtn('→ '+p.n,p.u);waBtn();return true;}
   function respond(t){
-    var pr=CF.find(D.ceny,t,match,topicUrl,D.plugins.route);
+    var pr=/тахогр/.test(norm(t))?null:CF.find(D.ceny,t,match,topicUrl,D.plugins.route);   /* «калибровка» у тахографа и у камеры на стекле — разные работы */
     if(X.q&&!pr){var qc=X.it.q.chips,qn=norm(t),qi,qj;X.q=false;for(qi=0;qi<qc.length;qi++)for(qj=0;qj<qc[qi][2].length;qj++)if(qn.indexOf(qc[qi][2][qj])>=0&&(qn.length<40||!match(t))){act(t,qc[qi][1]);return;}}
-    if(X.ask&&!pr){var m2=match(t);if(!m2||m2===X.it||/^после\s/.test(norm(t))){setAfter(t);return;}}
+    if(X.ask&&!pr){var m2=match(t);if((!m2&&!obNov(t))||m2===X.it||/^после\s/.test(norm(t))){setAfter(t);return;}}
+    if(X.ob&&OB&&!pr&&OB.prod(t))return;
     if(codeReply(t)||heightReply(t)||(pr&&priceReply(t,pr))||routeReply(t))return;
-    var it=match(t);if(it){start(t,it,1);return;}
-    X={what:t,after:afterIn(t),it:null,ask:false};
-    if(brand(t)){addBot(D.brand_ask);chips(D.chips);return;}
-    addBot(D.fallback);waBtn();neponZap(t);
+    if(/тахогр/.test(norm(t))){var tg=D.items.filter(function(i){return i.id==='tahograf';})[0];if(tg){start(t,tg,1);return;}}
+    var it=match(t);if(it){var sv=function(){if(OB)OB.stop();start(t,it,1);};if(obPerv(it,t))obshee(t,obNe(it,t)?function(){netTemy(t);}:sv);else sv();return;}
+    obshee(t,function(){netTemy(t);});
   }
+  function netTemy(t){X={what:t,after:afterIn(t),it:null,ask:false};
+    if(brand(t)){addBot(D.brand_ask);chips(D.chips);return;}
+    var O=D.plugins.obshee;if(O&&new RegExp(O.gor[0]).test(norm(t))){addBot('Мы работаем в '+O.gor[1]+'. В другом городе ремонтом займётся мастер на месте, а проверить многое можно самому: напишите, что с машиной и после чего началось, подскажу по шагам.');waBtn();return;}
+    addBot(D.fallback);waBtn();neponZap(t);}
+  /* общие знания приложения — вторым слоем: своей темы нет, отвечает тот же разбор, что на avtoelektrik-pro.kz (tools/pomoshnik_obshij.py). Грузятся по делу: когда человек
+     начал писать. Не пришли за 7 секунд — прежний ответ сайта. Дальше — мастер этого сайта; работы на сайте нет — так и говорим и даём приложение. */
+  var OB=null,OBP=null,OBN=null;
+  /* жалоба («троит», «горит чек») — сначала общая база, не нашлось — своя тема. Заказ работы («нужна замена…», «ставите?») и работы только этого сайта — своя тема сразу */
+  function obPerv(it,t){var P=D.plugins.obshee,n=norm(t),r;if(!P||/(^|\s)(прода(ете|ёте|жа)|купить|куплю|закаж|заказ|установ(ка|ить|ите)|став(ите|ят)|дела(ете|ют)|чин(ите|ят)|ремонтиру|меня(ете|ют)|занима(етесь|ются)|нуж(на|ен|но)|хочу|запис(ать|ь)|замена(?![а-я ]*(загор|посл))|ремонт(?=\s|$))/.test(n))return false;
+    if(it.id==='price'&&n.split(' ').length>4&&!/(скол|скок|цен|почем|прайс|расцен|стоимост|канша|қанша|баға|бага)/.test(n))return true;   /* «стоит колом, пока не остынет» — не про деньги */
+    if(obNe(it,t))return true;
+    if(P.yadro)return P.vsegda.indexOf(it.id)<0&&!new RegExp(P.yadro).test((t||'').toLowerCase().replace(/ё/g,'е'));
+    if(it.type==='sym')return P.svoi!=='*'&&P.svoi.indexOf(it.id)<0;r=P.faq[it.id];return r!=null&&!(r&&new RegExp(r).test(n));}
+  /* тема сайта поймала чужое слово («ДОЛГО крутит», «ТОПЛИВНАЯ рейка», «турбокомпРЕССОР») — её ответ не годится даже запасным */
+  function obNe(it,t){var P=D.plugins.obshee,r=P&&P.delo&&P.delo[it.id];return !!r&&!new RegExp(r).test(norm(t));}
+  /* спросили «после чего началось?», а человек пишет про другую беду («машина дёргается») — это новый вопрос. «Помыл», «поменял лампу», «ударился» — ответ на наш */
+  function obNov(t){return !!(OB&&OB.beda&&!/^(после|само|сам |ничего|нет|да( |$)|не знаю|когда|утром|вчера|сегодня|со вчера|зимой)|менял|замен|ставил|мыл|мойк|удар|бордюр|(^| )ям[аеуы]|снимал|снял|чинил|ремонт|прикури|заправ|купил|мороз|дожд|луж|дтп|авари/.test(norm(t))&&OB.beda(t));}
+  function obZagr(){var P=D&&D.plugins.obshee;if(!P)return Promise.resolve(null);
+    if(!OBP)OBP=new Promise(function(ok){var s=document.createElement('script');s.src='/assets/znaniya/ob.js?v='+P.v;s.onerror=function(){OBP=null;ok(null);};
+      s.onload=function(){try{OB=window.PBOT_OB({log:log,user:addUser,bot:addBot,down:toBottom,zap:neponZap,net:function(t){if(OBN){var f=OBN;OBN=null;f();}else netTemy(t);},wa:obWa,marsh:obMarsh});}catch(e){OB=null;}ok(OB);};
+      document.head.appendChild(s);});
+    return OBP;}
+  function obX(t,title,itog,m){X={what:t,after:'',it:title||m?{type:title?'sym':'faq',title:title||'',m:m}:null,ask:false,ob:1,itog:itog?itog.replace('{PRIVET}',D.wa.hello):''};}
+  function obKk(){return typeof KL!=='undefined'&&KL&&KK;}
+  function obWa(t,title,itog){obX(t,title,itog,null);waBtn();if(obKk())log.lastChild.textContent=KK.ui.wa;}
+  function obMarsh(t,title,id,itog){var P=D.plugins.obshee,n=id in P.m?P.m[id]:P.d,s=n>=0?P.s[n]:null,k=obKk(),b;
+    if(s){obX(t,title,itog,s[2]||null);b=s[2];addBot(k?'Өзіңіз шеше алмасаңыз — шеберге көрсетіңіз.'+(b?'\n\n📞 '+b.n+': '+b.p:''):'Не получилось самому — покажите мастеру.'+(b?'\n\n📞 Мастер — '+b.n+': '+b.p:''));log.lastChild.yz=1;
+      linkBtn('→ '+s[1],s[0]);log.lastChild.yz=1;waBtn();if(k)log.lastChild.textContent=KK.ui.wa;return;}
+    obX(t,title,itog,null);addBot(k?P.kk+' Бұл сұрақты тегін қолданбада әрі қарай талдауға болады.':(P.chto?P.chto+' ':'Этой работы на сайте нет. ')+'Разобраться дальше поможет бесплатное приложение: там эта тема по шагам.');log.lastChild.yz=1;
+    linkBtn(k?'📱 «АвтоЭлектрик PRO» қолданбасын ашу':'📱 Открыть в приложении «АвтоЭлектрик PRO»','https://help.avtoelektrik-pro.kz/'+(k?'kk.html':'')+'?utm_source='+location.hostname+'&utm_medium=referral&utm_campaign=sites&utm_content=pomoshnik-tema#sprosi='+encodeURIComponent(t.split(' → ')[0].slice(0,190)));log.lastChild.yz=1;}
+  function obshee(t,net){if(!D.plugins.obshee){net();return;}
+    var w=null,done=0,f=function(){if(done)return;done=1;clearTimeout(a);clearTimeout(b);if(w&&w.parentNode)w.parentNode.removeChild(w);},a=setTimeout(function(){if(!done){w=el('pbot-msg pbot-b','…');w.yz=1;log.appendChild(w);toBottom();}},500),b=setTimeout(function(){if(!done){f();net();}},7000);
+    obZagr().then(function(o){if(done)return;if(!o){f();net();return;}OBN=net;X={what:t,after:afterIn(t),it:null,ask:false,ob:1};
+      var n=log.childElementCount+(w?0:0);new MutationObserver(function(q,mo){if(log.childElementCount>n||w&&w.parentNode&&log.lastChild!==w){mo.disconnect();f();}}).observe(log,{childList:true});
+      try{o.otvet(t);}catch(e){f();OBN=null;net();}});}
 
   /* опасное — раньше всего остального (tools/pomoshnik_opasno.py) */
   var OPD={"r": [["gaz", ["(?:запах|запахл|пахн[а-я]*|пахл[а-я]*|вон[яи][а-я]*|утечк[а-я]*|травит|шипит)\\s(?:[^\\s]+\\s){0,3}газ(?:ом|а)?(?![а-я])|газ(?:ом)?\\s(?:[^\\s]+\\s){0,2}(?:пахн|воня|травит|шипит|несет)|(?:несет|тянет)\\s(?:[^\\s]+\\s){0,1}газом(?![а-я])"], ["выхлоп|угарн|канализ|фреон|кондиц"]]], "t": {"gaz": "🛑 Пахнет газом в доме — не включайте и не выключайте свет, не зажигайте огонь.\n\nОткройте окна, перекройте газ, выведите людей и с улицы звоните 104 или 112."}, "k": {}};
@@ -409,7 +446,8 @@ function col(fr){var S=[[0,[200,40,40]],[.6,[150,60,25]],[1,[95,45,20]],[1.3,[40
   var KK=null,KL=false;
   function kn(s){return (s||'').toLowerCase().replace(/[әғқңөұүһіыё]/g,function(c){return 'агкноуухиие'['әғқңөұүһіыё'.indexOf(c)];}).replace(/\s+/g,' ').trim();}
   function isKk(t){t=(t||'').toLowerCase();return /[әғқңөұүһі]/.test(t)||/(^|[^а-яё])(канша|кайда|калай|деген|ауыр|алмай|айналмай[а-я]*|отыр(ды|ып)|жанып|жарыл(ды|ып)|кетт[иы]|болып|болды|исте[йп][а-я]*|берини?з[а-я]*|ашып|тарт(ып|ады)|тыкыл[а-я]*|терле[йп][а-я]*|суыкта|аязда|б[иы]тел[иы][а-я]*|токтап|ошип|тес[иы]л[а-я]*|жыртыл[а-я]*|дирилд[а-я]*|жумсак|катты|жылытпай[а-я]*|кашан|кандай|неге|керек|болады|болама|салем|саламат[а-я]*|рахмет|жок|барма|емес|емеспе|шебер|колик[а-я]*|машинам|донгелек[а-я]*|ауыстыр[а-я]*|жонде[а-я]*|кетип|калды|калган|жатыр|агып|тамып|сынып|сынды|тозды|шыгып|шыкты|турады|улкен|арзан|багасы|[а-я]{2,}(майды|мейд[иы]|байды|бейд[иы]|пайды|пейд[иы]|йсыз|йсиз|сыздар|сиздер))(?![а-яё])|\s(ма|ме|ба|бе|па|пе)[ ?!.]*$/.test(t);}
-  function kkIs(t){if(isKk(t))return true;return KL&&t.trim().split(/\s+/).length<5&&!/(^|\s)(не|и|в|на|у|с|что|как|где|когда|сколько|можно|почему|есть|после|нет|да|спасибо)(?=\s|$)/.test(norm(t))&&!match(t);}
+  function kkIs(t){if(isKk(t))return true;if(D.plugins.obshee&&/(ость|ая|ое|ый|ся|ать|ить|еть|ила|ала|ела|ло|ает|ует|ют|ят)(?=[\s,.!?]|$)/i.test(t))return false;   /* русская фраза после казахской — ответ по-русски */
+    return KL&&t.trim().split(/\s+/).length<5&&!/(^|\s)(не|и|в|на|у|с|что|как|где|когда|сколько|можно|почему|есть|после|нет|да|спасибо)(?=\s|$)/.test(norm(t))&&!match(t);}
   function kkWa(){waBtn();log.lastChild.textContent=KK.ui.wa;}
   function kkChips(){var w=el('pbot-chips');KK.c.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='pbot-chip';b.textContent=c[0];
     b.addEventListener('click',function(){addUser(c[0]);setTimeout(function(){kkSay(c[0],c[1]);},260);});w.appendChild(b);});log.appendChild(w);toBottom();}
@@ -431,8 +469,8 @@ function col(fr){var S=[[0,[200,40,40]],[.6,[150,60,25]],[1,[95,45,20]],[1.3,[40
       R=kkRoute(t);if(R&&b&&P.route.weak.concat(['semya','gruppa','grafik','srochno','klass']).indexOf(b.id)>=0)b=null;if(!b)b=(R&&R.it)||match(t);if(!b&&pr)b=byId('price');}
     if(!b&&X.what&&!isKk(t)){X={what:X.what+'; '+t,after:'',it:X.it,ask:false,r:X.r,typed:true};addBot(KK.ui.more);kkWa();return;}
     X={what:t,after:'',it:b,ask:false,r:R,typed:!id};var a=b&&KK.t[b.id];
-    if(!a){X.it=null;addBot(KK.ui.no);kkChips();kkWa();if(!id)neponZap(t);return;}
-    addBot(a);var l=b.svc||b.l;if(l)linkBtn(KK.ui.svc+' →',l[0]);if(!b.nowa)kkWa();}
+    if(!a){var nt=function(){X.it=null;addBot(KK.ui.no);kkChips();kkWa();if(!id)neponZap(t);};if(!b&&!id)obshee(t,nt);else nt();return;}
+    var svoj=function(){addBot(a);var l=b.svc||b.l;if(l)linkBtn(KK.ui.svc+' →',l[0]);if(!b.nowa)kkWa();};if(!id&&obPerv(b,t))obshee(t,function(){if(OB)OB.stop();X={what:t,after:'',it:b,ask:false,r:R,typed:!id};svoj();});else svoj();}
   var respondKK=respond;respond=function(t){if(!kkIs(t)){KL=false;respondKK(t);return;}if(KK){kkSay(t);return;}
     fetch('/assets/pomoshnik-kk.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){KK=j;kkSay(t);}).catch(function(){if(!KK)respondKK(t);});};
   function pick(label,ref){addUser(label);setTimeout(function(){act(label,ref);},260);}
@@ -456,6 +494,7 @@ function col(fr){var S=[[0,[200,40,40]],[.6,[150,60,25]],[1,[95,45,20]],[1.3,[40
   closeBtn.addEventListener('click',closeP);
   sendBtn.addEventListener('click',function(){userSay(inp.value);});
   inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();userSay(inp.value);}});
+  inp.addEventListener('input',function(){if(D&&inp.value.length>2)obZagr();});
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(SR){mic.hidden=false;var rec=new SR();rec.lang='ru-RU';rec.interimResults=false;rec.maxAlternatives=1;var on=false;
     mic.addEventListener('click',function(){if(on){rec.stop();return;}try{rec.start();}catch(e){}});
