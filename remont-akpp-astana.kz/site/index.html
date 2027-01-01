@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="preload" as="script" href="/assets/app.js?v=531d05d7">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="preload" as="script" href="/assets/app.js?v=ebd0c0a2">
 <script>document.documentElement.classList.add('js');try{var c=navigator.connection||{};if(sessionStorage.getItem('aepSplash')||c.saveData||/2g|3g/.test(c.effectiveType||'')||navigator.deviceMemory<=3)document.documentElement.classList.add('splash-seen');}catch(e){}</script>
 <title>Ремонт АКПП Астана +7(701)2996-599 Дмитрий</title>
 <meta name="description" content="Ремонт АКПП в Астане: пинки, удары, пробуксовка, задержки переключений. Гидроблок, соленоиды, диагностика от 5 000 ₸. Мастер Дмитрий.">
@@ -547,9 +547,9 @@ label.burger{user-select:none}
 /* Плавные переходы между страницами (прогрессивно, с деградацией) */
 @view-transition{navigation:auto}
 footer .share{margin:0 0 16px;max-width:640px}
-footer .share-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 15px 9px 13px;border:1.5px solid var(--acc);border-radius:999px;background:transparent;color:var(--acc);font-family:inherit;font-size:14px;font-weight:700;line-height:1.2;cursor:pointer;transition:background .2s}
+footer .share-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 15px 9px 13px;border:1.5px solid var(--acc);border-radius:999px;background:transparent;color:var(--tx);font-family:inherit;font-size:14px;font-weight:700;line-height:1.2;cursor:pointer;transition:background .2s}
 footer .share-btn:hover,footer .share.open .share-btn{background:rgba(255,165,0,.1)}
-footer .share-btn svg{width:17px;height:17px;flex:none}
+footer .share-btn svg{width:17px;height:17px;flex:none;color:var(--acc)}
 footer .share-btn .chev{font-size:10px;opacity:.7;transition:transform .25s}
 footer .share.open .share-btn .chev{transform:rotate(180deg)}
 footer .share-panel{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .3s ease,opacity .25s ease,visibility 0s linear .3s}
@@ -1442,7 +1442,7 @@ lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelecto
   </div>
 </div>
 
-<script src="/assets/app.js?v=531d05d7" defer></script>
+<script src="/assets/app.js?v=ebd0c0a2" defer></script>
 <script src="/assets/share.js?v=ec0b0678" defer></script>
 <script>window.__ne=1;addEventListener('DOMContentLoaded',function(){(function(){
 var mm=window.matchMedia('(max-width:699.9px)'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1489,7 +1489,7 @@ all(document,'.vs-kt').forEach(function(f){var B=all(f,'.kt button'),l;if(B.leng
  if(io)io.observe(f);f.classList.add('ne-kt');if(B.length>4)f.classList.add('ne-5');
  l=f.querySelector('.kv-0');if(l)l.classList.add('ne-l');else{l=document.createElement('div');l.className='kv-l ne-l';l.textContent=(f.querySelector('figcaption').lastChild.textContent||'').split('. ')[0].replace(/\.?$/,'.');f.querySelector('.kv').insertAdjacentElement('afterend',l);}
  var t0=l.textContent;l.setAttribute('aria-live','polite');
- function upd(){var b=f.querySelector('.kt button.on'),t=b?b.querySelector('span').textContent:t0;if(l.textContent!==t&&mm.matches)l.textContent=t;}
+ function upd(){var b=f.querySelector('.kt button.on'),t=b?f.classList.contains('vs-gt')&&!b.classList.contains('gt')?b.querySelector('b').textContent+'…':b.querySelector('span').textContent:t0;if(l.textContent!==t&&mm.matches)l.textContent=t;}
  new MutationObserver(upd).observe(f.querySelector('.kt'),{subtree:true,attributes:true,attributeFilter:['class']});});
 })();})</script><script>(function(){var c=document.querySelector('.x2-card');if(!c)return;var o=c.querySelector('.x2-out'),wa=c.getAttribute('data-wa')||'';c.addEventListener('click',function(e){var b=e.target.closest('.x2-chip');if(!b||b.classList.contains('pbot-open'))return;c.querySelectorAll('.x2-chip').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});var h=b.getAttribute('data-hint')||'',u=b.getAttribute('data-href')||'',t=b.textContent.trim();o.innerHTML='';if(h){var p=document.createElement('p');p.textContent=h;o.appendChild(p);}if(wa){var a=document.createElement('a');a.className='btn wa';a.target='_blank';a.rel='noopener';a.href=wa+(wa.indexOf('text=')>=0?encodeURIComponent('\n'+t):'?text='+encodeURIComponent(t));a.textContent='WhatsApp';o.appendChild(a);}if(u){var l=document.createElement('a');l.className=wa?'btn ghost':'btn primary';l.href=u;l.textContent='Подробнее →';o.appendChild(l);}o.hidden=false;});})();</script></body>
 </html>

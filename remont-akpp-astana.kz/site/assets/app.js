@@ -221,6 +221,80 @@ function col(fr){var S=[[0,[200,40,40]],[.6,[150,60,25]],[1,[95,45,20]],[1.3,[40
   }
   function neponZap(t){var l=nepon(t);if(!l)return;var d=el('pbot-zap');d.style.cssText='font-size:12.5px;line-height:1.35;color:var(--mut,#8b949e);margin:-2px 6px 2px';
     d.textContent={ru:'Вопрос записал без имени и телефона, чтобы научиться на него отвечать.',kk:'Сұрағыңызды аты-жөніңізсіз және телефоныңызсыз жазып алдым: оған жауап беруді үйренемін.',en:'I saved this question without your name or phone number, so I can learn to answer it.'}[l];log.appendChild(d);}
+  /* Спрос по городам (Олег 01.01.2027): «кто делает это в моём городе». gorodZapros(text) → null | {gorod, usluga, slovo}.
+     gorodItem(text, ctx) → запись why=gorod для /api/log или null. Один файл на сайты и приложение. */
+  var GZ_M=null,GZ_S={};
+  /* «=Имя» — само имя не ищем, только перечисленные точные формы; «=форма» — только целым словом */
+  var GZ_C='Алматы:алмат,алма ат,алмата,almaty|Астана:нур султан,нурсултан,astana|Шымкент:чимкент,shymkent|Караганда:қарағанд,карагадн,karaganda|Актобе:актюбинск,ақтөбе,aktobe|Тараз:жамбыл,taraz|Павлодар:pavlodar|Усть-Каменогорск:усть кам,өскемен,оскемен|Семей:семипалатинск,=семее,=семея|Атырау:atyrau|Костанай:костана,кустана,қостанай,kostanay|Кызылорда:қызылорд|=Уральск:=уральск,=уральске,=уральска,орал,uralsk|Петропавловск:петропавл|Актау:ақтау,aktau|Темиртау:теміртау|Туркестан:түркістан|Кокшетау:көкшетау,кокчетав|Талдыкорган:талдықорған|Экибастуз:екібастұз|=Рудный:=рудный,=рудном,=рудного|Жезказган:жезқазған|Балхаш:балқаш|Кентау|Жанаозен:жаңаөзен|Конаев:қонаев,капчагай,капшагай,қапшағай|Талгар:талғар|Каскелен:қаскелең|=Есик:=есик,=есике,иссык|Жаркент|Каратау:қаратау|Сарыагаш:сарыағаш|=Арыс:=арыс,=арысе,=арыста|Ленгер|Аксу:ақсу|Аксай:ақсай|Степногорск|Щучинск|Атбасар|Макинск|Акколь|Державинск|Ерейментау|Косшы:қосшы|Аркалык:арқалық|Лисаковск|Житикара|Аягоз:аягөз|Курчатов|Риддер|Зайсан|Шемонаиха|Серебрянск|Жанатас|Кордай:қордай|Мерке|Сарань|Шахтинск|Приозерск|Каражал|Сатпаев:сәтбаев|Кандыагаш:қандыағаш|Хромтау|Шалкар|Аральск|Байконур:байқоңыр|Казалинск|Кульсары:құлсары|Бейнеу|Форт-Шевченко|Булаево|Тайынша|Сергеевка|Осакаровка|Боралдай|Отеген батыр:өтеген батыр|Шелек:чилик|Узынагаш:ұзынағаш|Чунджа|Сарканд|Уштобе:үштөбе|Ушарал|Текели'
+  +'|Москва:москв,moscow|Санкт-Петербург:петербург,спб,=питер,=питере,=питера|Новосибирск|Екатеринбург:екб|Казань|Нижний Новгород:нижн новгород|Челябинск|Самара|Омск|Ростов-на-Дону:ростов|=Уфа:=уфа,=уфе,=уфу,=уфы|Красноярск|Воронеж|Пермь|Волгоград|Краснодар|Саратов|Тюмень|Тольятти|Ижевск|Барнаул|Ульяновск|Иркутск|Хабаровск|Махачкала|Ярославль|Владивосток|Оренбург|Томск|Кемерово|Новокузнецк|Рязань|Набережные Челны:набережн челн|Астрахань|=Киров:=киров,=кирове|Пенза|Севастополь|Балашиха|Липецк|Чебоксары|Калининград|Тула|Ставрополь|Курск|Улан-Удэ|Сочи|Тверь|Магнитогорск|Иваново|Брянск|Белгород|Сургут|Чита|Симферополь|Калуга|Смоленск|Волжский|Саранск|Череповец|Курган|=Орел:=орел,=орле|Вологда|Владикавказ|Архангельск|Подольск|Мурманск|Тамбов|Стерлитамак|Грозный|Якутск|Кострома|Петрозаводск|Таганрог|Нижневартовск|Йошкар-Ола:йошкар|Братск|Новороссийск|Дзержинск|=Шахты:=шахтах|Нальчик|Сыктывкар|Орск|Нижнекамск|Ангарск|Химки|Старый Оскол:старый оскол,старом осколе|Великий Новгород:велик новгород|Благовещенск|Энгельс|Псков|Бийск|Прокопьевск|Рыбинск|Балаково|Армавир|Северодвинск|Королев|Петропавловск-Камчатский|Норильск|Люберцы|Мытищи|Сызрань|Южно-Сахалинск|Новочеркасск|Каменск-Уральский|Златоуст|Электросталь|Альметьевск|=Салават:=салавате|Миасс|Керчь|=Находка:=находке|Копейск|Пятигорск|Хасавюрт|Коломна|Рубцовск|Березники|Майкоп|Одинцово|Домодедово|=Ковров:=коврове|Кисловодск|Нефтекамск|Нефтеюганск|Батайск|Новочебоксарск|Серпухов|Щелково|Дербент|Новомосковск|Черкесск|Первоуральск|Раменское|Назрань|Каспийск|Обнинск|Новый Уренгой:новый уренгой,новом уренгое|Орехово-Зуево|Долгопрудный|Невинномысск|Ессентуки|=Октябрьский:=октябрьском|Димитровград|Пушкино|Камышин|Муром|Ханты-Мансийск|Новошахтинск|Жуковский|Северск|Реутов|Ногинск|Уссурийск|Комсомольск|Абакан|Волгодонск|Евпатория|Арзамас|Элиста|Бердск|Сергиев Посад|Красногорск|=Артем:=артеме'
+  +'|Бишкек:bishkek|=Ош:=ош,=оше|Ташкент:tashkent|Самарканд|Душанбе|Ашхабад|=Баку:=баку,baku|Ереван|Тбилиси|Минск|Гомель|Киев|Харьков|Одесса|Кишинев|Вильнюс|Рига|Таллин'
+  +'|Houston:хьюстон|Chicago:чикаго|New York:nyc,нью йорк|Los Angeles:лос анджелес|Miami:майами|Phoenix|Philadelphia|San Antonio|San Diego|Dallas|San Jose|Austin|Jacksonville|Fort Worth|Columbus|Charlotte|Indianapolis|San Francisco|Seattle|Denver|Washington|Boston|El Paso|Nashville|Detroit|Oklahoma City|Portland|Las Vegas|Memphis|Louisville|Baltimore|Milwaukee|Albuquerque|Tucson|Fresno|Sacramento|Atlanta|Kansas City|Colorado Springs|Omaha|Raleigh|Long Beach|Virginia Beach|Oakland|Minneapolis|Tulsa|Tampa|Arlington|New Orleans|Wichita|Cleveland|Bakersfield|Anaheim|Honolulu|Riverside|Corpus Christi|Lexington|Stockton|St Louis|Pittsburgh|Cincinnati|Orlando|Anchorage|Salt Lake City|Brooklyn';
+  var GZ_U=[['щиток',/щит(ок|к[аеиу])|приборк|приборн(ая|ую|ой) панел|спидометр|instrument cluster/],
+    ['ЭБУ',/(^| )(эбу|мозг(и|ов)? )|компьютер(?!н)|блок[а-я]* (управл|двигател)|прошив|чип ?тюн|(^| )(ecu|ecm|pcm|tcm)( |$)/],
+    ['иммобилайзер/ключ',/иммо|(^| )ключ|кілт|(^| )key|immobil|locksmith/],['АКПП',/акпп|коробк|вариатор|transmission|қорап/],
+    ['автономка',/автономк|вебаст|webasto|планар|предпуск|отопител|печк|пешк|heater/],['сигнализация',/сигнализ|старлайн|starline|автозапуск|alarm|дабыл/],
+    ['форсунки',/форсун|injector/],['фары',/(^| )фар|headlight/],['рейка',/рейк|(^| )гур|steering rack/],['шиномонтаж',/шиномонт|(^| )шин|колес|дөңгелек|(^| )tire/],
+    ['эвакуатор',/эвакуат|tow( |ing|$)/],['помощь на дороге',/техпомощ|помощь на (трассе|дороге)|roadside/],['автовышка',/вышк/],['прочистка',/прочист|канализ|засор|drain|sewer/],['такси',/такси|трансфер|(^| )taxi/],
+    ['сайт/приложение',/(^| )сайт|приложени|website|(^| )app( |$)|қосымша/],['курсы',/курс|обучен|научит|(^| )оқу|course|training/],
+    ['стартер/генератор',/стартер|генератор|starter|alternator/],['грузовые',/грузов|(^| )фур[аыу]|камаз|жүк|truck/],
+    ['диагностика',/диагност|diagnos|(^| )scan/],['автоэлектрик',/электри|электрик|проводк|electric|зарядк/]];
+  function gzN(t){return ' '+String(t||'').toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-яәғқңөұүһі0-9]+/g,' ')
+    .replace(/(нижн|набережн|велик)[а-я]+ (новгород|челн)/g,'$1 $2').replace(/(ростов)([а-я]*) на дону/g,'$1$2').replace(/ +/g,' ').trim()+' ';}
+  function gzInit(){GZ_M={};GZ_C.split('|').forEach(function(e){var p=e.split(':'),nm=p[0],own=nm.charAt(0)!=='=';if(!own)nm=nm.slice(1);
+    var al=p[1]?p[1].split(','):[];if(own){var s=nm.toLowerCase().replace(/ё/g,'е').replace(/-/g,' ');
+      if(/[а-я]$/.test(s)){if(/(ий|ый)$/.test(s))s=s.slice(0,-2);else if(s.length>4&&/[аяыиоеь]$/.test(s)&&!/(сочи|чи)$/.test(s))s=s.slice(0,-1);}al=al.concat(s);}
+    al.forEach(function(a){var x=a.charAt(0)==='=';GZ_M[x?a.slice(1):a]=[nm,x];});});}
+  var GZ_SUF=/^(а|я|о|е|у|ю|ы|и|ь|ой|ей|ом|ем|ью|ии|ию|ия|ах|ях|ий|ый|им|ым|ого|ому)?(да|де|та|те|ға|ге|қа|ке|на|не|дағы|дегі|тағы|тегі|дан|ден|тан|тен|ның|нің|дың|тың)?$/;
+  var GZ_BR=/^(hyundai|kia|toyota|chevrolet|chevy|gmc|dodge|nissan|ford|lexus|хендай|хендэ|хундай|хюндай|киа|тойота|шевроле|ниссан|форд|лексус|santa)$/;
+  function gzGor(n){if(!GZ_M)gzInit();var w=n.trim().split(' '),out=[],i,k,s,L,h,r;
+    for(i=0;i<w.length;i++)for(k=3;k>0;k--){if(i+k>w.length)continue;s=w.slice(i,i+k).join(' ');h=null;
+      for(L=s.length;L>=2;L--){h=GZ_M[s.slice(0,L)];if(!h)continue;r=s.slice(L);if(h[1]?!r:(/[a-z]/.test(s.charAt(0))?/^s?$/.test(r):GZ_SUF.test(r)&&(k<2||L>s.lastIndexOf(' ')+2)))break;h=null;}
+      if(h&&!(i&&GZ_BR.test(w[i-1]))){out.push([h[0],s]);i+=k-1;break;}}
+    return out;}
+  var GZ_MY=/ (мо(й|ем|его) город|(в )?нашем (городе|селе|поселке|районе)|наш город|в моем (городе|районе|селе|поселке)|у нас|в наших краях|рядом(?! с )(?! со (?!мной))|поблизости|неподалеку|недалеко|(возле|около) (меня|нас)|біздің|бізде|жақын [а-яәғқңөұүһі]*|жақында жерде|маңайда|near me|nearby|near us|around here|close to me|in my (city|town|area|state|neighborhood)|my (city|town)) /;
+  var GZ_P='(мастер|сервис|сто |электрик|автоэлектрик|специалист|человек|филиал|точк|эвакуатор|шиномонтаж|сантехник)';
+  var GZ_ST=[/ кто( [^ ]+){0,4} (дела|ремонт|чин|занима|поможет|помогает|прошив|ставит|меняет|берется|возьмется|настраив|настро|может|сможет|шарит|разбирает|отогре|прикур)/,
+    / где( [^ ]+){0,3} (починить|сделать|отремонтировать|заменить|поменять|найти|проверить|прошить|поставить|обратиться|ремонтируют|делают|чинят|можно|заказать|учат|обучают)/,
+    new RegExp(' (есть|имеется|найдется)( ли)?( [^ ]+){0,4} '+GZ_P),new RegExp(GZ_P+'[а-я]*( [^ ]+){0,4} (есть|имеется) '),
+    / есть( [^ ]+){0,2} кто( то| нибудь| либо)? | (сколько стоит|сколько будет|цена)( [^ ]+){0,3} (приехать|выезд|доехать|вызвать) | (техпомощь|помощь на (трассе|дороге)) /,
+    / к кому( [^ ]+){0,2} (обратиться|ехать|поехать|идти|подъехать|подойти)| куда( [^ ]+){0,2} (обратиться|ехать|поехать|везти|отвезти|пригнать|гнать|звонить)/,
+    new RegExp(' (посоветуйте|подскажите|порекомендуйте|дайте|скиньте|киньте)( [^ ]+){0,3} '+GZ_P),
+    new RegExp(' (нужен|нужна|нужны|ищу|требуется|надо найти)( [^ ]+){0,3} ('+GZ_P+'|такси|вышк|автовышк|прочистк|ремонт|диагност|курс|сайт)'),
+    / (при(ед|езж)[а-я]*|выезжае[а-я]*|выедете|доедете|выезд|работаете|работаешь|бываете|делаете|ремонтируете|чините|меняете|ставите|прошиваете|занимаетесь|вы есть|вы из|вы в) /,
+    / (можно|хочу)( ли)?( [^ ]+){0,3} (починить|сделать|отремонтировать|заказать|вызвать|записаться|поставить|проверить|заменить|пройти)| вызвать | заказать /,
+    new RegExp(' (шебер|маман|электрик|сервис|орталы|сто)[а-яәғқңөұүһі]*( [^ ]+){0,2} (бар ма|бар ба|бар мы|табыла|керек|қайда)| кім( [^ ]+){0,4} (жөнде|жаса|істе|көмектес|айналыс|ауыстыр|қоя|үйрет)| қайда( [^ ]+){0,3} (жөнде|жаса|істе|апар|барса|баруға|табуға|оқу)| қай жерде| кімге | келесіз| келе аласыз| шақыр| (жөндей|жасай|істей)сіз| (бар ма|бар ба) $'),
+    / who( [a-z]+){0,2} (fix|repair|do|does|program|replace|work|can)| where (can|to|do) ( ?[a-z]+){0,4} ?(fix|get|repair|find|take|replace|program)| (looking for|need|recommend|any|find|is there)( [a-z]+){0,4} (mechanic|electrician|shop|technician|locksmith|service|repair|specialist|someone|guy)| do you (come|service|work|travel|cover|fix|do) /];
+  var GZ_PR=/ (сколько стоит|цена|почем|сколько берете|how much|қанша) /;
+  var GZ_WK=/ (мастер|сервис|сто |электрик|автоэлектрик|ремонт|замен|услуг|эвакуатор|шиномонтаж|mechanic|electrician|repair|shop|service|locksmith|шебер|жөндеу)/;
+  var GZ_SY=/ (не заводит|не заводил|закипел|кипит|заглох|горит|загорел|не работает|перестал|не крутит|троит|дергает|пинает|стучит|сломал|сгорел|ехал|ехали|еду|еде|приехал|пригнал|пригнали|был |была |были |делал[аи] |меняли|менял|после |купил|взял|жанып|от алмай|оталмай|won t|doesn t|not working|check engine|died|stalls|drove|bought)/;
+  function gorodZapros(text){var n=gzN(text);if(n.length<5||n.length>400)return null;
+    var c=gzGor(n),my=!c.length&&GZ_MY.test(n);if(!c.length&&!my)return null;
+    var u='не назвал',i,st=false;for(i=0;i<GZ_U.length;i++)if(GZ_U[i][1].test(n)){u=GZ_U[i][0];break;}
+    for(i=0;i<GZ_ST.length;i++)if(GZ_ST[i].test(n)){st=true;break;}
+    if(!st&&/ (near me|nearby|жақын маңда) /.test(n)&&(u!=='не назвал'||GZ_WK.test(n)))st=true;
+    if(c.length>1&&c[0][0]!==c[c.length-1][0]&&(u==='такси'||!/ (кто|кім|где|есть|who) /.test(n)))return null;   /* маршрут «из города в город» */
+    if(!st){var k=n.trim().split(' ').length;if(GZ_SY.test(n))return null;
+      if(GZ_PR.test(n)){if(u==='не назвал')return null;}else if(k>6||(u==='не назвал'&&!GZ_WK.test(n)))return null;}
+    return {gorod:c.length?c[c.length-1][0]:'?',usluga:u,slovo:c.length?c[c.length-1][1]:''};}
+  /* запись на /api/log: без имени, телефона, адреса; раз за визит на пару город+услуга. Метка «· откуда · неделя» — чтобы сервер считал повторы отдельно по сайтам и неделям */
+  function gorodItem(t,ctx){
+    if(typeof navigator!=='undefined'&&navigator.webdriver)return null;
+    var r=gorodZapros(t);if(!r)return null;if(r.gorod==='?'&&ctx.msCity){r.gorod=ctx.msCity;}delete ctx.msCity;
+    var key='gz:'+r.gorod+'|'+r.usluga;if(GZ_S[key])return null;GZ_S[key]=1;
+    try{if(sessionStorage.getItem(key))return null;sessionStorage.setItem(key,'1');}catch(e){}
+    var q=String(t).replace(/(^|[^a-z0-9])[a-hj-npr-z0-9]{17}(?![a-z0-9])/gi,'$1[VIN]').replace(/(^|[^a-z0-9])\d{3}\s?[a-z]{2,3}\s?\d{2}(?![a-z0-9])/gi,'$1[госномер]')
+      .replace(/\+?\d[\d\s\-()]{8,}\d/g,'[номер]').replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g,'[почта]')
+      .replace(/(меня зовут|мое имя|моё имя|менің атым|my name is)\s+[^\s,.!?]+/gi,'$1 [имя]')
+      .replace(/(^|[^а-яё])(ул\.|улиц[а-я]*|пр\.|пр-т|просп\.|проспект[а-я]*|мкр\.?|микрорайон[а-я]*|көшесі|даңғылы)(?![а-яё])[^,;.!?]{0,40}?\d+[а-яё]?([\/-]\d+)?/gi,'$1[адрес]')
+      .replace(/(^|[^а-яё])(кв\.?|квартира|квартире|дом|доме|д\.|подъезд|домофон|пәтер|үй)\s*№?\s*\d+[а-яё]?([\/-]\d+)?/gi,'$1[адрес]')
+      .replace(/\s+/g,' ').trim().slice(0,200);
+    var d=new Date(Date.now()+18e6),day=(d.getUTCDay()+6)%7;d.setUTCDate(d.getUTCDate()-day+3);
+    var y=d.getUTCFullYear(),w=1+Math.floor((d-Date.UTC(y,0,1))/6048e5);
+    ctx.gorod=r.gorod;ctx.usluga=r.usluga;
+    return {kind:'unclear',why:'gorod',text:q+' · '+(ctx.site||'app-'+ctx.platform)+' · '+y+' w'+w,
+      lang:/[әғқңөұүһі]/i.test(q)?'kk':/[а-яё]/i.test(q)?'ru':'en',ctx:ctx};}
+  function gorodOtpr(t){try{if(!/^(avtovyshki-astana\.kz|mir-auto\.kz|prochistka-kanalizacii\.kz|remont-akpp-almaty\.kz|remont-akpp-astana\.kz|remont-far\.kz|remont-rulevoj-rejki\.kz|shinomontazh-almaty\.kz|taksi-astana\.kz|oneservice\.kz)$/.test(location.hostname))return;var it=gorodItem(t,{platform:'site',site:location.hostname,page:location.pathname.slice(0,100)});
+    if(it)fetch('https://mastera.avtoelektrikpro-apps.workers.dev/api/log',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:[it]}),keepalive:true}).catch(function(){});}catch(e){}}
   var WA=(window.__SITE_WA||"77012996599"), D=null, wait=null, started=false, shown={}, X={what:'',after:'',it:null,ask:false};
   function norm(s){return (s||'').toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim();}
   function match(t){var n=norm(t),b=n.replace(/(?:^|\s)после\s.+$/,'').trim();return (b&&b!==n?match0(b):null)||match0(n);}
@@ -479,7 +553,7 @@ function col(fr){var S=[[0,[200,40,40]],[.6,[150,60,25]],[1,[95,45,20]],[1.3,[40
       m=new RegExp(P.kod).exec(n.replace(/р/g,'p').replace(/с/g,'c').replace(/в/g,'b').replace(/у/g,'u')),k=/[әғқңөұүһі]|от\s*алм/.test(n),it=match(t);
     if(it&&it.na)return false;if(!m&&!(new RegExp(P.da).test(n)&&!new RegExp(P.ne).test(n)))return false;
     var c=m?(m[2]+m[3]).toUpperCase():'';addBot(k?P.kk:P.t);linkBtn(c?'🔎 '+c+(k?': қатені талдау':': разбор кода'):(k?P.bkk:P.b),P.u+(k?'kk.html':'')+P.q+(c?'#kod='+c:''));return true;}
-  function userSay(t){t=(t||'').trim();if(!t||!D)return;addUser(t);inp.value='';setTimeout(function(){if(!vPril(t))respond(t);},260);}
+  function userSay(t){t=(t||'').trim();if(!t||!D)return;addUser(t);gorodOtpr(t);inp.value='';setTimeout(function(){if(!vPril(t))respond(t);},260);}
   function load(cb){if(D)return cb();if(wait){wait.push(cb);return;}wait=[cb];
     fetch('/assets/pomoshnik.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){D=j;var w=wait;wait=null;w.forEach(function(f){f();});})
     .catch(function(){wait=null;log.appendChild(el('pbot-msg pbot-b','Не загрузилось — напишите мастеру напрямую.'));var a=document.createElement('a');a.className='pbot-wa';
