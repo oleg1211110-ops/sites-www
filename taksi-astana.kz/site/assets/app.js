@@ -422,7 +422,12 @@ function col(fr){var S=[[0,[200,40,40]],[.6,[150,60,25]],[1,[95,45,20]],[1.3,[40
   var respondKK=respond;respond=function(t){if(!kkIs(t)){KL=false;respondKK(t);return;}if(KK){kkSay(t);return;}
     fetch('/assets/pomoshnik-kk.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){KK=j;kkSay(t);}).catch(function(){if(!KK)respondKK(t);});};
   function pick(label,ref){addUser(label);setTimeout(function(){act(label,ref);},260);}
-  function userSay(t){t=(t||'').trim();if(!t||!D)return;addUser(t);inp.value='';setTimeout(function(){respond(t);},260);}
+  /* вопрос про машину на сайте не про ремонт → кнопка в приложение (tools/v_prilozhenie.py) */
+  function vPril(t){var P=D.plugins.app;if(!P)return false;var n=(t||'').toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim(),
+      m=new RegExp(P.kod).exec(n.replace(/р/g,'p').replace(/с/g,'c').replace(/в/g,'b').replace(/у/g,'u')),k=/[әғқңөұүһі]|от\s*алм/.test(n),it=match(t);
+    if(it&&it.na)return false;if(!m&&!(new RegExp(P.da).test(n)&&!new RegExp(P.ne).test(n)))return false;
+    var c=m?(m[2]+m[3]).toUpperCase():'';addBot(k?P.kk:P.t);linkBtn(c?'🔎 '+c+(k?': қатені талдау':': разбор кода'):(k?P.bkk:P.b),P.u+(k?'kk.html':'')+P.q+(c?'#kod='+c:''));return true;}
+  function userSay(t){t=(t||'').trim();if(!t||!D)return;addUser(t);inp.value='';setTimeout(function(){if(!vPril(t))respond(t);},260);}
   function load(cb){if(D)return cb();if(wait){wait.push(cb);return;}wait=[cb];
     fetch('/assets/pomoshnik.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){D=j;var w=wait;wait=null;w.forEach(function(f){f();});})
     .catch(function(){wait=null;log.appendChild(el('pbot-msg pbot-b','Не загрузилось — напишите мастеру напрямую.'));var a=document.createElement('a');a.className='pbot-wa';
