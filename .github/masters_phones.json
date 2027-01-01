@@ -1,6 +1,6 @@
 {
  "_": "Реестр наших номеров для гейта 1.22 «чужой номер на странице». Собирается из avtoelektrik-src: src/assistant-routing.json + sites/*/project.json (python tools/text_loss_gate.py --phones-build tools/masters_phones.json --new <avtoelektrik-src>@origin/main или text_loss_gate_sync.py --phones-refresh). Руками не править.",
- "built": "2026-12-31",
+ "built": "2027-01-01",
  "masters": [
   {
    "who": "Олег",
@@ -15,6 +15,24 @@
    "who": "Макс",
    "phones": [
     "77011311163"
+   ],
+   "sites": [
+    "mir-auto.kz"
+   ]
+  },
+  {
+   "who": "Сергей",
+   "phones": [
+    "77011104455"
+   ],
+   "sites": [
+    "mir-auto.kz"
+   ]
+  },
+  {
+   "who": "Денис / Тимур",
+   "phones": [
+    "77012505631"
    ],
    "sites": [
     "mir-auto.kz"
@@ -86,15 +104,6 @@
    ]
   },
   {
-   "who": "Денис / Тимур",
-   "phones": [
-    "77012505631"
-   ],
-   "sites": [
-    "mir-auto.kz"
-   ]
-  },
-  {
    "who": "Александр",
    "phones": [
     "77078502019"
@@ -116,15 +125,6 @@
    "who": "Евгений",
    "phones": [
     "77783034731"
-   ],
-   "sites": [
-    "mir-auto.kz"
-   ]
-  },
-  {
-   "who": "Сергей",
-   "phones": [
-    "77011104455"
    ],
    "sites": [
     "mir-auto.kz"
@@ -419,6 +419,8 @@
   "mir-auto.kz": {
    "main": "77011311163",
    "pages": {
+    "/remont-tormozov-astana": "77011104455",
+    "/zamena-antifriza-astana": "77012505631",
     "/kontakty": "77011211110",
     "/vskrytie-avto-astana": "77019116911",
     "/otogrev-gruzovyh-avto-astana": "77011311163",
